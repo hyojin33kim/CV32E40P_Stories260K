@@ -17,6 +17,7 @@ module axi_ext_rd #(
     input  logic         clk_i,
     input  logic         rst_ni,
     input  logic [31:0]  base_i,
+    input  logic         hold_i,          // 1: no AR is issued (stores to the same memory are not yet written, axi_ext_wr busy_o)
     // accelerator line port (read only)
     input  logic         acc_req_i,
     input  logic [31:0]  acc_addr_i,
@@ -77,7 +78,7 @@ module axi_ext_rd #(
   logic        cpu_out_q;                          // CPU read issued/outstanding
   logic [1:0]  cpu_off_q;
   logic        ar_room;
-  assign ar_room = !ar_busy_q && tg_n_q < (($clog2(TD) + 1)'(TD));
+  assign ar_room = !ar_busy_q && tg_n_q < (($clog2(TD) + 1)'(TD)) && !hold_i;
   logic want_acc;
   assign want_acc = open_q && (full || (a_req && !consec) || (idle_q >= 8'(WT) && !a_req)) && (infl_q + 32'(cnt_q) <= 32'(CRED));
   logic issue_cpu;

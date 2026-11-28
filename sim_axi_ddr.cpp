@@ -81,30 +81,52 @@ struct Dram {
     }
 };
 static Dram dram;
-struct Burst { unsigned addr, len, beat; std::vector<unsigned long long> rdy; };   // rdy[b]: core cycle beat b may be returned
+struct Burst { unsigned addr, len, beat; std::vector<unsigned long long> rdy; std::vector<unsigned char> data; };   // data: the memory content at the time the AR was accepted (a write whose B has not been delivered yet is not seen)   // rdy[b]: core cycle beat b may be returned
 static std::deque<Burst> q;
 static double credit = 0;
 static unsigned long long ar_n = 0, r_beats = 0, ar_bad = 0;
 static bool r_now = false;
+// write channel (docs/DDR_ARCH_PLAN.md P1): AW and W are always accepted, an AW/W pair is answered with B after SIM_DDR_WLAT cycles, and the data
+// becomes visible in the DDR array only when B is delivered (the weakest ordering AXI guarantees: reads must wait for B)
+struct WAw { unsigned addr; }; struct WW { unsigned char d[16]; unsigned s; };
+struct WResp { unsigned long long due; unsigned addr; unsigned char d[16]; unsigned s; };
+static std::deque<WAw> w_aq; static std::deque<WW> w_dq; static std::deque<WResp> w_bq;
+static unsigned long long aw_n = 0, aw_bad = 0;
+static const unsigned ddr_wlat = (unsigned)envd("SIM_DDR_WLAT", 20);
 
 static void model_pre() {
     t.m_axi_arready = q.size() < ddr_out;
+    t.m_axi_awready = 1; t.m_axi_wready = 1;
+    t.m_axi_bvalid = !w_bq.empty() && cyc >= w_bq.front().due; t.m_axi_bresp = 0;
+    if (t.m_axi_bvalid) { const WResp& r = w_bq.front(); if (!(r.addr >= ddr_base && r.addr + 16 <= ddr_base + ddr.size())) t.m_axi_bresp = 2; }
     credit += ddr_bw; if (credit > 32) credit = 32;
     r_now = false; t.m_axi_rvalid = 0; t.m_axi_rlast = 0; t.m_axi_rresp = 0;
     if (!q.empty() && cyc >= q.front().rdy[q.front().beat] && credit >= 16.0) {
         Burst& b = q.front();
         unsigned a = b.addr + 16 * b.beat;
-        if (a >= ddr_base && a + 16 <= ddr_base + ddr.size()) {
-            memcpy(&t.m_axi_rdata, &ddr[a - ddr_base], 16);
+        if (!b.data.empty()) {
+            memcpy(&t.m_axi_rdata, &b.data[16 * b.beat], 16);
         } else { memset(&t.m_axi_rdata, 0xee, 16); t.m_axi_rresp = 2; ar_bad++; }
         t.m_axi_rvalid = 1; t.m_axi_rlast = (b.beat == b.len);
         r_now = true;
     }
 }
 static void model_post() {   // after the low-phase eval: signals are settled, handshakes happen at the next edge
+    if (t.m_axi_awvalid && t.m_axi_awready) { w_aq.push_back({t.m_axi_awaddr}); if (t.m_axi_awlen != 0) aw_bad++; }
+    if (t.m_axi_wvalid && t.m_axi_wready) { WW w; for (int i = 0; i < 16; i++) w.d[i] = (t.m_axi_wdata[i / 4] >> (8 * (i % 4))) & 0xff; w.s = t.m_axi_wstrb; w_dq.push_back(w); }
+    while (!w_aq.empty() && !w_dq.empty()) {
+        WResp r; r.due = cyc + ddr_wlat; r.addr = w_aq.front().addr; r.s = w_dq.front().s; memcpy(r.d, w_dq.front().d, 16);
+        w_aq.pop_front(); w_dq.pop_front(); w_bq.push_back(r); aw_n++;
+    }
+    if (t.m_axi_bvalid && t.m_axi_bready) {
+        WResp r = w_bq.front(); w_bq.pop_front();
+        if (r.addr >= ddr_base && r.addr + 16 <= ddr_base + ddr.size()) { for (int i = 0; i < 16; i++) if (r.s & (1 << i)) ddr[r.addr - ddr_base + i] = r.d[i]; } else aw_bad++;
+    }
     if (t.m_axi_arvalid && t.m_axi_arready) {
         if (t.m_axi_arlen > 255) ar_bad++;
-        Burst bu{t.m_axi_araddr, t.m_axi_arlen, 0, {}};
+        Burst bu{t.m_axi_araddr, t.m_axi_arlen, 0, {}, {}};
+        { unsigned n = 16 * (bu.len + 1); bu.data.assign(n, 0xee); unsigned a0 = bu.addr;
+          if (a0 >= ddr_base && a0 + n <= ddr_base + ddr.size()) memcpy(bu.data.data(), &ddr[a0 - ddr_base], n); else bu.data.clear(); }
         unsigned long long lastline = ~0ULL; double cas = 0;
         for (unsigned b = 0; b <= bu.len; b++) {
             if (!rb_on) { bu.rdy.push_back(cyc + ddr_lat); continue; }
@@ -177,7 +199,7 @@ int main(int argc, char** argv) {
     memcpy(mem.data(), ddr.data(), 0x100000);                         // weights: DDR array (not modified by the chip)
     std::ofstream out(argv[2], std::ios::binary); out.write((char*)mem.data(), 0x200000);
     std::cout << "DONE cycles=" << run_cycles << " done_value=0x" << std::hex << done_v << std::dec
-              << " status=0x" << std::hex << st << std::dec << " bursts=" << nb << " lines=" << nl
+              << " status=0x" << std::hex << st << std::dec << " bursts=" << nb << " lines=" << nl << " wr_axi=" << aw_n << " wr_bad=" << aw_bad
               << " avg_burst_lines=" << (nb ? (double)nl / nb : 0.0) << " ar=" << ar_n << " r_beats=" << r_beats
               << " bad=" << ar_bad << " loaded_words=" << nz << " axi_cycles=" << cyc << "\n";
     if (rb_on) std::cout << "DRAM accesses=" << dram.accesses << " row_hits=" << dram.hits << " row_misses=" << dram.misses
