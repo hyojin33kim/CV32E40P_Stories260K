@@ -1,0 +1,8 @@
+## SIM_DDR_WLAT=20, hold OFF (mutation, must FAIL)
+iterations 64: QK mismatching words 0, AV mismatching words 0, CPU read-back mismatches 64, GEMV err 0, AXI writes 1088 (bad 0), cycles 942237, finished True -> FAIL
+## SIM_DDR_WLAT=20, hold ON (normal, must PASS)
+iterations 64: QK mismatching words 0, AV mismatching words 0, CPU read-back mismatches 0, GEMV err 0, AXI writes 1088 (bad 0), cycles 943837, finished True -> PASS
+## SIM_DDR_WLAT=300, hold OFF (mutation, must FAIL)
+iterations 64: QK mismatching words 64, AV mismatching words 436, CPU read-back mismatches 64, GEMV err 0, AXI writes 688 (bad 0), cycles 946079, finished True -> FAIL
+## SIM_DDR_WLAT=300, hold ON (normal, must PASS)
+iterations 64: QK mismatching words 0, AV mismatching words 0, CPU read-back mismatches 0, GEMV err 0, AXI writes 704 (bad 0), cycles 1021557, finished True -> PASS

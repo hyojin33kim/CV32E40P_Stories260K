@@ -1,0 +1,28 @@
+# axi_ext_rd unit test after the hold_i port was added
+AXI_EXT_RD MAXB=16 CRED=48 TD=8 seeds 0..60: PASS | acc lines 315238, cpu words 19598, bursts 100170, beats 334836, cycl
+AXI_EXT_RD MAXB=16 CRED=48 TD=8 seeds 100..130 inject: PASS | acc lines 147373, cpu words 9176, bursts 57746, beats 1565
+AXI_EXT_RD MAXB=8 CRED=16 TD=2 seeds 0..60: PASS | acc lines 315238, cpu words 19598, bursts 108504, beats 334836, cycle
+AXI_EXT_RD MAXB=8 CRED=16 TD=2 seeds 100..130 inject: PASS | acc lines 147373, cpu words 9176, bursts 61317, beats 15654
+AXI_EXT_RD MAXB=4 CRED=8 TD=2 seeds 0..60: PASS | acc lines 315238, cpu words 19598, bursts 139379, beats 334836, cycles
+AXI_EXT_RD MAXB=4 CRED=8 TD=2 seeds 100..130 inject: PASS | acc lines 147373, cpu words 9176, bursts 73898, beats 156549
+AXI_EXT_RD MAXB=32 CRED=48 TD=8 seeds 0..60: PASS | acc lines 315238, cpu words 19598, bursts 93875, beats 334836, cycle
+AXI_EXT_RD MAXB=32 CRED=48 TD=8 seeds 100..130 inject: PASS | acc lines 147373, cpu words 9176, bursts 55286, beats 1565
+AXI_EXT_RD MAXB=48 CRED=63 TD=4 seeds 0..60: PASS | acc lines 315238, cpu words 19598, bursts 81554, beats 334836, cycle
+AXI_EXT_RD MAXB=48 CRED=63 TD=4 seeds 100..130 inject: PASS | acc lines 147373, cpu words 9176, bursts 47819, beats 1565
+# P0 kvddr after the integration
+DDR model: latency 40, 12.8 B/cycle
+ctx 128 DDR  [t][kv_dim] (today)     QK    36,846  AV    35,850  total    72,696  bursts  10,240 lines   20,480 avg  2.00  calls 80 err 0 done True
+ctx 128 DDR  head-major              QK    23,246  AV    29,690  total    52,936  bursts   1,280 lines   20,480 avg 16.00  calls 80 err 0 done True
+ctx 128 chip [t][kv_dim] (on-chip)   QK    18,606  AV    27,690  total    46,296  bursts       0 lines        0 avg  0.00  calls 80 err 0 done True
+ctx 128 chip head-major (on-chip)    QK    18,446  AV    27,530  total    45,976  bursts       0 lines        0 avg  0.00  calls 80 err 0 done True
+ctx 512 DDR  [t][kv_dim] (today)     QK   134,766  AV   133,770  total   268,536  bursts  40,960 lines   81,920 avg  2.00  calls 80 err 0 done True
+ctx 512 DDR  head-major              QK    77,006  AV   106,490  total   183,496  bursts   5,120 lines   81,920 avg 16.00  calls 80 err 0 done True
+ctx 512 chip [t][kv_dim] (on-chip)   QK    64,686  AV   104,490  total   169,176  bursts       0 lines        0 avg  0.00  calls 80 err 0 done True
+ctx 512 chip head-major (on-chip)    QK    64,526  AV   104,330  total   168,856  bursts       0 lines        0 avg  0.00  calls 80 err 0 done True
+# board flow on the DDR top, image ctx 1/128/512 (cycles; differing bytes versus the on-chip dump)
+DONE cycles=207446 done_value=0x1 status=0x1 bursts=8689 lines=64832 wr_axi=0 wr_bad=0 avg_burst_lines=7.46139 ar=9457 r
+ctx 1 differing bytes 6
+DONE cycles=264266 done_value=0x1 status=0x1 bursts=8689 lines=64832 wr_axi=0 wr_bad=0 avg_burst_lines=7.46139 ar=9457 r
+ctx 128 differing bytes 6
+DONE cycles=432979 done_value=0x1 status=0x1 bursts=8689 lines=64832 wr_axi=0 wr_bad=0 avg_burst_lines=7.46139 ar=9457 r
+ctx 512 differing bytes 8

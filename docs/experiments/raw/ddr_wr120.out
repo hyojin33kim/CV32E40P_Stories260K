@@ -1,0 +1,19 @@
+67 files, include dirs ['rtl/include', 'rtl/vendor/pulp_platform_common_cells/include'] -> /mnt/e/fpga_work/ddr_wr120
+== synthesis
+      1.061        0.000                      0                97192        0.011        0.000                      0                97192        3.466        0.000                       0                 26353  
+| CLB LUTs*                  | 60759 |     0 |          0 |    230400 | 26.37 |
+| CLB Registers              | 21851 |     0 |          0 |    460800 |  4.74 |
+| Block RAM Tile    |    7 |     0 |          0 |       312 |  2.24 |
+| URAM              |   32 |     0 |          0 |        96 | 33.33 |
+| DSPs           |   93 |     0 |          0 |      1728 |  5.38 |
+| URAM288  |    32 |            BLOCKRAM |
+== route
+      0.164        0.000                      0                97147        0.019        0.000                      0                97147        3.466        0.000                       0                 26335  
+| CLB LUTs                   | 59532 |     0 |          0 |    230400 | 25.84 |
+| CLB Registers              | 21833 |     0 |          0 |    460800 |  4.74 |
+| CLB Registers                              | 21833 |     0 |          0 |    460800 |  4.74 |
+| Block RAM Tile    |    7 |     0 |          0 |       312 |  2.24 |
+| URAM              |   32 |     0 |          0 |        96 | 33.33 |
+| DSPs           |   93 |     0 |          0 |      1728 |  5.38 |
+| URAM288  |    32 |            BLOCKRAM |
+  Data Path Delay:        8.149ns  (logic 3.160ns (38.779%)  route 4.989ns (61.221%))
