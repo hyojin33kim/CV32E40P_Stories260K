@@ -33,6 +33,10 @@ module soc_chip #(
     // 0: weights outside (< 0x0010_0000) through the external acc_*/data_* ports (DDR), SRAM =
     //   0x0010_0000 .. 0x0020_0000 (1 MiB) - the S5a layout, kept for larger models.
     parameter bit    WEIGHTS_ONCHIP = 1'b1,
+    // WEIGHTS_ONCHIP = 0 only: the external window is 0 .. SRAM_BASE_X (DDR: weights, KV cache) and the SRAM is SRAM_BASE_X .. + SRAM_LINES_X * 16 bytes.
+    // Defaults = the S5a layout (1 MiB window, 1 MiB SRAM). docs/DDR_ARCH_PLAN.md P2 uses a 2 MiB window and a 128 KiB SRAM.
+    parameter logic [31:0] SRAM_BASE_X = 32'h0010_0000,
+    parameter int    SRAM_LINES_X = 65536,
     parameter string IMEM_INIT   = "",
     // 1: RISC-V Debug Module (dbg/riscv-dbg, JTAG transport) at DM_BASE .. +4 KiB: debug ROM and program buffer are fetched through the
     //    instruction port, its data registers are accessed through the data port. 0 (default): none, nothing below changes. docs/DEBUG_MODULE.md
@@ -94,8 +98,8 @@ module soc_chip #(
     input  logic [31:0] dm_slave_rdata_i,
     output logic        debug_halted_o
 );
-  localparam logic [31:0] SRAM_BASE = WEIGHTS_ONCHIP ? 32'h0000_0000 : 32'h0010_0000;
-  localparam int          SRAM_LINES = WEIGHTS_ONCHIP ? 131072 : 65536;
+  localparam logic [31:0] SRAM_BASE = WEIGHTS_ONCHIP ? 32'h0000_0000 : SRAM_BASE_X;
+  localparam int          SRAM_LINES = WEIGHTS_ONCHIP ? 131072 : SRAM_LINES_X;
   localparam logic [31:0] SRAM_END = SRAM_BASE + 32'(SRAM_LINES) * 16;
   localparam int          SAW = $clog2(SRAM_LINES) + 4;          // SRAM byte address bits
   localparam logic [31:0] IMEM_BASE = 32'h0100_0000;

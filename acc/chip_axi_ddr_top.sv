@@ -30,6 +30,8 @@ module chip_axi_ddr_top #(
     parameter int SRAM_CASCADE = 0,
     parameter bit SRAM_BREG    = 1'b1,
     parameter bit SRAM_AREG    = 1'b0,
+    parameter logic [31:0] DDR_WIN = 32'h0010_0000,   // external (DDR) window 0 .. DDR_WIN; the SRAM starts there
+    parameter int SRAM_LINES   = 65536,               // SRAM size in 16-byte lines (65536 = 1 MiB)
     parameter bit HOLD_EN      = 1'b1,    // 0 = mutation for acc/tb_kvwr: reads do not wait for stores (the test must then fail)
     parameter int AXI_MAXB     = 16,
     parameter int AXI_WT       = 3,
@@ -104,7 +106,7 @@ module chip_axi_ddr_top #(
   soc_chip #(.ACC_LANES(ACC_LANES), .VFU_LANES(VFU_LANES), .ACC_RUN(ACC_RUN), .ACC_FDEPTH(ACC_FDEPTH),
              .CPU_FPU_LAT(CPU_FPU_LAT), .ACC_FPU_LAT(ACC_FPU_LAT), .VFU_FPU_LAT(VFU_FPU_LAT),
              .SRAM_RLAT(SRAM_RLAT), .SRAM_RLAT_B(SRAM_RLAT_B), .SRAM_CASCADE(SRAM_CASCADE),
-             .SRAM_BREG(SRAM_BREG), .SRAM_AREG(SRAM_AREG), .WEIGHTS_ONCHIP(1'b0)) chip_i (
+             .SRAM_BREG(SRAM_BREG), .SRAM_AREG(SRAM_AREG), .WEIGHTS_ONCHIP(1'b0), .SRAM_BASE_X(DDR_WIN), .SRAM_LINES_X(SRAM_LINES)) chip_i (
       .clk_i, .rst_ni(core_rst_n), .fetch_enable_i(1'b1),
       .ld_req_i(ld_req), .ld_we_i(ld_we), .ld_addr_i(ld_addr), .ld_wdata_i(ld_wdata),
       .ld_rdata_o(ld_rdata), .ld_rvalid_o(ld_rvalid),
@@ -120,7 +122,7 @@ module chip_axi_ddr_top #(
   logic        c_gnt, c_rvalid, ax_err;
   logic [31:0] c_rdata, n_bursts, n_lines;
   logic        ext_w, ext_rd, mm_rv_q, ext_out_q;
-  assign ext_w  = d_addr < 32'h0010_0000;                 // weight region (DDR)
+  assign ext_w  = d_addr < DDR_WIN;                 // weight region (DDR)
   assign ext_rd = d_req && ext_w && !d_we && !mm_rv_q;    // CPU read of DDR (no MMIO response pending)
   axi_ext_rd #(.MAXB(AXI_MAXB), .WT(AXI_WT), .CRED(AXI_CRED)) axi_i (
       .clk_i, .rst_ni(core_rst_n), .base_i(ddr_base_q), .hold_i(HOLD_EN && wr_busy),
@@ -167,7 +169,8 @@ module chip_axi_ddr_top #(
   logic [25:0] addr_q;
   logic [31:0] wdata_q, rdata_q;
   logic        is_mem, is_ctrl;
-  assign is_mem  = (addr_q >= 26'h010_0000 && addr_q < 26'h020_0000) || (addr_q >= 26'h100_0000 && addr_q < 26'h100_4000);
+  localparam logic [25:0] SRAM_END26 = 26'(DDR_WIN) + 26'(SRAM_LINES) * 26'd16;
+  assign is_mem  = (addr_q >= 26'(DDR_WIN) && addr_q < SRAM_END26) || (addr_q >= 26'h100_0000 && addr_q < 26'h100_4000);
   assign is_ctrl = addr_q[25:6] == 20'(26'h200_0000 >> 6);
 
   assign s_axi_awready = st_q == S_IDLE && s_axi_awvalid && s_axi_wvalid;
@@ -181,7 +184,7 @@ module chip_axi_ddr_top #(
 
   assign ld_req   = !run_q && is_mem && (st_q == S_WR || st_q == S_RD);
   assign ld_we    = st_q == S_WR;
-  assign ld_addr  = addr_q < 26'h020_0000 ? 32'(addr_q) : 32'h0100_0000 + 32'(addr_q[13:0]);
+  assign ld_addr  = addr_q < SRAM_END26 ? 32'(addr_q) : 32'h0100_0000 + 32'(addr_q[13:0]);
   assign ld_wdata = wdata_q;
 
   always_ff @(posedge clk_i or negedge rst_ni) begin

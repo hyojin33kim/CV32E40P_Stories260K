@@ -27,7 +27,9 @@ static double envd(const char* n, double d) { const char* v = getenv(n); return 
 static const unsigned ddr_lat = (unsigned)envd("SIM_DDR_LAT", 40), ddr_out = (unsigned)envd("SIM_DDR_OUT", 8);
 static const double ddr_bw = envd("SIM_DDR_BW", 12.8);
 static const unsigned ddr_base = (unsigned)strtoul(getenv("SIM_DDR_BASE") ? getenv("SIM_DDR_BASE") : "0x40000000", 0, 0);
-static std::vector<unsigned char> ddr(0x100000, 0);      // weights, DDR_BASE .. +1 MiB
+static std::vector<unsigned char> ddr;                    // the external window, DDR_BASE .. + SIM_WIN (default 1 MiB: weights; P2: 2 MiB, weights + KV cache)
+static const unsigned win = (unsigned)strtoul(getenv("SIM_WIN") ? getenv("SIM_WIN") : "0x100000", 0, 0);
+static const unsigned sram_bytes = (unsigned)strtoul(getenv("SIM_SRAM") ? getenv("SIM_SRAM") : "0x100000", 0, 0);   // SRAM size, at win .. win + sram_bytes
 
 // ---- optional row/bank model (SIM_ROWBANK=1): DDR4 channel timing in tCK units (same rules as ddr/ddr_model.py:
 // open page, 4 bank groups x 4 banks, tRCD/tRP/tRAS/tRC/tRTP, tCCD_S/L, tRRD_S/L, tFAW, refresh). SIM_DDR_LAT is then the
@@ -172,7 +174,7 @@ int main(int argc, char** argv) {
     std::ifstream f(argv[1], std::ios::binary); f.read((char*)mem.data(), mem.size());
     unsigned long long maxc = argc > 3 ? strtoull(argv[3], 0, 0) : 200000000ULL;
     auto w32 = [&](unsigned a) { unsigned v; memcpy(&v, &mem[a], 4); return v; };
-    memcpy(ddr.data(), mem.data(), 0x100000);                      // weights placed in DDR by the "PS"
+    ddr.assign(win, 0); memcpy(ddr.data(), mem.data(), win);       // window content (weights, KV cache) placed in DDR by the "PS"
 
     t.rst_ni = 0; t.s_axi_awvalid = 0; t.s_axi_wvalid = 0; t.s_axi_bready = 0; t.s_axi_arvalid = 0; t.s_axi_rready = 0;
     t.m_axi_arready = 0; t.m_axi_rvalid = 0;
@@ -182,7 +184,7 @@ int main(int argc, char** argv) {
     axi_write(0x2000000, 0);                                          // core held
     for (unsigned i = 0; i < 0x4000; i += 4) axi_write(0x1000000 + i, w32(0x1000000 + i));
     unsigned nz = 0;
-    for (unsigned a = 0x100000; a < 0x200000; a += 4) { unsigned v = w32(a); if (v) { axi_write(a, v); nz++; } }
+    for (unsigned a = win; a < win + sram_bytes; a += 4) { unsigned v = w32(a); if (v) { axi_write(a, v); nz++; } }
     axi_write(0x2000010, ddr_base);
     unsigned long long load_cycles = cyc;
 
@@ -195,9 +197,9 @@ int main(int argc, char** argv) {
     unsigned nb = axi_read(0x2000014), nl = axi_read(0x2000018);
     unsigned pf[6]; for (int i = 0; i < 6; i++) pf[i] = axi_read(0x2000020 + 4 * i);
     axi_write(0x2000000, 0);                                          // hold, then read back the SRAM
-    for (unsigned a = 0x100000; a < 0x200000; a += 4) { unsigned v = axi_read(a); memcpy(&mem[a], &v, 4); }
-    memcpy(mem.data(), ddr.data(), 0x100000);                         // weights: DDR array (not modified by the chip)
-    std::ofstream out(argv[2], std::ios::binary); out.write((char*)mem.data(), 0x200000);
+    for (unsigned a = win; a < win + sram_bytes; a += 4) { unsigned v = axi_read(a); memcpy(&mem[a], &v, 4); }
+    memcpy(mem.data(), ddr.data(), win);                              // the window: DDR array (weights; the KV cache when the CPU wrote it)
+    std::ofstream out(argv[2], std::ios::binary); out.write((char*)mem.data(), win + sram_bytes);
     std::cout << "DONE cycles=" << run_cycles << " done_value=0x" << std::hex << done_v << std::dec
               << " status=0x" << std::hex << st << std::dec << " bursts=" << nb << " lines=" << nl << " wr_axi=" << aw_n << " wr_bad=" << aw_bad
               << " avg_burst_lines=" << (nb ? (double)nl / nb : 0.0) << " ar=" << ar_n << " r_beats=" << r_beats
