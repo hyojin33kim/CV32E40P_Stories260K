@@ -1,0 +1,10 @@
+# P2_LOGITS=1 acc/tb_p2/run_p2.py 1 128 512   (-DLOGITS_DDR, LCH 128, logits array at DDR 0x1a0000)
+ctx   1: logits equal, KV blocks differing 0/10, firmware step cycles 183,654, run cycles 215011, AXI writes 592 (bad 0) -> PASS
+ctx 128: logits equal, KV blocks differing 0/10, firmware step cycles 243,554, run cycles 274911, AXI writes 592 (bad 0) -> PASS
+ctx 512: logits equal, KV blocks differing 0/10, firmware step cycles 420,107, run cycles 451464, AXI writes 592 (bad 0) -> PASS
+# mutation P2_EXTRA=-DLOGB=0x1a0040, ctx 128
+ctx 128: logits DIFFERENT, KV blocks differing 0/10, firmware step cycles 243,490, run cycles 274826, AXI writes 592 (bad 0) -> FAIL
+# baseline, logits in SRAM (same simulator, acc/tb_p2/run_p2.py 1 128 512)
+ctx   1: firmware step cycles 175,235, AXI writes 80 -> PASS
+ctx 128: firmware step cycles 235,135, AXI writes 80 -> PASS
+ctx 512: firmware step cycles 411,688, AXI writes 80 -> PASS

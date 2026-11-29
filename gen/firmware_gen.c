@@ -16,6 +16,15 @@ static inline unsigned cyc(void){unsigned v;__asm__ volatile("csrr %0, mcycle":"
 #define KVB 0x100000
 #endif
 volatile unsigned ec,sc,en,sn;
+#ifdef LOGITS_DDR
+#ifndef LOGB
+#define LOGB 0x1a0000          // DDR logits array (vocab floats); with the 260K DDR layout it follows the KV cache (KVB 0x100000 + 0xA0000)
+#endif
+#ifndef LCH
+#define LCH 128                // classifier rows per chunk (the chunk buffer is the scratch logits area)
+#endif
+volatile unsigned lg_best;     // argmax of the last forward()
+#endif
 #ifdef CHECK_ERR
 volatile unsigned acc_err;   // OR of STATUS bit1 (refused start) after every accelerator command
 #endif
@@ -111,6 +120,11 @@ static __attribute__((noinline)) void acc_matmul_w8(float* y, float* x, const si
 #define W8_MM sw_matmul_w8
 #endif
 // matrix K (WQ, WK, ...) of layer l: n inputs, d outputs
+#ifdef LOGITS_DDR
+// classifier rows c..c+nr-1 (matrix CLS has one row of n int8 per vocabulary entry, stride W8_CLS_STRIDE, one scale per row)
+#define F_W8_CLS_CHUNK(y, x, c, nr, n) W8_MM((y), (x), (const signed char*)(W8_CLS_Q + (unsigned)(c) * W8_CLS_STRIDE), \
+    (const float*)(W8_CLS_S + (unsigned)(c) * 4u), (n), (nr), W8_CLS_STRIDE)
+#endif
 #define W8_CALL(F, y, x, K, l, n, d) F((y), (x), (const signed char*)(W8_##K##_Q + (unsigned)(l) * (d) * W8_##K##_STRIDE), \
     (const float*)(W8_##K##_S + (unsigned)(l) * (d) * 4u), (n), (d), W8_##K##_STRIDE)
 #endif
@@ -467,12 +481,37 @@ float* forward(Transformer* transformer, int token, int pos) {
     rmsnorm(x, x, w->rms_final_weight, dim);
 
     // classifier into logits
+#ifdef LOGITS_DDR
+    // P5: the logits (vocab x 4 B, 125 KB for Stories15M) do not fit the scratch SRAM. The classifier runs in chunks of LCH rows (rows are independent, so
+    // the values are bit-identical to one big call), each chunk lands in the scratch buffer, is stored to the DDR logits array LOGB by CPU stores, and the
+    // greedy argmax (first maximum, strict >) is accumulated on the way into lg_best.
+    {
+        volatile float* ld = (volatile float*)LOGB;
+        int best = 0; float bv = 0.0f;
+        for (int c = 0; c < p->vocab_size; c += LCH) {
+            int nr = p->vocab_size - c < LCH ? p->vocab_size - c : LCH;
+#ifdef W8
+            F_W8_CLS_CHUNK(s->logits, x, c, nr, p->dim);
+#else
+            MM(s->logits, x, w->wcls + (unsigned)c * p->dim, p->dim, nr);
+#endif
+            for (int i = 0; i < nr; i++) {
+                float v = s->logits[i];
+                ld[c + i] = v;
+                if ((c + i) == 0 || v > bv) { bv = v; best = c + i; }
+            }
+        }
+        lg_best = best;
+    }
+    return s->logits;
+#else
 #ifdef W8
     W8_CALL(W8_MM, s->logits, x, CLS, 0, p->dim, p->vocab_size);
 #else
     MM(s->logits, x, w->wcls, p->dim, p->vocab_size);
 #endif
     return s->logits;
+#endif
 }
 
 // ----------------------------------------------------------------------------
@@ -513,7 +552,11 @@ void boot(void) {
   unsigned start=cyc();
   float *r=forward(&tr,token,pos);
   unsigned elapsed=cyc()-start; unsigned best=0;
+#ifdef LOGITS_DDR
+  best=lg_best;
+#else
   for(unsigned i=1;i<512;i++) if(r[i]>r[best]) best=i;
+#endif
   toks[pos]=best; cycles[pos]=elapsed; total+=elapsed;
   *(volatile unsigned*)0x20000004=pos;
   token = pos+1<np ? prompt[pos+1] : best;
