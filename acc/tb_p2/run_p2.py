@@ -11,7 +11,7 @@ W = Path(__file__).resolve().parent.parent.parent
 O = Path(os.environ.get('P2_OUT', W / '.scratch' / 'p2')); O.mkdir(parents=True, exist_ok=True)
 SIM = os.environ.get('TEST_SIM', str(W / 'obj_axi_ddr_p2/Vchip_axi_ddr_top'))
 REF = W / 'prof' / 'chip_full_opta_d2'
-FLAGS = '-O2 -funroll-loops -DUSE_ACC -DUSE_ACC_ATTN -DUSE_ACC_VFU -DUSE_ACC_MM -DUSE_ACC_VFU_DIV -DRMS_SRAM -DEMB_WORDS -DOPTA -DKV_DDR -DSB=0x200000'
+FLAGS = '-O2 -funroll-loops -DUSE_ACC -DUSE_ACC_ATTN -DUSE_ACC_VFU -DUSE_ACC_MM -DUSE_ACC_VFU_DIV -DRMS_SRAM -DEMB_WORDS -DOPTA -DKV_DDR -DSB=0x200000 ' + os.environ.get('P2_EXTRA', '')
 SB, WIN, SRAM = 0x200000, 0x200000, 0x20000
 SEQ, KVD, HS, NKV, NL = 512, 32, 8, 4, 5            # Stories260K: seq_len, kv_dim, head_size, kv heads, layers
 ctxs = [int(a) for a in sys.argv[1:]] or [1, 128, 512]
