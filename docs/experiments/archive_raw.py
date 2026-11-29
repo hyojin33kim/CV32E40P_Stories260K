@@ -61,6 +61,7 @@ DESC = {
  'm15_ref_tokens.out': 'm15/ref15.c on stories15M.bin: config and 24 greedy tokens from the start token (11-29)',
  'm15_eval.out': 'm15/eval15.py: Stories15M, int8 weights and Option A against fp32 llama2.c (4 prompts x 255 steps); Option A with the 260K constant OPTA_K fails (nll +0.77), with OPTA_K for head_size 48 it matches fp32 (11-29)',
  'p5_logits_ddr.out': 'P5: chunked classifier with logits kept in a DDR array (-DLOGITS_DDR) on Stories260K: bit-exact, mutation fails, +2.0..4.8 % cycles (11-29)',
+ 'p5_w8_logits.out': 'P5: int8 chunked classifier with logits in a DDR array vs one big call on Stories260K: bit-exact, LCH 96 edge case, mutation fails (11-29)',
  'npu_perf.out': 'DONE cycles and PERF counters of image_1/128/512 on the board-top simulation, the data of the NPU scaling analysis (11-27)',
  'dm_chip_route_summary.txt': 'RISC-V Debug Module build at 125 MHz: routed timing summary (WNS +0.110 ns), utilization, synthesis LUT/register lines (11-26)',
  'xsim_full_after_tbnet.out': 'full-chip RTL xsim rerun after the tb_chip.sv changes for the netlist: DONE run_cycles=157433, dump equal to Verilator (11-24)',
