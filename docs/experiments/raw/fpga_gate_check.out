@@ -1,0 +1,7 @@
+3
+3
+1
+build exit 0
+ctx 1: dump identical; latch model: DONE cycles=157437; pass-through: DONE cycles=157437
+ctx 128: dump identical; latch model: DONE cycles=214257; pass-through: DONE cycles=214257
+ctx 512: dump identical; latch model: DONE cycles=382970; pass-through: DONE cycles=382970

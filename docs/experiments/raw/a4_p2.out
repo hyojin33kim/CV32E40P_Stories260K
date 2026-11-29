@@ -1,0 +1,9 @@
+# V-A4: acc/tb_a4/run_test.py (6 scenarios), then the mutation (gemv_acc accepts writes while busy; scenario 1 must FAIL)
+scenario 1 (GEMV write while busy + second start): result mismatches 0, busy after non-start 0, untouched-buffer changes 0, register read-back mismatches 0, err 0, cycles calibration 477 / scenario 481 -> PASS
+scenario 2 (GEMV CTRL without start bit): result mismatches 0, busy after non-start 0, untouched-buffer changes 0, register read-back mismatches 0, err 0, cycles calibration 477 / scenario 479 -> PASS
+scenario 3 (GEMV unused offsets): result mismatches 0, busy after non-start 0, untouched-buffer changes 0, register read-back mismatches 0, err 0, cycles calibration 477 / scenario 478 -> PASS
+scenario 4 (VFU write while busy + second start): result mismatches 0, busy after non-start 0, untouched-buffer changes 0, register read-back mismatches 0, err 0, cycles calibration 477 / scenario 474 -> PASS
+scenario 5 (VFU CTRL without cmd bits): result mismatches 0, busy after non-start 0, untouched-buffer changes 0, register read-back mismatches 0, err 0, cycles calibration 477 / scenario 481 -> PASS
+scenario 6 (VFU unused offsets): result mismatches 0, busy after non-start 0, untouched-buffer changes 0, register read-back mismatches 0, err 0, cycles calibration 477 / scenario 479 -> PASS
+## mutation
+scenario 1 (GEMV write while busy + second start): result mismatches 16, busy after non-start 0, untouched-buffer changes 0, register read-back mismatches 1, err 0, cycles calibration 477 / scenario 75 -> FAIL

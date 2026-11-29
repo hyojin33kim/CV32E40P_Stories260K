@@ -1,0 +1,7 @@
+# real synthesis file set (DDR top, 67 files)
+scanned 67 files, 28 functions; 0 read module signals other than their arguments:
+# DM and acc files
+scanned 29 files, 20 functions; 0 read module signals other than their arguments:
+# positive control: vfu.sv before the rd_ok inlining
+scanned 1 files, 2 functions; 1 read module signals other than their arguments:
+  vfu_old_rd_ok.sv: rd_ok() reads rd_elem_q, rd_v_q; calls in assign: 2, procedural: 2

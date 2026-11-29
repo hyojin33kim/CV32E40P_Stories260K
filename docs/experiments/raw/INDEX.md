@@ -10,12 +10,17 @@ first line is shown instead, do not trust a guess. Files over 200 KB (traces, me
 | `a1_overlimit_512.out` | 11-23 23:28 | 1231 | GEMV mode D at and beyond the 512-word buffers (build obj_soc): limit cases pass, 7 over-limit cases silently wrong (11-23) | `simulator obj_soc/Vsoc_top, XBUF=YBUF=512` |
 | `a1_vfu_overlimit.out` | 11-23 23:34 | 1670 | VFU softmax/divsoftmax/softmax2 with chunk length 512, 513, 520, 1024 (buffer 512): 512 passes, longer chunks silently wrong (11-23) | `chunk length 512:` |
 | `a3_conc.out` | 11-24 23:13 | 1011 | V-A3: four concurrency scenarios (CPU with GEMV, CPU with VFU, VFU started during GEMV, GEMV started during VFU) (11-24) | `scenario 1: finished=True gemv mismatches 0/128, vfu mismatches 0/512, cpu mismatches 0/256, timeouts gemv=0 v` |
+| `a4_p2.out` | 11-29 12:01 | 1548 | acc/tb_a4: register interface boundaries of gemv_acc and vfu, 6 scenarios PASS, mutation caught (11-29) | `# V-A4: acc/tb_a4/run_test.py (6 scenarios), then the mutation (gemv_acc accepts writes while busy; scenario 1` |
 | `axi_checks.out` | 11-23 21:59 | 3155 | acc/tb_axi_ext_rd/checks.sh: constraint probes (TD=1/3/6, MAXB>CRED, CRED=8) and five mutation checks (11-23) | `== constraint probes (expected: the unsupported sets fail)` |
 | `axi_checks_d7.out` | 11-27 21:06 | 1468 | acc/tb_axi_ext_rd/checks.sh after the parameter assertions: mutation checks all FAIL (detected); the constraint probes were empty in this run (the simulation stops before it prints its result line), fixed afterwards (11-27) | `== constraint probes (expected: the unsupported sets fail)` |
 | `axi_ext_rd_1.out` | 11-23 21:58 | 4590 | acc/tb_axi_ext_rd/run.sh, six parameter sets (first set list incl. TD=1): five PASS, TD=1 FAIL (11-23) | `AXI_EXT_RD MAXB=16 CRED=48 TD=8 seeds 0..20: PASS / acc lines 107914, cpu words 6562, bursts 24788, beats 1144` |
 | `axi_ext_wr_unit_p1.out` | 11-29 00:02 | 1542 | acc/tb_axi_ext_wr: 6 seeds PASS plus two mutations that are caught (11-29) | `# axi_ext_wr unit test (6 seeds), then the two mutations (each must FAIL)` |
 | `b1.out` | 11-28 23:15 | 0 | (no description recorded) | `` |
 | `b2.out` | 11-28 23:15 | 0 | (no description recorded) | `` |
+| `b_fpgagate.out` | 11-29 12:01 | 0 | (no description recorded) | `` |
+| `b_mut.out` | 11-29 10:16 | 0 | (no description recorded) | `` |
+| `b_p2.out` | 11-29 09:42 | 0 | (no description recorded) | `` |
+| `b_p2a.out` | 11-29 09:39 | 0 | (no description recorded) | `` |
 | `board125.out` | 11-20 22:58 | 293 | Vivado log of a PS-connected block design build attempt (Tcl output) | `# if {$bp ne ""} { set_property board_part $bp [current_project]; puts "BOARD_PART $bp" } else { puts "BOARD_P` |
 | `board125_final.out` | 11-22 13:37 | 293 | Vivado log of a PS-connected block design build attempt (Tcl output) | `# if {$bp ne ""} { set_property board_part $bp [current_project]; puts "BOARD_PART $bp" } else { puts "BOARD_P` |
 | `board125_inproc.out` | 11-22 13:39 | 322 | Vivado log of a PS-connected block design build attempt (Tcl output) | `# if {$bp ne ""} { set_property board_part $bp [current_project]; puts "BOARD_PART $bp" } else { puts "BOARD_P` |
@@ -43,6 +48,8 @@ first line is shown instead, do not trust a guess. Files over 200 KB (traces, me
 | `cpu_pipe.txt` | 11-15 12:25 | 2025 | Vivado timing summary for CPU/FPU pipeline variants (11-15) | `== cpu_grt3` |
 | `cpu_pipe2.txt` | 11-15 12:45 | 1383 | Vivado timing summary for CPU/FPU pipeline variants (11-15) | `== DISTRIBUTED addmul 4 others 6` |
 | `cpu_rt.txt` | 11-15 11:45 | 1121 | Vivado timing summary (11-15) | `60 files, include dirs ['rtl/include', 'rtl/vendor/pulp_platform_common_cells/include'] -> /mnt/e/fpga_work/cv` |
+| `ddr_p2_120.out` | 11-29 10:04 | 1572 | (no description recorded) | `67 files, include dirs ['rtl/include', 'rtl/vendor/pulp_platform_common_cells/include'] -> /mnt/e/fpga_work/dd` |
+| `ddr_p2_120_route_summary.txt` | 11-29 12:02 | 2978 | (no description recorded) | `Vivado 2026.1, out of context, chip_axi_ddr_top P2 layout (DDR_WIN 2 MiB, SRAM_LINES 8192 = 128 KiB, AXI write` |
 | `ddr_wr120.out` | 11-28 23:57 | 1571 | (no description recorded) | `67 files, include dirs ['rtl/include', 'rtl/vendor/pulp_platform_common_cells/include'] -> /mnt/e/fpga_work/dd` |
 | `ddr_wr120_route_summary.txt` | 11-29 00:08 | 3253 | chip_axi_ddr_top with the AXI write master at 120 MHz: routed WNS +0.164 ns, timing met (11-29) | `Vivado 2026.1, out of context, chip_axi_ddr_top (weights and KV window in DDR, with the AXI write master axi_e` |
 | `dm120_route_summary.txt` | 11-28 11:26 | 2853 | chip_axi_top WITH the Debug Module at 120 MHz (guards and observation registers in): routed WNS -3.114 ns (timing fails), worst path trigger match register to imem BRAM address, 8.8 ns of which 7.2 ns is routing (11-28) | `Vivado 2026.1, out of context, chip_axi_top WITH the Debug Module (DM=1 DM_BUILD), 120 MHz (8.333 ns), fpga/ru` |
@@ -55,7 +62,8 @@ first line is shown instead, do not trust a guess. Files over 200 KB (traces, me
 | `exp2_q2.out` | 11-25 10:36 | 188 | exhaustive vfu_exp2 check, one quarter of the 2^32 input patterns per file (RTL vs opta/exp2q.h), with wall time (11-25) | `268435456 checked` |
 | `exp2_q3.out` | 11-25 10:36 | 188 | exhaustive vfu_exp2 check, one quarter of the 2^32 input patterns per file (RTL vs opta/exp2q.h), with wall time (11-25) | `268435456 checked` |
 | `exp2_q4.out` | 11-25 10:36 | 188 | exhaustive vfu_exp2 check, one quarter of the 2^32 input patterns per file (RTL vs opta/exp2q.h), with wall time (11-25) | `268435456 checked` |
-| `fpfmt_repro.txt` | 11-29 00:08 | 672 | FMT lines of the minimal xsim reproduction fpga/xsim/tb_fpfmt.sv (variable index gives exp=7/bias=63 for every format) | `FMT f=0  A(var idx) exp=7 man=7 bias=63 / B exp=7 / C exp=8 / expected exp 8` |
+| `fpfmt_repro.txt` | 11-29 12:02 | 672 | FMT lines of the minimal xsim reproduction fpga/xsim/tb_fpfmt.sv (variable index gives exp=7/bias=63 for every format) | `FMT f=0  A(var idx) exp=7 man=7 bias=63 / B exp=7 / C exp=8 / expected exp 8` |
+| `fpga_gate_check.out` | 11-29 12:01 | 290 | soc_chip built with the FPGA pass-through clock gate: dumps and cycles identical to the latch model at ctx 1, 128, 512 (11-29) | `3` |
 | `fpu_after.out` | 11-22 21:01 | 339 | xsim FPU test (1,402 vectors) before the workaround: RTL 671/1402 (MUL 301, I2F 201, ADD 229 wrong), synthesized netlist 1402/1402 (11-22) | `1402 vectors -> /mnt/e/fpga_work/fpu_test` |
 | `fpu_net.out` | 11-22 20:58 | 313 | same experiment, netlist run repeated: RTL 671/1402, netlist 1402/1402 (11-22) | `1402 vectors -> /mnt/e/fpga_work/fpu_test` |
 | `fpu_workaround.out` | 11-22 21:17 | 221 | xsim FPU test with xsim_workaround.py: RTL 1402/1402, netlist 1402/1402 (11-22) | `1402 vectors -> /mnt/e/fpga_work/fpu_test` |
@@ -63,6 +71,7 @@ first line is shown instead, do not trust a guess. Files over 200 KB (traces, me
 | `fpu_xsim_new2.out` | 11-23 21:37 | 425 | extended FPU vectors, stale files removed: xsim RTL 3896/3896, netlist 3896/3896 (11-23) | `already patched /mnt/e/fpga_work/fpu_test/rtl/vendor/pulp_platform_fpnew/src/fpnew_pkg.sv` |
 | `fpu_xsim_stream.out` | 11-24 22:28 | 1103 | xsim FPU test with the stream mode: RTL and netlist, single and stream, all 3896/3896, stream statistics per group (11-24) | `already patched /mnt/e/fpga_work/fpu_test/rtl/vendor/pulp_platform_fpnew/src/fpnew_pkg.sv` |
 | `fpuv_run.out` | 11-23 21:25 | 1012 | Verilator, extended FPU vectors: single and stream mode x two pipeline configs, all 3896/3896, stream statistics (11-23) | `FPU_VERILATOR 3896 vectors done` |
+| `func_scan.out` | 11-29 12:01 | 449 | fpga/xsim/func_scan.py: functions reading module signals (V-G1): 0 in the synthesized files, 1 in the pre-fix vfu.sv (positive control) (11-29) | `# real synthesis file set (DDR top, 67 files)` |
 | `g120_route_summary.txt` | 11-28 10:29 | 2120 | plain chip_axi_top (no Debug Module) at 120 MHz with the guards and observation registers: routed WNS +0.191 ns, utilization, peak memory 13.1 GB (11-28) | `Vivado 2026.1, out of context, chip_axi_top without the Debug Module, 120 MHz (8.333 ns), fpga/run_chip.sh, RT` |
 | `g120b_route_summary.txt` | 11-28 13:39 | 2980 | chip_axi_top without the Debug Module at 120 MHz after the E17 fixes: routed WNS +0.673 ns, timing met (11-28) | `Vivado 2026.1, out of context, chip_axi_top without the Debug Module, 120 MHz (8.333 ns), after E17 (clock gat` |
 | `kvddr_p0.out` | 11-28 21:58 | 1220 | acc/tb_kvddr/run_test.py: attention QK/AV reads of a KV cache in DDR, layout [t][kv_dim] vs head-major, ctx 128 and 512, plus on-chip reference: ctx 512 268,536 vs 183,496 vs 169,176 cycles (11-28) | `DDR model: latency 40, 12.8 B/cycle` |
@@ -75,6 +84,7 @@ first line is shown instead, do not trust a guess. Files over 200 KB (traces, me
 | `notrig.txt` | 11-22 00:41 | 624 | DDR top run with and without trigger cells (NO_TRIGGERS option), cycle counts (11-22) | `build exit=0` |
 | `npu_perf.out` | 11-27 21:01 | 715 | DONE cycles and PERF counters of image_1/128/512 on the board-top simulation, the data of the NPU scaling analysis (11-27) | `== image_1 (ctx 1), board-top simulation obj_axi, 11-27` |
 | `p1_regress.out` | 11-29 00:07 | 3056 | regressions after the P1 integration: axi_ext_rd unit test, P0 kvddr numbers, DDR board-flow images (11-29) | `# axi_ext_rd unit test after the hold_i port was added` |
+| `p2_latency.out` | 11-29 09:47 | 1548 | P2 layout (weights and KV cache in DDR, 128 KiB SRAM) vs the weights-only DDR layout at DDR read latency 40 and 80 (11-29) | `# on-chip layout reference (chip_full_opta_d2, Verilator soc_chip, firmware step cycles): ctx1 148,262 ctx128 ` |
 | `pv2a.txt` | 11-15 12:51 | 1781 | Vivado timing summary of a VFU/SoC variant (11-15) | `/ region / ctx1 cycles (%) / ctx128 cycles (%) / ctx512 cycles (%) / ctx512 reads W/KV/act (words) /` |
 | `pv2b.txt` | 11-15 12:51 | 1788 | Vivado timing summary of a VFU/SoC variant (11-15) | `/ region / ctx1 cycles (%) / ctx128 cycles (%) / ctx512 cycles (%) / ctx512 reads W/KV/act (words) /` |
 | `pv2c.txt` | 11-15 12:53 | 1783 | Vivado timing summary of a VFU/SoC variant (11-15) | `/ region / ctx1 cycles (%) / ctx128 cycles (%) / ctx512 cycles (%) / ctx512 reads W/KV/act (words) /` |
@@ -123,10 +133,13 @@ first line is shown instead, do not trust a guess. Files over 200 KB (traces, me
 | `w8_acc.out` | 11-21 21:27 | 828 | int8 weight (I1) end-to-end run result (JSON, 11-21) | `{` |
 | `w8_acc64.out` | 11-21 21:16 | 1144 | int8 weight (I1) end-to-end run result (JSON, 11-21) | `{` |
 | `w8_os.out` | 11-21 20:53 | 675 | int8 weight (I1) end-to-end run result (JSON, 11-21) | `{` |
+| `xsim_ddr_full.out` | 11-29 12:00 | 1282 | (no description recorded) | `FIXCLK: 15 always blocks reclocked to forever_cpuclk` |
+| `xsim_ddr_full_e20.out` | 11-29 12:02 | 1779 | Vivado xsim of chip_axi_ddr_top in the P2 layout (image ctx 1) compared with Verilator: logits and KV cache equal (11-29) | `FIXCLK: 15 always blocks reclocked to forever_cpuclk` |
+| `xsim_ddr_quick.out` | 11-29 11:54 | 1298 | (no description recorded) | `FIXCLK: 15 always blocks reclocked to forever_cpuclk` |
 | `xsim_fix.out` | 11-23 12:32 | 1767 | full-chip xsim with the FPU workaround only: run was stopped after about 15 h without reaching DONE (11-23) | `FIXCLK: 15 always blocks reclocked to forever_cpuclk` |
 | `xsim_full.out` | 11-23 13:58 | 828 | full-chip xsim with both workarounds: DONE run_cycles=157433, dump equal to Verilator (sim.cpp 157437) (11-23) | `FIXCLK: 15 always blocks reclocked to forever_cpuclk` |
 | `xsim_full_after_tbnet.out` | 11-24 23:18 | 828 | full-chip RTL xsim rerun after the tb_chip.sv changes for the netlist: DONE run_cycles=157433, dump equal to Verilator (11-24) | `FIXCLK: 15 always blocks reclocked to forever_cpuclk` |
-| `xsim_hang_window_trace.txt` | 11-29 00:08 | 20146 | xsim trace of cycles 9900..10300: instruction fetch (IF), VFU state (VFU) and the x_req term probe (XSPROBE); shows x_req=0 while every term is 1 | `9909 IF a=01000ec8` |
+| `xsim_hang_window_trace.txt` | 11-29 12:02 | 20146 | xsim trace of cycles 9900..10300: instruction fetch (IF), VFU state (VFU) and the x_req term probe (XSPROBE); shows x_req=0 while every term is 1 | `9909 IF a=01000ec8` |
 | `xsim_net_license_error.txt` | 11-24 23:13 | 300 | the xsim error that stops the post-synthesis full-chip simulation: BASIC license, 107,091 instances > 50,000 allowed (11-24) | `ERROR: The current Vivado Simulator license tier you have, BASIC, does not meet the requirement to run the num` |
 | `xsim_pc.out` | 11-23 12:48 | 185 | run that produced the instruction fetch trace (11-23) | `FIXCLK: 15 always blocks reclocked to forever_cpuclk` |
 | `xsim_probe.out` | 11-23 13:48 | 185 | run that produced the XSPROBE lines (x_req terms) (11-23) | `FIXCLK: 15 always blocks reclocked to forever_cpuclk` |

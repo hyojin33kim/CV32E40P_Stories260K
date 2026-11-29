@@ -1,0 +1,25 @@
+FIXCLK: 15 always blocks reclocked to forever_cpuclk
+patched /mnt/e/fpga_work/xsim_ddr/rtl/vendor/pulp_platform_fpnew/src/fpnew_pkg.sv
+inlined rd_ok in /mnt/e/fpga_work/xsim_ddr/acc/vfu.sv 0 calls
+xsim.out:#   puts "XSIM FINISHED"
+xsim.out:TB initial at 0
+xsim.out:TB images read at 0
+xsim.out:TB reset released at 121000
+xsim.out:TB first AXI4-Lite write done at 150000
+xsim.out:TB start loading at 150000
+xsim.out:TB imem 0 at 183000
+xsim.out:TB sram 0 at 2317000
+xsim.out:TB loaded imem 64 words, sram 64 words at 4417000
+xsim.out:TB running, about 20500 cycles
+xsim.out:TB MAXCYC reached
+xsim.out:XSIM FINISHED
+xsim_proj/xsim_ddr.sim/sim_1/behav/xsim/simulate.log:TB initial at 0
+xsim_proj/xsim_ddr.sim/sim_1/behav/xsim/simulate.log:TB images read at 0
+xsim_proj/xsim_ddr.sim/sim_1/behav/xsim/simulate.log:TB reset released at 121000
+xsim_proj/xsim_ddr.sim/sim_1/behav/xsim/simulate.log:TB first AXI4-Lite write done at 150000
+xsim_proj/xsim_ddr.sim/sim_1/behav/xsim/simulate.log:TB start loading at 150000
+xsim_proj/xsim_ddr.sim/sim_1/behav/xsim/simulate.log:TB imem 0 at 183000
+xsim_proj/xsim_ddr.sim/sim_1/behav/xsim/simulate.log:TB sram 0 at 2317000
+xsim_proj/xsim_ddr.sim/sim_1/behav/xsim/simulate.log:TB loaded imem 64 words, sram 64 words at 4417000
+no dump
+FINISHED

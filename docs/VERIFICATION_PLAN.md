@@ -6,17 +6,17 @@
 
 ## 1. 요약
 
-전체 56개: 통과 38, 부분 3, 미실행 13, 미정 1, 제외 1
+전체 60개: 통과 45, 부분 2, 미실행 11, 미정 1, 제외 1
 
 | 단계 | 통과 | 부분 | 미실행 | 미정 | 제외 |
 |---|---|---|---|---|---|
 | L0 도구 점검 | 3 | 0 | 0 | 0 | 0 |
 | L1 단위 | 6 | 0 | 0 | 0 | 0 |
-| L2 통합 | 12 | 0 | 1 | 1 | 0 |
-| L3 타이밍 | 4 | 0 | 0 | 0 | 1 |
+| L2 통합 | 14 | 0 | 1 | 1 | 0 |
+| L3 타이밍 | 6 | 0 | 0 | 0 | 1 |
 | L4 합성 후 | 0 | 0 | 1 | 0 | 0 |
 | L5 보드 | 0 | 1 | 5 | 0 | 0 |
-| 격차 | 13 | 2 | 6 | 0 | 0 |
+| 격차 | 16 | 1 | 4 | 0 | 0 |
 
 ## 2. 게이트
 
@@ -65,6 +65,8 @@
 | V-P2 | 성능 | DRAM 지연과 row/bank 영향 | SIM_ROWBANK=1 (page, map, core MHz 환경변수) | 영향을 정량화 | sim_axi_ddr.cpp | 통과 | 단일 타일 영향 2% 이하 | 두 master가 동시에 접근하는 경우는 미시험 |
 | V-P3 | 성능 | pre-tiling의 DDR top 실측 | AXI_MAXB 64/256으로 빌드해 버스트 길이 효과 측정 | 버스트 6~8 line에서 늘어남 확인 | build_sim.sh (AXI_MAXB) | 미실행 | 버스트 통계만 계산됨(6~8 line에서 최대 256) | AXI_MAXB를 늘릴 때 CRED ≥ MAXB와 외부 FIFO(64 line) 한도를 함께 키워야 함(V-A2에서 확인) |
 | V-P4 | 성능 | 어텐션의 KV 읽기: KV를 DDR에 둘 때 배치 두 가지 비교(P0) | python3 acc/tb_kvddr/run_test.py (obj_axi_ddr, DDR 모델 지연 40, 12.8 B/사이클) | head-major 배치가 [t][kv_dim] 배치보다 빠르고 버스트가 길어짐 | acc/tb_kvddr/test_kv.c, run_test.py | 통과 | ctx 512, 층 5 x 질의 헤드 8의 QK와 AV 80회: DDR [t][kv_dim] 268,536사이클(버스트 평균 2.00줄), DDR head-major 183,496(-31.7 %, 평균 16.00줄), 칩 안 169,176. ctx 128: 72,696 / 52,936 / 46,296. 읽은 줄 수는 배치와 무관하게 같음(81,920 / 20,480) | 값은 확인하지 않고 사이클만 봄(메모리 내용은 0). 한 번의 측정이고 DDR 모델 가정(지연 40, 12.8 B/사이클). 버스트 상한이 16줄이라 MAXB를 키우면 더 줄 수 있음(미측정). 어텐션만이고 토큰 전체가 아님 |
+| V-P5 | 성능 | KV를 DDR에 둔 비용: 가중치만 DDR 대 P2 구성(전체 이미지 실행 사이클) | python3 acc/tb_p2/run_p2.py 와 이전 구성(obj_axi_ddr)을 SIM_DDR_LAT 40과 80에서 | 비용을 숫자로 얻음(합격 기준 없음) | acc/tb_p2/run_p2.py | 통과 | 지연 40: +3.0 / +3.5 / +4.0 %(ctx 1 / 128 / 512). 지연 80: +3.3 / +6.3 / +11.4 % | DDR 모델 가정. 한 번의 측정(결정적) |
+| V-C1 | 기능 | FPGA용 직결 클럭 게이트(fpga/cv32e40p_clock_gate_fpga.sv)의 시뮬레이션 | 매니페스트의 래치 모델을 직결 파일로 바꿔 soc_chip을 빌드하고 같은 이미지 3개를 실행 | 덤프와 사이클이 래치 모델과 동일 | .scratch/check_fpga_clock_gate.sh (FPU_MANIFEST 지원은 build_sim.sh) | 통과 | ctx 1, 128, 512에서 덤프 동일, 사이클 동일(157,437 / 214,257 / 382,970) | Verilator(soc_chip) 수준. xsim과 보드에서는 미확인. wfi가 없는 펌웨어라 게이팅 동작(잠들기와 깨우기)은 시험하지 않음 |
 
 ### L3 타이밍
 
@@ -75,6 +77,8 @@
 | V-M3 | 타이밍 | PS 연결 비트스트림 125 MHz | Vivado GUI에서 구현 후 보고서 확인 | WNS, WHS ≥ 0 | E:/fpga_work/board_release_125_int8/ | 통과 | WNS +0.100, WHS +0.008, WPWS 2.5, LUT 60,179, URAM 64, DSP 93 | 사용자가 GUI에서 구현. 스크립트 경로는 불안정 |
 | V-M4 | 타이밍 | 150 MHz | OOC 반복 합성 | WNS ≥ 0 | fpga/run_chip.sh | 제외 | 최선 −0.001 ns, 미달 | 사용자가 150 MHz 불필요로 결정 |
 | V-M5 | 타이밍 | DDR top + 쓰기 마스터 120 MHz (OOC) | WITH_DDR=1 TOP=chip_axi_ddr_top PERIOD=8.333 fpga/run_chip.sh | WNS, WHS ≥ 0 | fpga/run_chip.sh, fpga/prepare.py (WITH_DDR=1) | 통과 | WNS +0.164 ns, WHS +0.019, 실패 끝점 0, LUT 59,532, 레지스터 21,833, URAM 32, BRAM 7, DSP 93. axi_ext_wr는 LUT 234, 레지스터 634. 최악 경로는 CPU의 FPU 내부 | 125 MHz의 V-M2(WNS +0.155 ns, LUT 59,272)와는 클럭과 RTL이 달라 직접 비교가 아님. DM은 포함하지 않은 빌드. 한 번의 통과 |
+| V-M6 | 타이밍 | DDR top P2 구성(DDR 창 2 MiB, SRAM 128 KiB, 쓰기 마스터) 120 MHz (OOC) | WITH_DDR=1 TOP=chip_axi_ddr_top PERIOD=8.333 fpga/run_chip.sh <dir> DDR_WIN:2097152 SRAM_LINES:8192 | WNS, WHS ≥ 0 | fpga/run_chip.sh | 통과 | WNS +0.442 ns, WHS +0.019, 실패 끝점 0, LUT 59,255, 레지스터 21,826, URAM 4, BRAM 7, DSP 93 | OOC, DM 미포함, 한 번의 통과 |
+| V-S2 | 기능 | DDR top P2 구성의 Vivado xsim(RTL, AXI4-Lite 적재, SV DDR 모델) | fpga/xsim/run_xsim_ddr.sh .scratch/p2/image_1.bin | 로짓과 KV 캐시가 Verilator와 동일 | fpga/xsim/tb_ddr.sv, run_xsim_ddr.sh | 통과 | xsim(RTL, 120 MHz 클럭 주기, ctx 1 이미지): TB DONE run_cycles=209178, AXI 쓰기 80회(bad 0), 로짓 equal, KV 캐시 equal, 전체 덤프에서 Verilator와 다른 바이트 4개(사이클 워드) | ctx 1 이미지만. 합성 후 네트리스트(V-S1)는 아님. 시험대의 DDR 모델은 SV로 새로 쓴 것(Verilator 모델과 규칙은 같음) |
 
 ### L4 합성 후
 
@@ -97,11 +101,11 @@
 
 | ID | 분류 | 점검 항목 | 방법 / 자극 | 합격 기준 | 실행 위치 | 상태 | 근거 | 비고 |
 |---|---|---|---|---|---|---|---|---|
-| V-G1 | RTL | `assign` 안에서 함수가 인자가 아닌 변수를 읽는 패턴 전수 탐색 | 프로젝트 RTL(acc/*.sv)의 모든 function을 읽어 본문이 읽는 신호와 호출 위치(assign, always_comb, always_ff)를 확인 | 해당 패턴 없음 또는 인자화 | acc/gemv_acc.sv, acc/vfu.sv | 부분 | function 4개 중 nact(상수 LL만), i8_to_f32, fgt는 인자와 지역 변수만 읽는 순수 함수이고 always_comb 또는 always_ff에서 호출. rd_ok만 rd_v_q, rd_st_q, rd_elem_q를 읽고 assign 3곳(sum_in, x_req, max_go)에서 호출됨 | 패턴이 rd_ok 한 곳에 남아 있음(수정 여부는 D3). 벤더 코드(cv32e40p, fpnew, common_cells)의 함수는 소스를 전수 읽지 않았고, xsim 전체 칩이 Verilator와 일치한 것(E04)으로 동적 확인된 상태 |
+| V-G1 | RTL | `assign` 안에서 함수가 인자가 아닌 변수를 읽는 패턴 전수 탐색 | python3 -I fpga/xsim/func_scan.py <합성 작업 폴더> (files.tcl의 파일 전체) | 해당 패턴 없음 | fpga/xsim/func_scan.py | 통과 | 합성에 쓰이는 67개 파일의 함수 28개, DM과 acc 파일 29개의 함수 20개에서 모듈 신호를 읽는 함수 0건. 양성 대조: rd_ok 수정 전의 vfu.sv에서 rd_ok를 후보로 검출(assign 호출 2곳) | 텍스트 기반 휴리스틱이라 파서가 아님(패키지 파일은 제외, 구조체 멤버와 타입 이름 오탐은 제외하도록 보정). 후보 판정은 사람이 읽는 것을 전제로 함. 읽은 신호 이름이 rd_st_q까지 모두 나오지는 않음(rd_elem_q, rd_v_q만 표시) |
 | V-G2 | RTL | 저장소 RTL의 `rd_ok` 수정 여부 | 인자로 넘기거나 인라인한 뒤 회귀와 재합성 확인 | reproduce quick 42/42 + 타이밍 영향 없음 | acc/vfu.sv | 통과 | 11-27 rd_ok를 저장소 RTL에서 인라인함. reproduce.sh quick 42/42 OK, xsim(FPU 표 패치만)이 끝까지 가서 157,433 cycle, 덤프 Verilator와 동일(수정 전에는 멈춤). 120 MHz(8.333 ns) 일반 빌드 배치배선 WNS +0.191 ns, TNS 0, 실패 끝점 0(E16) | 125 MHz 기준(V-M1 +0.249 ns)과 같은 클럭의 직접 비교는 아님. 가드와 관찰 레지스터가 같이 들어간 빌드의 결과이므로 rd_ok만의 영향은 분리하지 못함. 함수 형태(인자 전달)는 xsim 구문 오류로 불가, 직접 인라인으로 구현 |
 | V-G3 | RTL | 커버리지, 어서션, 형식 검증 |  |  |  | 미실행 | 현재 사용하지 않음 | 도입 여부는 별도 결정 |
-| V-G4 | RISC-V | 15M 모델용 펌웨어와 RTL 주소 일반화 | 15M 주소 맵대로 펌웨어와 RTL 파라미터 수정 | 15M 시뮬레이션 통과 | docs/15M_ADDRESS_MAP.md | 미실행 | 주소 맵 문서와 GEMV 형태 시험만 있음 | 모델 파일과 범위 결정 대기 |
-| V-G5 | RTL | KV cache를 DDR에 두는 쓰기 경로 | AXI write 경로 설계와 시험 | CPU 저장 후 가속기와 CPU 읽기가 새 값을 보고, 보류를 끄면 시험이 실패 | acc/axi_ext_wr.sv, acc/axi_ext_rd.sv (hold_i), acc/chip_axi_ddr_top.sv | 부분 | 쓰기 경로 RTL과 시험이 통과함(V-A6, V-A7). 120 MHz 합성 통과(V-M5). 펌웨어는 아직 KV를 DDR에 두지 않음(P2) | 토큰 전체에서 KV를 DDR에 쓰는 비용과 정확성은 미측정. 줄 단위 단일 beat 쓰기만 구현(버스트 결합 없음). 보드 DDR 쓰기 동작은 미확인 |
+| V-G4 | RISC-V | 15M 모델용 펌웨어와 RTL 주소 일반화 | 15M 주소 맵대로 펌웨어와 RTL 파라미터 수정 | 15M 시뮬레이션 통과 | docs/15M_ADDRESS_MAP.md, acc/soc_chip.sv, acc/chip_axi_ddr_top.sv, gen/firmware_gen.c | 부분 | RTL의 DDR 창 크기와 SRAM 크기가 매개변수가 되었고(E20), 펌웨어에 레이아웃 매크로(SB, KVB)와 KV_DDR이 있음. 260K로 검증. 15M 펌웨어와 시뮬레이션은 없음 | 15M의 구성값(dim 288, hidden 768, 6층, vocab 32,000)은 stories15M.bin 헤더로 확인했으나 펌웨어는 260K 상수(64, 172, 5, ...)가 박혀 있음. 모델 파일과 범위 결정(D2) 대기 |
+| V-G5 | RTL | KV cache를 DDR에 두는 쓰기 경로 | AXI write 경로 설계와 시험 | CPU 저장 후 가속기와 CPU 읽기가 새 값을 보고, 260K 한 스텝이 칩 안 구성과 비트 일치 | acc/axi_ext_wr.sv, acc/axi_ext_rd.sv (hold_i), acc/chip_axi_ddr_top.sv, gen/firmware_gen.c (KV_DDR) | 통과 | 쓰기 경로 시험 통과(V-A6, V-A7). P2: ctx 1, 128, 512에서 로짓과 KV 10개 블록이 칩 안 구성과 비트 일치(E20), 120 MHz 합성 통과(V-M5, V-M6) | 한 스텝만 검증(연속 생성은 이 구조에서 미실행). 줄 단위 단일 beat 쓰기만. DDR 모델은 가정이고 보드 DDR은 미확인 |
 | V-G6 | RTL | 정수 lane(I2: int8×int8 MAC + 활성화 양자화) | 고정소수점 C 기준부터 새로 시작 |  |  | 미실행 |  | 별도 세션에서 진행하기로 결정 |
 | V-G7 | 도구 | 이전 xsim 불일치에서 패치별 기여 분리 | 같은 이미지로 전체 칩 xsim을 (A) 패치 없음, (B) rd_ok 인라인만, (C) FPU 표 패치만으로 실행(MAXCYC=600000, 40분 상한)하고 DONE과 덤프를 비교 | 각 패치의 효과 정량화 | fpga/xsim/run_xsim.sh, xsim_workaround.py (XW), .scratch/vg7.sh | 통과 | A 패치 없음: 600,000 cycle까지 DONE 없음. B rd_ok만: DONE 149,074 cycle, 덤프 5,718 바이트 다름. C FPU 표만: 600,000 cycle까지 DONE 없음. 두 패치 모두(E04): 157,433 cycle, 덤프 일치 | 멈춤은 rd_ok, 틀린 값은 FPU 표 때문으로 분리됨(E13). 실행 중 도구 오류 발견: 환경변수가 Windows vivado에 전달되지 않아 MAXCYC가 적용 안 됨, plusargs.txt로 수정 |
 | V-D3 | RTL | 펌웨어 출력 채널과 코어 관찰 레지스터 | acc/tb_dbgregs: 펌웨어가 0x2000_0010에 3번 쓰고 종료(시나리오 0), 3번 쓴 뒤 불법 명령어 실행(시나리오 1). 보드 최상위 시뮬레이션이 출력하는 DBGREGS 줄 확인 | 출력 값과 횟수, 불법 명령어에서 trap_cnt 1과 trap_pc가 불법 명령어 근처, 정상 종료는 trap_cnt 0 | acc/tb_dbgregs/run_test.py, acc/chip_axi_top.sv (0x200_0040..) | 통과 | 시나리오 0: out=0xabcd0003, out_cnt=3, trap_cnt=0, DONE. 시나리오 1: trap_cnt=1, trap_pc=0x010000f8(불법 명령어 0x010000f0의 8바이트 앞), last_pc=0x01000000, fetch_cnt 계속 증가. 정상 펌웨어(image_1): out_cnt=0, trap_cnt=0. 기본 cycle과 덤프 불변 | 합성 타이밍 영향 미확인(주소는 먼저 레지스터에 담도록 구현함). trap_pc는 프리페처가 앞서 가므로 근사값. 보드에서는 실행하지 않음. 실험 E16 |
@@ -117,7 +121,7 @@
 | V-A3 | RTL | CPU, GEMV, VFU 동시 메모리 접근 충돌 | 펌웨어 시험(acc/tb_conc): 호출 전에 GEMV(256×128 int8), VFU softmax(512), CPU 계산을 각각 블로킹으로 측정(보정)한 뒤 시나리오를 시뮬레이터 실행 하나씩. 1 GEMV 중 CPU 계산, 2 VFU 중 CPU 계산, 3 GEMV 실행 중(⅓ 지점) VFU 시작, 4 VFU 실행 중(⅓ 지점) GEMV 시작, 5와 6은 한계 초과 시작(V-A1) | 1, 2: 결과가 순차 실행과 동일하고 실제로 겹침. 3: VFU 시작이 거부되고 GEMV는 정상 완료, VFU 데이터 불변. 4: 직렬화되어 정상 | acc/tb_conc/run_test.py, test_conc.c | 통과 | 1, 2 통과(불일치 0, 겹침 확인). 4 정상(직렬화). 3: 11-24에는 GEMV가 멈추고 결과 훼손(GEMV 128/128, VFU 508/512 틀림); 11-27 보호 추가 후 VFU 시작 거부(VFU STATUS bit1, err 0x2), GEMV 128/128 일치, 시간 초과 없음, VFU 데이터 변경 0워드. 보호를 막은 변이 시험은 GEMV 128/128 틀림, 시간 초과, VFU 데이터 512워드 변경으로 FAIL(검출) | 펌웨어가 busy를 먼저 확인하므로 정상 사용에서는 거부가 일어나지 않음(회귀 42/42 불변). CPU가 거부를 확인하는 코드는 아직 없음. 실험 E10, E16 |
 | V-A6 | RTL | axi_ext_wr 단위 시험: 무작위 저장, 줄 결합, AXI 지연, 순서 성질 | acc/tb_axi_ext_wr/run.sh (6 시드, 시드당 20만 사이클) | busy_o = 0인 모든 사이클에서 메모리 = 이전 저장의 기준 모델, 끝에서 메모리 일치, err 0 | acc/tb_axi_ext_wr/, acc/axi_ext_wr.sv | 통과 | 6 시드 PASS, 순서 검사 5,849 ~ 123,728회, 위반 0, 저장 1.86 ~ 2.29개당 AXI 쓰기 1회. 변조 2종(busy_o에서 B 대기 구간 제거, 열린 줄 제거)이 모두 위반으로 잡힘 | 메모리 모델은 B 응답 시점에 반영(AXI가 보장하는 가장 약한 순서). 처음 모델은 AW와 W 수락 즉시 반영해서 B 대기 변조를 못 잡았음(E19). 단일 beat 쓰기만 |
 | V-A7 | RTL | CPU 저장 직후 가속기와 CPU 읽기: 쓰기 후 읽기 순서 (시스템) | python3 acc/tb_kvwr/run_test.py (SIM_DDR_WLAT 20과 300), 변조 빌드 HOLD_EN=0 | 보류 켬: QK, AV, CPU 되읽기 불일치 0. 보류 끔: 실패 | acc/tb_kvwr/, acc/chip_axi_ddr_top.sv (HOLD_EN) | 통과 | 64회 반복(K 행, V 행 저장 직후 QK와 AV, 단어 저장 직후 CPU 되읽기, 반단어 저장 포함). 보류 켬: 쓰기 지연 20과 300 모두 PASS. 보류 끔: 지연 20에서 되읽기 64 불일치, 지연 300에서 QK 64, AV 436, 되읽기 64 불일치 | 한 이미지와 한 메모리 모델(DDR 읽기 데이터를 AR 수락 시점에 확정, 쓰기는 B 시점에 반영). 보드 DDR의 순서는 미확인. 앞 버전 시험들은 변조를 못 잡았음(E19) |
-| V-A4 | RTL | 가속기 레지스터 인터페이스 경계: busy 중 쓰기, 잘못된 CTRL 값 | busy 상태에서 새 명령/설정 쓰기, 정의되지 않은 모드 값 | 정의된 동작(무시 또는 오류 표시) | acc/gemv_acc.sv, acc/vfu.sv | 미실행 | 펌웨어는 busy 폴링 후에만 씀 |  |
+| V-A4 | RTL | 가속기 레지스터 인터페이스 경계: busy 중 쓰기, 잘못된 CTRL 값 | python3 acc/tb_a4/run_test.py (6 시나리오: GEMV와 VFU 각각 실행 중 쓰기와 두 번째 시작, 시작 비트 없는 CTRL, 미정의 오프셋) | 실행 중 쓰기와 두 번째 시작은 무시되어 결과와 사이클이 보정 실행과 같고, 시작 비트 없는 CTRL은 시작하지 않고, 미정의 오프셋 쓰기는 영향이 없음 | acc/tb_a4/, acc/gemv_acc.sv, acc/vfu.sv | 통과 | 6 시나리오 모두 PASS(결과 불일치 0, 실행 중 사이클 차이 -3 ~ +4, 되읽기 불일치 0, 오류 비트 0). 변조(gemv_acc에서 실행 중 쓰기를 허용)에서 시나리오 1이 FAIL(결과 16개 불일치) | MMIO 창(0x30000000 ~ 0x3000007F) 밖의 접근은 외부 데이터 포트로 가며 Verilator 시뮬레이터가 미할당 주소에서 멈춤(시험하지 않음). 의도한 동작은 RTL의 IDLE 조건에서 읽었고 문서화된 규격은 아님. VFU 변조는 하지 않음 |
 
 ## 4. 신규 시험 등록부
 
@@ -131,7 +135,7 @@
 | V-A1 | GEMV, VFU 버퍼 한계 경계 | RTL | 3 | 0.5일 | 확인 결과: 하드웨어는 막지 않음(조용한 오류). 어서션 추가는 결정 D7 | 통과 | 11-23: 한계 안 통과, 초과는 전부 조용히 틀림(GEMV 512 빌드 7/7, 1024 빌드 6/6, VFU 513 불일치 3,115, 520 5,887, 1024 12,279). 11-27 RTL 보호 추가 후: GEMV N=513 시작 거부(STATUS bit1), D=513 거부, VFU n=513 거부, 각 거부 뒤 정상 시작은 수락되고 오류가 지워지며 결과 일치(시나리오 5, 6 통과) | w8/overlimit.sh, vfu/overlimit.sh, acc/tb_conc/run_test.py (시나리오 5, 6) | 2026-11-23 |
 | V-A3 | CPU, GEMV, VFU 동시 메모리 접근 충돌 | RTL | 3 | 1일 | 없음(가속기끼리 겹침의 하드웨어 보호 여부는 결정 D7) | 통과 | 1, 2 통과(불일치 0, 겹침 확인). 4 정상(직렬화). 3: 11-24에는 GEMV가 멈추고 결과 훼손(GEMV 128/128, VFU 508/512 틀림); 11-27 보호 추가 후 VFU 시작 거부(VFU STATUS bit1, err 0x2), GEMV 128/128 일치, 시간 초과 없음, VFU 데이터 변경 0워드. 보호를 막은 변이 시험은 GEMV 128/128 틀림, 시간 초과, VFU 데이터 512워드 변경으로 FAIL(검출) | acc/tb_conc/run_test.py, test_conc.c | 2026-11-24 |
 | V-F4 | FPU 연속 요청(back-to-back, 파이프라인 중첩) | FPU | 3 | 0.5일(xsim 포함 1일) | 없음 | 통과 | Verilator RTL(AFTER, DISTRIBUTED), xsim RTL, xsim 합성 네트리스트 모두 3896/3896, 요청 없는 결과 0. ADDMUL, NONCOMP, CONV 1.00 cycle/op, DIVSQRT 13.4 cycle/op. 합성 네트리스트는 그룹마다 1 cycle 길고 동시 진행이 1 더 많음(1,771→1,772 cycle, 3→4) | fpga/xsim/fpu_verilator.cpp(stream), fpga/xsim/tb_fpu.sv(STREAM) | 2026-11-24 |
-| V-A4 | 가속기 레지스터 인터페이스 경계: busy 중 쓰기, 잘못된 CTRL 값 | RTL | 4 | 0.5일 | busy 중 쓰기 등 정의되지 않은 동작의 정책 | 미실행 | 펌웨어는 busy 폴링 후에만 씀 | acc/gemv_acc.sv, acc/vfu.sv | - |
+| V-A4 | 가속기 레지스터 인터페이스 경계: busy 중 쓰기, 잘못된 CTRL 값 | RTL | 4 | 0.5일 | busy 중 쓰기 등 정의되지 않은 동작의 정책 | 통과 | 6 시나리오 모두 PASS(결과 불일치 0, 실행 중 사이클 차이 -3 ~ +4, 되읽기 불일치 0, 오류 비트 0). 변조(gemv_acc에서 실행 중 쓰기를 허용)에서 시나리오 1이 FAIL(결과 16개 불일치) | acc/tb_a4/, acc/gemv_acc.sv, acc/vfu.sv | - |
 | V-F2 | FPU 예외 플래그(rflags) 비교 | FPU | 4 | 1일 | 플래그 기준 구현 선택(softfloat 등) | 미실행 | 현재 기대값 파일에 결과만 있음 | fpga/xsim/fpu_vectors.py, tb_fpu.sv | - |
 | V-R1 | 코어 ISA 적합성(펌웨어가 쓰는 RV32IMFC 부분집합) | RISC-V | 5 | 1~2일 | 툴체인과 riscv-arch-test 환경 준비 | 미실행 | 코어는 현재 펌웨어 실행으로만 간접 확인 | (환경 구성 필요) | - |
 

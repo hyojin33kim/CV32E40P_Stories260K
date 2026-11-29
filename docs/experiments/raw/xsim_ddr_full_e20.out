@@ -1,0 +1,44 @@
+FIXCLK: 15 always blocks reclocked to forever_cpuclk
+patched /mnt/e/fpga_work/xsim_ddr/rtl/vendor/pulp_platform_fpnew/src/fpnew_pkg.sv
+inlined rd_ok in /mnt/e/fpga_work/xsim_ddr/acc/vfu.sv 0 calls
+xsim.out:#   puts "XSIM FINISHED"
+xsim.out:TB initial at 0
+xsim.out:TB images read at 0
+xsim.out:TB reset released at 121000
+xsim.out:TB first AXI4-Lite write done at 150000
+xsim.out:TB start loading at 150000
+xsim.out:TB imem 0 at 183000
+xsim.out:TB imem 1024 at 34319000
+xsim.out:TB imem 2048 at 68455000
+xsim.out:TB imem 3072 at 102592000
+xsim.out:TB sram 0 at 136728000
+xsim.out:TB sram 8192 at 409816000
+xsim.out:TB sram 16384 at 682905000
+xsim.out:TB sram 24576 at 955993000
+xsim.out:TB loaded imem 4096 words, sram 32768 words at 1229048000
+xsim.out:TB running, about 20500 cycles
+xsim.out:TB running, about 41000 cycles
+xsim.out:TB running, about 61500 cycles
+xsim.out:TB running, about 82000 cycles
+xsim.out:TB running, about 102500 cycles
+Verilator: ['DONE cycles=213721 done_value=0x1 status=0x1 bursts=8769 lines=64992 wr_axi=80 wr_bad=0 avg_burst_lines=7.41156 ar=9537 r_beats=65760 bad=0 loaded_words=5209 axi_cycles=373362']
+xsim vs Verilator: logits equal, KV cache equal, differing bytes in the whole dump 4 (cycle words differ by design)
+FINISHED
+
+# TB lines of simulate.log (the runner prints only the first 20 lines)
+TB initial at 0
+TB images read at 0
+TB reset released at 121000
+TB first AXI4-Lite write done at 150000
+TB start loading at 150000
+TB imem 0 at 183000
+TB imem 1024 at 34319000
+TB imem 2048 at 68455000
+TB imem 3072 at 102592000
+TB sram 0 at 136728000
+TB sram 8192 at 409816000
+TB sram 16384 at 682905000
+TB sram 24576 at 955993000
+TB loaded imem 4096 words, sram 32768 words at 1229048000
+TB DONE run_cycles=209178 writes=80 bad=0
+TB WROTE dumps

@@ -1,0 +1,19 @@
+# on-chip layout reference (chip_full_opta_d2, Verilator soc_chip, firmware step cycles): ctx1 148,262 ctx128 205,082 ctx512 373,795
+## SIM_DDR_LAT=40 SIM_DDR_WLAT=20
+-- old layout (weights in DDR, KV on chip), run cycles
+ctx 1: DONE cycles=207446 done_value=0x1 status=0x1 bursts=8
+ctx 128: DONE cycles=264266 done_value=0x1 status=0x1 bursts
+ctx 512: DONE cycles=432979 done_value=0x1 status=0x1 bursts
+-- P2 layout (weights and KV in DDR, 128 KiB SRAM)
+ctx   1: logits equal, KV blocks differing 0/10, firmware step cycles 175,235, run cycles 213721, AXI writes 80 (bad 0) -> PASS
+ctx 128: logits equal, KV blocks differing 0/10, firmware step cycles 235,135, run cycles 273621, AXI writes 80 (bad 0) -> PASS
+ctx 512: logits equal, KV blocks differing 0/10, firmware step cycles 411,688, run cycles 450174, AXI writes 80 (bad 0) -> PASS
+## SIM_DDR_LAT=80 SIM_DDR_WLAT=100
+-- old layout (weights in DDR, KV on chip), run cycles
+ctx 1: DONE cycles=280348 done_value=0x1 status=0x1 bursts=8
+ctx 128: DONE cycles=337168 done_value=0x1 status=0x1 bursts
+ctx 512: DONE cycles=505881 done_value=0x1 status=0x1 bursts
+-- P2 layout (weights and KV in DDR, 128 KiB SRAM)
+ctx   1: logits equal, KV blocks differing 0/10, firmware step cycles 223,057, run cycles 289703, AXI writes 80 (bad 0) -> PASS
+ctx 128: logits equal, KV blocks differing 0/10, firmware step cycles 291,917, run cycles 358563, AXI writes 80 (bad 0) -> PASS
+ctx 512: logits equal, KV blocks differing 0/10, firmware step cycles 496,750, run cycles 563396, AXI writes 80 (bad 0) -> PASS
