@@ -84,7 +84,7 @@ CPU (cv32e40p-master) --- 데이터 포트 --- soc_chip 내부 버스 --- on-chi
 ## 7. 결정 이력 (요약, 전체는 계획서 6절)
 | ID | 결정 | 상태 |
 |---|---|---|
-| D1 | int8 합격 기준 nll_delta ≤0.01, argmax ≥0.97 | 제안 상태, 미확정 |
+| D1 | int8 합격 기준 nll_delta ≤0.01, argmax ≥0.97 | 확정(11-29, 사용자). 실제 말뭉치로 재측정 전까지는 호스트 모델의 토큰열 4개에서의 값 |
 | D2 | 15M 범위(임베딩 int8 조회, KV 위치, 주소 맵) | 미정(D9가 방향을 정함) |
 | D3 | rd_ok 인라인 수정 | 결정함(11-27), xsim에서 효과 확인 |
 | D4 | 합성 후 전체 칩 시뮬레이션 | 막힘(라이선스, 메모리). 회사 서버의 xsim 라이선스, 또는 Verilator 키트 `fpga/xsim/net_verilator/` 사용 가능, 선택 대기 |
@@ -97,7 +97,7 @@ CPU (cv32e40p-master) --- 데이터 포트 --- soc_chip 내부 버스 --- on-chi
 - 원칙(사용자): 실제 칩을 염두에 두고 **FPGA 전용 요소(BSCANE2, BUFGCE)는 넣지 않고, 디버그 모듈은 필수**로 둔다.
 
 ## 8. 열린 항목과 우선순위
-1. **DDR 구조 P5(15M 펌웨어와 시뮬레이션)**: P2, P3(E20)와 P4의 정확도 단계(E22, E23)까지 끝났다. 15M에서 Option A는 `OPTA_K`를 head_size 48용으로 바꿔야 하고(`m15/make_opta15.py`), 바꿔야 할 260K 전용 값 목록은 E23의 impact에 있다. D1은 제안값을 임시 사용 중이다. 아래는 P2 때의 설명이다: P0(E18)와 P1(E19, 쓰기 경로)은 끝났다. 다음은 `gen/firmware_gen.c`의 KV 주소와 stride를 head-major로 바꾸고 KV를 DDR에 둔 260K 실행(현재 SRAM 구성과 비트 일치, 사이클, 칩 안 RAM 축소). P0 설명: `python3 acc/tb_kvddr/run_test.py`(약 2분)가 8가지 구성의 사이클과 버스트를 낸다. 결과: ctx 512에서 KV를 DDR에 둘 때 [t][kv_dim] 배치 268,536, head-major 183,496, 칩 안 169,176사이클. 다음은 `axi_ext_wr`와 하드웨어 인터락(`docs/DDR_ARCH_PLAN.md` 2.3절), 변조 시험 포함.
+1. **DDR 구조 P5(15M 펌웨어와 시뮬레이션)**: P2, P3(E20)와 P4의 정확도 단계(E22, E23)까지 끝났다. 15M에서 Option A는 `OPTA_K`를 head_size 48용으로 바꿔야 하고(`m15/make_opta15.py`), 바꿔야 할 260K 전용 값 목록은 E23의 impact에 있다. D1은 11-29에 제안값으로 확정되었다. 아래는 P2 때의 설명이다: P0(E18)와 P1(E19, 쓰기 경로)은 끝났다. 다음은 `gen/firmware_gen.c`의 KV 주소와 stride를 head-major로 바꾸고 KV를 DDR에 둔 260K 실행(현재 SRAM 구성과 비트 일치, 사이클, 칩 안 RAM 축소). P0 설명: `python3 acc/tb_kvddr/run_test.py`(약 2분)가 8가지 구성의 사이클과 버스트를 낸다. 결과: ctx 512에서 KV를 DDR에 둘 때 [t][kv_dim] 배치 268,536, head-major 183,496, 칩 안 169,176사이클. 다음은 `axi_ext_wr`와 하드웨어 인터락(`docs/DDR_ARCH_PLAN.md` 2.3절), 변조 시험 포함.
 2. **15M 준비(P4)**: `stories15M.bin`(60,816,028 바이트, SHA-256 `cd590644d963867a2b6e5a1107f51fad663c41d79c149fbecbbb1f95fa81f49a`, 헤더: dim 288, hidden 768, 층 6, 헤드 6, KV 헤드 6, vocab 32,000, seq 256)이 저장소 루트에 있다. 이 해시를 공개된 값과 대조하지는 않았다. 토크나이저 확보, int8 양자화, 호스트 기준 출력, D1 확정이 필요하다. 커밋하지 말 것(60 MB). `stories15M.bin:Zone.Identifier`는 Windows 다운로드 표식이라 지워도 된다.
 3. **DM 포함 비트스트림**(Vivado GUI, 사용자 작업)과 **D8 구현**(블록 디자인에 EMIO GPIO 추가). 보드가 있어야 확인 가능.
 4. **직결한 클럭 게이트**의 시뮬레이션 확인(Verilator는 래치 모델을 쓴다). xsim 또는 보드.
@@ -120,7 +120,7 @@ CPU (cv32e40p-master) --- 데이터 포트 --- soc_chip 내부 버스 --- on-chi
 2. `./reproduce.sh quick`을 한 번 실행해 환경을 확인(42/42, 사이클 변화 +0이 나와야 한다).
 3. `docs/DDR_ARCH_PLAN.md`를 읽고 P0 시험 빌드 오류부터 해결.
 4. `docs/LESSONS_LEARNED.md`의 R1~R14와 `docs/VERIFICATION_PLAN.md` 7절 실행 규칙을 읽는다.
-5. 사용자와 확정할 것: D1(int8 기준), D2의 범위, 15M 토크나이저 확보 경로, 보드 확보(D5)와 JTAG 연결(D8).
+5. 사용자와 확정할 것: D2의 범위, 15M 토크나이저 확보 경로, 보드 확보(D5)와 JTAG 연결(D8).
 
 ## 11. 기록 원칙
 - 결정, 근거, 교훈은 Notion에, 구현 코드와 시험 결과는 GitHub에 둔다(최종 근거는 GitHub). Notion에는 초안 페이지가 개인 공간에 만들어져 있다(칩 수준 디버깅 요구, NPU 확장, 학습 경로, 실습). 이 인수인계 문서는 Notion에 올리지 않았다.
