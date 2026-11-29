@@ -17,7 +17,7 @@
 - **15M 모델 파일은 사용자가 저장소 루트에 직접 받아 두었다**(`stories15M.bin`, 추적 안 됨, 커밋 금지, 60,816,028 바이트). 헤더로 구성값 확인: dim 288, hidden 768, 층 6, 헤드 6, KV 헤드 6, vocab 32,000, seq 256. 토크나이저는 확인 전.
 
 ## 진행 중: DDR 구조 (결정 D9, `docs/DDR_ARCH_PLAN.md`)
-P0 측정은 **끝났다**(E18, 시뮬레이션: ctx 512에서 DDR 배치 [t][kv_dim] 268,536 대 head-major 183,496 대 칩 안 169,176사이클). P1(쓰기 경로)도 끝났다(E19, 단위 시험과 시스템 시험 통과, 보류 변조 실패 확인, 120 MHz 합성 WNS +0.164 ns). P2와 P3도 끝났다(E20: ctx 1, 128, 512 비트 일치, 120 MHz 합성 WNS +0.442 ns, xsim 일치). 다음은 P4(15M 준비, 사용자 결정 D1 필요).
+P0 측정은 **끝났다**(E18, 시뮬레이션: ctx 512에서 DDR 배치 [t][kv_dim] 268,536 대 head-major 183,496 대 칩 안 169,176사이클). P1(쓰기 경로)도 끝났다(E19, 단위 시험과 시스템 시험 통과, 보류 변조 실패 확인, 120 MHz 합성 WNS +0.164 ns). P2와 P3도 끝났다(E20: ctx 1, 128, 512 비트 일치, 120 MHz 합성 WNS +0.442 ns, xsim 일치). P4(15M 준비)의 정확도 단계도 끝냈다(E22, E23): 15M 모델 파일 확인, 호스트 기준 `m15/ref15.c`, 정확도 평가 `m15/eval15.py`(int8 nll_delta +0.0008, argmax 0.995; Option A는 `OPTA_K`를 head_size 48용 `m15/make_opta15.py`로 바꿔야 함, 260K 상수로는 nll +0.77로 붕괴). D1은 제안값(nll_delta <= 0.01, argmax >= 0.97)을 임시 사용 중이며 사용자 확정 대기. 다음: P5(15M 펌웨어와 이미지와 DDR 레이아웃; 바꿀 260K 전용 값 목록은 E23 impact).
 - 새 파일(실행한 적 없음, 이 커밋에 포함): `acc/tb_kvddr/test_kv.c`, `acc/tb_kvddr/run_test.py`.
 - **막힌 곳:** `python3 acc/tb_kvddr/run_test.py`가 펌웨어 빌드(`build.sh`, `SRC=acc/tb_kvddr/test_kv.c CFLAGS_EXTRA=-O2`)에서 실패했다. 오류 메시지를 아직 보지 못했다. 다음에 `build.sh`를 직접 실행해 메시지를 읽는 것부터 한다.
 - DDR 시뮬레이터 `obj_axi_ddr/Vchip_axi_ddr_top`은 오늘 15:05에 현재 RTL로 다시 빌드했다.

@@ -1,0 +1,13 @@
+prompt bos: 1 prompt tokens, 255 scored steps, fp32 greedy stream starts [9038, 2501, 263, 931, 29892, 727, 471, 263]
+prompt once: 5 prompt tokens, 251 scored steps, fp32 greedy stream starts [9038, 2501, 263, 931, 29892, 727, 471, 263]
+prompt girl: 11 prompt tokens, 245 scored steps, fp32 greedy stream starts [9038, 2501, 263, 931, 29892, 727, 471, 263]
+prompt lily: 4 prompt tokens, 252 scored steps, fp32 greedy stream starts [9038, 2354, 322, 2296, 23289, 304, 1708, 411]
+
+stories15M.bin: 4 prompts, 255 steps each, against fp32 llama2.c
+  int8 weights (W8)                    nll_delta +0.0008 (per prompt [0.0007, 0.0008, 0.0007, 0.0008])  argmax agreement 0.995  logits rel L2 0.0219
+  Option A                             nll_delta +0.7718 (per prompt [0.7484, 0.7603, 0.779, 0.7996])  argmax agreement 0.644  logits rel L2 0.3375
+  Option A + int8 weights (hardware)   nll_delta +0.7647 (per prompt [0.7381, 0.7498, 0.7681, 0.803])  argmax agreement 0.641  logits rel L2 0.3377
+
+real	1m33.500s
+user	1m30.043s
+sys	0m2.474s
