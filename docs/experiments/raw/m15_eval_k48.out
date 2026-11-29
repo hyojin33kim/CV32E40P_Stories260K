@@ -1,0 +1,9 @@
+
+stories15M.bin: 4 prompts, 255 steps each, against fp32 llama2.c
+  int8 weights (W8)                    nll_delta +0.0008 (per prompt [0.0007, 0.0008, 0.0007, 0.0008])  argmax agreement 0.995  logits rel L2 0.0219
+  Option A (OPTA_K head_size 48)       nll_delta +0.0000 (per prompt [0.0, 0.0, 0.0, -0.0])  argmax agreement 1.000  logits rel L2 0.0000
+  Option A + int8 weights (OPTA_K 48)  nll_delta +0.0008 (per prompt [0.0007, 0.0007, 0.0007, 0.0008])  argmax agreement 0.995  logits rel L2 0.0219
+
+real	1m33.808s
+user	1m30.078s
+sys	0m2.259s

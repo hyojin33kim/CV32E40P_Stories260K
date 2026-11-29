@@ -6,7 +6,28 @@
 #include "../opta/softmax2.h"
 #endif
 static inline unsigned cyc(void){unsigned v;__asm__ volatile("csrr %0, mcycle":"=r"(v)::"memory");return v;}
+// Memory layout (docs/DDR_ARCH_PLAN.md P2). The defaults are the layout used so far; the DDR layout is built with -DKV_DDR -DSB=0x200000:
+//   SB   scratch SRAM: activations, logits, RMS copy, control block (SB+0xd000 ..), RoPE table (SB+0x10000)
+//   KVB  KV cache; with KV_DDR it lies in the DDR window, is head-major [layer][K|V][kv head][timestep][head_size] and is written by CPU stores
+#ifndef SB
+#define SB 0x1a0000
+#endif
+#ifndef KVB
+#define KVB 0x100000
+#endif
 volatile unsigned ec,sc,en,sn;
+#ifdef LOGITS_DDR
+#ifndef LOGB
+#define LOGB 0x1a0000          // DDR logits array (vocab floats); with the 260K DDR layout it follows the KV cache (KVB 0x100000 + 0xA0000)
+#endif
+#ifndef LCH
+#define LCH 128                // classifier rows per chunk (the chunk buffer is the scratch logits area)
+#endif
+volatile unsigned lg_best;     // argmax of the last forward()
+#endif
+#ifdef CHECK_ERR
+volatile unsigned acc_err;   // OR of STATUS bit1 (refused start) after every accelerator command
+#endif
 #ifdef USE_ACC
 // GEMV on gemv_acc (acc/gemv_acc.sv), bit-exact with the software loops:
 //   y[i] = sum_j w[i*wstride + j*jstride] * x[j]   (strides in bytes)
@@ -18,6 +39,9 @@ static __attribute__((noinline)) void acc_gemv(float* y, float* x, float* w, int
     r[5] = n; r[6] = d; r[7] = wstride; r[9] = jstride;
     r[0] = 1;
     while (r[1] & 1) ;
+#ifdef CHECK_ERR
+    acc_err |= r[1] & 2;
+#endif
 }
 static void acc_matmul(float* xout, float* x, float* w, int n, int d) {
     acc_gemv(xout, x, w, n, d, n * 4, 4);
@@ -33,6 +57,9 @@ static __attribute__((noinline)) void acc_vfu(unsigned cmd, float* a, float* b, 
     r[2] = (unsigned)a; r[3] = (unsigned)b; r[4] = n; r[5] = c.u;
     r[0] = cmd;
     while (r[1] & 1) ;
+#ifdef CHECK_ERR
+    acc_err |= r[1] & 2;
+#endif
 }
 #ifdef OPTA
 // Option A commands: 6 softmax2(a,n) with K=s (returns the sum; a keeps the unnormalized p),
@@ -43,6 +70,9 @@ static __attribute__((noinline)) float acc_vfu_sum(unsigned cmd, float* a, float
     r[2] = (unsigned)a; r[3] = (unsigned)b; r[4] = n; r[5] = c.u;
     r[0] = cmd;
     while (r[1] & 1) ;
+#ifdef CHECK_ERR
+    acc_err |= r[1] & 2;
+#endif
     c.u = r[7];   // 0x1C SUM (0x18 is LAST_CYCLES)
     return c.f;
 }
@@ -90,6 +120,11 @@ static __attribute__((noinline)) void acc_matmul_w8(float* y, float* x, const si
 #define W8_MM sw_matmul_w8
 #endif
 // matrix K (WQ, WK, ...) of layer l: n inputs, d outputs
+#ifdef LOGITS_DDR
+// classifier rows c..c+nr-1 (matrix CLS has one row of n int8 per vocabulary entry, stride W8_CLS_STRIDE, one scale per row)
+#define F_W8_CLS_CHUNK(y, x, c, nr, n) W8_MM((y), (x), (const signed char*)(W8_CLS_Q + (unsigned)(c) * W8_CLS_STRIDE), \
+    (const float*)(W8_CLS_S + (unsigned)(c) * 4u), (n), (nr), W8_CLS_STRIDE)
+#endif
 #define W8_CALL(F, y, x, K, l, n, d) F((y), (x), (const signed char*)(W8_##K##_Q + (unsigned)(l) * (d) * W8_##K##_STRIDE), \
     (const float*)(W8_##K##_S + (unsigned)(l) * (d) * 4u), (n), (d), W8_##K##_STRIDE)
 #endif
@@ -231,8 +266,13 @@ float* forward(Transformer* transformer, int token, int pos) {
 
         // key and value point to the kv cache
         int loff = l * 2 * p->seq_len * kv_dim; // kv cache layer offset for convenience
+#ifdef KV_DDR
+        s->k = (float*)(SB+0xb000);      // K and V of this position are computed in the scratch SRAM
+        s->v = (float*)(SB+0xb100);
+#else
         s->k = s->key_cache + loff + pos * kv_dim;
         s->v = s->value_cache + loff + pos * kv_dim;
+#endif
 
         // qkv matmuls for this position
 #ifdef W8
@@ -254,7 +294,7 @@ float* forward(Transformer* transformer, int token, int pos) {
         // RoPE relative positional encoding: complex-valued rotate q and k in each head
         for (int i = 0; i < dim; i+=2) {
             int head_dim = i % head_size;
-            const float *rope=(const float*)0x001b0000;
+            const float *rope=(const float*)(SB+0x10000);
             float fcr=rope[pos*8+head_dim];
             float fci=rope[pos*8+head_dim+1];
             int rotn = i < kv_dim ? 2 : 1; // how many vectors? 2 = q & k, 1 = q only
@@ -267,6 +307,20 @@ float* forward(Transformer* transformer, int token, int pos) {
             }
         }
 
+#ifdef KV_DDR
+        // KV store: the rows go to the DDR cache by CPU stores, head-major [kv head][timestep][head_size]
+        {
+            volatile float* kd = (volatile float*)(s->key_cache + loff);
+            volatile float* vd = (volatile float*)(s->value_cache + loff);
+            // all K words first, then all V words: the stores of one 16-byte line follow each other, so axi_ext_wr merges them
+            for (int g = 0; g < p->n_kv_heads; g++)
+                for (int i = 0; i < head_size; i++)
+                    kd[g * p->seq_len * head_size + pos * head_size + i] = s->k[g * head_size + i];
+            for (int g = 0; g < p->n_kv_heads; g++)
+                for (int i = 0; i < head_size; i++)
+                    vd[g * p->seq_len * head_size + pos * head_size + i] = s->v[g * head_size + i];
+        }
+#endif
         // multihead attention. iterate over all heads
         int h;
         #pragma omp parallel for private(h)
@@ -278,8 +332,13 @@ float* forward(Transformer* transformer, int token, int pos) {
 #ifdef USE_ACC_ATTN
             // step ④: q.K^T on the accelerator (rows = timesteps), then the /sqrt(head_size)
             // on the CPU after the full dot product, exactly as below
+#ifdef KV_DDR
+            acc_gemv(att, q, s->key_cache + loff + (h / kv_mul) * p->seq_len * head_size, head_size, pos + 1,
+                     head_size * 4, 4);
+#else
             acc_gemv(att, q, s->key_cache + loff + (h / kv_mul) * head_size, head_size, pos + 1,
                      kv_dim * 4, 4);
+#endif
 #if !defined(USE_ACC_VFU_DIV) && !defined(OPTA)
             // (single-lane VFU: the divider latency dominates and the CPU loop measured 6%
             //  faster at ctx512, see acc/P4B_VFU.md; with VFU lanes use USE_ACC_VFU_DIV)
@@ -289,7 +348,11 @@ float* forward(Transformer* transformer, int token, int pos) {
             // iterate over all timesteps, including the current one
             for (int t = 0; t <= pos; t++) {
                 // get the key vector for this head and at this timestep
+#ifdef KV_DDR
+                float* k = s->key_cache + loff + (h / kv_mul) * p->seq_len * head_size + t * head_size;
+#else
                 float* k = s->key_cache + loff + t * kv_dim + (h / kv_mul) * head_size;
+#endif
                 // calculate the attention score as the dot product of q and k
                 float score = 0.0f;
                 for (int i = 0; i < head_size; i++) {
@@ -321,13 +384,22 @@ float* forward(Transformer* transformer, int token, int pos) {
 #ifdef USE_ACC_ATTN
             // step ④: V^T.a on the accelerator (rows = head dims, columns = timesteps,
             // accumulated in t order from +0.0 like the memset + loop below)
+#ifdef KV_DDR
+            acc_gemv(xb, att, s->value_cache + loff + (h / kv_mul) * p->seq_len * head_size, pos + 1, head_size,
+                     4, head_size * 4);
+#else
             acc_gemv(xb, att, s->value_cache + loff + (h / kv_mul) * head_size, pos + 1, head_size,
                      4, kv_dim * 4);
+#endif
 #else
             memset(xb, 0, head_size * sizeof(float));
             for (int t = 0; t <= pos; t++) {
                 // get the value vector for this head and at this timestep
+#ifdef KV_DDR
+                float* v = s->value_cache + loff + (h / kv_mul) * p->seq_len * head_size + t * head_size;
+#else
                 float* v = s->value_cache + loff + t * kv_dim + (h / kv_mul) * head_size;
+#endif
                 // get the attention weight for this timestep
                 float a = att[t];
                 // accumulate the weighted value into xb
@@ -409,12 +481,37 @@ float* forward(Transformer* transformer, int token, int pos) {
     rmsnorm(x, x, w->rms_final_weight, dim);
 
     // classifier into logits
+#ifdef LOGITS_DDR
+    // P5: the logits (vocab x 4 B, 125 KB for Stories15M) do not fit the scratch SRAM. The classifier runs in chunks of LCH rows (rows are independent, so
+    // the values are bit-identical to one big call), each chunk lands in the scratch buffer, is stored to the DDR logits array LOGB by CPU stores, and the
+    // greedy argmax (first maximum, strict >) is accumulated on the way into lg_best.
+    {
+        volatile float* ld = (volatile float*)LOGB;
+        int best = 0; float bv = 0.0f;
+        for (int c = 0; c < p->vocab_size; c += LCH) {
+            int nr = p->vocab_size - c < LCH ? p->vocab_size - c : LCH;
+#ifdef W8
+            F_W8_CLS_CHUNK(s->logits, x, c, nr, p->dim);
+#else
+            MM(s->logits, x, w->wcls + (unsigned)c * p->dim, p->dim, nr);
+#endif
+            for (int i = 0; i < nr; i++) {
+                float v = s->logits[i];
+                ld[c + i] = v;
+                if ((c + i) == 0 || v > bv) { bv = v; best = c + i; }
+            }
+        }
+        lg_best = best;
+    }
+    return s->logits;
+#else
 #ifdef W8
     W8_CALL(W8_MM, s->logits, x, CLS, 0, p->dim, p->vocab_size);
 #else
     MM(s->logits, x, w->wcls, p->dim, p->vocab_size);
 #endif
     return s->logits;
+#endif
 }
 
 // ----------------------------------------------------------------------------
@@ -433,34 +530,42 @@ void boot(void) {
  w->rms_final_weight=w->rms_ffn_weight+320;
 #ifdef RMS_SRAM
  // memory-model study: keep the 704 RMSNorm weights in on-chip SRAM (copied once from DDR)
- { float *d=(float*)0x1a6000; for(int i=0;i<704;i++) d[i]=w->rms_att_weight[i];
+ { float *d=(float*)(SB+0x6000); for(int i=0;i<704;i++) d[i]=w->rms_att_weight[i];
    w->rms_att_weight=d; w->rms_ffn_weight=d+320; w->rms_final_weight=d+640; }
 #endif
  RunState *s=&tr.state;
- s->x=(float*)0x1a0000;s->xb=(float*)0x1a0100;s->xb2=(float*)0x1a0200;
- s->q=(float*)0x1a0300;s->hb=(float*)0x1a0400;s->hb2=(float*)0x1a0700;
- s->att=(float*)0x1a0a00;s->logits=(float*)0x1a4a00;
- s->key_cache=(float*)0x100000;s->value_cache=(float*)0x110000;
+ s->x=(float*)(SB+0x0000);s->xb=(float*)(SB+0x0100);s->xb2=(float*)(SB+0x0200);
+ s->q=(float*)(SB+0x0300);s->hb=(float*)(SB+0x0400);s->hb2=(float*)(SB+0x0700);
+ s->att=(float*)(SB+0x0a00);s->logits=(float*)(SB+0x4a00);
+ s->key_cache=(float*)KVB;s->value_cache=(float*)(KVB+0x10000);
  // Autoregressive generation (llama2.c generate(), greedy, no BOS stop so the
  // whole KV cache can be exercised). Control block written by the host image:
  //   0x1afff0 n_prompt, 0x1afff4 n_steps, 0x1afff8 first pos, 0x1ae000 prompt tokens (u32)
  // Outputs: 0x1ae800 argmax per pos (u32), 0x1ad000 forward cycles per pos.
  // MMIO 0x20000004 <- pos after each step; the sim dumps logits there.
- volatile unsigned *ctrl=(unsigned*)0x1afff0;
+ volatile unsigned *ctrl=(unsigned*)(SB+0xfff0);
  unsigned np=ctrl[0], steps=ctrl[1], pos0=ctrl[2]; // pos0: first pos (0 = normal generation; >0 = single-step profiling with host-injected KV)
- const unsigned *prompt=(const unsigned*)0x1ae000;
- volatile unsigned *toks=(unsigned*)0x1ae800, *cycles=(unsigned*)0x1ad000;
+ const unsigned *prompt=(const unsigned*)(SB+0xe000);
+ volatile unsigned *toks=(unsigned*)(SB+0xe800), *cycles=(unsigned*)(SB+0xd000);
  unsigned token=prompt[0]; unsigned long long total=0;
  for(unsigned pos=pos0;pos<pos0+steps;pos++){
   unsigned start=cyc();
   float *r=forward(&tr,token,pos);
   unsigned elapsed=cyc()-start; unsigned best=0;
+#ifdef LOGITS_DDR
+  best=lg_best;
+#else
   for(unsigned i=1;i<512;i++) if(r[i]>r[best]) best=i;
+#endif
   toks[pos]=best; cycles[pos]=elapsed; total+=elapsed;
   *(volatile unsigned*)0x20000004=pos;
   token = pos+1<np ? prompt[pos+1] : best;
  }
  result_token=token;
- volatile unsigned *out=(unsigned*)0x1aff00; out[0]=(unsigned)total;out[1]=ec;out[2]=sc;out[3]=en;out[4]=sn;out[5]=steps;out[6]=(unsigned)(total>>32);
+ volatile unsigned *out=(unsigned*)(SB+0xff00); out[0]=(unsigned)total;out[1]=ec;out[2]=sc;out[3]=en;out[4]=sn;out[5]=steps;out[6]=(unsigned)(total>>32);
+#ifdef CHECK_ERR
+ out[7]=acc_err;
+#endif
+
  *(volatile unsigned*)0x20000000=1; for(;;);
 }

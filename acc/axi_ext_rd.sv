@@ -17,6 +17,7 @@ module axi_ext_rd #(
     input  logic         clk_i,
     input  logic         rst_ni,
     input  logic [31:0]  base_i,
+    input  logic         hold_i,          // 1: no AR is issued (stores to the same memory are not yet written, axi_ext_wr busy_o)
     // accelerator line port (read only)
     input  logic         acc_req_i,
     input  logic [31:0]  acc_addr_i,
@@ -77,7 +78,7 @@ module axi_ext_rd #(
   logic        cpu_out_q;                          // CPU read issued/outstanding
   logic [1:0]  cpu_off_q;
   logic        ar_room;
-  assign ar_room = !ar_busy_q && tg_n_q < (($clog2(TD) + 1)'(TD));
+  assign ar_room = !ar_busy_q && tg_n_q < (($clog2(TD) + 1)'(TD)) && !hold_i;
   logic want_acc;
   assign want_acc = open_q && (full || (a_req && !consec) || (idle_q >= 8'(WT) && !a_req)) && (infl_q + 32'(cnt_q) <= 32'(CRED));
   logic issue_cpu;
@@ -147,5 +148,10 @@ module axi_ext_rd #(
   end
 `ifndef SYNTHESIS
   always_ff @(posedge clk_i) if (rst_ni && m_rvalid_i && tg_n_q == 0) $error("axi_ext_rd: unexpected R beat");
+  // parameter constraints found by acc/tb_axi_ext_rd/checks.sh (experiment E07): CRED < MAXB deadlocks, a TD that is not a power of two >= 2 reorders responses
+  initial begin
+    if (CRED < MAXB) $error("axi_ext_rd: CRED (%0d) must be >= MAXB (%0d), otherwise a full burst can never be requested (deadlock)", CRED, MAXB);
+    if (TD < 2 || (TD & (TD - 1)) != 0) $error("axi_ext_rd: TD (%0d) must be a power of two >= 2, otherwise responses are misordered", TD);
+  end
 `endif
 endmodule

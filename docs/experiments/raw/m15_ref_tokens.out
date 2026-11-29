@@ -1,0 +1,4 @@
+# m15/ref15.c on stories15M.bin (cc -O2 -ffp-contract=off), greedy from token 1, 24 steps
+# sha256 of the model file: cd590644d963867a2b6e5a1107f51fad663c41d79c149fbecbbb1f95fa81f49a
+config dim=288 hidden=768 layers=6 heads=6 kv_heads=6 vocab=32000 seq=256
+tokens: 9038 2501 263 931 29892 727 471 263 2217 7826 4257 365 2354 29889 2296 18012 304 1708 5377 297 278 6575 845 457

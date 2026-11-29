@@ -1,0 +1,7 @@
+# acc/tb_p2/run_p5_w8.py 1 128   (W8 firmware, DDR layout; plain = one classifier call, logits in SRAM; chunk = -DLOGITS_DDR LCH 128)
+ctx   1: W8 logits equal (nonzero True), token 403 vs 403, step cycles 161,353 -> 169,630 (+5.1 %) -> PASS
+ctx 128: W8 logits equal (nonzero True), token 403 vs 403, step cycles 221,170 -> 229,447 (+3.7 %) -> PASS
+# P5_EXTRA='-DLCH=96' (512 is not a multiple of 96: last chunk has 32 rows), ctx 128
+ctx 128: W8 logits equal (nonzero True), token 403 vs 403, step cycles 221,170 -> 230,093 (+4.0 %) -> PASS
+# mutation P5_EXTRA='-DLCH=96 -DLOGB=0x1a0040', ctx 128
+ctx 128: W8 logits DIFFERENT (nonzero True), token 403 vs 403, step cycles 221,170 -> 230,156 (+4.1 %) -> FAIL

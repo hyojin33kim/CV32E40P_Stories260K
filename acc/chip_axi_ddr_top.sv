@@ -30,6 +30,9 @@ module chip_axi_ddr_top #(
     parameter int SRAM_CASCADE = 0,
     parameter bit SRAM_BREG    = 1'b1,
     parameter bit SRAM_AREG    = 1'b0,
+    parameter logic [31:0] DDR_WIN = 32'h0010_0000,   // external (DDR) window 0 .. DDR_WIN; the SRAM starts there
+    parameter int SRAM_LINES   = 65536,               // SRAM size in 16-byte lines (65536 = 1 MiB)
+    parameter bit HOLD_EN      = 1'b1,    // 0 = mutation for acc/tb_kvwr: reads do not wait for stores (the test must then fail)
     parameter int AXI_MAXB     = 16,
     parameter int AXI_WT       = 3,
     parameter int AXI_CRED     = 48
@@ -66,6 +69,21 @@ module chip_axi_ddr_top #(
     input  logic        m_axi_rlast,
     input  logic        m_axi_rvalid,
     output logic        m_axi_rready,
+    // AXI4 write master (128-bit): CPU stores into the DDR window (KV cache), docs/DDR_ARCH_PLAN.md P1
+    output logic [31:0] m_axi_awaddr,
+    output logic [ 7:0] m_axi_awlen,
+    output logic [ 2:0] m_axi_awsize,
+    output logic [ 1:0] m_axi_awburst,
+    output logic        m_axi_awvalid,
+    input  logic        m_axi_awready,
+    output logic [127:0] m_axi_wdata,
+    output logic [15:0] m_axi_wstrb,
+    output logic        m_axi_wlast,
+    output logic        m_axi_wvalid,
+    input  logic        m_axi_wready,
+    input  logic [ 1:0] m_axi_bresp,
+    input  logic        m_axi_bvalid,
+    output logic        m_axi_bready,
     output logic        done_o
 );
   // ---------------------------------------------------------------- control registers
@@ -88,7 +106,7 @@ module chip_axi_ddr_top #(
   soc_chip #(.ACC_LANES(ACC_LANES), .VFU_LANES(VFU_LANES), .ACC_RUN(ACC_RUN), .ACC_FDEPTH(ACC_FDEPTH),
              .CPU_FPU_LAT(CPU_FPU_LAT), .ACC_FPU_LAT(ACC_FPU_LAT), .VFU_FPU_LAT(VFU_FPU_LAT),
              .SRAM_RLAT(SRAM_RLAT), .SRAM_RLAT_B(SRAM_RLAT_B), .SRAM_CASCADE(SRAM_CASCADE),
-             .SRAM_BREG(SRAM_BREG), .SRAM_AREG(SRAM_AREG), .WEIGHTS_ONCHIP(1'b0)) chip_i (
+             .SRAM_BREG(SRAM_BREG), .SRAM_AREG(SRAM_AREG), .WEIGHTS_ONCHIP(1'b0), .SRAM_BASE_X(DDR_WIN), .SRAM_LINES_X(SRAM_LINES)) chip_i (
       .clk_i, .rst_ni(core_rst_n), .fetch_enable_i(1'b1),
       .ld_req_i(ld_req), .ld_we_i(ld_we), .ld_addr_i(ld_addr), .ld_wdata_i(ld_wdata),
       .ld_rdata_o(ld_rdata), .ld_rvalid_o(ld_rvalid),
@@ -104,10 +122,10 @@ module chip_axi_ddr_top #(
   logic        c_gnt, c_rvalid, ax_err;
   logic [31:0] c_rdata, n_bursts, n_lines;
   logic        ext_w, ext_rd, mm_rv_q, ext_out_q;
-  assign ext_w  = d_addr < 32'h0010_0000;                 // weight region (DDR)
+  assign ext_w  = d_addr < DDR_WIN;                 // weight region (DDR)
   assign ext_rd = d_req && ext_w && !d_we && !mm_rv_q;    // CPU read of DDR (no MMIO response pending)
   axi_ext_rd #(.MAXB(AXI_MAXB), .WT(AXI_WT), .CRED(AXI_CRED)) axi_i (
-      .clk_i, .rst_ni(core_rst_n), .base_i(ddr_base_q),
+      .clk_i, .rst_ni(core_rst_n), .base_i(ddr_base_q), .hold_i(HOLD_EN && wr_busy),
       .acc_req_i(a_req), .acc_addr_i(a_addr), .acc_gnt_o(a_gnt), .acc_rvalid_o(a_rvalid), .acc_rdata_o(a_rdata),
       .cpu_req_i(ext_rd), .cpu_addr_i(d_addr), .cpu_gnt_o(c_gnt), .cpu_rvalid_o(c_rvalid), .cpu_rdata_o(c_rdata),
       .m_araddr_o(m_axi_araddr), .m_arlen_o(m_axi_arlen), .m_arvalid_o(m_axi_arvalid), .m_arready_i(m_axi_arready),
@@ -116,21 +134,34 @@ module chip_axi_ddr_top #(
   assign m_axi_arsize  = 3'd4;       // 16 bytes
   assign m_axi_arburst = 2'b01;      // INCR
 
+  // CPU stores into the DDR window go to the write master. A store is granted when the master's FIFO has room and no CPU read of DDR is outstanding
+  // (responses stay in order). Reads of DDR (CPU and accelerator) wait while any store is not yet written (wr_busy).
+  logic wr_gnt, wr_busy, wr_err;
+  logic [31:0] n_writes;
+  axi_ext_wr wr_i (
+      .clk_i, .rst_ni(core_rst_n), .base_i(ddr_base_q),
+      .cpu_req_i(d_req && ext_w && d_we && c_gnt), .cpu_addr_i(d_addr), .cpu_be_i(d_be), .cpu_wdata_i(d_wdata), .cpu_gnt_o(wr_gnt), .busy_o(wr_busy),
+      .m_awaddr_o(m_axi_awaddr), .m_awlen_o(m_axi_awlen), .m_awvalid_o(m_axi_awvalid), .m_awready_i(m_axi_awready),
+      .m_wdata_o(m_axi_wdata), .m_wstrb_o(m_axi_wstrb), .m_wlast_o(m_axi_wlast), .m_wvalid_o(m_axi_wvalid), .m_wready_i(m_axi_wready),
+      .m_bresp_i(m_axi_bresp), .m_bvalid_i(m_axi_bvalid), .m_bready_o(m_axi_bready), .err_o(wr_err), .n_writes_o(n_writes));
+  assign m_axi_awsize  = 3'd4;
+  assign m_axi_awburst = 2'b01;
+
   // CPU data port: DDR reads go to the master; everything else (the DONE write, sim MMIO) is answered
   // next cycle. Responses stay in order: MMIO only while no DDR read is outstanding and vice versa.
   logic mm_req;
   assign mm_req = d_req && !ext_w && !ext_out_q;
-  assign d_gnt  = ext_w ? (!d_we ? (c_gnt && !mm_rv_q) : 1'b1) : !ext_out_q;
+  assign d_gnt  = ext_w ? (!d_we ? (c_gnt && !mm_rv_q) : (c_gnt && wr_gnt)) : !ext_out_q;
   assign d_rvalid = c_rvalid || mm_rv_q;
   assign d_rdata  = c_rvalid ? c_rdata : 32'h0;
   always_ff @(posedge clk_i or negedge core_rst_n)
     if (!core_rst_n) begin mm_rv_q <= 1'b0; ext_out_q <= 1'b0; end
     else begin
-      mm_rv_q <= (mm_req && d_gnt) || (d_req && ext_w && d_we && d_gnt);   // a write to the weight region is dropped
+      mm_rv_q <= (mm_req && d_gnt) || (d_req && ext_w && d_we && d_gnt);   // a store to the DDR window is accepted by axi_ext_wr (response next cycle)
       if (ext_rd && c_gnt) ext_out_q <= 1'b1;
       else if (c_rvalid) ext_out_q <= 1'b0;
     end
-  assign ext_err = ax_err;
+  assign ext_err = ax_err || wr_err;
 
   // ---------------------------------------------------------------- AXI4-Lite slave
   typedef enum logic [2:0] {S_IDLE, S_WR, S_B, S_RD, S_RWAIT, S_R} st_e;
@@ -138,7 +169,8 @@ module chip_axi_ddr_top #(
   logic [25:0] addr_q;
   logic [31:0] wdata_q, rdata_q;
   logic        is_mem, is_ctrl;
-  assign is_mem  = (addr_q >= 26'h010_0000 && addr_q < 26'h020_0000) || (addr_q >= 26'h100_0000 && addr_q < 26'h100_4000);
+  localparam logic [25:0] SRAM_END26 = 26'(DDR_WIN) + 26'(SRAM_LINES) * 26'd16;
+  assign is_mem  = (addr_q >= 26'(DDR_WIN) && addr_q < SRAM_END26) || (addr_q >= 26'h100_0000 && addr_q < 26'h100_4000);
   assign is_ctrl = addr_q[25:6] == 20'(26'h200_0000 >> 6);
 
   assign s_axi_awready = st_q == S_IDLE && s_axi_awvalid && s_axi_wvalid;
@@ -152,7 +184,7 @@ module chip_axi_ddr_top #(
 
   assign ld_req   = !run_q && is_mem && (st_q == S_WR || st_q == S_RD);
   assign ld_we    = st_q == S_WR;
-  assign ld_addr  = addr_q < 26'h020_0000 ? 32'(addr_q) : 32'h0100_0000 + 32'(addr_q[13:0]);
+  assign ld_addr  = addr_q < SRAM_END26 ? 32'(addr_q) : 32'h0100_0000 + 32'(addr_q[13:0]);
   assign ld_wdata = wdata_q;
 
   always_ff @(posedge clk_i or negedge rst_ni) begin

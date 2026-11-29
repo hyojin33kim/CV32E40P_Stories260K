@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Copy the synthesizable RTL to a Windows-visible work directory and write files.tcl.
 
-usage: [PIPE_DIST=1] fpga/prepare.py <work dir under /mnt/<drive>/...>
+usage: [PIPE_DIST=1] fpga/prepare.py <work dir; under /mnt/<drive>/... when Windows Vivado is used through WSL>
 PIPE_DIST=1 (default) patches the work-dir copy of cv32e40p_fp_wrapper.sv to PipeConfig
 DISTRIBUTED (register placement only; the repo RTL and the simulator keep AFTER, which has
 the same latency).
@@ -41,13 +41,21 @@ if os.environ.get('NO_TRIGGERS', '0') == '1':   # debug triggers are unused here
 (D / 'acc').mkdir(exist_ok=True); (D / 'fpga').mkdir(exist_ok=True)
 ACC_FILES = ['gemv_acc.sv', 'vfu_exp2.sv', 'vfu_lane.sv', 'vfu.sv', 'soc_top.sv', 'sram_dp.sv', 'soc_chip.sv', 'chip_axi_top.sv']
 if os.environ.get('WITH_DDR', '0') == '1':   # S5b: weights in DDR top (kept out of the board build by default)
-    ACC_FILES += ['axi_ext_rd.sv', 'chip_axi_ddr_top.sv']
+    ACC_FILES += ['axi_ext_rd.sv', 'axi_ext_wr.sv', 'chip_axi_ddr_top.sv']
 for f in ACC_FILES:
     shutil.copy(W / 'acc' / f, D / 'acc' / f)
 shutil.copy(W / 'fpga' / 'cv32e40p_clock_gate_fpga.sv', D / 'fpga')
 shutil.copy(W / 'fpga' / 'synth.tcl', D)
 files += ['fpga/cv32e40p_clock_gate_fpga.sv', 'acc/gemv_acc.sv', 'acc/vfu_exp2.sv', 'acc/vfu_lane.sv', 'acc/vfu.sv', 'acc/soc_top.sv', 'acc/sram_dp.sv', 'acc/soc_chip.sv', 'acc/chip_axi_top.sv']
-files += ['acc/' + f for f in ACC_FILES if f in ('axi_ext_rd.sv', 'chip_axi_ddr_top.sv')]
+files += ['acc/' + f for f in ACC_FILES if f in ('axi_ext_rd.sv', 'axi_ext_wr.sv', 'chip_axi_ddr_top.sv')]
+if os.environ.get('DM', '0') == '1':   # RISC-V Debug Module + JTAG TAP on pins (dbg/, docs/DEBUG_MODULE.md); synth.tcl needs the token DM_BUILD
+    if (D / 'dbg').exists(): shutil.rmtree(D / 'dbg')
+    shutil.copytree(W / 'dbg', D / 'dbg')
+    for line in (W / 'dbg' / 'dbg_files.f').read_text().splitlines():
+        line = line.strip()
+        if not line or line.startswith('//'): continue
+        if line.startswith('+incdir+'): incs.append(line[len('+incdir+'):]); continue
+        files.append(line)   # dmi_jtag_tap.sv: a real TAP on pins, as in the ASIC (no BSCANE2)
 for f in files:
     assert (D / f).exists(), f
 with open(D / 'files.tcl', 'w') as o:

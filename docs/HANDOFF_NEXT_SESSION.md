@@ -1,0 +1,56 @@
+# 새 세션 인계 (2026-11-29, E25 직후)
+
+새 세션은 이 파일, `docs/DDR_ARCH_PLAN.md`(끝의 "P5 사전 점검"), `docs/EXPERIMENT_LOG.md`(E17~E25), `docs/VERIFICATION_PLAN.md`, `docs/LESSONS_LEARNED.md`(R15, R16)를 읽고 시작한다. 코드와 시험 상태는 기억에 의존하지 말고 `git log`, `git status`로 다시 확인한다.
+
+## 작업 위치
+- 워크트리: `/home/hyojinkim/work/3_Company_PJT/CSO/Server/LLM/CV32E40P_Stories260K/.claude/worktrees/g0-repro`, 브랜치 `verification-followup`, 마지막 커밋 `6566a18`(E25). 푸시는 `git push origin verification-followup`. 열린 PR 없음. PR 병합은 소유자가 한다.
+- 11-29에 원격의 잘못된 커밋 `e1f3f0e`(생성 파일 1.16 GB 포함)를 사용자 승인 후 `--force-with-lease`로 교체했다. 이후 `git add 디렉터리` 전체 추가는 하지 않는다(파일을 이름으로 추가하고 `git diff --cached --stat`으로 크기를 확인한다). `m15/.gitignore`가 `results/`, `results_k48/`, `*.f32`를 제외한다.
+- Vivado 작업 폴더 `/mnt/e/fpga_work/`. Vivado는 호스트 메모리를 최대 약 13 GB 쓰므로 합성은 한 번에 하나만 돌린다. 장시간 합성 전에 PC 절전이 꺼져 있는지 사용자에게 확인한다(R16).
+- `stories15M.bin`은 저장소 루트에 있다(추적 안 됨, 커밋 금지).
+
+## 끝난 것 (측정, 시뮬레이션과 합성)
+- 120 MHz DM 포함 빌드 통과(E17, WNS +0.752 ns). 133 MHz 통과, 143 MHz 미달 -0.049 ns(E21).
+- DDR 구조 P1~P3(E19, E20): 260K의 가중치와 KV 캐시가 DDR에 있고 로짓과 KV가 비트 일치(컨텍스트 1, 128, 512), 120 MHz 합성 WNS +0.442 ns, xsim 일치.
+- P4 정확도(E22, E23): 15M에서 int8 가중치 nll_delta +0.0008, argmax 0.995. Option A는 `OPTA_K`를 head_size 48 값으로 바꿔야 한다(260K 상수는 nll +0.77, R15). 도구 `m15/eval15.py`, `m15/make_opta15.py`.
+- P5 로짓(E24, E25): `-DLOGITS_DDR`(청크 분류기, 로짓은 DDR 배열 `LOGB`, argmax는 같은 루프에서 누적)이 fp32와 int8 경로 모두 260K에서 비트 일치. 변이 시험은 실패로 검출. 사이클 +2.0 ~ +5.1 %. 시험 `P2_LOGITS=1 acc/tb_p2/run_p2.py 1 128 512`, `acc/tb_p2/run_p5_w8.py 1 128`.
+
+## 앞으로 할 일 (우선순위 순)
+
+### 1. P5: 15M 펌웨어와 시뮬레이션
+이번 세션 말미의 계산(코드를 읽고 산수한 것이며 실행하지 않았다):
+- **DDR 용량:** fp32 임베딩 표 36,864,000 B가 가장 크다(`wcls`와 같은 행렬을 int8 CLS 9,216,000 B로 또 둔다). int8 층 가중치 5,971,968 B + scale 71,424 B, RMS 14,976 B, RoPE 49,152 B, KV(헤드 우선) 3,538,944 B, 로짓 128,000 B. 합계 55,982,464 B = **53.4 MiB**. E23의 "가중치 약 15 MB, 창 20 MiB"는 fp32 임베딩 표를 빼고 센 것이라 틀렸다. DDR 창은 64 MiB가 필요하다(`DDR_WIN`, `build_sim.sh`, `link_ddr.ld`, `fpga/prepare.py`의 창 크기 확인). 임베딩 조회를 int8로 바꾸면 줄지만 호스트 'q' 변형은 fp32 임베딩이라 수치가 달라진다(미평가).
+- **칩 안 SRAM(128 KiB):** 스크래치 약 22.5 KiB(활성값, `att` 6 KiB, 로짓 청크, 제어 블록 포함). 260K는 스크래치 64 KiB + RoPE 16 KiB + CTRL 48 KiB다. 15M의 RoPE 표(48 KiB)를 SRAM에 두면 32 + 48 + 48 = 128 KiB로 여유가 없다. 권고: RoPE 표를 DDR에 두고 토큰마다 한 위치의 행(192 B)을 스크래치로 복사한다. 코드는 16 KiB 명령 메모리에 8,560 B라 여유가 있다(15M에서 늘어나는 양은 미확인).
+- **가속기 버퍼 한계(하드웨어 제약, 코드를 읽은 것):** `gemv_acc`의 `XBUF`와 `YBUF`가 모두 512(`acc/gemv_acc.sv:53,54`)이고 칩 상위에서 덮어쓰지 않는다. N > XBUF 또는 D > YBUF이면 시작을 거부하고 STATUS bit1(err)를 세운다(`-DCHECK_ERR`로 펌웨어가 확인). 15M에서 걸리는 곳: W2의 N = hidden 768 > 512(합 순서를 유지해야 하므로 N을 쪼갤 수 없다 → **`XBUF`를 1024로 키우는 RTL 변경과 재합성이 필요**), W1과 W3의 D = 768 > 512(행이 서로 독립이라 펌웨어가 256행씩 나누면 됨, 또는 `YBUF` 1024). 그 밖에 attention의 N = pos+1 ≤ 256, VFU 길이, head_size 48의 W_STRIDE 정렬 제약(int8 모드는 16 B의 배수; dim 288과 hidden 768은 만족)은 확인하지 않았다.
+- **펌웨어 일반화(`gen/firmware_gen.c`):** `Config` 튜플 (64,172,5,8,4,512,512), 절대 가중치 주소(0x20000 등), RMS 복사 개수 704, 어휘 루프, RoPE 인덱스 `pos*8`(head_size 8 전용), `sqrt(8)` 상수(비 Option A 경로 3곳), `OPTA_K`(`m15/opta15` 사용), `w8/w8_layout.h`와 `w8/quantize.py`의 260K 고정 주소(`quantize.py`는 구성값이 (64,172,5,8,4,512,512)임을 assert한다), `image.py`, KV 주입(`kv_<t>.bin` 형식). 구성값은 모델 파일 헤더에서 읽게 한다.
+- **검증 기준:** 15M의 비트 일치 기준은 호스트 모델 `m15/ref15.c`(KV 주입 파일과 로짓 파일 생성 기능이 있다)이며 Option A와 int8까지 맞춘 호스트 변형(`m15/host_gen15.c`)이 필요하다. 시뮬레이션 시간이 길 수 있으므로 컨텍스트 1부터 시작하고, 쓰는 시험 코드는 변이로 검출 여부를 먼저 확인한다(R7 이후의 실천).
+- 순서 제안: (a) SRAM과 DDR 배치 확정 → (b) `XBUF` 변경을 합성으로 먼저 확인(120 MHz 여유 +0.44 ns가 유지되는지) → (c) 펌웨어와 이미지 빌더 일반화(260K에서 먼저 같은 결과가 나오는지 회귀) → (d) 15M 컨텍스트 1 비트 일치 → (e) 긴 컨텍스트.
+
+### 2. 미실행 계획 항목(`docs/VERIFICATION_PLAN.md`)
+- V-F2 FPU 예외 플래그 비교(가능, 약 1일, `fpga/xsim/fpu_vectors.py`, `tb_fpu.sv`).
+- V-P3 타일링 전 DDR top의 `AXI_MAXB` 64/256 측정(가능, `build_sim.sh`; MAXB를 키우면 CRED와 외부 FIFO 한도도 함께 키워야 함).
+- V-R1 ISA 적합성(riscv-arch-test 내려받기가 필요하므로 사용자 승인 후).
+- V-S1 합성 후 넷리스트 시뮬레이션(막힘, 결정 D4).
+- V-B0~B5 보드 항목(보드 없음). V-G6 정수 레인은 다른 세션 담당.
+- `docs/VERIFICATION_PLAN.xlsx`가 최신이 아니다(이 환경에 `openpyxl`이 없어 E24 이후 항목이 빠짐). `.md`는 최신이다. `pip install openpyxl` 후 `python3 docs/gen_verification_plan.py`를 다시 실행하면 된다.
+
+### 3. 사용자 결정 대기
+- **D1 int8 합격 기준: 11-29 사용자가 확정함** (nll_delta ≤ 0.01 nats/토큰, argmax 일치 ≥ 0.97; 15M 측정값 +0.0008과 0.995로 약 10배 여유). 하드웨어와 소프트웨어의 비트 일치는 별개의 기준이며 D1은 int8 양자화가 모델 품질을 얼마나 해치는지만 정한다. 남은 것: 토크나이저와 실제 말뭉치가 생기면 같은 수치를 한 번 더 측정한다. 반증 조건: 실제 말뭉치에서 nll_delta가 0.01을 넘으면 per-row scale 대신 더 세밀한 양자화(그룹 scale)를 검토.
+- D2(15M 범위), D5(보드, 현재 없음), D6(커버리지와 형식 검증 도입 여부).
+- 선택: 143 MHz 재시도(탐색용), PC 절전 설정.
+
+### 4. P6 보드
+보드 없음. JTAG은 PS EMIO GPIO로 구동하는 것으로 결정(D8)했으나 구현과 OpenOCD 접속은 하지 않았다. `fpga/cv32e40p_clock_gate_fpga.sv`는 통과형이라 BUFGCE가 없다. 칩 최종형에는 BUFG와 BSCANE2가 없어야 한다는 것이 사용자 원칙이다(DM 필수, ILA는 기본 꺼진 디버그 빌드).
+
+## 확인하지 못한 것 (완료로 보지 말 것)
+- 15M은 RISC-V나 RTL에서 한 번도 실행하지 않았다. 15M 정확도는 호스트 소프트웨어 모델 결과다.
+- E24와 E25의 15M 비용(어휘 32000에서 토큰당 약 52만 사이클)은 외삽이다.
+- 합성 결과(120, 133 MHz)는 OOC 합성이며 보드가 없다. 시뮬레이션의 클럭 게이트는 통과형이다.
+- `acc/tb_kvddr/test_kv.c`와 `run_test.py`(P0)는 E18에서 실행되었으나, 이전 인계에 있던 "빌드 오류" 항목은 이후 해소되었다.
+- vfu_exp2 RTL의 전수 검증은 [-8, -0.5] 범위만 했다. 15M의 softmax 인자 범위는 미확인.
+
+## 주의 (이 프로젝트에서 겪은 것)
+- `pkill -f 이름`, `ps | grep 이름`은 자기 쉘 명령에 걸려 쉘을 종료시킨다(종료 코드 144). PID로 종료한다(R16).
+- 감시 스크립트는 시도마다 이전 출력 파일을 지운다(`run_syn_retry2.sh`). 시험대의 핸드셰이크는 구동 후 지연해서 읽는다(R16).
+- 모델마다 달라지는 값은 합쳐 두지 않는다(R15). 새 모델에서는 합친 상수, 하드코드 구성값, 절대 주소, 표 크기를 목록으로 만든다.
+- 새 시험 결과는 `docs/gen_verification_plan.py`의 행과 `docs/experiments/experiment_log_data.py`의 항목을 함께 갱신하고, `docs/experiments/archive_raw.py`를 실행한 뒤 시험과 같은 커밋에 넣는다.
+- 사용자는 한국어로 소통하고, 30년차 SoC 엔지니어다. 결론과 권고를 먼저, 사실과 추정을 구분, 완료/미완료/미검증을 나눠 보고한다. 승인이 필요 없는 위험 없는 단계는 묻지 않고 진행하고 보고한다. 되돌리기 어려운 일(강제 푸시, 삭제, 외부 공개)은 먼저 확인한다.
