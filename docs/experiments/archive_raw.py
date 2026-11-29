@@ -57,6 +57,8 @@ DESC = {
  'a4_p2.out': 'acc/tb_a4: register interface boundaries of gemv_acc and vfu, 6 scenarios PASS, mutation caught (11-29)',
  'fpga_gate_check.out': 'soc_chip built with the FPGA pass-through clock gate: dumps and cycles identical to the latch model at ctx 1, 128, 512 (11-29)',
  'func_scan.out': 'fpga/xsim/func_scan.py: functions reading module signals (V-G1): 0 in the synthesized files, 1 in the pre-fix vfu.sv (positive control) (11-29)',
+ 'clock_sweep_summary.txt': 'DM-included chip_axi_top clock sweep (current RTL): 133 MHz met WNS +0.129 ns, 143 MHz WNS -0.049 ns, 150 MHz WNS -0.155 ns; the worst path starts at the SRAM URAM288 in all three (11-29)',
+ 'm15_ref_tokens.out': 'm15/ref15.c on stories15M.bin: config and 24 greedy tokens from the start token (11-29)',
  'npu_perf.out': 'DONE cycles and PERF counters of image_1/128/512 on the board-top simulation, the data of the NPU scaling analysis (11-27)',
  'dm_chip_route_summary.txt': 'RISC-V Debug Module build at 125 MHz: routed timing summary (WNS +0.110 ns), utilization, synthesis LUT/register lines (11-26)',
  'xsim_full_after_tbnet.out': 'full-chip RTL xsim rerun after the tb_chip.sv changes for the netlist: DONE run_cycles=157433, dump equal to Verilator (11-24)',

@@ -6,14 +6,14 @@
 
 ## 1. 요약
 
-전체 60개: 통과 45, 부분 2, 미실행 11, 미정 1, 제외 1
+전체 62개: 통과 46, 부분 3, 미실행 11, 미정 1, 제외 1
 
 | 단계 | 통과 | 부분 | 미실행 | 미정 | 제외 |
 |---|---|---|---|---|---|
 | L0 도구 점검 | 3 | 0 | 0 | 0 | 0 |
 | L1 단위 | 6 | 0 | 0 | 0 | 0 |
-| L2 통합 | 14 | 0 | 1 | 1 | 0 |
-| L3 타이밍 | 6 | 0 | 0 | 0 | 1 |
+| L2 통합 | 15 | 0 | 1 | 1 | 0 |
+| L3 타이밍 | 6 | 1 | 0 | 0 | 1 |
 | L4 합성 후 | 0 | 0 | 1 | 0 | 0 |
 | L5 보드 | 0 | 1 | 5 | 0 | 0 |
 | 격차 | 16 | 1 | 4 | 0 | 0 |
@@ -67,6 +67,7 @@
 | V-P4 | 성능 | 어텐션의 KV 읽기: KV를 DDR에 둘 때 배치 두 가지 비교(P0) | python3 acc/tb_kvddr/run_test.py (obj_axi_ddr, DDR 모델 지연 40, 12.8 B/사이클) | head-major 배치가 [t][kv_dim] 배치보다 빠르고 버스트가 길어짐 | acc/tb_kvddr/test_kv.c, run_test.py | 통과 | ctx 512, 층 5 x 질의 헤드 8의 QK와 AV 80회: DDR [t][kv_dim] 268,536사이클(버스트 평균 2.00줄), DDR head-major 183,496(-31.7 %, 평균 16.00줄), 칩 안 169,176. ctx 128: 72,696 / 52,936 / 46,296. 읽은 줄 수는 배치와 무관하게 같음(81,920 / 20,480) | 값은 확인하지 않고 사이클만 봄(메모리 내용은 0). 한 번의 측정이고 DDR 모델 가정(지연 40, 12.8 B/사이클). 버스트 상한이 16줄이라 MAXB를 키우면 더 줄 수 있음(미측정). 어텐션만이고 토큰 전체가 아님 |
 | V-P5 | 성능 | KV를 DDR에 둔 비용: 가중치만 DDR 대 P2 구성(전체 이미지 실행 사이클) | python3 acc/tb_p2/run_p2.py 와 이전 구성(obj_axi_ddr)을 SIM_DDR_LAT 40과 80에서 | 비용을 숫자로 얻음(합격 기준 없음) | acc/tb_p2/run_p2.py | 통과 | 지연 40: +3.0 / +3.5 / +4.0 %(ctx 1 / 128 / 512). 지연 80: +3.3 / +6.3 / +11.4 % | DDR 모델 가정. 한 번의 측정(결정적) |
 | V-C1 | 기능 | FPGA용 직결 클럭 게이트(fpga/cv32e40p_clock_gate_fpga.sv)의 시뮬레이션 | 매니페스트의 래치 모델을 직결 파일로 바꿔 soc_chip을 빌드하고 같은 이미지 3개를 실행 | 덤프와 사이클이 래치 모델과 동일 | .scratch/check_fpga_clock_gate.sh (FPU_MANIFEST 지원은 build_sim.sh) | 통과 | ctx 1, 128, 512에서 덤프 동일, 사이클 동일(157,437 / 214,257 / 382,970) | Verilator(soc_chip) 수준. xsim과 보드에서는 미확인. wfi가 없는 펌웨어라 게이팅 동작(잠들기와 깨우기)은 시험하지 않음 |
+| V-N2 | 수치 | 15M 모델 파일 점검과 호스트 기준 실행(P4 첫 단계) | m15/ref15.c를 stories15M.bin으로 실행 | 모델 헤더 구성값 확인, 탐욕 생성이 이야기 전개로 나옴 | m15/ref15.c | 통과 | 구성 dim 288, hidden 768, 6층, 6헤드, vocab 32,000, seq 256. 토큰 9038 2501 263 931 ...(Once upon a time ...), 24스텝 0.85초 | 공개 해시와 대조하지 않음, 토크나이저로 번호를 텍스트로 바꾸어 확인하지 않음, fp32만 |
 
 ### L3 타이밍
 
@@ -76,6 +77,7 @@
 | V-M2 | 타이밍 | DDR top 125 MHz (OOC) | int8 모드 + 외부 FIFO 포함 | WNS ≥ 0 | fpga/run_chip.sh (WITH_DDR=1) | 통과 | WNS +0.155 ns |  |
 | V-M3 | 타이밍 | PS 연결 비트스트림 125 MHz | Vivado GUI에서 구현 후 보고서 확인 | WNS, WHS ≥ 0 | E:/fpga_work/board_release_125_int8/ | 통과 | WNS +0.100, WHS +0.008, WPWS 2.5, LUT 60,179, URAM 64, DSP 93 | 사용자가 GUI에서 구현. 스크립트 경로는 불안정 |
 | V-M4 | 타이밍 | 150 MHz | OOC 반복 합성 | WNS ≥ 0 | fpga/run_chip.sh | 제외 | 최선 −0.001 ns, 미달 | 사용자가 150 MHz 불필요로 결정 |
+| V-M7 | 타이밍 | DM 포함 정식 빌드의 클럭 스윕 133, 143, 150 MHz (OOC, 현재 RTL) | DM=1 PERIOD=<ns> fpga/run_chip.sh <dir> DM_BUILD | WNS, WHS ≥ 0 | fpga/run_chip.sh, fpga/prepare.py (DM=1) | 부분 | 133 MHz(7.5 ns) 통과 WNS +0.129 ns. 143 MHz(7.0 ns) 근소 미달 WNS -0.049 ns(끝점 5개). 150 MHz(6.667 ns) 미달 WNS -0.155 ns(끝점 158개). 세 점 모두 최악 경로는 SRAM의 URAM288에서 시작 | 각 점 한 번의 합성, EXPLORE 없음, OOC. 7.5 ns는 첫 실행이 절전으로 추정되는 6시간 멈춤으로 실패해 재실행(E21). 133 MHz와 143 MHz 사이의 한계는 미측정 |
 | V-M5 | 타이밍 | DDR top + 쓰기 마스터 120 MHz (OOC) | WITH_DDR=1 TOP=chip_axi_ddr_top PERIOD=8.333 fpga/run_chip.sh | WNS, WHS ≥ 0 | fpga/run_chip.sh, fpga/prepare.py (WITH_DDR=1) | 통과 | WNS +0.164 ns, WHS +0.019, 실패 끝점 0, LUT 59,532, 레지스터 21,833, URAM 32, BRAM 7, DSP 93. axi_ext_wr는 LUT 234, 레지스터 634. 최악 경로는 CPU의 FPU 내부 | 125 MHz의 V-M2(WNS +0.155 ns, LUT 59,272)와는 클럭과 RTL이 달라 직접 비교가 아님. DM은 포함하지 않은 빌드. 한 번의 통과 |
 | V-M6 | 타이밍 | DDR top P2 구성(DDR 창 2 MiB, SRAM 128 KiB, 쓰기 마스터) 120 MHz (OOC) | WITH_DDR=1 TOP=chip_axi_ddr_top PERIOD=8.333 fpga/run_chip.sh <dir> DDR_WIN:2097152 SRAM_LINES:8192 | WNS, WHS ≥ 0 | fpga/run_chip.sh | 통과 | WNS +0.442 ns, WHS +0.019, 실패 끝점 0, LUT 59,255, 레지스터 21,826, URAM 4, BRAM 7, DSP 93 | OOC, DM 미포함, 한 번의 통과 |
 | V-S2 | 기능 | DDR top P2 구성의 Vivado xsim(RTL, AXI4-Lite 적재, SV DDR 모델) | fpga/xsim/run_xsim_ddr.sh .scratch/p2/image_1.bin | 로짓과 KV 캐시가 Verilator와 동일 | fpga/xsim/tb_ddr.sv, run_xsim_ddr.sh | 통과 | xsim(RTL, 120 MHz 클럭 주기, ctx 1 이미지): TB DONE run_cycles=209178, AXI 쓰기 80회(bad 0), 로짓 equal, KV 캐시 equal, 전체 덤프에서 Verilator와 다른 바이트 4개(사이클 워드) | ctx 1 이미지만. 합성 후 네트리스트(V-S1)는 아님. 시험대의 DDR 모델은 SV로 새로 쓴 것(Verilator 모델과 규칙은 같음) |
