@@ -66,3 +66,12 @@
 - 토크나이저 확보 경로(`stories15M.bin`은 있음, 토크나이저는 확인 전).
 - D1(int8 합격 기준) 확정.
 - 보드(D5)는 P6에서만 필요.
+
+## P5 사전 점검 (2026-11-29, 코드 읽기만 했고 실행은 안 함)
+
+`gen/firmware_gen.c`를 15M(dim 288, hidden 768, 6층, 6헤드, vocab 32000, seq 256, head_size 48)에 맞춰 읽은 결과다. E23의 목록에 더해 다음이 확인되었다.
+
+- **로짓이 칩 안 RAM에 들어가지 않는다.** 260K는 `logits`를 SRAM에 두지만(`SB+0x4a00`), 15M은 32000 x 4 B = 125 KB로 128 KiB SRAM 전체보다 크다. 로짓을 DDR에 쓰거나 argmax를 행 단위로 누적해야 한다. 마지막 argmax 루프(`i<512`)도 바뀐다.
+- 어텐션 점수(`att`)는 6헤드 x 256 x 4 B = 6 KiB, `hb`/`hb2`는 각 3 KiB, RoPE 표는 48 KiB다(위치마다 head_size 개 값, 현재 코드는 `pos*8`). 로짓을 뺀 나머지 활성값은 약 15 KiB이므로, RoPE 표를 SRAM에 두면 128 KiB 안에 들어간다(미계산: 코드와 스택 포함 확인 필요).
+- `boot()`의 가중치 주소는 모두 절대값이고 `Config`도 하드코드다. 15M은 int8 가중치와 scale을 DDR 이미지로 만들고 주소를 이미지 빌더에서 내려받는 방식이 필요하다.
+- KV 헤드 우선 배치의 `jstride`/`wstride`(head_size x 4)는 head_size 48에서도 같은 식이다. 단 DDR 창과 SRAM 창 크기(1 MiB)는 15M의 KV 3.375 MiB와 가중치 약 15 MB를 담도록 넓혀야 한다.
