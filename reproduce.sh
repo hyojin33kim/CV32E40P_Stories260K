@@ -2,7 +2,7 @@
 # Reproduce the project's results from a clean checkout and compare them with the
 # committed values. Nothing tracked by git is overwritten: all outputs go to repro/.
 #
-#   ./reproduce.sh            quick    (~8 min)  build, HOLD regression, reference C,
+#   ./reproduce.sh            quick    (~8 min on the author's first machine, ~27 min on the WSL2 PC of 11-30)  build, HOLD regression, reference C,
 #                                                 single-step profiles, VFU unit test (20K),
 #                                                 8-step E2E
 #   ./reproduce.sh standard   (~30 min) quick + VFU unit test (328K) + 64-step E2E
@@ -85,6 +85,14 @@ PROF_CFLAGS="$FULLA" PROF_ACC=1 python3 prof/run_prof.py gen/firmware_gen.c acc_
 SIM_DDR=1 PROF_CFLAGS="$FULLA" PROF_ACC=1 python3 prof/run_prof.py gen/firmware_gen.c ddr_full_opta$HW > "$R/prof_ddr_full_opta.txt" 2>&1 &
 PROF_SIM=$PWD/obj_chip/Vsoc_chip PROF_CFLAGS="$FULLA" PROF_ACC=1 python3 prof/run_prof.py gen/firmware_gen.c chip_full_opta$HW > "$R/prof_chip_full_opta.txt" 2>&1 &
 wait
+
+step "DDR-centred layout (weights and KV cache in the DDR window, 128 KiB SRAM): logits and KV against the on-chip layout above"
+# acc/tb_p2: one decoding step at ctx 1/128/512, bit for bit against the on-chip chip_full_opta dumps just made in repro/prof; run_p5_w8: int8 chunked classifier vs one call
+MDIR=obj_axi_ddr_p2 DDR_WIN=2097152 SRAM_LINES=8192 TOP=chip_axi_ddr_top LOG=$R/build_ddr.log ./build_sim.sh
+P2_REF=$R/prof/chip_full_opta_d2 P2_OUT=$R/p2 python3 acc/tb_p2/run_p2.py 1 128 512 > "$R/ddr_p2.txt" 2>&1 || true
+P2_REF=$R/prof/chip_full_opta_d2 P2_OUT=$R/p2l P2_LOGITS=1 python3 acc/tb_p2/run_p2.py 1 128 512 > "$R/ddr_p2_logits.txt" 2>&1 || true
+P5_OUT=$R/p5w8 python3 acc/tb_p2/run_p5_w8.py 1 128 > "$R/ddr_p5_w8.txt" 2>&1 || true
+cat "$R/ddr_p2.txt" "$R/ddr_p2_logits.txt" "$R/ddr_p5_w8.txt"
 
 step "Option A: host accuracy vs llama2.c (512 steps), exp2 RTL vs C model"
 OPTA_OUT=$R/opta python3 opta/compare_host.py 512 > "$R/opta_host.txt" 2>&1 || true

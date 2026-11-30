@@ -10,7 +10,7 @@ import json, sys
 from pathlib import Path
 
 W = Path(__file__).resolve().parent
-R = W / 'repro'
+R = Path(__import__('os').environ.get('REPRO_DIR', W / 'repro'))
 TOL = 1e-4
 rows, bad = [], 0
 MODE = sys.argv[1] if len(sys.argv) > 1 else 'quick'
@@ -91,6 +91,23 @@ if not vt.exists():
 else:
     v = json.load(open(vt)); n = sum(x['n'] for x in v); m = sum(x['mismatches'] for x in v)
     rows.append(('vfu unit test', f'{n:,} elements, {m} mismatches', m == 0)); bad += m != 0
+
+# DDR-centred layout (acc/tb_p2): the test scripts print one line per context ending in PASS/FAIL; the firmware step cycles are compared with the values recorded in E20, E24, E25
+DDR_CYC = {'ddr_p2.txt': {1: 175235, 128: 235135, 512: 411688}, 'ddr_p2_logits.txt': {1: 183654, 128: 243554, 512: 420107},
+           'ddr_p5_w8.txt': {1: 169630, 128: 229447}}      # p5_w8: the chunked (-DLOGITS_DDR) build
+DDR_WHAT = {'ddr_p2.txt': 'DDR layout, logits in SRAM', 'ddr_p2_logits.txt': 'DDR layout, logits in DDR (-DLOGITS_DDR)', 'ddr_p5_w8.txt': 'DDR layout, int8 chunked vs one call'}
+for fn, exp in DDR_CYC.items():
+    p = R / fn
+    lines = p.read_text().splitlines() if p.exists() else []
+    for t, c0 in exp.items():
+        hit = [l for l in lines if l.startswith(f'ctx {t:3d}:') or l.startswith(f'ctx {t}:')]
+        if not hit:
+            rows.append((f'ddr/{fn[4:-4]} ctx{t}', f'missing (see repro/{fn})', False)); bad += 1; continue
+        l = hit[-1]; ok = l.rstrip().endswith('PASS')
+        if fn == 'ddr_p5_w8.txt': import re; m = re.search(r'-> ([\d,]+) \(', l); cyc = int(m.group(1).replace(',', '')) if m else -1
+        else: import re; m = re.search(r'firmware step cycles ([\d,]+)', l); cyc = int(m.group(1).replace(',', '')) if m else -1
+        d, cok = cmp_cycles(cyc, c0); ok = ok and cok
+        rows.append((f'ddr/{fn[4:-4]} ctx{t}', f'{DDR_WHAT[fn]}: {"PASS" if l.rstrip().endswith("PASS") else "FAIL"}, cycles {cyc:,} (delta {d:+,})', ok)); bad += not ok
 
 w = max(len(r[0]) for r in rows) if rows else 0
 for name, note, ok in rows:
