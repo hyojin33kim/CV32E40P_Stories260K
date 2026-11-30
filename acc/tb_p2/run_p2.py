@@ -2,7 +2,7 @@
 """P2 (docs/DDR_ARCH_PLAN.md): Stories260K on the DDR layout. The weights AND the KV cache live in the 2 MiB DDR window (KV head-major, written by CPU
 stores through axi_ext_wr), the SRAM is 128 KiB (scratch, control, stack). One decoding step at context 1, 128 and 512, compared bit for bit with the
 committed result of the on-chip layout (prof/chip_full_opta_d2/dump_<t>.bin: logits and the whole KV cache, which is converted back to the old layout).
-usage: acc/tb_p2/run_p2.py [ctx ...]     env: TEST_SIM (default obj_axi_ddr_p2/Vchip_axi_ddr_top), P2_OUT, SIM_DDR_LAT, SIM_DDR_WLAT, TEST_MAXCYC
+usage: acc/tb_p2/run_p2.py [ctx ...]     env: TEST_SIM (default obj_axi_ddr_p2/Vchip_axi_ddr_top), P2_OUT, P2_REF (directory with the on-chip dump_<t>.bin), P2_LOGITS=1 (-DLOGITS_DDR), SIM_DDR_LAT, SIM_DDR_WLAT, TEST_MAXCYC
 build the simulator first:  MDIR=obj_axi_ddr_p2 DDR_WIN=2097152 SRAM_LINES=8192 TOP=chip_axi_ddr_top ./build_sim.sh"""
 import os, re, struct, subprocess, sys
 from pathlib import Path
@@ -10,7 +10,7 @@ from pathlib import Path
 W = Path(__file__).resolve().parent.parent.parent
 O = Path(os.environ.get('P2_OUT', W / '.scratch' / 'p2')); O.mkdir(parents=True, exist_ok=True)
 SIM = os.environ.get('TEST_SIM', str(W / 'obj_axi_ddr_p2/Vchip_axi_ddr_top'))
-REF = W / 'prof' / 'chip_full_opta_d2'
+REF = Path(os.environ.get('P2_REF', W / 'prof' / 'chip_full_opta_d2'))   # dump_<t>.bin of the on-chip layout (git-ignored; reproduce.sh makes them in repro/prof)
 FLAGS = '-O2 -funroll-loops -DUSE_ACC -DUSE_ACC_ATTN -DUSE_ACC_VFU -DUSE_ACC_MM -DUSE_ACC_VFU_DIV -DRMS_SRAM -DEMB_WORDS -DOPTA -DKV_DDR -DSB=0x200000 ' + ('-DLOGITS_DDR ' if os.environ.get('P2_LOGITS') else '') + os.environ.get('P2_EXTRA', '')
 SB, WIN, SRAM = 0x200000, 0x200000, 0x20000
 SEQ, KVD, HS, NKV, NL = 512, 32, 8, 4, 5            # Stories260K: seq_len, kv_dim, head_size, kv heads, layers
