@@ -18,3 +18,7 @@ for cfg in AFTER DISTRIBUTED; do
 done
 python3 "$W/fpga/xsim/fpu_compare.py" $VD/vec.hex $VD/expect.hex $( [ -f $VD/cat.txt ] && echo $VD/cat.txt || echo - ) \
   AFTER=$S/out_AFTER.hex DISTRIBUTED=$S/out_DISTRIBUTED.hex AFTER-stream=$S/outs_AFTER.hex DISTRIBUTED-stream=$S/outs_DISTRIBUTED.hex
+# V-F2: exception flags (apu_rflags_o) against the host's IEEE arithmetic (fpu_flags_expect.c); the flag files are written next to the result files
+cc -O0 -frounding-math -msse2 -mfpmath=sse "$W/fpga/xsim/fpu_flags_expect.c" -lm -o $S/fpu_flags_expect && $S/fpu_flags_expect $VD/vec.hex > $S/expect_flags.hex || { echo "flags expectation failed"; exit 1; }
+python3 "$W/fpga/xsim/fpu_flags_compare.py" $VD/vec.hex $S/expect_flags.hex $( [ -f $VD/cat.txt ] && echo $VD/cat.txt || echo - ) \
+  AFTER=$S/out_AFTER.hex.flg DISTRIBUTED=$S/out_DISTRIBUTED.hex.flg AFTER-stream=$S/outs_AFTER.hex.flg DISTRIBUTED-stream=$S/outs_DISTRIBUTED.hex.flg

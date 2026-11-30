@@ -1,0 +1,86 @@
+# V-P3: AXI_MAXB / CRED sweep on the DDR layout (acc/tb_p2/run_p2.py ctx 128 512, SIM_DDR_LAT 40 and 80); raw output of the sweep scripts (.scratch/sweep_maxb.sh, sweep_cred.sh, sweep_eq.sh)
+# part 1: MAXB 4..48 with CRED 48; MAXB 64/128/256 with CRED = MAXB+32 and the external line FIFO EQ raised 64 -> 512 (temporary RTL edit of acc/soc_chip.sv, restored)
+== MAXB 4 CRED 48 lat 40
+ctx 128: logits equal, KV blocks differing 0/10, firmware step cycles 245,369, run cycles 283855, AXI writes 80 (bad 0), AXI read bursts 21461 lines 85312 -> PASS
+ctx 512: logits equal, KV blocks differing 0/10, firmware step cycles 426,682, run cycles 465168, AXI writes 80 (bad 0), AXI read bursts 36821 lines 146752 -> PASS
+== MAXB 4 CRED 48 lat 80
+ctx 128: logits equal, KV blocks differing 0/10, firmware step cycles 349,569, run cycles 416215, AXI writes 80 (bad 0), AXI read bursts 21451 lines 85312 -> PASS
+ctx 512: logits equal, KV blocks differing 0/10, firmware step cycles 589,682, run cycles 656328, AXI writes 80 (bad 0), AXI read bursts 36811 lines 146752 -> PASS
+== MAXB 8 CRED 48 lat 40
+ctx 128: logits equal, KV blocks differing 0/10, firmware step cycles 234,540, run cycles 273026, AXI writes 80 (bad 0), AXI read bursts 11334 lines 85312 -> PASS
+ctx 512: logits equal, KV blocks differing 0/10, firmware step cycles 411,093, run cycles 449579, AXI writes 80 (bad 0), AXI read bursts 19014 lines 146752 -> PASS
+== MAXB 8 CRED 48 lat 80
+ctx 128: logits equal, KV blocks differing 0/10, firmware step cycles 287,948, run cycles 354594, AXI writes 80 (bad 0), AXI read bursts 10922 lines 85312 -> PASS
+ctx 512: logits equal, KV blocks differing 0/10, firmware step cycles 484,101, run cycles 550747, AXI writes 80 (bad 0), AXI read bursts 18602 lines 146752 -> PASS
+== MAXB 16 CRED 48 lat 40
+ctx 128: logits equal, KV blocks differing 0/10, firmware step cycles 235,135, run cycles 273621, AXI writes 80 (bad 0), AXI read bursts 9969 lines 85312 -> PASS
+ctx 512: logits equal, KV blocks differing 0/10, firmware step cycles 411,688, run cycles 450174, AXI writes 80 (bad 0), AXI read bursts 13809 lines 146752 -> PASS
+== MAXB 16 CRED 48 lat 80
+ctx 128: logits equal, KV blocks differing 0/10, firmware step cycles 291,917, run cycles 358563, AXI writes 80 (bad 0), AXI read bursts 9557 lines 85312 -> PASS
+ctx 512: logits equal, KV blocks differing 0/10, firmware step cycles 496,750, run cycles 563396, AXI writes 80 (bad 0), AXI read bursts 13397 lines 146752 -> PASS
+== MAXB 32 CRED 48 lat 40
+ctx 128: logits equal, KV blocks differing 0/10, firmware step cycles 242,135, run cycles 280621, AXI writes 80 (bad 0), AXI read bursts 9329 lines 85312 -> PASS
+ctx 512: logits equal, KV blocks differing 0/10, firmware step cycles 437,728, run cycles 476214, AXI writes 80 (bad 0), AXI read bursts 11249 lines 146752 -> PASS
+== MAXB 32 CRED 48 lat 80
+ctx 128: logits equal, KV blocks differing 0/10, firmware step cycles 311,237, run cycles 377883, AXI writes 80 (bad 0), AXI read bursts 8917 lines 85312 -> PASS
+ctx 512: logits equal, KV blocks differing 0/10, firmware step cycles 580,190, run cycles 646836, AXI writes 80 (bad 0), AXI read bursts 10837 lines 146752 -> PASS
+== MAXB 48 CRED 48 lat 40
+ctx 128: logits equal, KV blocks differing 0/10, firmware step cycles 244,935, run cycles 283421, AXI writes 80 (bad 0), AXI read bursts 9169 lines 85312 -> PASS
+ctx 512: logits equal, KV blocks differing 0/10, firmware step cycles 446,408, run cycles 484894, AXI writes 80 (bad 0), AXI read bursts 10609 lines 146752 -> PASS
+== MAXB 48 CRED 48 lat 80
+ctx 128: logits equal, KV blocks differing 0/10, firmware step cycles 307,317, run cycles 373963, AXI writes 80 (bad 0), AXI read bursts 8757 lines 85312 -> PASS
+ctx 512: logits equal, KV blocks differing 0/10, firmware step cycles 566,470, run cycles 633116, AXI writes 80 (bad 0), AXI read bursts 10197 lines 146752 -> PASS
+---- larger bursts need EQ (external line FIFO) and CRED above 64; RTL edited temporarily
+== MAXB 64 CRED 96 lat 40
+ctx 128: logits equal, KV blocks differing 0/10, firmware step cycles 239,055, run cycles 277541, AXI writes 80 (bad 0), AXI read bursts 9066 lines 85312 -> PASS
+ctx 512: logits equal, KV blocks differing 0/10, firmware step cycles 415,608, run cycles 454094, AXI writes 80 (bad 0), AXI read bursts 10026 lines 146752 -> PASS
+== MAXB 64 CRED 96 lat 80
+ctx 128: logits equal, KV blocks differing 0/10, firmware step cycles 266,703, run cycles 333349, AXI writes 80 (bad 0), AXI read bursts 8983 lines 85312 -> PASS
+ctx 512: logits equal, KV blocks differing 0/10, firmware step cycles 462,856, run cycles 529502, AXI writes 80 (bad 0), AXI read bursts 9943 lines 146752 -> PASS
+== MAXB 128 CRED 160 lat 40
+ctx 128: logits equal, KV blocks differing 0/10, firmware step cycles 245,775, run cycles 284261, AXI writes 80 (bad 0), AXI read bursts 8906 lines 85312 -> PASS
+ctx 512: logits equal, KV blocks differing 0/10, firmware step cycles 432,408, run cycles 470894, AXI writes 80 (bad 0), AXI read bursts 9386 lines 146752 -> PASS
+== MAXB 128 CRED 160 lat 80
+ctx 128: logits equal, KV blocks differing 0/10, firmware step cycles 272,023, run cycles 338669, AXI writes 80 (bad 0), AXI read bursts 8823 lines 85312 -> PASS
+ctx 512: logits equal, KV blocks differing 0/10, firmware step cycles 477,976, run cycles 544622, AXI writes 80 (bad 0), AXI read bursts 9303 lines 146752 -> PASS
+== MAXB 256 CRED 288 lat 40
+ctx 128: logits equal, KV blocks differing 0/10, firmware step cycles 251,375, run cycles 289861, AXI writes 80 (bad 0), AXI read bursts 8906 lines 85312 -> PASS
+ctx 512: logits equal, KV blocks differing 0/10, firmware step cycles 438,848, run cycles 477334, AXI writes 80 (bad 0), AXI read bursts 10186 lines 146752 -> PASS
+== MAXB 256 CRED 288 lat 80
+ctx 128: logits equal, KV blocks differing 0/10, firmware step cycles 275,943, run cycles 342589, AXI writes 80 (bad 0), AXI read bursts 8823 lines 85312 -> PASS
+ctx 512: logits equal, KV blocks differing 0/10, firmware step cycles 472,936, run cycles 539582, AXI writes 80 (bad 0), AXI read bursts 10103 lines 146752 -> PASS
+DONE
+# part 2 (control): MAXB 16 and 64 with CRED 96 and 288, EQ 512
+== MAXB 16 CRED 96 lat 40
+ctx 128: logits equal, KV blocks differing 0/10, firmware step cycles 235,135, run cycles 273621, AXI writes 80 (bad 0), AXI read bursts 10026 lines 85312 -> PASS
+ctx 512: logits equal, KV blocks differing 0/10, firmware step cycles 411,688, run cycles 450174, AXI writes 80 (bad 0), AXI read bursts 13866 lines 146752 -> PASS
+== MAXB 16 CRED 96 lat 80
+ctx 128: logits equal, KV blocks differing 0/10, firmware step cycles 258,303, run cycles 324949, AXI writes 80 (bad 0), AXI read bursts 9943 lines 85312 -> PASS
+ctx 512: logits equal, KV blocks differing 0/10, firmware step cycles 434,856, run cycles 501502, AXI writes 80 (bad 0), AXI read bursts 13783 lines 146752 -> PASS
+== MAXB 16 CRED 288 lat 40
+ctx 128: logits equal, KV blocks differing 0/10, firmware step cycles 235,135, run cycles 273621, AXI writes 80 (bad 0), AXI read bursts 10026 lines 85312 -> PASS
+ctx 512: logits equal, KV blocks differing 0/10, firmware step cycles 411,688, run cycles 450174, AXI writes 80 (bad 0), AXI read bursts 13866 lines 146752 -> PASS
+== MAXB 16 CRED 288 lat 80
+ctx 128: logits equal, KV blocks differing 0/10, firmware step cycles 258,303, run cycles 324949, AXI writes 80 (bad 0), AXI read bursts 9943 lines 85312 -> PASS
+ctx 512: logits equal, KV blocks differing 0/10, firmware step cycles 434,856, run cycles 501502, AXI writes 80 (bad 0), AXI read bursts 13783 lines 146752 -> PASS
+== MAXB 64 CRED 96 lat 40
+ctx 128: logits equal, KV blocks differing 0/10, firmware step cycles 239,055, run cycles 277541, AXI writes 80 (bad 0), AXI read bursts 9066 lines 85312 -> PASS
+ctx 512: logits equal, KV blocks differing 0/10, firmware step cycles 415,608, run cycles 454094, AXI writes 80 (bad 0), AXI read bursts 10026 lines 146752 -> PASS
+== MAXB 64 CRED 96 lat 80
+ctx 128: logits equal, KV blocks differing 0/10, firmware step cycles 266,703, run cycles 333349, AXI writes 80 (bad 0), AXI read bursts 8983 lines 85312 -> PASS
+ctx 512: logits equal, KV blocks differing 0/10, firmware step cycles 462,856, run cycles 529502, AXI writes 80 (bad 0), AXI read bursts 9943 lines 146752 -> PASS
+== MAXB 64 CRED 288 lat 40
+ctx 128: logits equal, KV blocks differing 0/10, firmware step cycles 239,055, run cycles 277541, AXI writes 80 (bad 0), AXI read bursts 9066 lines 85312 -> PASS
+ctx 512: logits equal, KV blocks differing 0/10, firmware step cycles 415,608, run cycles 454094, AXI writes 80 (bad 0), AXI read bursts 10306 lines 146752 -> PASS
+== MAXB 64 CRED 288 lat 80
+ctx 128: logits equal, KV blocks differing 0/10, firmware step cycles 261,943, run cycles 328589, AXI writes 80 (bad 0), AXI read bursts 8983 lines 85312 -> PASS
+ctx 512: logits equal, KV blocks differing 0/10, firmware step cycles 438,776, run cycles 505422, AXI writes 80 (bad 0), AXI read bursts 10343 lines 146752 -> PASS
+DONE
+# part 3: MAXB 16, CRED 96, EQ 128
+== MAXB 16 CRED 96 EQ 128 lat 40
+ctx 128: logits equal, KV blocks differing 0/10, firmware step cycles 235,135, run cycles 273621, AXI writes 80 (bad 0), AXI read bursts 10026 lines 85312 -> PASS
+ctx 512: logits equal, KV blocks differing 0/10, firmware step cycles 411,688, run cycles 450174, AXI writes 80 (bad 0), AXI read bursts 13866 lines 146752 -> PASS
+== MAXB 16 CRED 96 EQ 128 lat 80
+ctx 128: logits equal, KV blocks differing 0/10, firmware step cycles 258,303, run cycles 324949, AXI writes 80 (bad 0), AXI read bursts 9943 lines 85312 -> PASS
+ctx 512: logits equal, KV blocks differing 0/10, firmware step cycles 434,856, run cycles 501502, AXI writes 80 (bad 0), AXI read bursts 13783 lines 146752 -> PASS
+DONE

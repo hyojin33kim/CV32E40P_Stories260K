@@ -76,9 +76,10 @@ for t in ctxs:
             a = 0x100000 + l * 0x20000 + j * 0x10000
             if to_old(d[a:a + 0x10000]) != ref[a:a + 0x10000]: kv_bad += 1
     cy = re.search(r'DONE cycles=(\d+)', r.stdout); wr = re.search(r'wr_axi=(\d+) wr_bad=(\d+)', r.stdout)
+    bl = re.search(r'bursts=(\d+) lines=(\d+)', r.stdout)
     fwc = struct.unpack_from('<I', d, SB + 0xd000 + 4 * (t - 1))[0]
     ok = logits_ok and kv_bad == 0 and wr and int(wr.group(2)) == 0 and cy
     ok_all &= bool(ok)
     print(f"ctx {t:3d}: logits {'equal' if logits_ok else 'DIFFERENT'}, KV blocks differing {kv_bad}/10, firmware step cycles {fwc:,}, run cycles {cy.group(1) if cy else '?'}, "
-          f"AXI writes {wr.group(1) if wr else '?'} (bad {wr.group(2) if wr else '?'}) -> {'PASS' if ok else 'FAIL'}")
+          f"AXI writes {wr.group(1) if wr else '?'} (bad {wr.group(2) if wr else '?'}), AXI read bursts {bl.group(1) if bl else '?'} lines {bl.group(2) if bl else '?'} -> {'PASS' if ok else 'FAIL'}")
 sys.exit(0 if ok_all else 1)
