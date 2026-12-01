@@ -6,17 +6,17 @@
 
 ## 1. 요약
 
-전체 66개: 통과 50, 부분 3, 미실행 11, 미정 1, 제외 1
+전체 66개: 통과 52, 부분 3, 미실행 9, 미정 1, 제외 1
 
 | 단계 | 통과 | 부분 | 미실행 | 미정 | 제외 |
 |---|---|---|---|---|---|
 | L0 도구 점검 | 3 | 0 | 0 | 0 | 0 |
 | L1 단위 | 6 | 0 | 0 | 0 | 0 |
-| L2 통합 | 19 | 0 | 1 | 1 | 0 |
+| L2 통합 | 20 | 0 | 0 | 1 | 0 |
 | L3 타이밍 | 6 | 1 | 0 | 0 | 1 |
 | L4 합성 후 | 0 | 0 | 1 | 0 | 0 |
 | L5 보드 | 0 | 1 | 5 | 0 | 0 |
-| 격차 | 16 | 1 | 4 | 0 | 0 |
+| 격차 | 17 | 1 | 3 | 0 | 0 |
 
 ## 2. 게이트
 
@@ -63,7 +63,7 @@
 | V-N1 | 수치 | int8 정확도 | fp32 대비 nll과 argmax 일치율 측정 | 제안: nll_delta ≤0.01, argmax ≥0.97 | w8/eval_w8.py, quant/ | 미정 | 측정 nll_delta +0.0023, argmax 0.987 | 합격 기준은 사용자 결정 대기 |
 | V-P1 | 성능 | 성능 카운터(gemv busy, vfu busy, acc stall, 읽은 line, tq_full, eq_max) | 카운터 레지스터 읽기 | 값이 시뮬레이션 모델과 일치 | acc/chip_axi_top.sv (0x200_0020..0x34) | 통과 | 구현과 시뮬레이션 확인 | 보드에서의 읽기는 미실행 |
 | V-P2 | 성능 | DRAM 지연과 row/bank 영향 | SIM_ROWBANK=1 (page, map, core MHz 환경변수) | 영향을 정량화 | sim_axi_ddr.cpp | 통과 | 단일 타일 영향 2% 이하 | 두 master가 동시에 접근하는 경우는 미시험 |
-| V-P3 | 성능 | pre-tiling의 DDR top 실측 | AXI_MAXB 64/256으로 빌드해 버스트 길이 효과 측정 | 버스트 6~8 line에서 늘어남 확인 | build_sim.sh (AXI_MAXB) | 미실행 | 버스트 통계만 계산됨(6~8 line에서 최대 256) | AXI_MAXB를 늘릴 때 CRED ≥ MAXB와 외부 FIFO(64 line) 한도를 함께 키워야 함(V-A2에서 확인) |
+| V-P3 | 성능 | DDR 구조의 AXI 읽기 버스트 길이(MAXB)와 동시 요청 줄 수(CRED) | run_p2.py(컨텍스트 128, 512)를 AXI_MAXB, AXI_CRED, 외부 줄 FIFO(EQ)를 바꾼 시뮬레이터로 지연 40, 80에서 실행 | 비트 일치 유지, 사이클 변화 측정 | build_sim.sh (AXI_MAXB, AXI_CRED), acc/tb_p2/run_p2.py | 통과 | 모든 구성 비트 일치. MAXB 16 / CRED 48(기본) 대비 컨텍스트 512: MAXB 16 + CRED 96은 지연 80에서 -12.5 %(지연 40은 0), MAXB 64는 같은 CRED에서 같거나 나쁨, MAXB 32/48은 CRED 48에서 +6~17 %. 이득은 버스트 길이가 아니라 CRED에서 나옴(E26) | 시뮬레이터의 DDR 지연 모델만 사용, 한 스텝 시험, fp32 가중치. CRED 96과 EQ 128은 합성하지 않았고 기본값은 바꾸지 않음(타이밍 확인 후 사용자 결정) |
 | V-P4 | 성능 | 어텐션의 KV 읽기: KV를 DDR에 둘 때 배치 두 가지 비교(P0) | python3 acc/tb_kvddr/run_test.py (obj_axi_ddr, DDR 모델 지연 40, 12.8 B/사이클) | head-major 배치가 [t][kv_dim] 배치보다 빠르고 버스트가 길어짐 | acc/tb_kvddr/test_kv.c, run_test.py | 통과 | ctx 512, 층 5 x 질의 헤드 8의 QK와 AV 80회: DDR [t][kv_dim] 268,536사이클(버스트 평균 2.00줄), DDR head-major 183,496(-31.7 %, 평균 16.00줄), 칩 안 169,176. ctx 128: 72,696 / 52,936 / 46,296. 읽은 줄 수는 배치와 무관하게 같음(81,920 / 20,480) | 값은 확인하지 않고 사이클만 봄(메모리 내용은 0). 한 번의 측정이고 DDR 모델 가정(지연 40, 12.8 B/사이클). 버스트 상한이 16줄이라 MAXB를 키우면 더 줄 수 있음(미측정). 어텐션만이고 토큰 전체가 아님 |
 | V-P5 | 성능 | KV를 DDR에 둔 비용: 가중치만 DDR 대 P2 구성(전체 이미지 실행 사이클) | python3 acc/tb_p2/run_p2.py 와 이전 구성(obj_axi_ddr)을 SIM_DDR_LAT 40과 80에서 | 비용을 숫자로 얻음(합격 기준 없음) | acc/tb_p2/run_p2.py | 통과 | 지연 40: +3.0 / +3.5 / +4.0 %(ctx 1 / 128 / 512). 지연 80: +3.3 / +6.3 / +11.4 % | DDR 모델 가정. 한 번의 측정(결정적) |
 | V-C1 | 기능 | FPGA용 직결 클럭 게이트(fpga/cv32e40p_clock_gate_fpga.sv)의 시뮬레이션 | 매니페스트의 래치 모델을 직결 파일로 바꿔 soc_chip을 빌드하고 같은 이미지 3개를 실행 | 덤프와 사이클이 래치 모델과 동일 | .scratch/check_fpga_clock_gate.sh (FPU_MANIFEST 지원은 build_sim.sh) | 통과 | ctx 1, 128, 512에서 덤프 동일, 사이클 동일(157,437 / 214,257 / 382,970) | Verilator(soc_chip) 수준. xsim과 보드에서는 미확인. wfi가 없는 펌웨어라 게이팅 동작(잠들기와 깨우기)은 시험하지 않음 |
@@ -118,7 +118,7 @@
 | V-D1 | RTL | RISC-V 디버그 모듈과 JTAG(DM_EN) | dbg/tb_dm: JTAG 핀 구동으로 IDCODE, dmactive, 실행 중 6번 halt와 레지스터 읽기/쓰기, resume, 끝까지 실행 후 덤프 비교 | 모든 확인 통과, 덤프는 cycle 워드 외 동일, 변이 시험 검출 | dbg/, acc/soc_chip.sv, dbg/tb_dm/run.sh | 통과 | 모든 검사 통과(IDCODE, DTMCS, 6회 halt/resume, x5 쓰기 복원), 덤프 차이는 0x1aff00과 0x1ad000 두 워드(cycle), 변이 시험 검출. 기본 빌드(DM_EN=0)는 image_1/128/512 cycle과 덤프 불변 | 단일 스텝 4회, 하드웨어 breakpoint(재개 직후, 그리고 실행하다가 도달하는 주소), ebreak(이미지에서 c.lui를 c.ebreak로 교체)는 통과. BSCANE2 변형은 시뮬레이션 불가(합성만), OpenOCD 연결, 가속기 동작 중 중간 메모리 비교는 미확인. SBA는 오류 응답. 실험 E14, docs/DEBUG_MODULE.md |
 | V-D2 | 타이밍 | DM 포함 합성(OOC, chip_axi_top, DM_BUILD) | DM=1 PERIOD=<ns> fpga/run_chip.sh <dir> DM_BUILD | WNS, WHS >= 0 | fpga/run_chip.sh, fpga/prepare.py (DM=1), fpga/synth.tcl (DM_BUILD) | 통과 | 120 MHz(8.333 ns), 현재 RTL(보호, 관찰 레지스터, 코어 클럭 게이트 직결, imem 포트를 rst_ni로 선택, 실제 JTAG TAP): WNS +0.752 ns, TNS 0, 실패 끝점 0, WHS +0.010, LUT 60,355, 레지스터 22,269(E17). 수정 전 같은 클럭은 WNS -3.114 ns로 실패(E16). DM 없는 빌드는 WNS +0.673 ns(통과) | OOC 합성이며 보드 PS 연결 구현이 아님. 직결한 클럭 게이트와 실제 JTAG 핀은 보드에서 확인하지 않았고(JTAG 구동은 D8로 결정: PS EMIO GPIO, 구현과 OpenOCD 접속 미확인), 클럭 게이트 직결은 시뮬레이션에 쓰이지 않음. 한 번의 통과이며 imem 포트 선택 변경의 기여는 분리하지 못함 |
 | V-F1 | FPU | FPU 경계값 벡터(subnormal, Inf, NaN, ±0) | 17개 특수 피연산자의 모든 쌍을 ADD, SUB, MUL, DIV, 비교에, 특수값을 SQRT, I2F, F2I에 입력(1,494개). NaN 결과는 정규 NaN 0x7fc00000, F2I는 포화 규칙 | RISC-V F 규칙의 기대값과 비트 일치 | fpga/xsim/fpu_vectors.py (edge-*) | 통과 | xsim RTL, 네트리스트, Verilator RTL(AFTER, DISTRIBUTED) 모두 3896/3896. 변이 시험(SUB→ADD 등 4건)이 모두 검출됨 | 예외 플래그는 비교하지 않음(V-F2) |
-| V-F2 | FPU | FPU 예외 플래그(rflags) 비교 | 연산별 NV, DZ, OF, UF, NX 기대값을 만들어 rflags와 비교 | 플래그 일치 | fpga/xsim/fpu_vectors.py, tb_fpu.sv | 미실행 | 현재 기대값 파일에 결과만 있음 |  |
+| V-F2 | FPU | FPU 예외 플래그(rflags) 비교 | fpga/xsim/run_fpu_verilator.sh: 3,896개 벡터의 플래그를 호스트 IEEE 연산(fpu_flags_expect.c)과 비교 | 플래그 일치, 변이 시험에서 검출 | fpga/xsim/fpu_flags_expect.c, fpu_flags_compare.py, fpu_verilator.cpp | 통과 | 4개 구성(AFTER, DISTRIBUTED 각각 한 개씩과 stream) 모두 3,896/3,896 일치. 플래그 5종이 모두 기대값에 포함(NV 256, DZ 20, OF 30, UF 41, NX 많음). 변이 3종(전부 0, 비트 뒤집기, 기대값 변조) 모두 검출(E27) | 기대값은 x86 SSE 동작 기준(RISC-V 기준 구현과는 비교 안 함). RNE와 F2I의 RTZ만. 펌웨어가 fflags를 읽는 CSR 경로와 가속기 FPU의 플래그는 대상 아님 |
 | V-F3 | FPU | 펌웨어가 쓰지만 벡터에 없던 연산: SUB(fsub.s), F2I(fcvt.w.s, RTZ), 비교(flt.s, RTZ) | 정상 범위 SUB 300, F2I 300, FLT 400(무작위, 동일 값, 이웃 값)을 numpy와 비교. 펌웨어는 FMA, fmin, fmax를 쓰지 않음(fw.dis 0건) | 일치 | fpga/xsim/fpu_vectors.py | 통과 | xsim RTL, 네트리스트, Verilator RTL 모두 일치 | fw.dis 사용 횟수: fsub 36, flt 27, fcvt.w.s 1 |
 | V-F4 | FPU | FPU 연속 요청(back-to-back, 파이프라인 중첩) | 같은 연산 그룹(ADDMUL, DIVSQRT, NONCOMP, CONV)의 요청을 gnt가 허용하는 매 cycle 입력하고 결과를 순서대로 수집(발행과 수집을 분리한 fork) | 순서 보존, 값 일치, 요청 없는 결과 0 | fpga/xsim/fpu_verilator.cpp(stream), fpga/xsim/tb_fpu.sv(STREAM) | 통과 | Verilator RTL(AFTER, DISTRIBUTED), xsim RTL, xsim 합성 네트리스트 모두 3896/3896, 요청 없는 결과 0. ADDMUL, NONCOMP, CONV 1.00 cycle/op, DIVSQRT 13.4 cycle/op. 합성 네트리스트는 그룹마다 1 cycle 길고 동시 진행이 1 더 많음(1,771→1,772 cycle, 3→4) | 서로 다른 그룹 사이 중첩은 시험하지 않음. 네트리스트의 1 cycle 차이 원인은 미확인(가설: 시험대 샘플 시점, 실험 E09) |
 | V-R1 | RISC-V | 코어 ISA 적합성(펌웨어가 쓰는 RV32IMFC 부분집합) | riscv-arch-test에서 펌웨어가 쓰는 명령군만 골라 CPU sim에서 실행 | 서명(signature) 일치 | (환경 구성 필요) | 미실행 | 코어는 현재 펌웨어 실행으로만 간접 확인 |  |
@@ -142,7 +142,7 @@
 | V-A3 | CPU, GEMV, VFU 동시 메모리 접근 충돌 | RTL | 3 | 1일 | 없음(가속기끼리 겹침의 하드웨어 보호 여부는 결정 D7) | 통과 | 1, 2 통과(불일치 0, 겹침 확인). 4 정상(직렬화). 3: 11-24에는 GEMV가 멈추고 결과 훼손(GEMV 128/128, VFU 508/512 틀림); 11-27 보호 추가 후 VFU 시작 거부(VFU STATUS bit1, err 0x2), GEMV 128/128 일치, 시간 초과 없음, VFU 데이터 변경 0워드. 보호를 막은 변이 시험은 GEMV 128/128 틀림, 시간 초과, VFU 데이터 512워드 변경으로 FAIL(검출) | acc/tb_conc/run_test.py, test_conc.c | 2026-11-24 |
 | V-F4 | FPU 연속 요청(back-to-back, 파이프라인 중첩) | FPU | 3 | 0.5일(xsim 포함 1일) | 없음 | 통과 | Verilator RTL(AFTER, DISTRIBUTED), xsim RTL, xsim 합성 네트리스트 모두 3896/3896, 요청 없는 결과 0. ADDMUL, NONCOMP, CONV 1.00 cycle/op, DIVSQRT 13.4 cycle/op. 합성 네트리스트는 그룹마다 1 cycle 길고 동시 진행이 1 더 많음(1,771→1,772 cycle, 3→4) | fpga/xsim/fpu_verilator.cpp(stream), fpga/xsim/tb_fpu.sv(STREAM) | 2026-11-24 |
 | V-A4 | 가속기 레지스터 인터페이스 경계: busy 중 쓰기, 잘못된 CTRL 값 | RTL | 4 | 0.5일 | busy 중 쓰기 등 정의되지 않은 동작의 정책 | 통과 | 6 시나리오 모두 PASS(결과 불일치 0, 실행 중 사이클 차이 -3 ~ +4, 되읽기 불일치 0, 오류 비트 0). 변조(gemv_acc에서 실행 중 쓰기를 허용)에서 시나리오 1이 FAIL(결과 16개 불일치) | acc/tb_a4/, acc/gemv_acc.sv, acc/vfu.sv | - |
-| V-F2 | FPU 예외 플래그(rflags) 비교 | FPU | 4 | 1일 | 플래그 기준 구현 선택(softfloat 등) | 미실행 | 현재 기대값 파일에 결과만 있음 | fpga/xsim/fpu_vectors.py, tb_fpu.sv | - |
+| V-F2 | FPU 예외 플래그(rflags) 비교 | FPU | 4 | 1일 | 플래그 기준 구현 선택(softfloat 등) | 통과 | 4개 구성(AFTER, DISTRIBUTED 각각 한 개씩과 stream) 모두 3,896/3,896 일치. 플래그 5종이 모두 기대값에 포함(NV 256, DZ 20, OF 30, UF 41, NX 많음). 변이 3종(전부 0, 비트 뒤집기, 기대값 변조) 모두 검출(E27) | fpga/xsim/fpu_flags_expect.c, fpu_flags_compare.py, fpu_verilator.cpp | - |
 | V-R1 | 코어 ISA 적합성(펌웨어가 쓰는 RV32IMFC 부분집합) | RISC-V | 5 | 1~2일 | 툴체인과 riscv-arch-test 환경 준비 | 미실행 | 코어는 현재 펌웨어 실행으로만 간접 확인 | (환경 구성 필요) | - |
 
 ## 5. 블록별 점검 (FPU, RISC-V 코어, 가속기)
@@ -158,7 +158,7 @@
 | I2F(정수→실수) | 부호 있는 정수 200개 | 확인 | 같은 벡터 파일 | V-T1 |
 | 반올림 모드 | RNE(연산), RTZ(F2I, 비교) | 간접 | 펌웨어가 쓰는 모드만. RDN, RUP, RMM은 시험하지 않음 |  |
 | 피연산자 범위 | subnormal, Inf, NaN(조용한/신호), ±0, 최대·최소 정규수 | 확인 | 경계값 1,494개, xsim RTL, 네트리스트, Verilator 모두 일치 | V-F1 |
-| 예외 플래그(rflags) | 플래그 비교 | 없음 | 기대값 파일에 결과만 있음 | V-F2 |
+| 예외 플래그(rflags) | 플래그 비교 | 있음(11-30) | 3,896개 벡터, 4개 구성 일치(E27) | V-F2 |
 | SUB, F2I, 비교(펌웨어가 쓰는 연산) | numpy와 RISC-V 규칙 기준 일치 | 확인 | fw.dis: fsub 36, flt 27, fcvt.w.s 1 사용. 3곳 시뮬레이터 모두 일치 | V-F3 |
 | FMA, fmin, fmax | 펌웨어가 쓰지 않음 | 제외 | fw.dis 0건 |  |
 | 지연(latency) | FPU_LAT 0과 4에서 동작 | 간접 | D1(0), D2(4) 설정 회귀 | V-I1 |
