@@ -1,10 +1,10 @@
-# 새 세션 인계 (2026-12-01, V-R1 PR #23 올린 직후)
+# 새 세션 인계 (2026-12-01 밤, PR #23까지 병합 후)
 
-새 세션은 이 파일, `docs/DDR_ARCH_PLAN.md`(끝의 "P5 사전 점검"), `docs/EXPERIMENT_LOG.md`(E17~E25), `docs/VERIFICATION_PLAN.md`, `docs/REPRODUCE_CHECKS.md`(9절: 두 구조 실행법), `docs/LESSONS_LEARNED.md`(R15, R16)를 읽고 시작한다. 코드와 시험 상태는 기억에 의존하지 말고 `git log`, `git status`로 다시 확인한다.
+새 세션은 이 파일, `docs/DDR_ARCH_PLAN.md`(끝의 "P5 사전 점검"), `docs/EXPERIMENT_LOG.md`(E17~E28), `docs/VERIFICATION_PLAN.md`, `docs/REPRODUCE_CHECKS.md`(9절: 두 구조 실행법, 10절: ISA 적합성 시험), `docs/LESSONS_LEARNED.md`(R15, R16)를 읽고 시작한다. 코드와 시험 상태는 기억에 의존하지 말고 `git log`, `git status`로 다시 확인한다.
 
 ## 작업 위치
-- **저장소 상태(12-01):** `main` = PR #21 병합 커밋(PR #18 E13~E25, #19 `reproduce.sh` DDR 단계, #20 인수인계, #21 V-F2와 V-P3와 `xlsx`가 병합됨). 병합이 끝났지만 원격에 `handover-1130`, `plan-v-f2-v-p3`가 남아 있다(삭제는 사용자 허락 후). 메인 체크아웃 `/home/hyojinkim/work/3_Company_PJT/CSO/Server/LLM/CV32E40P_Stories260K`는 `main`에 있다. 브랜치는 `main`과 `verification-followup` 둘뿐이다. `verification-followup`은 병합이 끝났지만 사용자의 지시로 원격과 로컬을 지우지 않았고, 워크트리 `.claude/worktrees/g0-repro`가 쓰고 있다(그 워크트리에 추적하지 않는 빌드 산출물이 많다). 지우려면 사용자에게 먼저 묻는다. **`p5-15m` 브랜치는 사용자가 시작을 허락하기 전까지 만들지 않는다.** 푸시는 새 브랜치로 하고 PR 병합은 소유자가 한다(저장소는 공개).
-- **열린 PR(12-01 저녁): #22(이 인수인계 문서), #23(V-R1: `isa_conf/`, E28, `sim.cpp`의 `MEMSZ`와 `SIM_NO_TRAP_GUARD`)**. 둘 다 소유자가 병합한다. 병합 후 메인 체크아웃을 `main`으로 갱신한다. 원격에 병합이 끝난 `handover-1130`, `plan-v-f2-v-p3`, `verification-followup`이 남아 있다(삭제는 사용자 허락 후; `verification-followup`은 사용자 지시로 보류). 각 PR의 요약은 `.scratch`가 아니라 PR 본문에 있다.
+- **저장소 상태(12-01 밤):** `main`에 PR #18~#23이 모두 병합되었다(#18 E13~E25 DDR 구조와 15M 정확도, #19 `reproduce.sh` DDR 단계, #20과 #22 인수인계, #21 V-F2와 V-P3와 `xlsx`, #23 V-R1 ISA 적합성). **열린 PR 없음. 원격 브랜치는 `main`뿐**(병합이 끝난 5개는 사용자 지시로 삭제함: `handover-1130`, `handover-1201`, `isa-v-r1`, `plan-v-f2-v-p3`, `verification-followup`; 필요하면 GitHub의 PR 페이지에서 Restore branch). 로컬에는 `main`과 `verification-followup`이 있고, `verification-followup`은 워크트리 `.claude/worktrees/g0-repro`가 쓰고 있다(추적하지 않는 빌드 산출물이 많음; 지우려면 워크트리 삭제 여부를 사용자에게 먼저 묻는다). 메인 체크아웃 `/home/hyojinkim/work/3_Company_PJT/CSO/Server/LLM/CV32E40P_Stories260K`는 `main`에 있고 수정이 없다. 푸시는 항상 새 브랜치로 하고 PR 병합은 소유자가 한다(저장소는 공개).
+- **회귀 근거:** `reproduce.sh quick` 50/50은 PR #23 직전의 `isa-v-r1` 브랜치에서 확인했다(`sim.cpp`와 `build_sim.sh` 수정 후). 병합된 `main`에서 다시 돌리지는 않았다. 이후 변경은 문서뿐이다.
 - **회귀:** 병합 전 `docs-two-flows` 브랜치에서 `./reproduce.sh quick`이 **50/50 OK**(기존 42 + DDR 8), 종료 코드 0, 이 PC에서 약 29분(시간이 가장 드는 곳은 G0 HOLD 회귀 약 16분, 시뮬레이터 빌드는 22초, DDR 단계 약 1분 반). 병합된 `main`에서는 다시 돌리지 않았다(파일 내용은 같음).
 - 메인 체크아웃에 있던 옛 수정(`docs/PLAYBOOK.md` 형식 변환과 `gen/` 산출물)은 사용자가 수정한 것이 아님을 확인하고 되돌렸다. 백업은 임시 폴더라 없을 수 있다.
 - 11-29에 원격의 잘못된 커밋 `e1f3f0e`(생성 파일 1.16 GB 포함)를 사용자 승인 후 `--force-with-lease`로 교체했다. 이후 `git add 디렉터리` 전체 추가는 하지 않는다(파일을 이름으로 추가하고 `git diff --cached --stat`으로 크기를 확인한다). `m15/.gitignore`가 `results/`, `results_k48/`, `*.f32`를 제외한다.
@@ -16,6 +16,8 @@
 - DDR 구조 P1~P3(E19, E20): 260K의 가중치와 KV 캐시가 DDR에 있고 로짓과 KV가 비트 일치(컨텍스트 1, 128, 512), 120 MHz 합성 WNS +0.442 ns, xsim 일치.
 - P4 정확도(E22, E23): 15M에서 int8 가중치 nll_delta +0.0008, argmax 0.995. Option A는 `OPTA_K`를 head_size 48 값으로 바꿔야 한다(260K 상수는 nll +0.77, R15). 도구 `m15/eval15.py`, `m15/make_opta15.py`.
 - P5 로짓(E24, E25): `-DLOGITS_DDR`(청크 분류기, 로짓은 DDR 배열 `LOGB`, argmax는 같은 루프에서 누적)이 fp32와 int8 경로 모두 260K에서 비트 일치. 변이 시험은 실패로 검출. 사이클 +2.0 ~ +5.1 %. 시험 `P2_LOGITS=1 acc/tb_p2/run_p2.py 1 128 512`, `acc/tb_p2/run_p5_w8.py 1 128`.
+
+- 검증 항목(12-01): V-F2 FPU 예외 플래그 3,896개 x 4개 구성 일치(E27), V-P3 AXI 버스트 스윕(E26: 이득은 `CRED`에서 나오고 `MAXB`는 무관, RTL 기본값 불변), V-R1 ISA 적합성 218/219(E28, `cebreak-01` 미해결). `reproduce.sh quick`은 50/50(기존 42 + DDR 8). 계획서 전체 66개: 통과 52, 부분 4, 미실행 8, 미정 1, 제외 1.
 
 ## 앞으로 할 일 (우선순위 순)
 
@@ -52,7 +54,7 @@
 - **D1 int8 합격 기준: 11-29 사용자가 확정함** (nll_delta ≤ 0.01 nats/토큰, argmax 일치 ≥ 0.97; 15M 측정값 +0.0008과 0.995로 약 10배 여유). 하드웨어와 소프트웨어의 비트 일치는 별개의 기준이며 D1은 int8 양자화가 모델 품질을 얼마나 해치는지만 정한다. 남은 것: 토크나이저와 실제 말뭉치가 생기면 같은 수치를 한 번 더 측정한다. 반증 조건: 실제 말뭉치에서 nll_delta가 0.01을 넘으면 per-row scale 대신 더 세밀한 양자화(그룹 scale)를 검토.
 - D2(15M 범위), D5(보드, 현재 없음), D6(커버리지와 형식 검증 도입 여부).
 - 선택: 143 MHz 재시도(탐색용), PC 절전 설정.
-- 허락 필요: `p5-15m` 브랜치로 P5 시작(지시 전까지 만들지 않음), 원격 병합 완료 브랜치 삭제(`handover-1130`, `plan-v-f2-v-p3`, `verification-followup`), V-G6 1~2단계 시작과 다른 세션 확인, V-P3의 `CRED` 96/`EQ` 128 합성(보드의 실제 DDR 지연을 모르는 지금은 우선순위 낮음: 지연 80은 120 MHz에서 약 670 ns라 실제 보드는 40 안팎일 수 있음, 추정), 메인 체크아웃 `verilator_build_*.log` 정리(추적 안 됨).
+- 허락 필요: `p5-15m` 브랜치로 P5 시작(지시 전까지 만들지 않음), 로컬 워크트리 `g0-repro` 삭제, V-G6 1~2단계 시작과 다른 세션 확인, V-P3의 `CRED` 96/`EQ` 128 합성(보드의 실제 DDR 지연을 모르는 지금은 우선순위 낮음: 지연 80은 120 MHz에서 약 670 ns라 실제 보드는 40 안팎일 수 있음, 추정), 메인 체크아웃 `verilator_build_*.log` 정리(추적 안 됨).
 
 ### 4. P6 보드
 보드 없음. JTAG은 PS EMIO GPIO로 구동하는 것으로 결정(D8)했으나 구현과 OpenOCD 접속은 하지 않았다. `fpga/cv32e40p_clock_gate_fpga.sv`는 통과형이라 BUFGCE가 없다. 칩 최종형에는 BUFG와 BSCANE2가 없어야 한다는 것이 사용자 원칙이다(DM 필수, ILA는 기본 꺼진 디버그 빌드).
@@ -62,6 +64,7 @@
 - E24와 E25의 15M 비용(어휘 32000에서 토큰당 약 52만 사이클)은 외삽이다.
 - 합성 결과(120, 133 MHz)는 OOC 합성이며 보드가 없다. 시뮬레이션의 클럭 게이트는 통과형이다.
 - `acc/tb_kvddr/test_kv.c`와 `run_test.py`(P0)는 E18에서 실행되었으나, 이전 인계에 있던 "빌드 오류" 항목은 이후 해소되었다.
+- ISA 적합성(E28)은 CPU 단독 최상위에서 I, M, C, F만 봤고 특권 동작(trap, 인터럽트, CSR)과 `cebreak-01`은 미확인이다. 참조 서명은 riscv-arch-test 2.7.4(2022)의 값이다.
 - vfu_exp2 RTL의 전수 검증은 [-8, -0.5] 범위만 했다. 15M의 softmax 인자 범위는 미확인.
 
 ## 주의 (이 프로젝트에서 겪은 것)
