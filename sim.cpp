@@ -48,7 +48,10 @@
 #include <cstdlib>
 #include <unordered_map>
 #include <string>
-std::vector<unsigned char> mem(0x1020000,0);
+#ifndef MEMSZ
+#define MEMSZ 0x1020000   // flat memory of the simulator; isa_conf/run_isa.py builds a larger one (-DMEMSZ) for the large riscv-arch-test branch tests
+#endif
+std::vector<unsigned char> mem(MEMSZ,0);
 // Zero-overhead profiler (sim side only; firmware unchanged). Enabled by env:
 //   SIM_PROF=<out.csv>  SIM_PROF_SITES=<lo-hi>[,<lo-hi>...] (hex, top-level functions)
 // Each cycle is charged to (site, pc_id): site = last pc_id seen inside a site
@@ -138,7 +141,8 @@ if(DREQ&&DWE&&t.rst_ni&&DADDR>=0x1ff000&&DADDR<low)low=DADDR&~3u;
   if(r->soc_chip__DOT__d_rvalid)fprintf(tf,"%lld RSP rd=%08x\n",(long long)(c-5),(unsigned)r->soc_chip__DOT__d_rdata);}
  if(tf&&(long long)(c-5)==tcn){fclose(tf);tf=nullptr;}}
 #endif
-if(c>10 && IREQ && IADDR>=0x1000000 && IADDR<0x1000080){std::cerr<<"TRAP mepc="<<std::hex<<t.CORE(cs_registers_i__DOT__mepc_q)<<" cause="<<(unsigned)t.CORE(cs_registers_i__DOT__mcause_q)<<"\n";return 3;}
+static const bool no_trap_guard=getenv("SIM_NO_TRAP_GUARD")!=nullptr; // isa_conf/run_isa.py: the riscv-arch-test trap code is copied to the mtvec target 0x1000000 and must run
+if(!no_trap_guard && c>10 && IREQ && IADDR>=0x1000000 && IADDR<0x1000080){std::cerr<<"TRAP mepc="<<std::hex<<t.CORE(cs_registers_i__DOT__mepc_q)<<" cause="<<(unsigned)t.CORE(cs_registers_i__DOT__mcause_q)<<"\n";return 3;}
 #ifdef CHIP
 bool ni=false,nd=t.data_req_o&&t.rst_ni&&t.data_gnt_i;unsigned nr=0,ndr=0;bool cpu_delay=false;
 static const unsigned long long trc=getenv("SIM_TRACE_DATA")?strtoull(getenv("SIM_TRACE_DATA"),0,0):0;
