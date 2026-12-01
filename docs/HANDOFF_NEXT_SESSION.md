@@ -1,9 +1,9 @@
-# 새 세션 인계 (2026-11-30, PR #19 병합 후)
+# 새 세션 인계 (2026-12-01, PR #21 병합 후)
 
 새 세션은 이 파일, `docs/DDR_ARCH_PLAN.md`(끝의 "P5 사전 점검"), `docs/EXPERIMENT_LOG.md`(E17~E25), `docs/VERIFICATION_PLAN.md`, `docs/REPRODUCE_CHECKS.md`(9절: 두 구조 실행법), `docs/LESSONS_LEARNED.md`(R15, R16)를 읽고 시작한다. 코드와 시험 상태는 기억에 의존하지 말고 `git log`, `git status`로 다시 확인한다.
 
 ## 작업 위치
-- **저장소 상태(11-30):** `main` = `743d544`(PR #18 E13~E25와 PR #19 `reproduce.sh` DDR 단계가 병합됨). 메인 체크아웃 `/home/hyojinkim/work/3_Company_PJT/CSO/Server/LLM/CV32E40P_Stories260K`는 `main`에 있다. 브랜치는 `main`과 `verification-followup` 둘뿐이다. `verification-followup`은 병합이 끝났지만 사용자의 지시로 원격과 로컬을 지우지 않았고, 워크트리 `.claude/worktrees/g0-repro`가 쓰고 있다(그 워크트리에 추적하지 않는 빌드 산출물이 많다). 지우려면 사용자에게 먼저 묻는다. **`p5-15m` 브랜치는 사용자가 시작을 허락하기 전까지 만들지 않는다.** 푸시는 새 브랜치로 하고 PR 병합은 소유자가 한다(저장소는 공개).
+- **저장소 상태(12-01):** `main` = PR #21 병합 커밋(PR #18 E13~E25, #19 `reproduce.sh` DDR 단계, #20 인수인계, #21 V-F2와 V-P3와 `xlsx`가 병합됨). 병합이 끝났지만 원격에 `handover-1130`, `plan-v-f2-v-p3`가 남아 있다(삭제는 사용자 허락 후). 메인 체크아웃 `/home/hyojinkim/work/3_Company_PJT/CSO/Server/LLM/CV32E40P_Stories260K`는 `main`에 있다. 브랜치는 `main`과 `verification-followup` 둘뿐이다. `verification-followup`은 병합이 끝났지만 사용자의 지시로 원격과 로컬을 지우지 않았고, 워크트리 `.claude/worktrees/g0-repro`가 쓰고 있다(그 워크트리에 추적하지 않는 빌드 산출물이 많다). 지우려면 사용자에게 먼저 묻는다. **`p5-15m` 브랜치는 사용자가 시작을 허락하기 전까지 만들지 않는다.** 푸시는 새 브랜치로 하고 PR 병합은 소유자가 한다(저장소는 공개).
 - **회귀:** 병합 전 `docs-two-flows` 브랜치에서 `./reproduce.sh quick`이 **50/50 OK**(기존 42 + DDR 8), 종료 코드 0, 이 PC에서 약 29분(시간이 가장 드는 곳은 G0 HOLD 회귀 약 16분, 시뮬레이터 빌드는 22초, DDR 단계 약 1분 반). 병합된 `main`에서는 다시 돌리지 않았다(파일 내용은 같음).
 - 메인 체크아웃에 있던 옛 수정(`docs/PLAYBOOK.md` 형식 변환과 `gen/` 산출물)은 사용자가 수정한 것이 아님을 확인하고 되돌렸다. 백업은 임시 폴더라 없을 수 있다.
 - 11-29에 원격의 잘못된 커밋 `e1f3f0e`(생성 파일 1.16 GB 포함)를 사용자 승인 후 `--force-with-lease`로 교체했다. 이후 `git add 디렉터리` 전체 추가는 하지 않는다(파일을 이름으로 추가하고 `git diff --cached --stat`으로 크기를 확인한다). `m15/.gitignore`가 `results/`, `results_k48/`, `*.f32`를 제외한다.
@@ -28,12 +28,12 @@
 - 순서 제안: (a) SRAM과 DDR 배치 확정 → (b) `XBUF` 변경을 합성으로 먼저 확인(120 MHz 여유 +0.44 ns가 유지되는지) → (c) 펌웨어와 이미지 빌더 일반화(260K에서 먼저 같은 결과가 나오는지 회귀) → (d) 15M 컨텍스트 1 비트 일치 → (e) 긴 컨텍스트.
 
 ### 2. 미실행 계획 항목(`docs/VERIFICATION_PLAN.md`)
-- V-F2 FPU 예외 플래그 비교(가능, 약 1일, `fpga/xsim/fpu_vectors.py`, `tb_fpu.sv`).
-- V-P3 타일링 전 DDR top의 `AXI_MAXB` 64/256 측정(가능, `build_sim.sh`; MAXB를 키우면 CRED와 외부 FIFO 한도도 함께 키워야 함).
+- ~~V-F2 FPU 예외 플래그 비교~~ **완료(12-01 병합, E27)**: 3,896개 벡터 x 4개 구성 플래그 일치, 변이 3종 검출. 한계: 기대값은 x86 SSE 기준(Spike/SoftFloat 비교 없음), RNE와 RTZ만.
+- ~~V-P3 AXI 버스트~~ **완료(12-01 병합, E26)**: 이득은 MAXB가 아니라 `CRED`에서 나온다(CRED 48→96, EQ 64→128이면 DDR 지연 80에서 약 -12 %, 지연 40은 변화 없음). **RTL 기본값은 바꾸지 않았다.** 적용하려면 합성으로 120 MHz 타이밍과 자원을 먼저 확인하고(약 30분~1시간) 사용자 결정을 받는다.
 - V-R1 ISA 적합성(riscv-arch-test 내려받기가 필요하므로 사용자 승인 후).
 - V-S1 합성 후 넷리스트 시뮬레이션(막힘, 결정 D4).
 - V-B0~B5 보드 항목(보드 없음). V-G6 정수 레인은 다른 세션 담당.
-- `docs/VERIFICATION_PLAN.xlsx`가 최신이 아니다(이 환경에 `openpyxl`이 없어 E24 이후 항목이 빠짐). `.md`는 최신이다. `pip install openpyxl` 후 `python3 docs/gen_verification_plan.py`를 다시 실행하면 된다.
+- `docs/VERIFICATION_PLAN.xlsx`는 12-01에 다시 만들어 최신이다(전체 66개: 통과 52, 부분 3, 미실행 9, 미정 1, 제외 1). 다시 만들려면 `openpyxl`이 필요하다(시스템 Python에는 없음: `python3 -m venv <dir>`, `<dir>/bin/pip install openpyxl`, `<dir>/bin/python docs/gen_verification_plan.py`).
 
 ### 3. 사용자 결정 대기
 - **D1 int8 합격 기준: 11-29 사용자가 확정함** (nll_delta ≤ 0.01 nats/토큰, argmax 일치 ≥ 0.97; 15M 측정값 +0.0008과 0.995로 약 10배 여유). 하드웨어와 소프트웨어의 비트 일치는 별개의 기준이며 D1은 int8 양자화가 모델 품질을 얼마나 해치는지만 정한다. 남은 것: 토크나이저와 실제 말뭉치가 생기면 같은 수치를 한 번 더 측정한다. 반증 조건: 실제 말뭉치에서 nll_delta가 0.01을 넘으면 per-row scale 대신 더 세밀한 양자화(그룹 scale)를 검토.
