@@ -6,7 +6,7 @@
 
 ## 1. 요약
 
-전체 66개: 통과 52, 부분 3, 미실행 9, 미정 1, 제외 1
+전체 66개: 통과 52, 부분 4, 미실행 8, 미정 1, 제외 1
 
 | 단계 | 통과 | 부분 | 미실행 | 미정 | 제외 |
 |---|---|---|---|---|---|
@@ -16,7 +16,7 @@
 | L3 타이밍 | 6 | 1 | 0 | 0 | 1 |
 | L4 합성 후 | 0 | 0 | 1 | 0 | 0 |
 | L5 보드 | 0 | 1 | 5 | 0 | 0 |
-| 격차 | 17 | 1 | 3 | 0 | 0 |
+| 격차 | 17 | 2 | 2 | 0 | 0 |
 
 ## 2. 게이트
 
@@ -121,7 +121,7 @@
 | V-F2 | FPU | FPU 예외 플래그(rflags) 비교 | fpga/xsim/run_fpu_verilator.sh: 3,896개 벡터의 플래그를 호스트 IEEE 연산(fpu_flags_expect.c)과 비교 | 플래그 일치, 변이 시험에서 검출 | fpga/xsim/fpu_flags_expect.c, fpu_flags_compare.py, fpu_verilator.cpp | 통과 | 4개 구성(AFTER, DISTRIBUTED 각각 한 개씩과 stream) 모두 3,896/3,896 일치. 플래그 5종이 모두 기대값에 포함(NV 256, DZ 20, OF 30, UF 41, NX 많음). 변이 3종(전부 0, 비트 뒤집기, 기대값 변조) 모두 검출(E27) | 기대값은 x86 SSE 동작 기준(RISC-V 기준 구현과는 비교 안 함). RNE와 F2I의 RTZ만. 펌웨어가 fflags를 읽는 CSR 경로와 가속기 FPU의 플래그는 대상 아님 |
 | V-F3 | FPU | 펌웨어가 쓰지만 벡터에 없던 연산: SUB(fsub.s), F2I(fcvt.w.s, RTZ), 비교(flt.s, RTZ) | 정상 범위 SUB 300, F2I 300, FLT 400(무작위, 동일 값, 이웃 값)을 numpy와 비교. 펌웨어는 FMA, fmin, fmax를 쓰지 않음(fw.dis 0건) | 일치 | fpga/xsim/fpu_vectors.py | 통과 | xsim RTL, 네트리스트, Verilator RTL 모두 일치 | fw.dis 사용 횟수: fsub 36, flt 27, fcvt.w.s 1 |
 | V-F4 | FPU | FPU 연속 요청(back-to-back, 파이프라인 중첩) | 같은 연산 그룹(ADDMUL, DIVSQRT, NONCOMP, CONV)의 요청을 gnt가 허용하는 매 cycle 입력하고 결과를 순서대로 수집(발행과 수집을 분리한 fork) | 순서 보존, 값 일치, 요청 없는 결과 0 | fpga/xsim/fpu_verilator.cpp(stream), fpga/xsim/tb_fpu.sv(STREAM) | 통과 | Verilator RTL(AFTER, DISTRIBUTED), xsim RTL, xsim 합성 네트리스트 모두 3896/3896, 요청 없는 결과 0. ADDMUL, NONCOMP, CONV 1.00 cycle/op, DIVSQRT 13.4 cycle/op. 합성 네트리스트는 그룹마다 1 cycle 길고 동시 진행이 1 더 많음(1,771→1,772 cycle, 3→4) | 서로 다른 그룹 사이 중첩은 시험하지 않음. 네트리스트의 1 cycle 차이 원인은 미확인(가설: 시험대 샘플 시점, 실험 E09) |
-| V-R1 | RISC-V | 코어 ISA 적합성(펌웨어가 쓰는 RV32IMFC 부분집합) | riscv-arch-test에서 펌웨어가 쓰는 명령군만 골라 CPU sim에서 실행 | 서명(signature) 일치 | (환경 구성 필요) | 미실행 | 코어는 현재 펌웨어 실행으로만 간접 확인 |  |
+| V-R1 | RISC-V | 코어 ISA 적합성(펌웨어가 쓰는 RV32IMFC 부분집합) | riscv-arch-test 2.7.4의 I, M, C, F 시험을 CPU 시뮬레이터에서 실행해 참조 서명과 비교(isa_conf/run_isa.py) | 서명 일치 | isa_conf/run_isa.py, isa_conf/model_test.h, isa_conf/link.ld | 부분 | 219개 중 218개 통과(I 37 + PASS-PATCHED 1, M 8, C 26, F 146). C/cebreak-01은 시간 초과. 변이(add를 sub로, fadd를 fsub로) 모두 검출(E28) | cebreak-01은 원인 미규명(코어 문제인지 시험 환경인지 구분 못 함). jalr-01은 소스의 la x0 한 줄을 바꿔서 통과(PASS-PATCHED). 특권 동작(trap, 인터럽트, CSR)은 시험하지 않음. 시험 모음은 저장소 밖에 있고 사용자가 내려받아야 함 |
 | V-A1 | RTL | GEMV, VFU 버퍼 한계 경계 | GEMV 모드 D: 한계(n 또는 d = XBUF/YBUF)와 초과(+1, +8, 2배, 양쪽 동시)를 하나씩 실행해 소프트웨어 기준과 비교. VFU softmax, divsoftmax, softmax2: 청크 길이 512, 513, 520, 1024. 11-27 이후 초과 시작은 거부되므로 판정은 acc/tb_conc 시나리오 5, 6 | 한계 안은 일치, 초과는 정의된 동작(오류 신호 또는 안전한 거부) | w8/overlimit.sh, vfu/overlimit.sh, acc/tb_conc/run_test.py (시나리오 5, 6) | 통과 | 11-23: 한계 안 통과, 초과는 전부 조용히 틀림(GEMV 512 빌드 7/7, 1024 빌드 6/6, VFU 513 불일치 3,115, 520 5,887, 1024 12,279). 11-27 RTL 보호 추가 후: GEMV N=513 시작 거부(STATUS bit1), D=513 거부, VFU n=513 거부, 각 거부 뒤 정상 시작은 수락되고 오류가 지워지며 결과 일치(시나리오 5, 6 통과) | 초과 값은 513 한 점만 시험(조건은 단조 비교). w8/overlimit.sh, vfu/overlimit.sh는 보호 추가 후 다시 돌리지 않음(이제 출력이 쓰이지 않아 불일치가 정상). 15M 빌드(XBUF 1024)는 미시험. 펌웨어가 STATUS bit1을 확인하는 코드는 아직 없음. 실험 E16 |
 | V-A2 | RTL | AXI 외부 읽기 경계: 4 KB 경계, 슬레이브 지연·정지·beat 간격, 오류 응답 | 무작위 AXI 슬레이브(ready 확률 1/0.5/0.1과 긴 정지, 지연 0~200 cycle, R beat 간격)에 가속기 line 요청(4 KB 경계 걸침, 긴 연속, 점프, 반복, 내림차순)과 CPU word 읽기를 섞어 입력. 오류 주입 시험은 한 beat에 SLVERR/DECERR | 매 cycle 프로토콜 검사 통과(16 B 정렬, 4 KB 비횡단, arlen≤MAXB, AR 안정, TD, CRED+1), 응답 데이터가 주소 해시와 일치, 오류 시 err_o 설정 후 리셋으로 해제 | acc/tb_axi_ext_rd/run.sh, checks.sh | 통과 | 5개 구성(MAXB/CRED/TD = 16/48/8, 8/16/2, 4/8/2, 32/48/8, 48/63/4) × 일반 21 seed(약 10.8만 line, 6,562 CPU 읽기, burst 약 2.4만) + 오류 주입 11 seed 모두 PASS. 변이 5건(4 KB 검사, 오류 플래그, 크레딧, CPU word 선택, TD 한도 제거)을 모두 검출 | 구성 제약(시험으로 확인): CRED ≥ MAXB(아니면 deadlock), TD는 2 이상의 2의 거듭제곱(TD=1, 3, 6은 응답이 밀림). 마스터 쪽 백프레셔는 rready=1이라 없음. 오류 정책은 현재 동작(sticky 플래그, 실행 계속)을 확인한 것이고 더 엄격한 정책 여부는 결정 대기(D7). 전체 칩에서의 오류 주입은 미시험 |
 | V-A3 | RTL | CPU, GEMV, VFU 동시 메모리 접근 충돌 | 펌웨어 시험(acc/tb_conc): 호출 전에 GEMV(256×128 int8), VFU softmax(512), CPU 계산을 각각 블로킹으로 측정(보정)한 뒤 시나리오를 시뮬레이터 실행 하나씩. 1 GEMV 중 CPU 계산, 2 VFU 중 CPU 계산, 3 GEMV 실행 중(⅓ 지점) VFU 시작, 4 VFU 실행 중(⅓ 지점) GEMV 시작, 5와 6은 한계 초과 시작(V-A1) | 1, 2: 결과가 순차 실행과 동일하고 실제로 겹침. 3: VFU 시작이 거부되고 GEMV는 정상 완료, VFU 데이터 불변. 4: 직렬화되어 정상 | acc/tb_conc/run_test.py, test_conc.c | 통과 | 1, 2 통과(불일치 0, 겹침 확인). 4 정상(직렬화). 3: 11-24에는 GEMV가 멈추고 결과 훼손(GEMV 128/128, VFU 508/512 틀림); 11-27 보호 추가 후 VFU 시작 거부(VFU STATUS bit1, err 0x2), GEMV 128/128 일치, 시간 초과 없음, VFU 데이터 변경 0워드. 보호를 막은 변이 시험은 GEMV 128/128 틀림, 시간 초과, VFU 데이터 512워드 변경으로 FAIL(검출) | 펌웨어가 busy를 먼저 확인하므로 정상 사용에서는 거부가 일어나지 않음(회귀 42/42 불변). CPU가 거부를 확인하는 코드는 아직 없음. 실험 E10, E16 |
@@ -143,7 +143,7 @@
 | V-F4 | FPU 연속 요청(back-to-back, 파이프라인 중첩) | FPU | 3 | 0.5일(xsim 포함 1일) | 없음 | 통과 | Verilator RTL(AFTER, DISTRIBUTED), xsim RTL, xsim 합성 네트리스트 모두 3896/3896, 요청 없는 결과 0. ADDMUL, NONCOMP, CONV 1.00 cycle/op, DIVSQRT 13.4 cycle/op. 합성 네트리스트는 그룹마다 1 cycle 길고 동시 진행이 1 더 많음(1,771→1,772 cycle, 3→4) | fpga/xsim/fpu_verilator.cpp(stream), fpga/xsim/tb_fpu.sv(STREAM) | 2026-11-24 |
 | V-A4 | 가속기 레지스터 인터페이스 경계: busy 중 쓰기, 잘못된 CTRL 값 | RTL | 4 | 0.5일 | busy 중 쓰기 등 정의되지 않은 동작의 정책 | 통과 | 6 시나리오 모두 PASS(결과 불일치 0, 실행 중 사이클 차이 -3 ~ +4, 되읽기 불일치 0, 오류 비트 0). 변조(gemv_acc에서 실행 중 쓰기를 허용)에서 시나리오 1이 FAIL(결과 16개 불일치) | acc/tb_a4/, acc/gemv_acc.sv, acc/vfu.sv | - |
 | V-F2 | FPU 예외 플래그(rflags) 비교 | FPU | 4 | 1일 | 플래그 기준 구현 선택(softfloat 등) | 통과 | 4개 구성(AFTER, DISTRIBUTED 각각 한 개씩과 stream) 모두 3,896/3,896 일치. 플래그 5종이 모두 기대값에 포함(NV 256, DZ 20, OF 30, UF 41, NX 많음). 변이 3종(전부 0, 비트 뒤집기, 기대값 변조) 모두 검출(E27) | fpga/xsim/fpu_flags_expect.c, fpu_flags_compare.py, fpu_verilator.cpp | - |
-| V-R1 | 코어 ISA 적합성(펌웨어가 쓰는 RV32IMFC 부분집합) | RISC-V | 5 | 1~2일 | 툴체인과 riscv-arch-test 환경 준비 | 미실행 | 코어는 현재 펌웨어 실행으로만 간접 확인 | (환경 구성 필요) | - |
+| V-R1 | 코어 ISA 적합성(펌웨어가 쓰는 RV32IMFC 부분집합) | RISC-V | 5 | 1~2일 | 툴체인과 riscv-arch-test 환경 준비 | 부분 | 219개 중 218개 통과(I 37 + PASS-PATCHED 1, M 8, C 26, F 146). C/cebreak-01은 시간 초과. 변이(add를 sub로, fadd를 fsub로) 모두 검출(E28) | isa_conf/run_isa.py, isa_conf/model_test.h, isa_conf/link.ld | - |
 
 ## 5. 블록별 점검 (FPU, RISC-V 코어, 가속기)
 
@@ -176,7 +176,7 @@
 | 데이터 포트 | 바이트 마스크, 크기, 정렬 | 간접 | xsim과 Verilator trace가 9,910 cycle까지 4,462 이벤트 동일 | V-I8 |
 | 스택 | 최소 스택 주소 | 간접 | 실행 로그의 min_stack_write |  |
 | 외부 인터럽트 | 사용하지 않음 | 제외 |  |  |
-| ISA 적합성(riscv-arch-test 등) | 명령 하나하나 | 없음 |  | V-R1 |
+| ISA 적합성(riscv-arch-test 등) | 명령 하나하나 | 있음(12-01) | I, M, C, F 218/219 통과, 특권 동작 제외(E28) | V-R1 |
 
 ### 가속기
 

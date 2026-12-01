@@ -276,6 +276,15 @@ EXPERIMENTS = [
   caveat='기대값은 x86 SSE의 동작에 의존한다(언더플로 판정은 반올림 후, RISC-V와 같다고 가정). RISC-V 기준 구현(Spike나 SoftFloat)과는 비교하지 않았다. 반올림 모드는 RNE와 F2I의 RTZ만 시험했다. 소프트웨어(펌웨어)가 fflags를 읽는 경로(CSR)는 시험하지 않았다. 가속기 쪽 FPU(gemv_acc, VFU)의 플래그는 대상이 아니다(결과값만 쓰고 플래그는 버린다).',
   impact='V-F2 완료. 계획서 격차 표의 FPU 예외 플래그 행을 갱신.',
   raw='v_f2_flags.out'),
+ dict(id='E28', date='2026-12-01', topic='V-R1: 코어 ISA 적합성(riscv-arch-test 2.7.4의 I, M, C, F)',
+  purpose='코어는 펌웨어 실행으로만 간접 확인했다(계획서 V-R1). 펌웨어가 쓰는 RV32IMFC 명령군을 표준 적합성 시험의 참조 서명과 비교한다.',
+  setup='riscv-non-isa/riscv-arch-test 태그 2.7.4(커밋 96e3589)를 사용자 승인 후 저장소 밖 임시 폴더에 내려받았다(저장소에 포함하지 않음). 2.x판은 참조 서명(references/*.reference_output)이 들어 있어 Spike나 Sail 없이 비교할 수 있다(3.x는 참조 서명이 없고 이 PC에 참조 모델이 없음). isa_conf/(model_test.h: 종료는 0x20000000 저장, link.ld: 코드 0x01000080, 데이터와 서명 1 MiB 아래, run_isa.py)로 확장마다 -march를 따로 컴파일(I: rv32i, M: rv32im, C: rv32ic, F: rv32if; C를 켜면 어셈블러가 시험 대상 명령을 압축 명령으로 바꿈), -mno-relax, -DFLEN=32. CPU 시뮬레이터(sim.cpp, 메모리를 -DMEMSZ로 64 MiB로 키운 빌드 obj_isa)에서 실행하고 2 MiB 덤프의 begin_signature~end_signature를 참조와 단어 단위로 비교. sim.cpp에 MEMSZ 빌드 옵션과 SIM_NO_TRAP_GUARD(0x1000000 영역 명령 인출 감시 끄기)를 추가(기본 동작 불변).',
+  result='219개 중 218개 통과: I 38개 중 37 통과와 1개 PASS-PATCHED(jalr-01), M 8/8, C 27개 중 26개, F 146/146. 통과하지 못한 것은 C/cebreak-01 하나(시간 초과). 시험 자체의 변이: add를 전부 sub로 바꾸면 서명 588단어 중 561이 달라지고, fadd.s를 전부 fsub.s로 바꾸면 1,156단어 중 237이 달라지며, add 한 개만 sub로 바꾼 31개 변이가 31개 모두 검출됨.',
+  observation='F 확장 146개와 M 8개가 모두 참조 서명과 같다. 이 환경에서 처음에는 65/219였던 것은 모두 시험 환경 문제였다: FLEN 정의 누락(F 145개), 시뮬레이터 메모리가 코드 영역 128 KiB뿐이라 분기 시험 코드(최대 1.75 MB)가 잘림(7개), 최신 어셈블러(binutils 2.42)가 시험 소스의 la x0,label을 거부(jalr-01, 이 한 줄을 같은 의미의 두 명령으로 바꿔 PASS-PATCHED로 표시). cebreak-01에서는 시험 초기화 코드가 mtvec을 옮기지 못하는 경우의 경로로 가서 처리기를 0x1000000에 복사하고, 시뮬레이터의 감시가 그 영역의 명령 인출을 트랩으로 보고 종료했다. 감시를 끄면 이제 종료하지 않고 시간 초과다.',
+  opinion='펌웨어가 쓰는 정수, 곱셈나눗셈, 압축, 단정밀도 부동소수점 명령군은 표준 서명과 일치한다(확신 높음, 이 시험 모음 한정). cebreak-01은 c.ebreak의 예외와 처리기 복귀를 보는 시험이고 이 펌웨어는 트랩을 쓰지 않으므로 우선순위가 낮지만, 코어 문제인지 시험 환경 문제인지는 구분하지 못했다.',
+  caveat='참조 서명은 2.7.4에 들어 있는 값이다(2022년). 이후 버전의 시험과 수정은 포함하지 않는다. 특권 동작(트랩, 인터럽트, CSR, privilege 시험)은 돌리지 않았다. jalr-01은 소스를 고쳐서 통과했고 cebreak-01은 통과하지 못했다. F 시험은 반올림 모드와 예외 플래그를 서명으로 보는 것까지만 확인(플래그는 V-F2에서 별도). 시험 대상은 CPU 단독 최상위(obj_isa, cv32e40p_top)이고 FPU 지연은 build_sim.sh의 기본값(CFG default)이다. 가속기가 붙은 SoC 구성은 아니다. 압축 명령은 C 확장 시험에서만 확인했다. Zifencei와 B, K 같은 다른 확장은 대상이 아니다.',
+  impact='V-R1을 부분 통과로 기록한다(218/219). 남은 것: cebreak-01 원인 규명, 특권 동작 시험 여부(사용자 결정).',
+  raw='v_r1_isa.out'),
 ]
 
 # (date, what was said, what was found, where recorded)

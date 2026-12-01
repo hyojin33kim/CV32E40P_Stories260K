@@ -64,6 +64,7 @@ DESC = {
  'p5_w8_logits.out': 'P5: int8 chunked classifier with logits in a DDR array vs one big call on Stories260K: bit-exact, LCH 96 edge case, mutation fails (11-29)',
  'v_p3_maxb.out': 'V-P3: AXI_MAXB / CRED / EQ sweep on the DDR layout (run_p2.py ctx 128 512, DDR latency 40 and 80); the gain comes from CRED, not burst length (11-30)',
  'v_f2_flags.out': 'V-F2: CPU FPU exception flags vs the host IEEE arithmetic, 3896 vectors x 4 configurations, plus the mutations of the check (11-30)',
+ 'v_r1_isa.out': 'V-R1: riscv-arch-test 2.7.4 I, M, C, F on the CPU simulator: 218 of 219 pass, cebreak-01 times out, mutation checks (12-01)',
  'npu_perf.out': 'DONE cycles and PERF counters of image_1/128/512 on the board-top simulation, the data of the NPU scaling analysis (11-27)',
  'dm_chip_route_summary.txt': 'RISC-V Debug Module build at 125 MHz: routed timing summary (WNS +0.110 ns), utilization, synthesis LUT/register lines (11-26)',
  'xsim_full_after_tbnet.out': 'full-chip RTL xsim rerun after the tb_chip.sv changes for the netlist: DONE run_cycles=157433, dump equal to Verilator (11-24)',

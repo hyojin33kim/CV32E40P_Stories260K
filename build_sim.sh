@@ -60,5 +60,6 @@ else
   EXTRA=(-GFPU=1 -GFPU_ADDMUL_LAT=$CPU_FPU_LAT -GFPU_OTHERS_LAT=$CPU_FPU_LAT)
   MDIR=${MDIR:-obj$SUF}; LOG=${LOG:-verilator_build.log}
 fi
+if [ -n "${MEMSZ:-}" ]; then EXTRA+=(-CFLAGS -DMEMSZ=$MEMSZ); fi   # sim.cpp flat memory size (default 0x1020000)
 if [ "${TRACE:-0}" = 1 ]; then MDIR=${MDIR}_trace; fi
 "$VERILATOR" --cc --exe --build -j 4 -Wno-fatal -Wno-BLKANDNBLK "${TRC[@]}" --top-module "$TOP" "${EXTRA[@]}" -f ${FPU_MANIFEST:-cv32e40p-master/cv32e40p_fpu_manifest.flist} "$PWD/sim.cpp" --Mdir "$PWD/$MDIR" > "$LOG" 2>&1
