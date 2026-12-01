@@ -1,9 +1,10 @@
-# 새 세션 인계 (2026-11-30, PR #19 병합 후)
+# 새 세션 인계 (2026-12-01, V-R1 PR #23 올린 직후)
 
 새 세션은 이 파일, `docs/DDR_ARCH_PLAN.md`(끝의 "P5 사전 점검"), `docs/EXPERIMENT_LOG.md`(E17~E25), `docs/VERIFICATION_PLAN.md`, `docs/REPRODUCE_CHECKS.md`(9절: 두 구조 실행법), `docs/LESSONS_LEARNED.md`(R15, R16)를 읽고 시작한다. 코드와 시험 상태는 기억에 의존하지 말고 `git log`, `git status`로 다시 확인한다.
 
 ## 작업 위치
-- **저장소 상태(11-30):** `main` = `743d544`(PR #18 E13~E25와 PR #19 `reproduce.sh` DDR 단계가 병합됨). 메인 체크아웃 `/home/hyojinkim/work/3_Company_PJT/CSO/Server/LLM/CV32E40P_Stories260K`는 `main`에 있다. 브랜치는 `main`과 `verification-followup` 둘뿐이다. `verification-followup`은 병합이 끝났지만 사용자의 지시로 원격과 로컬을 지우지 않았고, 워크트리 `.claude/worktrees/g0-repro`가 쓰고 있다(그 워크트리에 추적하지 않는 빌드 산출물이 많다). 지우려면 사용자에게 먼저 묻는다. **`p5-15m` 브랜치는 사용자가 시작을 허락하기 전까지 만들지 않는다.** 푸시는 새 브랜치로 하고 PR 병합은 소유자가 한다(저장소는 공개).
+- **저장소 상태(12-01):** `main` = PR #21 병합 커밋(PR #18 E13~E25, #19 `reproduce.sh` DDR 단계, #20 인수인계, #21 V-F2와 V-P3와 `xlsx`가 병합됨). 병합이 끝났지만 원격에 `handover-1130`, `plan-v-f2-v-p3`가 남아 있다(삭제는 사용자 허락 후). 메인 체크아웃 `/home/hyojinkim/work/3_Company_PJT/CSO/Server/LLM/CV32E40P_Stories260K`는 `main`에 있다. 브랜치는 `main`과 `verification-followup` 둘뿐이다. `verification-followup`은 병합이 끝났지만 사용자의 지시로 원격과 로컬을 지우지 않았고, 워크트리 `.claude/worktrees/g0-repro`가 쓰고 있다(그 워크트리에 추적하지 않는 빌드 산출물이 많다). 지우려면 사용자에게 먼저 묻는다. **`p5-15m` 브랜치는 사용자가 시작을 허락하기 전까지 만들지 않는다.** 푸시는 새 브랜치로 하고 PR 병합은 소유자가 한다(저장소는 공개).
+- **열린 PR(12-01 저녁): #22(이 인수인계 문서), #23(V-R1: `isa_conf/`, E28, `sim.cpp`의 `MEMSZ`와 `SIM_NO_TRAP_GUARD`)**. 둘 다 소유자가 병합한다. 병합 후 메인 체크아웃을 `main`으로 갱신한다. 원격에 병합이 끝난 `handover-1130`, `plan-v-f2-v-p3`, `verification-followup`이 남아 있다(삭제는 사용자 허락 후; `verification-followup`은 사용자 지시로 보류). 각 PR의 요약은 `.scratch`가 아니라 PR 본문에 있다.
 - **회귀:** 병합 전 `docs-two-flows` 브랜치에서 `./reproduce.sh quick`이 **50/50 OK**(기존 42 + DDR 8), 종료 코드 0, 이 PC에서 약 29분(시간이 가장 드는 곳은 G0 HOLD 회귀 약 16분, 시뮬레이터 빌드는 22초, DDR 단계 약 1분 반). 병합된 `main`에서는 다시 돌리지 않았다(파일 내용은 같음).
 - 메인 체크아웃에 있던 옛 수정(`docs/PLAYBOOK.md` 형식 변환과 `gen/` 산출물)은 사용자가 수정한 것이 아님을 확인하고 되돌렸다. 백업은 임시 폴더라 없을 수 있다.
 - 11-29에 원격의 잘못된 커밋 `e1f3f0e`(생성 파일 1.16 GB 포함)를 사용자 승인 후 `--force-with-lease`로 교체했다. 이후 `git add 디렉터리` 전체 추가는 하지 않는다(파일을 이름으로 추가하고 `git diff --cached --stat`으로 크기를 확인한다). `m15/.gitignore`가 `results/`, `results_k48/`, `*.f32`를 제외한다.
@@ -28,18 +29,30 @@
 - 순서 제안: (a) SRAM과 DDR 배치 확정 → (b) `XBUF` 변경을 합성으로 먼저 확인(120 MHz 여유 +0.44 ns가 유지되는지) → (c) 펌웨어와 이미지 빌더 일반화(260K에서 먼저 같은 결과가 나오는지 회귀) → (d) 15M 컨텍스트 1 비트 일치 → (e) 긴 컨텍스트.
 
 ### 2. 미실행 계획 항목(`docs/VERIFICATION_PLAN.md`)
-- V-F2 FPU 예외 플래그 비교(가능, 약 1일, `fpga/xsim/fpu_vectors.py`, `tb_fpu.sv`).
-- V-P3 타일링 전 DDR top의 `AXI_MAXB` 64/256 측정(가능, `build_sim.sh`; MAXB를 키우면 CRED와 외부 FIFO 한도도 함께 키워야 함).
-- V-R1 ISA 적합성(riscv-arch-test 내려받기가 필요하므로 사용자 승인 후).
+- ~~V-F2 FPU 예외 플래그 비교~~ **완료(12-01 병합, E27)**: 3,896개 벡터 x 4개 구성 플래그 일치, 변이 3종 검출. 한계: 기대값은 x86 SSE 기준(Spike/SoftFloat 비교 없음), RNE와 RTZ만.
+- ~~V-P3 AXI 버스트~~ **완료(12-01 병합, E26)**: 이득은 MAXB가 아니라 `CRED`에서 나온다(CRED 48→96, EQ 64→128이면 DDR 지연 80에서 약 -12 %, 지연 40은 변화 없음). **RTL 기본값은 바꾸지 않았다.** 적용하려면 합성으로 120 MHz 타이밍과 자원을 먼저 확인하고(약 30분~1시간) 사용자 결정을 받는다.
+- ~~V-R1 ISA 적합성~~ **부분 완료(PR #23, E28)**: riscv-arch-test 2.7.4의 I, M, C, F를 CPU 시뮬레이터에서 실행해 **218/219 통과**(I 37 + `PASS-PATCHED` 1, M 8, C 26, F 146). 시험 변이(add→sub 31개 단일 변이 전부 검출)로 시험의 민감도 확인. **남은 것:** `C/cebreak-01` 시간 초과(트랩 처리기 실행 중 멈춤, 코어 문제인지 시험 환경 문제인지 구분 못 함), 특권 동작(trap, 인터럽트, CSR, `privilege` 시험) 미실행, `jalr-01`은 소스 한 줄(`la x0,label`)을 고쳐서 통과. 시험 모음(1.2 GB)은 저장소에 없으며 `docs/REPRODUCE_CHECKS.md` 10절의 방법으로 내려받는다. 사용법: `MDIR=obj_isa MEMSZ=0x4000000 ./build_sim.sh` 후 `python3 isa_conf/run_isa.py <폴더> I M C F`(약 30초).
 - V-S1 합성 후 넷리스트 시뮬레이션(막힘, 결정 D4).
-- V-B0~B5 보드 항목(보드 없음). V-G6 정수 레인은 다른 세션 담당.
-- `docs/VERIFICATION_PLAN.xlsx`가 최신이 아니다(이 환경에 `openpyxl`이 없어 E24 이후 항목이 빠짐). `.md`는 최신이다. `pip install openpyxl` 후 `python3 docs/gen_verification_plan.py`를 다시 실행하면 된다.
+- V-B0~B5 보드 항목(보드 없음). **V-G6 정수 레인(I2)** 은 계획서에 "별도 세션에서 진행하기로 결정"으로만 적혀 있고 그 세션의 진행 여부는 모른다. 아래 "V-G6 작업 목록" 참고.
+- 위 항목 외에 이 PC에서 더 돌릴 검증은 없다. V-S1은 회사 Linux 서버가 필요하다(결정 D4: xsim 라이선스 인스턴스 한도 50,000 < 107,091, Verilator 변환 메모리 6.5 GB 이상 > 호스트 7.9 GB).
+- `docs/VERIFICATION_PLAN.xlsx`는 12-01에 다시 만들어 최신이다(PR #23 반영 후 전체 66개: 통과 52, 부분 4, 미실행 8, 미정 1, 제외 1). 다시 만들려면 `openpyxl`이 필요하다(시스템 Python에는 없음: `python3 -m venv <dir>`, `<dir>/bin/pip install openpyxl`, `<dir>/bin/python docs/gen_verification_plan.py`).
+
+### 2b. V-G6 작업 목록 (정수 레인, 새 하드웨어; 아직 시작하지 않음, 소요는 제 추정이며 이 일을 해 본 적은 없다)
+근거: `w8/W8_I1.md`(지금은 가중치만 int8이고 활성값과 KV는 fp32; int8 x int8 MAC 레인과 활성값 양자화기는 "시작하지 않음", CPU 루프로 양자화하면 스텝당 약 50K 사이클 추정)와 계획서 V-G6("고정소수점 C 기준부터 새로 시작").
+1. 수치 정의와 고정소수점 C 기준(토큰마다 최댓값으로 scale 계산, 반올림, 포화): 1~2일.
+2. 260K와 15M에서 정확도 측정(D1 기준 nll_delta <= 0.01, argmax >= 0.97): 1~2일. **손실이 크면 여기서 멈춘다.**
+3. RTL 설계(`gemv_acc` 옆 int8 MAC 레인, 활성값 양자화기, 레지스터 확장): 3~5일.
+4. RTL 검증(MAC 전수 65,536가지, 누적 폭과 오버플로, 포화와 반올림, 기존 모드 회귀, 변이): 3~5일.
+5. 펌웨어 통합과 호스트 모델 비트 일치(260K 컨텍스트 1/128/512): 2~3일.
+6. 합성과 타이밍(120 MHz 여유 +0.44 ns 유지, 면적): 2~4일.
+7. 15M 적용(P5 완료 후): P5에 따름.
+합계 약 2~3주. 권고: 1~2단계(RTL 없이 호스트 C 모델, 약 2~4일)만 먼저 하고, 다른 세션이 이미 있는지 확인한 뒤 3단계 이후로 간다. 15M(P5)과는 독립이며 지금 막힌 일이 아니다. 뒤집히는 조건: 속도나 면적이 가장 급한 목표가 되거나 15M이 fp32 레인으로는 시간이나 자원에 안 맞는 것이 측정으로 확인될 때.
 
 ### 3. 사용자 결정 대기
 - **D1 int8 합격 기준: 11-29 사용자가 확정함** (nll_delta ≤ 0.01 nats/토큰, argmax 일치 ≥ 0.97; 15M 측정값 +0.0008과 0.995로 약 10배 여유). 하드웨어와 소프트웨어의 비트 일치는 별개의 기준이며 D1은 int8 양자화가 모델 품질을 얼마나 해치는지만 정한다. 남은 것: 토크나이저와 실제 말뭉치가 생기면 같은 수치를 한 번 더 측정한다. 반증 조건: 실제 말뭉치에서 nll_delta가 0.01을 넘으면 per-row scale 대신 더 세밀한 양자화(그룹 scale)를 검토.
 - D2(15M 범위), D5(보드, 현재 없음), D6(커버리지와 형식 검증 도입 여부).
 - 선택: 143 MHz 재시도(탐색용), PC 절전 설정.
-- 허락 필요: `p5-15m` 브랜치로 P5 시작, 원격 `verification-followup` 삭제, 메인 체크아웃 `verilator_build_*.log` 정리(추적 안 됨).
+- 허락 필요: `p5-15m` 브랜치로 P5 시작(지시 전까지 만들지 않음), 원격 병합 완료 브랜치 삭제(`handover-1130`, `plan-v-f2-v-p3`, `verification-followup`), V-G6 1~2단계 시작과 다른 세션 확인, V-P3의 `CRED` 96/`EQ` 128 합성(보드의 실제 DDR 지연을 모르는 지금은 우선순위 낮음: 지연 80은 120 MHz에서 약 670 ns라 실제 보드는 40 안팎일 수 있음, 추정), 메인 체크아웃 `verilator_build_*.log` 정리(추적 안 됨).
 
 ### 4. P6 보드
 보드 없음. JTAG은 PS EMIO GPIO로 구동하는 것으로 결정(D8)했으나 구현과 OpenOCD 접속은 하지 않았다. `fpga/cv32e40p_clock_gate_fpga.sv`는 통과형이라 BUFGCE가 없다. 칩 최종형에는 BUFG와 BSCANE2가 없어야 한다는 것이 사용자 원칙이다(DM 필수, ILA는 기본 꺼진 디버그 빌드).
