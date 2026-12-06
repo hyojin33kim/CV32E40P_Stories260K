@@ -1,5 +1,13 @@
 # 새 세션 인계 (2026-12-01 밤, PR #23까지 병합 후)
 
+## 2026-12-06 방향 갱신: 차기 가속기 Profile
+
+- 사용자와 정한 Profile 목적: DeepSeek-V4.1-Flash를 지원할 차기 가속기의 연산·메모리 요구량 산정.
+- 기준점 `fc0c6a0`에 로컬 태그 `baseline-pre-deepseek-profile-20261206` 생성. 현재 스냅샷이며 태그 시점 회귀 재실행은 하지 않았다. 미추적 파일은 포함하지 않는다.
+- 작업 브랜치 `profile/deepseek-v4.1-flash`. 사용자가 2026-12-06에 기준 태그와 계획의 원격 보관을 승인했다. 계획은 PR로 검토하고 소유자가 병합한다.
+- 범위와 순서는 [DEEPSEEK_PROFILE_PLAN.md](DEEPSEEK_PROFILE_PLAN.md) 참고. 정적 비용표 → trace/시험 설계 → 현재 플랫폼 재생 → 차기 구조 산정 순서다.
+- 아래 P5·V-G6 등 기존 승인 대기 항목은 그대로 유지한다. 원본 모델 전체 실행이나 신규 RTL 착수로 해석하지 않는다.
+
 새 세션은 이 파일, `docs/DDR_ARCH_PLAN.md`(끝의 "P5 사전 점검"), `docs/EXPERIMENT_LOG.md`(E17~E28), `docs/VERIFICATION_PLAN.md`, `docs/REPRODUCE_CHECKS.md`(9절: 두 구조 실행법, 10절: ISA 적합성 시험), `docs/LESSONS_LEARNED.md`(R15, R16)를 읽고 시작한다. 코드와 시험 상태는 기억에 의존하지 말고 `git log`, `git status`로 다시 확인한다.
 
 ## 작업 위치
