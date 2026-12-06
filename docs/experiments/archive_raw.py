@@ -6,7 +6,8 @@ place where most raw numbers exist.
  - a file is copied again when it changed (newer mtime or different size);
  - files outside .scratch worth keeping are listed in EXTRA below (name in raw/ -> producer of the content).
 The "what is this" column of INDEX.md comes from DESC (known files); for the rest it shows the first line of the file and says that no description exists.
-usage: python3 docs/experiments/archive_raw.py"""
+usage: python3 docs/experiments/archive_raw.py [--only scratch_basename ...]"""
+import argparse
 import re
 import shutil
 import time
@@ -14,12 +15,19 @@ from pathlib import Path
 
 W = Path(__file__).resolve().parents[2]
 S = W / '.scratch'
+parser = argparse.ArgumentParser(description=__doc__)
+parser.add_argument('--only', nargs='+', help='archive only these scratch basenames; omit to keep the original all-files behavior')
+args = parser.parse_args()
+if args.only and any(Path(n).name != n for n in args.only):
+    parser.error('--only expects basenames, not paths')
+selected = set(args.only) if args.only else None
 R = W / 'docs' / 'experiments' / 'raw'
 R.mkdir(parents=True, exist_ok=True)
 MAX = 200_000
 
 # exact file name or prefix (ending with *) -> description. Only what is known for sure; everything else is listed without one.
 DESC = {
+ 'deepseek_static_e29.out': 'E29: static decode inventory and arithmetic fault checks; no model, GPU, or RTL execution (12-06)',
  'fpu_after.out': 'xsim FPU test (1,402 vectors) before the workaround: RTL 671/1402 (MUL 301, I2F 201, ADD 229 wrong), synthesized netlist 1402/1402 (11-22)',
  'fpu_net.out': 'same experiment, netlist run repeated: RTL 671/1402, netlist 1402/1402 (11-22)',
  'fpu_workaround.out': 'xsim FPU test with xsim_workaround.py: RTL 1402/1402, netlist 1402/1402 (11-22)',
@@ -118,13 +126,15 @@ def is_text(p):
         return False
 
 copied = skipped = 0
-files = sorted(p for p in S.glob('*') if p.is_file() and p.suffix in ('.out', '.txt', '.json') and not p.name.startswith('msg')) if S.exists() else []
+files = sorted(p for p in S.glob('*') if p.is_file() and p.suffix in ('.out', '.txt', '.json') and not p.name.startswith('msg') and (selected is None or p.name in selected)) if S.exists() else []
 for p in files:
     if p.stat().st_size > MAX or not is_text(p): skipped += 1; continue
     d = R / p.name
     if not d.exists() or d.stat().st_size != p.stat().st_size or p.stat().st_mtime > d.stat().st_mtime:
         shutil.copy2(p, d); copied += 1
 for name, (desc, src, pat) in EXTRA.items():
+    if selected is not None and name not in selected:
+        continue
     if src.exists():
         lines = [l for l in src.read_text(errors='replace').splitlines() if pat.search(l)]
         (R / name).write_text('\n'.join(lines) + '\n'); copied += 1

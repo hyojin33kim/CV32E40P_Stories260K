@@ -1,5 +1,16 @@
 # 새 세션 인계 (2026-12-01 밤, PR #23까지 병합 후)
 
+## 2026-12-06 방향 갱신: 차기 가속기 Profile
+
+- **최신 지시:** Profile 분석 우선. P5·V-G6 구현은 보류한다. 1차 정적 분석은 [DEEPSEEK_PROFILE_ANALYSIS.md](DEEPSEEK_PROFILE_ANALYSIS.md), 계산기·CSV는 `prof/deepseek_budget.py`, `prof/deepseek_matrix_inventory.csv`다(E29, V-DP1 부분).
+- **검증 범위:** 산술·경계 검사와 계산값 변이 3종 검출. 모델/RTL/보드 실행과 quick 회귀는 하지 않았다. reference의 BF16 KV·전체 index 계산·전체 KV concat을 packed/선별 계산 시나리오와 분리했다. 실제 trace·prefill·source hash 교차확인은 남아 있다.
+- **환경:** openpyxl·et-xmlfile 의존 패키지만 사용자 승인 후 저장소 밖 임시 venv에 설치했다. DeepSeek 소스·가중치는 다운로드하지 않고 웹 열람했다.
+- 사용자와 정한 Profile 목적: DeepSeek-V4.1-Flash를 지원할 차기 가속기의 연산·메모리 요구량 산정.
+- 기준점 `fc0c6a0`에 로컬 태그 `baseline-pre-deepseek-profile-20261206` 생성. 현재 스냅샷이며 태그 시점 회귀 재실행은 하지 않았다. 미추적 파일은 포함하지 않는다.
+- 작업 브랜치 `profile/deepseek-v4.1-flash`. 사용자가 2026-12-06에 기준 태그와 계획의 원격 보관을 승인했다. 계획은 PR로 검토하고 소유자가 병합한다.
+- 범위와 순서는 [DEEPSEEK_PROFILE_PLAN.md](DEEPSEEK_PROFILE_PLAN.md) 참고. 정적 비용표 → trace/시험 설계 → 현재 플랫폼 재생 → 차기 구조 산정 순서다.
+- 아래 P5·V-G6 등 기존 승인 대기 항목은 그대로 유지한다. 원본 모델 전체 실행이나 신규 RTL 착수로 해석하지 않는다.
+
 새 세션은 이 파일, `docs/DDR_ARCH_PLAN.md`(끝의 "P5 사전 점검"), `docs/EXPERIMENT_LOG.md`(E17~E28), `docs/VERIFICATION_PLAN.md`, `docs/REPRODUCE_CHECKS.md`(9절: 두 구조 실행법, 10절: ISA 적합성 시험), `docs/LESSONS_LEARNED.md`(R15, R16)를 읽고 시작한다. 코드와 시험 상태는 기억에 의존하지 말고 `git log`, `git status`로 다시 확인한다.
 
 ## 작업 위치

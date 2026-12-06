@@ -36,6 +36,7 @@
 | E26 | 2026-11-30 | V-P3: AXI 읽기 버스트 길이(MAXB)와 동시 요청 줄 수(CRED)가 DDR 구조의 사이클에 미치는 영향 | 모든 구성에서 로짓과 KV가 비트 일치. 컨텍스트 512, MAXB 16 / CRED 48(기본) 대비: MAXB 4는 +3.6 %(지연 40), +18.7 %(80), MAXB 8은 -0.1 %, -2.5 %, MAXB 32는 +6.3 %, +16.8 %, MAXB  | v_p3_maxb.out |
 | E27 | 2026-11-30 | V-F2: CPU FPU의 예외 플래그(rflags)를 IEEE 계산과 비교 | 4개 구성 모두 3,896/3,896 플래그 일치. 기대 플래그 분포: 없음 1,504, NX 2,045, UF+NX 41, OF+NX 30, DZ 20, NV 256(NV는 DIV 41개 등). 시험 자체의 변이 3종이 모두 FAIL로 검출됨: 모든 플래그를 0으로  | v_f2_flags.out |
 | E28 | 2026-12-01 | V-R1: 코어 ISA 적합성(riscv-arch-test 2.7.4의 I, M, C, F) | 219개 중 218개 통과: I 38개 중 37 통과와 1개 PASS-PATCHED(jalr-01), M 8/8, C 27개 중 26개, F 146/146. 통과하지 못한 것은 C/cebreak-01 하나(시간 초과). 시험 자체의 변이: add를 전부 sub로 바꾸면 | v_r1_isa.out |
+| E29 | 2026-12-06 | DeepSeek Profile: batch1 decode 정적 비용표와 산술 검사 | 정적 계산: 행렬 16,129,982,464 MAC/token, reference 형식 cold 가중치 15,729,942,528 B/token. 1M context global KV는 packed 가정 933,232,640 B 대 reference BF16 3,355 | deepseek_static_e29.out |
 
 ## 2. 실험별 기록
 
@@ -380,6 +381,17 @@
 - **정정 · 한계**: 참조 서명은 2.7.4에 들어 있는 값이다(2022년). 이후 버전의 시험과 수정은 포함하지 않는다. 특권 동작(트랩, 인터럽트, CSR, privilege 시험)은 돌리지 않았다. jalr-01은 소스를 고쳐서 통과했고 cebreak-01은 통과하지 못했다. F 시험은 반올림 모드와 예외 플래그를 서명으로 보는 것까지만 확인(플래그는 V-F2에서 별도). 시험 대상은 CPU 단독 최상위(obj_isa, cv32e40p_top)이고 FPU 지연은 build_sim.sh의 기본값(CFG default)이다. 가속기가 붙은 SoC 구성은 아니다. 압축 명령은 C 확장 시험에서만 확인했다. Zifencei와 B, K 같은 다른 확장은 대상이 아니다.
 - **영향 · 후속**: V-R1을 부분 통과로 기록한다(218/219). 남은 것: cebreak-01 원인 규명, 특권 동작 시험 여부(사용자 결정).
 - **원본 데이터 (docs/experiments/raw/)**: v_r1_isa.out
+
+### E29 DeepSeek Profile: batch1 decode 정적 비용표와 산술 검사 (2026-12-06)
+
+- **목적**: 차기 가속기의 연산·메모리 요구량 산정에 앞서 연산별 비용과 reference/배포 최적화의 차이를 분리한다.
+- **구성 / 명령**: 공식 Hugging Face revision 314113f8a7dadb388215396ba5fbee2c610a04d6의 설정·model.py 웹 열람, kernel.py와 engram.py는 main에서 열람(revision 본문·hash 교차확인은 남음). prof/deepseek_budget.py --check 및 prof/check_deepseek_budget.py. 원본 코드·가중치 다운로드와 모델 실행 없음. 사용자 승인한 openpyxl 3.1.5·et-xmlfile 2.0.0만 저장소 밖 임시 venv에 설치(wheel 268,969 B).
+- **결과 (측정값)**: 정적 계산: 행렬 16,129,982,464 MAC/token, reference 형식 cold 가중치 15,729,942,528 B/token. 1M context global KV는 packed 가정 933,232,640 B 대 reference BF16 3,355,443,200 B. 독립 산술·경계 검사 PASS; scale 누락, expert 수, grouped output의 계산값 오류 주입 3종 모두 검출.
+- **관찰**: reference는 양자화한 KV를 BF16 배열에 보관하고 index 전체 점수 계산 뒤 candidate mask를 적용하며, 각 CSA2층의 torch.cat이 전체 compressed prefix를 복사한다. 최적화 목표와 reference 비용을 같은 값으로 쓰면 안 된다.
+- **의견 / 해석 (확신도)**: 신규 정수 MAC RTL보다 혼합 정밀도 행렬과 메모리 접근 비용을 먼저 profile한다. 연산 소계 산술에는 확신이 높으나 실제 처리량·cache 효과는 미확인이다.
+- **정정 · 한계**: 계산기 검사가 upstream 모델·RTL의 정확성을 입증하지 않는다. shape·가중치 dtype는 실행과 비교하지 않았다. 소계는 비선형/양자화/attention·index 점수 연산/임시 traffic을 제외. source hash·실제 trace·prefill·보드·quick 회귀 미실행. 8 GB/token은 전부 4bit라는 앞선 개략 가정이었으며 실제 mixed dtype 산정에 사용하지 않는다.
+- **영향 · 후속**: V-DP1 부분으로 등록. 정적 CSV와 시험·trace 항목 정의. P5·V-G6는 보류 유지. 다음은 타일/gather 시험 또는 승인 후 소스 취득·shape 교차확인.
+- **원본 데이터 (docs/experiments/raw/)**: deepseek_static_e29.out
 
 ## 3. 판단 이력 (제가 드린 의견의 정정)
 
