@@ -2,6 +2,8 @@
 
 작성: 2026-12-06. 목적: 차기 가속기의 연산·메모리 요구량 산정.
 
+후속 기존 RTL 타일·행 접근 측정은 [DEEPSEEK_TILE_RESULTS.md](DEEPSEEK_TILE_RESULTS.md) 참고(E30). 아래 완료/미실행 표기는 정적 분석 단계 E29의 범위를 설명한다.
+
 ## 결론
 
 **우선 측정할 대상은 expert 가중치 공급, 혼합 정밀도 projection, indexer의 context별 비용이다.** 정수 MAC RTL을 먼저 만들 근거는 아직 없다. 현 플랫폼은 작은 타일과 주소 trace의 측정기로 사용한다.

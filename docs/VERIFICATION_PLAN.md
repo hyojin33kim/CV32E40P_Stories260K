@@ -6,13 +6,13 @@
 
 ## 1. 요약
 
-전체 67개: 통과 52, 부분 5, 미실행 8, 미정 1, 제외 1
+전체 68개: 통과 53, 부분 5, 미실행 8, 미정 1, 제외 1
 
 | 단계 | 통과 | 부분 | 미실행 | 미정 | 제외 |
 |---|---|---|---|---|---|
 | L0 도구 점검 | 3 | 1 | 0 | 0 | 0 |
 | L1 단위 | 6 | 0 | 0 | 0 | 0 |
-| L2 통합 | 20 | 0 | 0 | 1 | 0 |
+| L2 통합 | 21 | 0 | 0 | 1 | 0 |
 | L3 타이밍 | 6 | 1 | 0 | 0 | 1 |
 | L4 합성 후 | 0 | 0 | 1 | 0 | 0 |
 | L5 보드 | 0 | 1 | 5 | 0 | 0 |
@@ -22,7 +22,7 @@
 
 | 게이트 | 조건 | 현재 |
 |---|---|---|
-| Gate A: 시뮬레이션 완료 | L0~L2 전 항목 통과, quick 42/42, xsim 일치 | 대부분 통과. V-U2, V-P3 부분/미실행, V-N1 기준 미정 |
+| Gate A: 시뮬레이션 완료 | L0~L2 전 항목 통과, quick 50/50, xsim 일치 | 대부분 통과. V-U2, V-P3 부분/미실행, V-N1 기준 미정 |
 | Gate B: 합성 후 확인 | V-M1~M3 통과 + V-S1 통과 | V-M 통과, V-S1 미실행 |
 | Gate C: 보드 확인 | V-B0~B5 통과(DONE_V, CYCLES, 2 MiB 덤프 일치) | 미실행 |
 
@@ -60,12 +60,13 @@
 | V-I6 | RTL | DDR top vs 온칩 top | 같은 이미지를 두 top에서 실행 | 덤프 바이트 동일 | sim_axi_ddr.cpp (chip_axi_ddr_top) | 통과 | 8/64 토큰 동일 | 지연 모델과 row/bank 모델 포함 |
 | V-I7 | 보드 흐름 | PS 역할 시뮬레이션 | AXI4-Lite 레지스터 + AXI4 메모리 모델로 보드 흐름 재현 | 결과와 CYCLES 일치 | sim_axi.cpp, sim_axi_ddr.cpp | 통과 | 시뮬레이션 일치 | 실제 PS/PYNQ는 아님 |
 | V-I8 | RTL | xsim 전체 칩 vs Verilator | XPM URAM과 UNISIM 모델로 전체 칩을 xsim에서 실행 | 2 MiB 덤프 일치, DONE 도달 | fpga/xsim/run_xsim.sh | 통과 | run_cycles 157,433 (sim.cpp 157,437), 덤프 일치 | 작업 복사본 우회 패치 2건 필요(docs/XSIM_VS_VERILATOR.md) |
-| V-I9 | 전체 | 빠른 회귀 reproduce.sh quick | 42개 항목 일괄 | 42/42 OK | reproduce.sh quick | 통과 | RTL 변경마다 42/42 | 11-26: acc/chip_axi_top.sv에 DBG_PROBE(기본 0) 추가 후 42/42 OK(약 36분, raw/repro_dbgprobe.out); 이어서 soc_top, soc_chip, chip_axi_top에 디버그 모듈 연결(DM_EN 기본 0, DM_BUILD 없음) 후 42/42 OK(약 28분, 실패 0건, raw/repro_dm.out). 11-25 병합 상태에서도 42/42 |
+| V-I9 | 전체 | 빠른 회귀 reproduce.sh quick | 50개 비교 항목과 선행 HOLD/host 기준 검사 | 50/50 OK | reproduce.sh quick | 통과 | 2026-12-06 c08b219 RTL에서 50/50 OK, 종료 0, 기준 cycle delta +0(E31) | 11-26: acc/chip_axi_top.sv에 DBG_PROBE(기본 0) 추가 후 42/42 OK(약 36분, raw/repro_dbgprobe.out); 이어서 soc_top, soc_chip, chip_axi_top에 디버그 모듈 연결(DM_EN 기본 0, DM_BUILD 없음) 후 42/42 OK(약 28분, 실패 0건, raw/repro_dm.out). 11-25 병합 상태에서도 42/42 |
 | V-N1 | 수치 | int8 정확도 | fp32 대비 nll과 argmax 일치율 측정 | 제안: nll_delta ≤0.01, argmax ≥0.97 | w8/eval_w8.py, quant/ | 미정 | 측정 nll_delta +0.0023, argmax 0.987 | 합격 기준은 사용자 결정 대기 |
 | V-P1 | 성능 | 성능 카운터(gemv busy, vfu busy, acc stall, 읽은 line, tq_full, eq_max) | 카운터 레지스터 읽기 | 값이 시뮬레이션 모델과 일치 | acc/chip_axi_top.sv (0x200_0020..0x34) | 통과 | 구현과 시뮬레이션 확인 | 보드에서의 읽기는 미실행 |
 | V-P2 | 성능 | DRAM 지연과 row/bank 영향 | SIM_ROWBANK=1 (page, map, core MHz 환경변수) | 영향을 정량화 | sim_axi_ddr.cpp | 통과 | 단일 타일 영향 2% 이하 | 두 master가 동시에 접근하는 경우는 미시험 |
 | V-P3 | 성능 | DDR 구조의 AXI 읽기 버스트 길이(MAXB)와 동시 요청 줄 수(CRED) | run_p2.py(컨텍스트 128, 512)를 AXI_MAXB, AXI_CRED, 외부 줄 FIFO(EQ)를 바꾼 시뮬레이터로 지연 40, 80에서 실행 | 비트 일치 유지, 사이클 변화 측정 | build_sim.sh (AXI_MAXB, AXI_CRED), acc/tb_p2/run_p2.py | 통과 | 모든 구성 비트 일치. MAXB 16 / CRED 48(기본) 대비 컨텍스트 512: MAXB 16 + CRED 96은 지연 80에서 -12.5 %(지연 40은 0), MAXB 64는 같은 CRED에서 같거나 나쁨, MAXB 32/48은 CRED 48에서 +6~17 %. 이득은 버스트 길이가 아니라 CRED에서 나옴(E26) | 시뮬레이터의 DDR 지연 모델만 사용, 한 스텝 시험, fp32 가중치. CRED 96과 EQ 128은 합성하지 않았고 기본값은 바꾸지 않음(타이밍 확인 후 사용자 결정) |
 | V-P4 | 성능 | 어텐션의 KV 읽기: KV를 DDR에 둘 때 배치 두 가지 비교(P0) | python3 acc/tb_kvddr/run_test.py (obj_axi_ddr, DDR 모델 지연 40, 12.8 B/사이클) | head-major 배치가 [t][kv_dim] 배치보다 빠르고 버스트가 길어짐 | acc/tb_kvddr/test_kv.c, run_test.py | 통과 | ctx 512, 층 5 x 질의 헤드 8의 QK와 AV 80회: DDR [t][kv_dim] 268,536사이클(버스트 평균 2.00줄), DDR head-major 183,496(-31.7 %, 평균 16.00줄), 칩 안 169,176. ctx 128: 72,696 / 52,936 / 46,296. 읽은 줄 수는 배치와 무관하게 같음(81,920 / 20,480) | 값은 확인하지 않고 사이클만 봄(메모리 내용은 0). 한 번의 측정이고 DDR 모델 가정(지연 40, 12.8 B/사이클). 버스트 상한이 16줄이라 MAXB를 키우면 더 줄 수 있음(미측정). 어텐션만이고 토큰 전체가 아님 |
+| V-DP2 | Profile RTL 측정 | 기존 GEMV 타일과 합성 행 접근의 값·성능·전송량 | prof/check_deepseek_tiles.py: FP32/W8 4 shapes, regular/per-row/CPU-pack row 접근, Engram 크기 CPU copy; DDR 조건 3종, 펌웨어 주소/N/sentinel 변이 | 54/54 출력·guard·DONE·상태·명령/line/beat/busy 카운터 일치와 변이 3종 검출 | prof/deepseek_tiles.c, deepseek_tiles.ld, deepseek_tiles.py, check_deepseek_tiles.py | 통과 | 54/54 PASS, 변이 3/3 검출(E30). 64×512 기본 조건의 연속/행별/CPU pack firmware cycles=11061/172567/1582682. W8 256×512 engine cycles 33886 대 FP32 41905 | 합성 입력의 기존 RTL 시뮬레이션. 기본 1 MiB SRAM 구성, host dump 256 KiB. P2 128 KiB 전체 모델 배치·DeepSeek 원본·FP8/FP4·실제 trace·row/bank/cache·합성/보드는 대상 아님 |
 | V-P5 | 성능 | KV를 DDR에 둔 비용: 가중치만 DDR 대 P2 구성(전체 이미지 실행 사이클) | python3 acc/tb_p2/run_p2.py 와 이전 구성(obj_axi_ddr)을 SIM_DDR_LAT 40과 80에서 | 비용을 숫자로 얻음(합격 기준 없음) | acc/tb_p2/run_p2.py | 통과 | 지연 40: +3.0 / +3.5 / +4.0 %(ctx 1 / 128 / 512). 지연 80: +3.3 / +6.3 / +11.4 % | DDR 모델 가정. 한 번의 측정(결정적) |
 | V-C1 | 기능 | FPGA용 직결 클럭 게이트(fpga/cv32e40p_clock_gate_fpga.sv)의 시뮬레이션 | 매니페스트의 래치 모델을 직결 파일로 바꿔 soc_chip을 빌드하고 같은 이미지 3개를 실행 | 덤프와 사이클이 래치 모델과 동일 | .scratch/check_fpga_clock_gate.sh (FPU_MANIFEST 지원은 build_sim.sh) | 통과 | ctx 1, 128, 512에서 덤프 동일, 사이클 동일(157,437 / 214,257 / 382,970) | Verilator(soc_chip) 수준. xsim과 보드에서는 미확인. wfi가 없는 펌웨어라 게이팅 동작(잠들기와 깨우기)은 시험하지 않음 |
 | V-N2 | 수치 | 15M 모델 파일 점검과 호스트 기준 실행(P4 첫 단계) | m15/ref15.c를 stories15M.bin으로 실행 | 모델 헤더 구성값 확인, 탐욕 생성이 이야기 전개로 나옴 | m15/ref15.c | 통과 | 구성 dim 288, hidden 768, 6층, 6헤드, vocab 32,000, seq 256. 토큰 9038 2501 263 931 ...(Once upon a time ...), 24스텝 0.85초 | 공개 해시와 대조하지 않음, 토크나이저로 번호를 텍스트로 바꾸어 확인하지 않음, fp32만 |
@@ -136,6 +137,7 @@
 
 | ID | 시험 | 분류 | 우선순위 | 추정 작업량 | 선행 결정 | 상태 | 결과 / 근거 | 구현 위치 | 갱신일 |
 |---|---|---|---|---|---|---|---|---|---|
+| V-DP2 | 기존 GEMV 타일과 합성 행 접근의 값·성능·전송량 | Profile RTL 측정 | 1 | — (측정 완료) | Profile 우선 지시; 기존 RTL만 사용 | 통과 | 54/54 PASS, 변이 3/3 검출(E30). 64×512 기본 조건의 연속/행별/CPU pack firmware cycles=11061/172567/1582682. W8 256×512 engine cycles 33886 대 FP32 41905 | prof/deepseek_tiles.c, deepseek_tiles.ld, deepseek_tiles.py, check_deepseek_tiles.py | 2026-12-06 |
 | V-F3 | 펌웨어가 쓰지만 벡터에 없던 연산: SUB(fsub.s), F2I(fcvt.w.s, RTZ), 비교(flt.s, RTZ) | FPU | 1 | 0.5일 | 없음 | 통과 | xsim RTL, 네트리스트, Verilator RTL 모두 일치 | fpga/xsim/fpu_vectors.py | 2026-11-23 |
 | V-A2 | AXI 외부 읽기 경계: 4 KB 경계, 슬레이브 지연·정지·beat 간격, 오류 응답 | RTL | 2 | 1일 | 없음(오류 정책은 현재 동작을 확인, 변경 여부는 결정 D7) | 통과 | 5개 구성(MAXB/CRED/TD = 16/48/8, 8/16/2, 4/8/2, 32/48/8, 48/63/4) × 일반 21 seed(약 10.8만 line, 6,562 CPU 읽기, burst 약 2.4만) + 오류 주입 11 seed 모두 PASS. 변이 5건(4 KB 검사, 오류 플래그, 크레딧, CPU word 선택, TD 한도 제거)을 모두 검출 | acc/tb_axi_ext_rd/run.sh, checks.sh | 2026-11-23 |
 | V-F1 | FPU 경계값 벡터(subnormal, Inf, NaN, ±0) | FPU | 2 | 0.5일 | 없음 | 통과 | xsim RTL, 네트리스트, Verilator RTL(AFTER, DISTRIBUTED) 모두 3896/3896. 변이 시험(SUB→ADD 등 4건)이 모두 검출됨 | fpga/xsim/fpu_vectors.py (edge-*) | 2026-11-23 |
@@ -216,7 +218,7 @@
 1. 실행 전에 `tasklist.exe`로 남은 `vivado.exe`, `xsimk.exe`를 확인하고, Vivado와 대형 시뮬레이션은 직렬로 돌린다.
 2. xsim 결과는 V-T1(FPU 1,402 벡터)을 먼저 통과시킨 뒤에만 신뢰한다.
 3. 장시간 실행은 로그의 단위와 예상 종료 시점을 계산해 두고, 상한을 넘으면 중단한다.
-4. RTL을 바꾸면 V-I9(quick 42/42)를 다시 돌린다. 시험을 새로 만들면 V-T3(변이 시험)로 검출력을 확인한다.
+4. RTL을 바꾸면 V-I9(quick 50/50)를 다시 돌린다. 시험을 새로 만들면 V-T3(변이 시험)로 검출력을 확인한다.
 5. "통과"는 시뮬레이션 또는 합성 보고서 기준이며 보드 결과가 아니다. 보고할 때 둘을 구분한다.
 6. 결과 파일을 재사용하는 시험 스크립트는 입력이 바뀌면 낡은 결과를 비교하지 않는지 확인한다(`run_fpu_test.sh`는 실행 시작 때 결과 파일을 지운다).
 

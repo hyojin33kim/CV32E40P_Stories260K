@@ -2,12 +2,14 @@
 
 ## 2026-12-06 방향 갱신: 차기 가속기 Profile
 
+- **후속 측정 완료(E30):** 기존 RTL에서 합성 타일/행 접근 54/54회 통과, 주소·N·sentinel 펌웨어 변이 3종 검출. [DEEPSEEK_TILE_RESULTS.md](DEEPSEEK_TILE_RESULTS.md), `prof/deepseek_tiles_results.csv`, `prof/deepseek_tiles_run.json` 참고. 기본 1 MiB SRAM의 component 시험이며 P2 128 KiB 전체 모델 배치가 아니다. 신규 RTL 없음.
+- **회귀 완료(E31):** `./reproduce.sh quick`이 **50/50 OK, 종료 코드 0**, 기준 cycle delta +0. 측정한 RTL 기준은 `c08b219`이며 원시 출력은 `docs/experiments/raw/deepseek_quick_e31.out`이다. Profile simulator는 `.scratch/deepseek_rtl_20261206_210557/obj`에서 빌드하여 회귀의 기본 build 디렉터리와 격리했다. 실행 중인 작업은 없다.
 - **최신 지시:** Profile 분석 우선. P5·V-G6 구현은 보류한다. 1차 정적 분석은 [DEEPSEEK_PROFILE_ANALYSIS.md](DEEPSEEK_PROFILE_ANALYSIS.md), 계산기·CSV는 `prof/deepseek_budget.py`, `prof/deepseek_matrix_inventory.csv`다(E29, V-DP1 부분).
-- **검증 범위:** 산술·경계 검사와 계산값 변이 3종 검출. 모델/RTL/보드 실행과 quick 회귀는 하지 않았다. reference의 BF16 KV·전체 index 계산·전체 KV concat을 packed/선별 계산 시나리오와 분리했다. 실제 trace·prefill·source hash 교차확인은 남아 있다.
+- **정적 단계(E29)의 검증 범위:** 산술·경계 검사와 계산값 변이 3종 검출. 이 단계에서는 모델/RTL/보드 실행과 quick 회귀를 하지 않았다. reference의 BF16 KV·전체 index 계산·전체 KV concat을 packed/선별 계산 시나리오와 분리했다. 실제 trace·prefill·upstream source hash 교차확인은 남아 있다.
 - **환경:** openpyxl·et-xmlfile 의존 패키지만 사용자 승인 후 저장소 밖 임시 venv에 설치했다. DeepSeek 소스·가중치는 다운로드하지 않고 웹 열람했다.
 - 사용자와 정한 Profile 목적: DeepSeek-V4.1-Flash를 지원할 차기 가속기의 연산·메모리 요구량 산정.
 - 기준점 `fc0c6a0`에 로컬 태그 `baseline-pre-deepseek-profile-20261206` 생성. 현재 스냅샷이며 태그 시점 회귀 재실행은 하지 않았다. 미추적 파일은 포함하지 않는다.
-- 작업 브랜치 `profile/deepseek-v4.1-flash`. 사용자가 2026-12-06에 기준 태그와 계획의 원격 보관을 승인했다. 계획은 PR로 검토하고 소유자가 병합한다.
+- 계획·정적 분석 브랜치 `profile/deepseek-v4.1-flash`의 PR #27은 소유자가 병합했다. 후속 측정 작업 브랜치는 `profile/deepseek-rtl-tiles`이며, 측정한 RTL 기준은 `c08b219`다. 사용자가 2026-12-06에 원격 보관을 승인했으며 후속 PR도 소유자가 병합한다.
 - 범위와 순서는 [DEEPSEEK_PROFILE_PLAN.md](DEEPSEEK_PROFILE_PLAN.md) 참고. 정적 비용표 → trace/시험 설계 → 현재 플랫폼 재생 → 차기 구조 산정 순서다.
 - 아래 P5·V-G6 등 기존 승인 대기 항목은 그대로 유지한다. 원본 모델 전체 실행이나 신규 RTL 착수로 해석하지 않는다.
 

@@ -28,6 +28,8 @@ MAX = 200_000
 # exact file name or prefix (ending with *) -> description. Only what is known for sure; everything else is listed without one.
 DESC = {
  'deepseek_static_e29.out': 'E29: static decode inventory and arithmetic fault checks; no model, GPU, or RTL execution (12-06)',
+ 'deepseek_tiles_e30.out': 'E30: 54 existing-RTL synthetic GEMV/row-access cases and three firmware mutations, with build/source hashes (12-06)',
+ 'deepseek_quick_e31.out': 'E31: existing reproduce.sh quick regression on c08b219 RTL, 50/50 OK and exit 0; full console output (12-06)',
  'fpu_after.out': 'xsim FPU test (1,402 vectors) before the workaround: RTL 671/1402 (MUL 301, I2F 201, ADD 229 wrong), synthesized netlist 1402/1402 (11-22)',
  'fpu_net.out': 'same experiment, netlist run repeated: RTL 671/1402, netlist 1402/1402 (11-22)',
  'fpu_workaround.out': 'xsim FPU test with xsim_workaround.py: RTL 1402/1402, netlist 1402/1402 (11-22)',
