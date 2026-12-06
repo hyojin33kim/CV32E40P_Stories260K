@@ -2,6 +2,8 @@
 
 ## 2026-12-06 방향 갱신: 차기 가속기 Profile
 
+- **현재 후속 완료(E32):** PR #28은 소유자가 병합했다. `profile/deepseek-128k`(기준 main `1308a4a`)에서 P2 DDR 2 MiB/SRAM 128 KiB의 분할 packing 24/24, 펌웨어 변이 4/4, legacy 호환 3/3 통과. [DEEPSEEK_128K_RESULTS.md](DEEPSEEK_128K_RESULTS.md), `prof/deepseek128_results.csv`, `prof/deepseek128_run.json` 참고. 실행 중인 작업은 없다. 신규 RTL·P5·V-G6는 보류한다.
+- **다음 Profile 항목:** 동일 KV의 query head 재사용과 128 KiB 내 query/score/누적값 저장·spill을 포함하는 시험. 단일 query CPU pack 결과만으로 다중 head의 경로를 결정하지 않는다. 현재 계측 기준은 16행·32 KiB이며 실사용 단일 query는 행별 GEMV가 더 빠르다. 이번 전체 quick은 재실행하지 않았고 E31의 50/50은 동일 RTL의 이전 근거로 유지한다.
 - **후속 측정 완료(E30):** 기존 RTL에서 합성 타일/행 접근 54/54회 통과, 주소·N·sentinel 펌웨어 변이 3종 검출. [DEEPSEEK_TILE_RESULTS.md](DEEPSEEK_TILE_RESULTS.md), `prof/deepseek_tiles_results.csv`, `prof/deepseek_tiles_run.json` 참고. 기본 1 MiB SRAM의 component 시험이며 P2 128 KiB 전체 모델 배치가 아니다. 신규 RTL 없음.
 - **회귀 완료(E31):** `./reproduce.sh quick`이 **50/50 OK, 종료 코드 0**, 기준 cycle delta +0. 측정한 RTL 기준은 `c08b219`이며 원시 출력은 `docs/experiments/raw/deepseek_quick_e31.out`이다. Profile simulator는 `.scratch/deepseek_rtl_20261206_210557/obj`에서 빌드하여 회귀의 기본 build 디렉터리와 격리했다. 실행 중인 작업은 없다.
 - **최신 지시:** Profile 분석 우선. P5·V-G6 구현은 보류한다. 1차 정적 분석은 [DEEPSEEK_PROFILE_ANALYSIS.md](DEEPSEEK_PROFILE_ANALYSIS.md), 계산기·CSV는 `prof/deepseek_budget.py`, `prof/deepseek_matrix_inventory.csv`다(E29, V-DP1 부분).

@@ -1,0 +1,39 @@
+{
+  "start": "2026-12-06T12:59:13.771732+00:00",
+  "completed": true,
+  "git_head": "1308a4adf27e91bb32b0cfe8075a70c5d26120cf",
+  "simulator_sha256": "a7284f5fee8e0c75caaf8c8768e8c437a37e4a85fd9e9ff2806333fc5a901675",
+  "sources_sha256": {
+    "prof/deepseek_tiles.py": "eca1e2eb7ba14b36350d3db7c9a32f11ab076e6200347dfd6d91e7a632a37072",
+    "prof/deepseek_tiles.c": "5ee44b2b36ee06d309450f253cffb31c7ed7ac775868194a57637bd2c391b312",
+    "prof/deepseek_tiles.ld": "4a6bd52618a74574dc191e583c079b712a8e05ad6474181b70c3bed0c7390cc1",
+    "acc/gemv_acc.sv": "37537f9e92a4bba25cbf6248b1ee56bedd5135881324e4e2cfd07f90d775b1a3",
+    "prof/deepseek_tiles_p2.ld": "225e345ef3571e3da39ab770dcf1ce2bb44c54b3ac6365b430f02589dc93d236",
+    "acc/chip_axi_ddr_top.sv": "cf7b30a8edd4aa433a492b8c7336fc6af25f5d3d62b390310b0a4c19716fcc39",
+    "sim_axi_ddr.cpp": "cb3ea12f974d19313f2de061767a0292564e33ac88ff1739da06b728a0723c5f"
+  },
+  "synthetic": true,
+  "mutation": null,
+  "verified_build_parameters": {
+    "ACC_LANES": "4",
+    "VFU_LANES": "4",
+    "ACC_RUN": "8",
+    "ACC_FDEPTH": "256",
+    "CPU_FPU_LAT": "4",
+    "ACC_FPU_LAT": "4",
+    "VFU_FPU_LAT": "4",
+    "SRAM_RLAT": "1",
+    "SRAM_RLAT_B": "2",
+    "SRAM_AREG": "0",
+    "AXI_MAXB": "16",
+    "AXI_WT": "3",
+    "AXI_CRED": "48",
+    "DDR_WIN": "2097152",
+    "SRAM_LINES": "8192"
+  },
+  "layout": "p2-128k",
+  "simulator_config": "D2, 4 MAC lanes, FPU latency 4, RUN 8, CRED 48, MAXB 16",
+  "ddr_model": "fixed latency/bandwidth, OUT 8, ROWBANK disabled",
+  "cases": 24,
+  "elapsed_seconds": 585.9903623529999
+}

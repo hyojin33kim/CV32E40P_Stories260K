@@ -50,6 +50,7 @@ ROWS = [
  ('V-P3', 'L2 통합', '성능', 'DDR 구조의 AXI 읽기 버스트 길이(MAXB)와 동시 요청 줄 수(CRED)', 'run_p2.py(컨텍스트 128, 512)를 AXI_MAXB, AXI_CRED, 외부 줄 FIFO(EQ)를 바꾼 시뮬레이터로 지연 40, 80에서 실행', '비트 일치 유지, 사이클 변화 측정', 'build_sim.sh (AXI_MAXB, AXI_CRED), acc/tb_p2/run_p2.py', '통과', '모든 구성 비트 일치. MAXB 16 / CRED 48(기본) 대비 컨텍스트 512: MAXB 16 + CRED 96은 지연 80에서 -12.5 %(지연 40은 0), MAXB 64는 같은 CRED에서 같거나 나쁨, MAXB 32/48은 CRED 48에서 +6~17 %. 이득은 버스트 길이가 아니라 CRED에서 나옴(E26)', '시뮬레이터의 DDR 지연 모델만 사용, 한 스텝 시험, fp32 가중치. CRED 96과 EQ 128은 합성하지 않았고 기본값은 바꾸지 않음(타이밍 확인 후 사용자 결정)'),
  ('V-P4', 'L2 통합', '성능', '어텐션의 KV 읽기: KV를 DDR에 둘 때 배치 두 가지 비교(P0)', 'python3 acc/tb_kvddr/run_test.py (obj_axi_ddr, DDR 모델 지연 40, 12.8 B/사이클)', 'head-major 배치가 [t][kv_dim] 배치보다 빠르고 버스트가 길어짐', 'acc/tb_kvddr/test_kv.c, run_test.py', '통과', 'ctx 512, 층 5 x 질의 헤드 8의 QK와 AV 80회: DDR [t][kv_dim] 268,536사이클(버스트 평균 2.00줄), DDR head-major 183,496(-31.7 %, 평균 16.00줄), 칩 안 169,176. ctx 128: 72,696 / 52,936 / 46,296. 읽은 줄 수는 배치와 무관하게 같음(81,920 / 20,480)', '값은 확인하지 않고 사이클만 봄(메모리 내용은 0). 한 번의 측정이고 DDR 모델 가정(지연 40, 12.8 B/사이클). 버스트 상한이 16줄이라 MAXB를 키우면 더 줄 수 있음(미측정). 어텐션만이고 토큰 전체가 아님'),
  ('V-DP2', 'L2 통합', 'Profile RTL 측정', '기존 GEMV 타일과 합성 행 접근의 값·성능·전송량', 'prof/check_deepseek_tiles.py: FP32/W8 4 shapes, regular/per-row/CPU-pack row 접근, Engram 크기 CPU copy; DDR 조건 3종, 펌웨어 주소/N/sentinel 변이', '54/54 출력·guard·DONE·상태·명령/line/beat/busy 카운터 일치와 변이 3종 검출', 'prof/deepseek_tiles.c, deepseek_tiles.ld, deepseek_tiles.py, check_deepseek_tiles.py', '통과', '54/54 PASS, 변이 3/3 검출(E30). 64×512 기본 조건의 연속/행별/CPU pack firmware cycles=11061/172567/1582682. W8 256×512 engine cycles 33886 대 FP32 41905', '합성 입력의 기존 RTL 시뮬레이션. 기본 1 MiB SRAM 구성, host dump 256 KiB. P2 128 KiB 전체 모델 배치·DeepSeek 원본·FP8/FP4·실제 trace·row/bank/cache·합성/보드는 대상 아님'),
+ ('V-DP3', 'L2 통합', 'Profile RTL 측정', 'P2 128 KiB 분할 staging과 마지막 나머지 행', 'prof/check_deepseek_tiles.py --p2: 64/65행, chunk 1/4/16/32 및 대조군, DDR latency 40/80; 주소/N/output/packing guard 변이', 'P2 24/24, 변이 4/4, legacy 선택 3/3, build 파라미터/guard/출력/전송량/명령 수 일치', 'prof/deepseek_tiles.py, deepseek_tiles.c, deepseek_tiles_p2.ld, check_deepseek_tiles.py', '통과', '24/24, 변이 4/4, legacy 3/3(E32). 64행 chunk16/32의 기본 firmware cycles=1617559/1616099, staging=32/64 KiB. 65행 나머지 출력과 guard 일치', '128 KiB 실제 파라미터의 합성 component 시험. 단일 query만 측정. 원본 모델·FP8/FP4·다중 head·overlap·전체 모델 SRAM liveness 미검증. quick은 이번에 재실행하지 않음(E31 이전 근거 유지)'),
  # ---- timing
  ('V-M1', 'L3 타이밍', '타이밍', '온칩 top 125 MHz (OOC)', 'fpga/run_chip.sh 단독 배치 합성', 'WNS ≥ 0', 'fpga/run_chip.sh', '통과', 'WNS +0.249 ns', ''),
  ('V-M2', 'L3 타이밍', '타이밍', 'DDR top 125 MHz (OOC)', 'int8 모드 + 외부 FIFO 포함', 'WNS ≥ 0', 'fpga/run_chip.sh (WITH_DDR=1)', '통과', 'WNS +0.155 ns', ''),
@@ -104,6 +105,7 @@ ROWS = [
 NEW_META = {
  # id: (priority, estimate, prerequisite / decision, last update)
  'V-DP2': (1, '— (측정 완료)', 'Profile 우선 지시; 기존 RTL만 사용', '2026-12-06'),
+ 'V-DP3': (1, '— (측정 완료)', 'P2 기존 파라미터; 신규 RTL 없음', '2026-12-06'),
  'V-F3': (1, '0.5일', '없음', '2026-11-23'),
  'V-F1': (2, '0.5일', '없음', '2026-11-23'),
  'V-F4': (3, '0.5일(xsim 포함 1일)', '없음', '2026-11-24'),

@@ -6,13 +6,13 @@
 
 ## 1. 요약
 
-전체 68개: 통과 53, 부분 5, 미실행 8, 미정 1, 제외 1
+전체 69개: 통과 54, 부분 5, 미실행 8, 미정 1, 제외 1
 
 | 단계 | 통과 | 부분 | 미실행 | 미정 | 제외 |
 |---|---|---|---|---|---|
 | L0 도구 점검 | 3 | 1 | 0 | 0 | 0 |
 | L1 단위 | 6 | 0 | 0 | 0 | 0 |
-| L2 통합 | 21 | 0 | 0 | 1 | 0 |
+| L2 통합 | 22 | 0 | 0 | 1 | 0 |
 | L3 타이밍 | 6 | 1 | 0 | 0 | 1 |
 | L4 합성 후 | 0 | 0 | 1 | 0 | 0 |
 | L5 보드 | 0 | 1 | 5 | 0 | 0 |
@@ -67,6 +67,7 @@
 | V-P3 | 성능 | DDR 구조의 AXI 읽기 버스트 길이(MAXB)와 동시 요청 줄 수(CRED) | run_p2.py(컨텍스트 128, 512)를 AXI_MAXB, AXI_CRED, 외부 줄 FIFO(EQ)를 바꾼 시뮬레이터로 지연 40, 80에서 실행 | 비트 일치 유지, 사이클 변화 측정 | build_sim.sh (AXI_MAXB, AXI_CRED), acc/tb_p2/run_p2.py | 통과 | 모든 구성 비트 일치. MAXB 16 / CRED 48(기본) 대비 컨텍스트 512: MAXB 16 + CRED 96은 지연 80에서 -12.5 %(지연 40은 0), MAXB 64는 같은 CRED에서 같거나 나쁨, MAXB 32/48은 CRED 48에서 +6~17 %. 이득은 버스트 길이가 아니라 CRED에서 나옴(E26) | 시뮬레이터의 DDR 지연 모델만 사용, 한 스텝 시험, fp32 가중치. CRED 96과 EQ 128은 합성하지 않았고 기본값은 바꾸지 않음(타이밍 확인 후 사용자 결정) |
 | V-P4 | 성능 | 어텐션의 KV 읽기: KV를 DDR에 둘 때 배치 두 가지 비교(P0) | python3 acc/tb_kvddr/run_test.py (obj_axi_ddr, DDR 모델 지연 40, 12.8 B/사이클) | head-major 배치가 [t][kv_dim] 배치보다 빠르고 버스트가 길어짐 | acc/tb_kvddr/test_kv.c, run_test.py | 통과 | ctx 512, 층 5 x 질의 헤드 8의 QK와 AV 80회: DDR [t][kv_dim] 268,536사이클(버스트 평균 2.00줄), DDR head-major 183,496(-31.7 %, 평균 16.00줄), 칩 안 169,176. ctx 128: 72,696 / 52,936 / 46,296. 읽은 줄 수는 배치와 무관하게 같음(81,920 / 20,480) | 값은 확인하지 않고 사이클만 봄(메모리 내용은 0). 한 번의 측정이고 DDR 모델 가정(지연 40, 12.8 B/사이클). 버스트 상한이 16줄이라 MAXB를 키우면 더 줄 수 있음(미측정). 어텐션만이고 토큰 전체가 아님 |
 | V-DP2 | Profile RTL 측정 | 기존 GEMV 타일과 합성 행 접근의 값·성능·전송량 | prof/check_deepseek_tiles.py: FP32/W8 4 shapes, regular/per-row/CPU-pack row 접근, Engram 크기 CPU copy; DDR 조건 3종, 펌웨어 주소/N/sentinel 변이 | 54/54 출력·guard·DONE·상태·명령/line/beat/busy 카운터 일치와 변이 3종 검출 | prof/deepseek_tiles.c, deepseek_tiles.ld, deepseek_tiles.py, check_deepseek_tiles.py | 통과 | 54/54 PASS, 변이 3/3 검출(E30). 64×512 기본 조건의 연속/행별/CPU pack firmware cycles=11061/172567/1582682. W8 256×512 engine cycles 33886 대 FP32 41905 | 합성 입력의 기존 RTL 시뮬레이션. 기본 1 MiB SRAM 구성, host dump 256 KiB. P2 128 KiB 전체 모델 배치·DeepSeek 원본·FP8/FP4·실제 trace·row/bank/cache·합성/보드는 대상 아님 |
+| V-DP3 | Profile RTL 측정 | P2 128 KiB 분할 staging과 마지막 나머지 행 | prof/check_deepseek_tiles.py --p2: 64/65행, chunk 1/4/16/32 및 대조군, DDR latency 40/80; 주소/N/output/packing guard 변이 | P2 24/24, 변이 4/4, legacy 선택 3/3, build 파라미터/guard/출력/전송량/명령 수 일치 | prof/deepseek_tiles.py, deepseek_tiles.c, deepseek_tiles_p2.ld, check_deepseek_tiles.py | 통과 | 24/24, 변이 4/4, legacy 3/3(E32). 64행 chunk16/32의 기본 firmware cycles=1617559/1616099, staging=32/64 KiB. 65행 나머지 출력과 guard 일치 | 128 KiB 실제 파라미터의 합성 component 시험. 단일 query만 측정. 원본 모델·FP8/FP4·다중 head·overlap·전체 모델 SRAM liveness 미검증. quick은 이번에 재실행하지 않음(E31 이전 근거 유지) |
 | V-P5 | 성능 | KV를 DDR에 둔 비용: 가중치만 DDR 대 P2 구성(전체 이미지 실행 사이클) | python3 acc/tb_p2/run_p2.py 와 이전 구성(obj_axi_ddr)을 SIM_DDR_LAT 40과 80에서 | 비용을 숫자로 얻음(합격 기준 없음) | acc/tb_p2/run_p2.py | 통과 | 지연 40: +3.0 / +3.5 / +4.0 %(ctx 1 / 128 / 512). 지연 80: +3.3 / +6.3 / +11.4 % | DDR 모델 가정. 한 번의 측정(결정적) |
 | V-C1 | 기능 | FPGA용 직결 클럭 게이트(fpga/cv32e40p_clock_gate_fpga.sv)의 시뮬레이션 | 매니페스트의 래치 모델을 직결 파일로 바꿔 soc_chip을 빌드하고 같은 이미지 3개를 실행 | 덤프와 사이클이 래치 모델과 동일 | .scratch/check_fpga_clock_gate.sh (FPU_MANIFEST 지원은 build_sim.sh) | 통과 | ctx 1, 128, 512에서 덤프 동일, 사이클 동일(157,437 / 214,257 / 382,970) | Verilator(soc_chip) 수준. xsim과 보드에서는 미확인. wfi가 없는 펌웨어라 게이팅 동작(잠들기와 깨우기)은 시험하지 않음 |
 | V-N2 | 수치 | 15M 모델 파일 점검과 호스트 기준 실행(P4 첫 단계) | m15/ref15.c를 stories15M.bin으로 실행 | 모델 헤더 구성값 확인, 탐욕 생성이 이야기 전개로 나옴 | m15/ref15.c | 통과 | 구성 dim 288, hidden 768, 6층, 6헤드, vocab 32,000, seq 256. 토큰 9038 2501 263 931 ...(Once upon a time ...), 24스텝 0.85초 | 공개 해시와 대조하지 않음, 토크나이저로 번호를 텍스트로 바꾸어 확인하지 않음, fp32만 |
@@ -138,6 +139,7 @@
 | ID | 시험 | 분류 | 우선순위 | 추정 작업량 | 선행 결정 | 상태 | 결과 / 근거 | 구현 위치 | 갱신일 |
 |---|---|---|---|---|---|---|---|---|---|
 | V-DP2 | 기존 GEMV 타일과 합성 행 접근의 값·성능·전송량 | Profile RTL 측정 | 1 | — (측정 완료) | Profile 우선 지시; 기존 RTL만 사용 | 통과 | 54/54 PASS, 변이 3/3 검출(E30). 64×512 기본 조건의 연속/행별/CPU pack firmware cycles=11061/172567/1582682. W8 256×512 engine cycles 33886 대 FP32 41905 | prof/deepseek_tiles.c, deepseek_tiles.ld, deepseek_tiles.py, check_deepseek_tiles.py | 2026-12-06 |
+| V-DP3 | P2 128 KiB 분할 staging과 마지막 나머지 행 | Profile RTL 측정 | 1 | — (측정 완료) | P2 기존 파라미터; 신규 RTL 없음 | 통과 | 24/24, 변이 4/4, legacy 3/3(E32). 64행 chunk16/32의 기본 firmware cycles=1617559/1616099, staging=32/64 KiB. 65행 나머지 출력과 guard 일치 | prof/deepseek_tiles.py, deepseek_tiles.c, deepseek_tiles_p2.ld, check_deepseek_tiles.py | 2026-12-06 |
 | V-F3 | 펌웨어가 쓰지만 벡터에 없던 연산: SUB(fsub.s), F2I(fcvt.w.s, RTZ), 비교(flt.s, RTZ) | FPU | 1 | 0.5일 | 없음 | 통과 | xsim RTL, 네트리스트, Verilator RTL 모두 일치 | fpga/xsim/fpu_vectors.py | 2026-11-23 |
 | V-A2 | AXI 외부 읽기 경계: 4 KB 경계, 슬레이브 지연·정지·beat 간격, 오류 응답 | RTL | 2 | 1일 | 없음(오류 정책은 현재 동작을 확인, 변경 여부는 결정 D7) | 통과 | 5개 구성(MAXB/CRED/TD = 16/48/8, 8/16/2, 4/8/2, 32/48/8, 48/63/4) × 일반 21 seed(약 10.8만 line, 6,562 CPU 읽기, burst 약 2.4만) + 오류 주입 11 seed 모두 PASS. 변이 5건(4 KB 검사, 오류 플래그, 크레딧, CPU word 선택, TD 한도 제거)을 모두 검출 | acc/tb_axi_ext_rd/run.sh, checks.sh | 2026-11-23 |
 | V-F1 | FPU 경계값 벡터(subnormal, Inf, NaN, ±0) | FPU | 2 | 0.5일 | 없음 | 통과 | xsim RTL, 네트리스트, Verilator RTL(AFTER, DISTRIBUTED) 모두 3896/3896. 변이 시험(SUB→ADD 등 4건)이 모두 검출됨 | fpga/xsim/fpu_vectors.py (edge-*) | 2026-11-23 |
