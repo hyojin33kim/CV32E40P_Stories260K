@@ -1,0 +1,86 @@
+E30: unchanged-RTL synthetic tile and row-access sweep; not DeepSeek model execution.
+Verilator 5.038; riscv64-unknown-elf-gcc 13.2.0; synthetic seed 17.
+Build: TOP=chip_axi_ddr_top MDIR=<scratch>/obj ./build_sim.sh (D2 defaults).
+Run: python3 prof/check_deepseek_tiles.py --sim <scratch>/obj/Vchip_axi_ddr_top --out <scratch>/suite
+{
+  "start": "2026-12-06T12:14:59.994397+00:00",
+  "completed": true,
+  "git_head": "c08b21924e81de540594db44a52ed8eacf010ce5",
+  "simulator_sha256": "80247c3c2785b86d42f16b44dd46bc4b0dfc1b1767c866bfe779733250bb1160",
+  "sources_sha256": {
+    "prof/deepseek_tiles.py": "512c808c63e4800e526e550206f165244d69a817baf19cfbf46d2a7cc6f0cf03",
+    "prof/deepseek_tiles.c": "01635ab8713034d89b691ff6b9d47a942e50f65ff09d98a997c72266243afbd9",
+    "prof/deepseek_tiles.ld": "4a6bd52618a74574dc191e583c079b712a8e05ad6474181b70c3bed0c7390cc1",
+    "acc/gemv_acc.sv": "37537f9e92a4bba25cbf6248b1ee56bedd5135881324e4e2cfd07f90d775b1a3",
+    "acc/chip_axi_ddr_top.sv": "cf7b30a8edd4aa433a492b8c7336fc6af25f5d3d62b390310b0a4c19716fcc39",
+    "sim_axi_ddr.cpp": "cb3ea12f974d19313f2de061767a0292564e33ac88ff1739da06b728a0723c5f"
+  },
+  "synthetic": true,
+  "mutation": null,
+  "simulator_config": "D2, 4 MAC lanes, FPU latency 4, RUN 8, CRED 48, MAXB 16; default 1 MiB DDR/1 MiB SRAM",
+  "ddr_model": "fixed latency/bandwidth, OUT 8, ROWBANK disabled",
+  "cases": 54,
+  "elapsed_seconds": 556.4677841170001
+}
+54 PASS; 3 mutations detected
+MUTATION DETECTED: address: output bytes differ
+MUTATION DETECTED: length: output bytes differ
+MUTATION DETECTED: sentinel: sentinel overwritten
+Starting normal sweep (54 cases)
+PASS: 54/54 synthetic RTL cases; 3/3 firmware faults detected
+PASS tile_f32_64x128_lat40_bw12.8 fw=2997 busy=2929 pack=0 AXI_B=32768 MAC/cycle=2.7969
+PASS tile_w8_64x128_lat40_bw12.8 fw=2600 busy=2538 pack=0 AXI_B=8448 MAC/cycle=3.2277
+PASS tile_f32_16x512_lat40_bw12.8 fw=3333 busy=3265 pack=0 AXI_B=32768 MAC/cycle=2.5090
+PASS tile_w8_16x512_lat40_bw12.8 fw=2906 busy=2842 pack=0 AXI_B=8256 MAC/cycle=2.8825
+PASS tile_f32_64x512_lat40_bw12.8 fw=11061 busy=10993 pack=0 AXI_B=131072 MAC/cycle=2.9808
+PASS tile_w8_64x512_lat40_bw12.8 fw=9122 busy=9058 pack=0 AXI_B=33024 MAC/cycle=3.6176
+PASS tile_f32_256x512_lat40_bw12.8 fw=41973 busy=41905 pack=0 AXI_B=524288 MAC/cycle=3.1278
+PASS tile_w8_256x512_lat40_bw12.8 fw=33950 busy=33886 pack=0 AXI_B=132096 MAC/cycle=3.8680
+PASS gather_strided_contiguous_lat40_bw12.8 fw=11061 busy=10993 pack=0 AXI_B=131072 MAC/cycle=2.9808
+PASS gather_per_row_contiguous_lat40_bw12.8 fw=172567 busy=168256 pack=0 AXI_B=131072 MAC/cycle=0.1948
+PASS gather_cpu_pack_contiguous_lat40_bw12.8 fw=1582682 busy=8901 pack=1573713 AXI_B=524288 MAC/cycle=3.6814
+PASS gather_strided_stride4_lat40_bw12.8 fw=11061 busy=10993 pack=0 AXI_B=131072 MAC/cycle=2.9808
+PASS gather_per_row_stride4_lat40_bw12.8 fw=172567 busy=168256 pack=0 AXI_B=131072 MAC/cycle=0.1948
+PASS gather_cpu_pack_stride4_lat40_bw12.8 fw=1582682 busy=8901 pack=1573713 AXI_B=524288 MAC/cycle=3.6814
+PASS gather_per_row_scattered_lat40_bw12.8 fw=172567 busy=168256 pack=0 AXI_B=131072 MAC/cycle=0.1948
+PASS gather_cpu_pack_scattered_lat40_bw12.8 fw=1582682 busy=8901 pack=1573713 AXI_B=524288 MAC/cycle=3.6814
+PASS engram_cpu_contiguous_lat40_bw12.8 fw=152714 busy=0 pack=152705 AXI_B=50688 MAC/cycle=0.0000
+PASS engram_cpu_scattered_lat40_bw12.8 fw=152714 busy=0 pack=152705 AXI_B=50688 MAC/cycle=0.0000
+PASS tile_f32_64x128_lat80_bw12.8 fw=4299 busy=4232 pack=0 AXI_B=32768 MAC/cycle=1.9357
+PASS tile_w8_64x128_lat80_bw12.8 fw=2762 busy=2698 pack=0 AXI_B=8448 MAC/cycle=3.0363
+PASS tile_f32_16x512_lat80_bw12.8 fw=4635 busy=4568 pack=0 AXI_B=32768 MAC/cycle=1.7933
+PASS tile_w8_16x512_lat80_bw12.8 fw=3050 busy=2983 pack=0 AXI_B=8256 MAC/cycle=2.7462
+PASS tile_f32_64x512_lat80_bw12.8 fw=16203 busy=16136 pack=0 AXI_B=131072 MAC/cycle=2.0307
+PASS tile_w8_64x512_lat80_bw12.8 fw=9266 busy=9199 pack=0 AXI_B=33024 MAC/cycle=3.5621
+PASS tile_f32_256x512_lat80_bw12.8 fw=62475 busy=62408 pack=0 AXI_B=524288 MAC/cycle=2.1002
+PASS tile_w8_256x512_lat80_bw12.8 fw=34130 busy=34067 pack=0 AXI_B=132096 MAC/cycle=3.8475
+PASS gather_strided_contiguous_lat80_bw12.8 fw=16203 busy=16136 pack=0 AXI_B=131072 MAC/cycle=2.0307
+PASS gather_per_row_contiguous_lat80_bw12.8 fw=174871 busy=170816 pack=0 AXI_B=131072 MAC/cycle=0.1918
+PASS gather_cpu_pack_contiguous_lat80_bw12.8 fw=2893402 busy=8901 pack=2884433 AXI_B=524288 MAC/cycle=3.6814
+PASS gather_strided_stride4_lat80_bw12.8 fw=16203 busy=16136 pack=0 AXI_B=131072 MAC/cycle=2.0307
+PASS gather_per_row_stride4_lat80_bw12.8 fw=174871 busy=170816 pack=0 AXI_B=131072 MAC/cycle=0.1918
+PASS gather_cpu_pack_stride4_lat80_bw12.8 fw=2893402 busy=8901 pack=2884433 AXI_B=524288 MAC/cycle=3.6814
+PASS gather_per_row_scattered_lat80_bw12.8 fw=174871 busy=170816 pack=0 AXI_B=131072 MAC/cycle=0.1918
+PASS gather_cpu_pack_scattered_lat80_bw12.8 fw=2893402 busy=8901 pack=2884433 AXI_B=524288 MAC/cycle=3.6814
+PASS engram_cpu_contiguous_lat80_bw12.8 fw=279434 busy=0 pack=279425 AXI_B=50688 MAC/cycle=0.0000
+PASS engram_cpu_scattered_lat80_bw12.8 fw=279434 busy=0 pack=279425 AXI_B=50688 MAC/cycle=0.0000
+PASS tile_f32_64x128_lat40_bw4.0 fw=8601 busy=8536 pack=0 AXI_B=32768 MAC/cycle=0.9597
+PASS tile_w8_64x128_lat40_bw4.0 fw=2966 busy=2903 pack=0 AXI_B=8448 MAC/cycle=2.8219
+PASS tile_f32_16x512_lat40_bw4.0 fw=8937 busy=8872 pack=0 AXI_B=32768 MAC/cycle=0.9234
+PASS tile_w8_16x512_lat40_bw4.0 fw=3236 busy=3174 pack=0 AXI_B=8256 MAC/cycle=2.5810
+PASS tile_f32_64x512_lat40_bw4.0 fw=33561 busy=33496 pack=0 AXI_B=131072 MAC/cycle=0.9783
+PASS tile_w8_64x512_lat40_bw4.0 fw=9488 busy=9423 pack=0 AXI_B=33024 MAC/cycle=3.4774
+PASS tile_f32_256x512_lat40_bw4.0 fw=132057 busy=131992 pack=0 AXI_B=524288 MAC/cycle=0.9930
+PASS tile_w8_256x512_lat40_bw4.0 fw=34448 busy=34383 pack=0 AXI_B=132096 MAC/cycle=3.8121
+PASS gather_strided_contiguous_lat40_bw4.0 fw=33561 busy=33496 pack=0 AXI_B=131072 MAC/cycle=0.9783
+PASS gather_per_row_contiguous_lat40_bw4.0 fw=172567 busy=168256 pack=0 AXI_B=131072 MAC/cycle=0.1948
+PASS gather_cpu_pack_contiguous_lat40_bw4.0 fw=1582682 busy=8901 pack=1573713 AXI_B=524288 MAC/cycle=3.6814
+PASS gather_strided_stride4_lat40_bw4.0 fw=33561 busy=33496 pack=0 AXI_B=131072 MAC/cycle=0.9783
+PASS gather_per_row_stride4_lat40_bw4.0 fw=172567 busy=168256 pack=0 AXI_B=131072 MAC/cycle=0.1948
+PASS gather_cpu_pack_stride4_lat40_bw4.0 fw=1582682 busy=8901 pack=1573713 AXI_B=524288 MAC/cycle=3.6814
+PASS gather_per_row_scattered_lat40_bw4.0 fw=172567 busy=168256 pack=0 AXI_B=131072 MAC/cycle=0.1948
+PASS gather_cpu_pack_scattered_lat40_bw4.0 fw=1582682 busy=8901 pack=1573713 AXI_B=524288 MAC/cycle=3.6814
+PASS engram_cpu_contiguous_lat40_bw4.0 fw=152714 busy=0 pack=152705 AXI_B=50688 MAC/cycle=0.0000
+PASS engram_cpu_scattered_lat40_bw4.0 fw=152714 busy=0 pack=152705 AXI_B=50688 MAC/cycle=0.0000
+COMPLETE 54 cases; elapsed 556.5s; synthetic unchanged-RTL simulation only
+Verified Verilator build parameters: {"ACC_FDEPTH": "256", "ACC_FPU_LAT": "4", "ACC_LANES": "4", "ACC_RUN": "8", "AXI_CRED": "48", "AXI_MAXB": "16", "AXI_WT": "3", "CPU_FPU_LAT": "4", "DDR_WIN": "1048576", "SRAM_AREG": "0", "SRAM_LINES": "65536", "SRAM_RLAT": "1", "SRAM_RLAT_B": "2", "VFU_FPU_LAT": "4", "VFU_LANES": "4"}

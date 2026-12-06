@@ -298,6 +298,28 @@ EXPERIMENTS.append(dict(
  impact='V-DP1 부분으로 등록. 정적 CSV와 시험·trace 항목 정의. P5·V-G6는 보류 유지. 다음은 타일/gather 시험 또는 승인 후 소스 취득·shape 교차확인.',
  raw='deepseek_static_e29.out'))
 
+EXPERIMENTS.append(dict(
+ id='E30', date='2026-12-06', topic='DeepSeek Profile: 기존 RTL GEMV 타일·행 접근 54회',
+ purpose='MAC 확대 전 기존 엔진과 CPU 데이터 공급 경로의 비용을 실측한다. 전체 모델 성능으로 환산하지 않는다.',
+ setup='prof/check_deepseek_tiles.py; D2 chip_axi_ddr_top, 4 MAC lanes, FPU latency 4, RUN 8, CRED 48, MAXB 16, DDR 창 1 MiB/SRAM 1 MiB 기본 파라미터. host 적재·dump만 256 KiB. fixed DDR latency/BW=(40,12.8),(80,12.8),(40,4). row/bank와 cache 없음. Verilator 5.038, RISC-V GCC 13.2.0. 기준 c08b219, 주요 시험/RTL source 및 simulator hash를 metadata에 기록.',
+ result='정상 54/54 PASS. 주소/N/sentinel 펌웨어 변이 3종이 각각 출력/출력/guard 불일치로 검출됨. 기본 조건 64×512: 연속 GEMV 11061 cycle, 행별 172567, CPU pack 후 GEMV 1582682. CPU pack AXI read 524288 B 대 direct 131072 B. 256×512 FP32/W8 engine cycle=41905/33886(기본), 62408/34067(lat80), 131992/34383(BW4). Engram 크기 48×264 B CPU copy 152714 cycle, AXI 50688 B.',
+ observation='CPU packing 구간이 bulk GEMV 자체보다 훨씬 크다. W8 이득은 기본 1.237배, 지연 80에서 1.832배, BW4에서 3.839배로 달라진다. CPU copy의 AXI 읽기량은 유용 byte의 4배. 전체 출력 byte·sentinel·line/beat 수·engine busy/명령 수가 일치한다.',
+ opinion='차기 구조에는 row burst/gather와 SRAM staging/reuse 요구사항을 우선 명시한다. 전체 모델의 병목 순위나 신규 MAC 형식은 실제 trace와 FP8/FP4/indexer 비용을 본 뒤 결정한다.',
+ caveat='원본 모델·실제 index trace가 아닌 합성 입력이며 FP32와 기존 W8만 시험. dyadic 입력이라 반올림·NaN/overflow 검증이 아니다. 64행 CPU pack staging만 128 KiB여서 P2 SRAM 128 KiB 구성에는 추가 분할 필요. fixed-latency 모델에서 주소 국소성에 따른 실제 DRAM/cache 효과는 알 수 없다. 신규 RTL·P5·V-G6·합성/보드 실행 없음.',
+  impact='V-DP2 통과로 등록. 측정 CSV·metadata·재현 시험·원시 출력 보관. 기존 quick 회귀도 별도 job에서 50/50 OK로 재확인(E31).',
+ raw='deepseek_tiles_e30.out'))
+
+EXPERIMENTS.append(dict(
+ id='E31', date='2026-12-06', topic='Profile 기준 RTL의 기존 quick 회귀 재확인',
+ purpose='기준 스냅샷 이후 병합된 코드의 quick 미재실행 공백을 닫고 신규 Profile component 시험과 구분해 보존한다.',
+ setup='./reproduce.sh quick를 timestamp 로그와 도구 세션 핸들로 실행. 기준 RTL c08b219. 신규 시험은 별도 firmware/linker와 전용 simulator 디렉터리를 사용하며 RTL·공용 firmware는 변경하지 않았다. 회귀는 기본 simulator 경로와 repro/를 사용한다.',
+ result='50/50 OK, 종료 코드 0. 기준 cycle delta +0. 선행 G0 HOLD 9회와 host 기준 파일 비교도 통과. vfu_exp2 33,554,432개 입력 불일치 0, VFU 28,672원소 불일치 0. DDR 로짓·KV와 W8 청크 경로, 8-token 생성 비교 통과.',
+ observation='기존 50개 비교 항목이 커밋된 값과 같다. E30의 54개 합성 component 시험과 별도 결과다.',
+ opinion='기존 RTL의 회귀와 Profile component 시험이 모두 통과했다. 기존 기능에 관한 새 회귀 실패는 확인되지 않았다.',
+ caveat='모델은 기존 Stories260K이며 15M/DeepSeek 원본 실행을 뜻하지 않는다. 보드·합성·ISA 전체 적합성 시험은 이번 quick 범위가 아니다. c08b219에서 실행했으며 이후 문서·시험 추가 커밋을 보드 검증 릴리스로 취급하지 않는다.',
+ impact='V-I9의 현재 기준을 50개 항목으로 갱신하고 실측 근거를 추가. E30 결과와 함께 후속 Profile PR로 보관한다.',
+ raw='deepseek_quick_e31.out'))
+
 # (date, what was said, what was found, where recorded)
 CORRECTIONS = [
  ('11-23', 'xsim 전체 칩이 DONE에 도달하지 못한 원인은 SRAM 초기화 누락이라는 추정', '철회: 근거였던 trace 차이는 저장 응답의 의미 없는 값(Verilator 0 vs xsim x). 테스트벤치가 0 워드를 적재하지 않은 것은 보드 흐름과 다른 환경이라 고쳤지만 원인이라는 증거는 없음', 'E04'),

@@ -1,0 +1,37 @@
+{
+  "start": "2026-12-06T12:14:59.994397+00:00",
+  "completed": true,
+  "git_head": "c08b21924e81de540594db44a52ed8eacf010ce5",
+  "simulator_sha256": "80247c3c2785b86d42f16b44dd46bc4b0dfc1b1767c866bfe779733250bb1160",
+  "sources_sha256": {
+    "prof/deepseek_tiles.py": "512c808c63e4800e526e550206f165244d69a817baf19cfbf46d2a7cc6f0cf03",
+    "prof/deepseek_tiles.c": "01635ab8713034d89b691ff6b9d47a942e50f65ff09d98a997c72266243afbd9",
+    "prof/deepseek_tiles.ld": "4a6bd52618a74574dc191e583c079b712a8e05ad6474181b70c3bed0c7390cc1",
+    "acc/gemv_acc.sv": "37537f9e92a4bba25cbf6248b1ee56bedd5135881324e4e2cfd07f90d775b1a3",
+    "acc/chip_axi_ddr_top.sv": "cf7b30a8edd4aa433a492b8c7336fc6af25f5d3d62b390310b0a4c19716fcc39",
+    "sim_axi_ddr.cpp": "cb3ea12f974d19313f2de061767a0292564e33ac88ff1739da06b728a0723c5f"
+  },
+  "synthetic": true,
+  "mutation": null,
+  "simulator_config": "D2, 4 MAC lanes, FPU latency 4, RUN 8, CRED 48, MAXB 16; default 1 MiB DDR/1 MiB SRAM",
+  "ddr_model": "fixed latency/bandwidth, OUT 8, ROWBANK disabled",
+  "cases": 54,
+  "elapsed_seconds": 556.4677841170001,
+  "verified_build_parameters": {
+    "ACC_LANES": "4",
+    "VFU_LANES": "4",
+    "ACC_RUN": "8",
+    "ACC_FDEPTH": "256",
+    "CPU_FPU_LAT": "4",
+    "ACC_FPU_LAT": "4",
+    "VFU_FPU_LAT": "4",
+    "SRAM_RLAT": "1",
+    "SRAM_RLAT_B": "2",
+    "SRAM_AREG": "0",
+    "AXI_MAXB": "16",
+    "AXI_WT": "3",
+    "AXI_CRED": "48",
+    "DDR_WIN": "1048576",
+    "SRAM_LINES": "65536"
+  }
+}
