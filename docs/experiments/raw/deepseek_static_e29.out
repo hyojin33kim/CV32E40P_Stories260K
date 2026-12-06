@@ -1,0 +1,102 @@
+STATIC CHECK PASS (not model/RTL verification)
+{
+  "summary": {
+    "evidence": "static calculation; not model or RTL execution",
+    "revision": "314113f8a7dadb388215396ba5fbee2c610a04d6",
+    "scope": "text batch1 decode, even context, no DSpark/vision",
+    "matrix_mac_per_decode": 16129982464,
+    "matrix_cold_weight_bytes_per_decode": 15729942528,
+    "enumerated_matrix_resident_bytes": 299995619328,
+    "engram_table_bytes": 202758032400,
+    "engram_lookup_bytes_per_decode": 12672,
+    "embedding_table_bytes": 1323827200,
+    "embedding_lookup_bytes_per_decode": 10240,
+    "residual_bf16_bytes": 40960,
+    "query_bf16_bytes": 65536,
+    "logits_fp32_bytes": 517120,
+    "omitted": "norm/bias/sink parameters, nonlinear/reduction/quantization ops, temporary traffic, allocator and padding, tokenizer, DSpark, vision"
+  },
+  "contexts": [
+    {
+      "context": 128,
+      "packed_global_kv_bytes": 113920,
+      "reference_global_kv_bytes": 409600,
+      "packed_window_capacity_bytes": 2703360,
+      "reference_window_capacity_bytes": 5242880,
+      "attention_mac": 578813952,
+      "reference_index_mac": 3407872,
+      "candidate_only_index_mac": 3407872,
+      "packed_selected_kv_read_bytes": 3772416,
+      "packed_candidate_index_read_bytes": 56576,
+      "reference_index_read_bytes": 212992,
+      "reference_concat_compressed_copy_bytes": 7602176,
+      "reference_largest_index_score_tensor_bytes": 16384
+    },
+    {
+      "context": 4096,
+      "packed_global_kv_bytes": 3645440,
+      "reference_global_kv_bytes": 13107200,
+      "packed_window_capacity_bytes": 2703360,
+      "reference_window_capacity_bytes": 5242880,
+      "attention_mac": 1610612736,
+      "reference_index_mac": 109051904,
+      "candidate_only_index_mac": 109051904,
+      "packed_selected_kv_read_bytes": 8306688,
+      "packed_candidate_index_read_bytes": 1810432,
+      "reference_index_read_bytes": 6815744,
+      "reference_concat_compressed_copy_bytes": 243269632,
+      "reference_largest_index_score_tensor_bytes": 524288
+    },
+    {
+      "context": 32768,
+      "packed_global_kv_bytes": 29163520,
+      "reference_global_kv_bytes": 104857600,
+      "packed_window_capacity_bytes": 2703360,
+      "reference_window_capacity_bytes": 5242880,
+      "attention_mac": 1610612736,
+      "reference_index_mac": 872415232,
+      "candidate_only_index_mac": 603979776,
+      "packed_selected_kv_read_bytes": 8306688,
+      "packed_candidate_index_read_bytes": 10027008,
+      "reference_index_read_bytes": 54525952,
+      "reference_concat_compressed_copy_bytes": 1946157056,
+      "reference_largest_index_score_tensor_bytes": 4194304
+    },
+    {
+      "context": 131072,
+      "packed_global_kv_bytes": 116654080,
+      "reference_global_kv_bytes": 419430400,
+      "packed_window_capacity_bytes": 2703360,
+      "reference_window_capacity_bytes": 5242880,
+      "attention_mac": 1610612736,
+      "reference_index_mac": 3489660928,
+      "candidate_only_index_mac": 1610612736,
+      "packed_selected_kv_read_bytes": 8306688,
+      "packed_candidate_index_read_bytes": 26738688,
+      "reference_index_read_bytes": 218103808,
+      "reference_concat_compressed_copy_bytes": 7784628224,
+      "reference_largest_index_score_tensor_bytes": 16777216
+    },
+    {
+      "context": 1048576,
+      "packed_global_kv_bytes": 933232640,
+      "reference_global_kv_bytes": 3355443200,
+      "packed_window_capacity_bytes": 2703360,
+      "reference_window_capacity_bytes": 5242880,
+      "attention_mac": 1610612736,
+      "reference_index_mac": 27917287424,
+      "candidate_only_index_mac": 11005853696,
+      "packed_selected_kv_read_bytes": 8306688,
+      "packed_candidate_index_read_bytes": 182714368,
+      "reference_index_read_bytes": 1744830464,
+      "reference_concat_compressed_copy_bytes": 62277025792,
+      "reference_largest_index_score_tensor_bytes": 134217728
+    }
+  ]
+}
+ARITHMETIC PASS: independent sums, grouped output, expert calls/storage, scale padding, lookup bytes, context boundaries
+NORMAL CLI PASS
+MUTATION DETECTED: kv-scale (nonzero exit, expected diagnostic)
+MUTATION DETECTED: expert-topk (nonzero exit, expected diagnostic)
+MUTATION DETECTED: grouped-output (nonzero exit, expected diagnostic)
+PASS: static accounting only; no model trace or RTL execution

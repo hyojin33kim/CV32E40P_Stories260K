@@ -287,6 +287,17 @@ EXPERIMENTS = [
   raw='v_r1_isa.out'),
 ]
 
+EXPERIMENTS.append(dict(
+ id='E29', date='2026-12-06', topic='DeepSeek Profile: batch1 decode 정적 비용표와 산술 검사',
+ purpose='차기 가속기의 연산·메모리 요구량 산정에 앞서 연산별 비용과 reference/배포 최적화의 차이를 분리한다.',
+ setup='공식 Hugging Face revision 314113f8a7dadb388215396ba5fbee2c610a04d6의 설정·model.py 웹 열람, kernel.py와 engram.py는 main에서 열람(revision 본문·hash 교차확인은 남음). prof/deepseek_budget.py --check 및 prof/check_deepseek_budget.py. 원본 코드·가중치 다운로드와 모델 실행 없음. 사용자 승인한 openpyxl 3.1.5·et-xmlfile 2.0.0만 저장소 밖 임시 venv에 설치(wheel 268,969 B).',
+ result='정적 계산: 행렬 16,129,982,464 MAC/token, reference 형식 cold 가중치 15,729,942,528 B/token. 1M context global KV는 packed 가정 933,232,640 B 대 reference BF16 3,355,443,200 B. 독립 산술·경계 검사 PASS; scale 누락, expert 수, grouped output의 계산값 오류 주입 3종 모두 검출.',
+ observation='reference는 양자화한 KV를 BF16 배열에 보관하고 index 전체 점수 계산 뒤 candidate mask를 적용하며, 각 CSA2층의 torch.cat이 전체 compressed prefix를 복사한다. 최적화 목표와 reference 비용을 같은 값으로 쓰면 안 된다.',
+ opinion='신규 정수 MAC RTL보다 혼합 정밀도 행렬과 메모리 접근 비용을 먼저 profile한다. 연산 소계 산술에는 확신이 높으나 실제 처리량·cache 효과는 미확인이다.',
+ caveat='계산기 검사가 upstream 모델·RTL의 정확성을 입증하지 않는다. shape·가중치 dtype는 실행과 비교하지 않았다. 소계는 비선형/양자화/attention·index 점수 연산/임시 traffic을 제외. source hash·실제 trace·prefill·보드·quick 회귀 미실행. 8 GB/token은 전부 4bit라는 앞선 개략 가정이었으며 실제 mixed dtype 산정에 사용하지 않는다.',
+ impact='V-DP1 부분으로 등록. 정적 CSV와 시험·trace 항목 정의. P5·V-G6는 보류 유지. 다음은 타일/gather 시험 또는 승인 후 소스 취득·shape 교차확인.',
+ raw='deepseek_static_e29.out'))
+
 # (date, what was said, what was found, where recorded)
 CORRECTIONS = [
  ('11-23', 'xsim 전체 칩이 DONE에 도달하지 못한 원인은 SRAM 초기화 누락이라는 추정', '철회: 근거였던 trace 차이는 저장 응답의 의미 없는 값(Verilator 0 vs xsim x). 테스트벤치가 0 워드를 적재하지 않은 것은 보드 흐름과 다른 환경이라 고쳤지만 원인이라는 증거는 없음', 'E04'),

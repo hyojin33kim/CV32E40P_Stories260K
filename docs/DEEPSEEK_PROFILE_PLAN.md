@@ -12,6 +12,7 @@
 
 ## 초기 범위
 
+- 2026-12-06 사용자 지시: Profile 분석 우선, P5·V-G6 구현 보류. 1차 정적 비용표·시험 설계 결과는 [DEEPSEEK_PROFILE_ANALYSIS.md](DEEPSEEK_PROFILE_ANALYSIS.md) 참고(E29, V-DP1 부분).
 - 텍스트, batch 1, 단일 토큰 decode를 먼저 분석한다. Prefill은 별도 비용표로 분리한다.
 - 모델 저장소와 revision, 설정·수치 형식·연산 의미를 고정한다. 최초 대화의 개략 계산은 검증된 모델 비용표로 취급하지 않는다.
 - 연산량(MAC/FLOP 정의 명시), 저장 용량, 실제 전송량, peak 활성값, 요청 크기·국소성·의존 관계를 구분한다.
