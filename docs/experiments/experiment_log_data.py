@@ -320,6 +320,17 @@ EXPERIMENTS.append(dict(
  impact='V-I9의 현재 기준을 50개 항목으로 갱신하고 실측 근거를 추가. E30 결과와 함께 후속 Profile PR로 보관한다.',
  raw='deepseek_quick_e31.out'))
 
+EXPERIMENTS.append(dict(
+ id='E32', date='2026-12-06', topic='DeepSeek Profile: P2 128 KiB의 분할 packing',
+ purpose='E30의 SRAM 1 MiB component 시험에서 남긴 용량 제약을 확인하고 staging 크기와 copy/GEMV 비용을 분리한다.',
+ setup='기준 main 1308a4a, 기존 obj_axi_ddr_p2 재사용. DDR_WIN 2097152/SRAM_LINES 8192, D2 15개 build 파라미터를 __verFiles.dat에서 검증. 64/65행×512 FP32, chunk 1/4/16/32 및 대조군 4종, latency 40/80, BW12.8. prof/check_deepseek_tiles.py --p2. 소스·binary hash와 결과 CSV 기록.',
+ result='P2 24/24 PASS, 주소/N/output guard/packing guard 펌웨어 변이 4/4 검출, legacy FP32/행별/W8 선택 3/3 통과. 64행 chunk16/32: staging 32/64 KiB, 기본 전체 1617559/1616099 cycle, engine 10836/9546 cycle. chunk16 copy 1606372 cycle(약99.3%). 65행 마지막 나머지와 guard 모두 일치.',
+ observation='128 KiB 주소 공간에 component가 들어간다. 같은 행 수에서 모든 chunk의 AXI 읽기량이 같으며 CPU word-read 비용이 유지된다. 단일 query의 행별 GEMV 172632 cycle이 CPU pack16보다 빠르다. 잘못된 build layout·오래된 metadata·32행 초과 packing도 거부했다.',
+ opinion='후속 계측 기준은 16행/32 KiB(32행 대비 전체 차이 약0.09%). 현재 소프트웨어의 단일 query 최적 경로로 packing을 권하는 것은 아니다. 같은 KV의 head 재사용이 있으면 비용을 상쇄할 수 있으므로 query/score/누적값과 spill을 포함한 시험이 다음 단계다.',
+ caveat='단일 query, 합성 index, 기존 FP32/W8만 시험. 실제 모델·FP8/FP4·다중 head·double buffering/overlap·전체 모델 SRAM liveness·합성/보드 미검증. R≈10 재사용 교차점은 query/spill 비용이 없다는 단순 계산이지 실행 결과가 아니다. RTL·공용 firmware 변경 없음. 전체 quick은 재실행하지 않았고 동일 RTL의 E31 50/50을 이전 근거로 유지한다.',
+ impact='V-DP3 통과. 128 KiB용 linker와 chunk/guard 시험 추가, harness가 실제 build 파라미터를 검사하도록 보강. 신규 RTL·P5·V-G6 보류 유지.',
+ raw='deepseek128_e32.out'))
+
 # (date, what was said, what was found, where recorded)
 CORRECTIONS = [
  ('11-23', 'xsim 전체 칩이 DONE에 도달하지 못한 원인은 SRAM 초기화 누락이라는 추정', '철회: 근거였던 trace 차이는 저장 응답의 의미 없는 값(Verilator 0 vs xsim x). 테스트벤치가 0 워드를 적재하지 않은 것은 보드 흐름과 다른 환경이라 고쳤지만 원인이라는 증거는 없음', 'E04'),

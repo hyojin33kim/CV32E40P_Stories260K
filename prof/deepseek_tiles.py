@@ -16,6 +16,7 @@ import os
 from pathlib import Path
 import random
 import re
+import shlex
 import struct
 import subprocess
 import time
@@ -25,6 +26,38 @@ import numpy as np
 ROOT = Path(__file__).resolve().parents[1]
 X, Y, SC, IDX, CFG, RES, PACK = 0x120000, 0x121000, 0x0f0000, 0x123000, 0x12ff80, 0x12ff00, 0x100000
 BASE, WIN, SRAM, MARK, SENTINEL = 0x10000, 0x100000, 0x40000, 0x600d600d, 0xdeadbeef
+P2 = False
+
+
+def configure_layout(p2):
+    global X,Y,SC,IDX,CFG,RES,PACK,WIN,SRAM,P2
+    P2 = p2
+    X,Y,SC,IDX,CFG,RES,PACK = ((0x210100,0x211000,0x0f0000,0x212000,0x213080,0x213000,0x200000)
+                              if p2 else (0x120000,0x121000,0x0f0000,0x123000,0x12ff80,0x12ff00,0x100000))
+    WIN,SRAM = (0x200000,0x20000) if p2 else (0x100000,0x40000)
+
+
+def verified_build_parameters(sim,p2):
+    path=sim.parent/'Vchip_axi_ddr_top__verFiles.dat'
+    line=next((s for s in path.read_text().splitlines() if s.startswith('C ')),None)
+    if line is None:
+        raise ValueError('missing Verilator command record')
+    cmd=shlex.split(shlex.split(line[2:])[0])
+    params={s[2:].split('=',1)[0]:s.split('=',1)[1] for s in cmd if s.startswith('-G') and '=' in s}
+    expected=dict(ACC_LANES='4',VFU_LANES='4',ACC_RUN='8',ACC_FDEPTH='256',CPU_FPU_LAT='4',ACC_FPU_LAT='4',
+                  VFU_FPU_LAT='4',SRAM_RLAT='1',SRAM_RLAT_B='2',SRAM_AREG='0',AXI_MAXB='16',AXI_WT='3',AXI_CRED='48',
+                  DDR_WIN=str(WIN),SRAM_LINES=str(8192 if p2 else 65536))
+    if params!=expected:
+        raise ValueError('simulator build parameters do not match the selected layout/D2 baseline')
+    return params
+
+
+def p2_cases():
+    result=[c for c in cases() if c['name'] in ('gather_strided_contiguous','gather_per_row_scattered','engram_cpu_scattered','tile_w8_64x512')]
+    for d in (64,65):
+        for size in (1,4,16,32):
+            result.append(dict(name=f'gather_pack{size}_{d}',kind=4,fmt=0,n=512,d=d,pattern='scattered',pack_rows=size))
+    return result
 
 
 def cases():
@@ -62,7 +95,10 @@ def compile_firmware(out, mutation):
     flags = '-O2 -ffp-contract=off'
     if mutation:
         flags += ' -DMUTATE_'+mutation.upper()
-    env = dict(os.environ,SRC='prof/deepseek_tiles.c',OUT=str(out/'fw'),CFLAGS_EXTRA=flags,LDS='prof/deepseek_tiles.ld')
+    if P2:
+        flags += ' -DPROFILE_P2'
+    env = dict(os.environ,SRC='prof/deepseek_tiles.c',OUT=str(out/'fw'),CFLAGS_EXTRA=flags,
+               LDS='prof/deepseek_tiles_p2.ld' if P2 else 'prof/deepseek_tiles.ld')
     r = subprocess.run([str(ROOT/'build.sh')],cwd=ROOT,env=env,capture_output=True,text=True,timeout=60)
     if r.returncode:
         raise RuntimeError('firmware build failed: '+r.stderr[-1000:])
@@ -100,7 +136,10 @@ def make_image(base_image, c):
         else:
             stride = n*4
             payload = (w.astype(np.float32)/np.float32(32)).astype('<f4').tobytes()
-    if BASE+len(payload)>WIN or (kind>=2 and PACK+4*n*d > X):
+    packed_rows=c.get('pack_rows',d)
+    if kind==4 and (not P2 or not 1<=packed_rows<=32):
+        raise ValueError('chunk packing requires P2 layout and 1..32 rows')
+    if BASE+len(payload)>WIN or (kind>=2 and PACK+4*n*packed_rows+(32 if kind==4 else 0)>X):
         raise ValueError('test buffers overlap or exceed DDR')
     mem[BASE:BASE+len(payload)] = payload
     mem[IDX:IDX+4*d] = struct.pack('<'+'I'*d,*indices)
@@ -109,8 +148,11 @@ def make_image(base_image, c):
     # Engram copy destination has its own guard after all row words.
     if kind==3:
         mem[PACK+len(expected):PACK+len(expected)+32] = struct.pack('<8I',*([SENTINEL]*8))
+    if kind==4:
+        mem[PACK+4*n*packed_rows:PACK+4*n*packed_rows+32] = struct.pack('<8I',*([SENTINEL]*8))
     direct_stride = stride*(4 if c['pattern']=='stride4' and kind==0 else 1)
     struct.pack_into('<6I',mem,CFG,kind,fmt,n,d,BASE,direct_stride)
+    struct.pack_into('<I',mem,CFG+24,c.get('pack_rows',0))
     return mem, expected
 
 
@@ -127,6 +169,10 @@ def evaluate(c, dump, stdout, returncode):
     guard = PACK+len(expected) if c['kind']==3 else Y+4*c['d']
     if dump[guard:guard+32] != struct.pack('<8I',*([SENTINEL]*8)):
         raise ValueError('output sentinel overwritten')
+    if c['kind']==4:
+        guard=PACK+4*c['n']*c['pack_rows']
+        if dump[guard:guard+32] != struct.pack('<8I',*([SENTINEL]*8)):
+            raise ValueError('packing sentinel overwritten')
     counters = {}
     for line in stdout.splitlines():
         if line.startswith(('DONE ','PERF ','DRAM ')):
@@ -142,12 +188,13 @@ def evaluate(c, dump, stdout, returncode):
     expected_beats = expected_lines if kind in (0,1) else n*d
     if counters['lines']!=expected_lines or counters['r_beats']!=expected_beats:
         raise ValueError(f'transfer counts differ: lines={counters["lines"]}/{expected_lines}, beats={counters["r_beats"]}/{expected_beats}')
-    expected_calls = 0 if kind==3 else (d if kind==1 else 1)
+    expected_calls = (d+c['pack_rows']-1)//c['pack_rows'] if kind==4 else (0 if kind==3 else (d if kind==1 else 1))
     if calls!=expected_calls or counters['gemv_busy']!=engine:
         raise ValueError('command/busy accounting differs')
     mac = 0 if kind==3 else n*d
     useful = n*d*(1 if c['fmt'] else 4)
-    return dict(**c,firmware_cycles=total,pack_cycles=packed,engine_cycles=engine,calls=calls,
+    details=dict(c);details.setdefault('pack_rows',0)
+    return dict(**details,firmware_cycles=total,pack_cycles=packed,engine_cycles=engine,calls=calls,
                 mac=mac,useful_weight_or_copy_bytes=useful,scale_bytes=4*d if c['fmt'] else 0,axi_read_bytes=counters['r_beats']*16,
                 engine_mac_per_cycle=mac/engine if engine else 0,
                 end_to_end_mac_per_cycle=mac/total if mac else 0,
@@ -158,35 +205,44 @@ def main():
     p=argparse.ArgumentParser(description=__doc__)
     p.add_argument('--sim',type=Path,required=True)
     p.add_argument('--out',type=Path,required=True)
-    p.add_argument('--mutation',choices=('address','length','sentinel'))
+    p.add_argument('--mutation',choices=('address','length','sentinel','pack'))
+    p.add_argument('--p2',action='store_true',help='DDR 2 MiB / SRAM 128 KiB; chunk packing sweep')
     p.add_argument('--case',help='run one named case')
     p.add_argument('--smoke',action='store_true',help='one tile and one gather, one DDR condition')
     args=p.parse_args()
+    configure_layout(args.p2)
     out=args.out.resolve();out.mkdir(parents=True,exist_ok=True)
+    for name in ('results.json','results.csv','metadata.json'):
+        (out/name).unlink(missing_ok=True)
     sim=args.sim.resolve()
     if not sim.is_file():
         p.error('simulator does not exist; build it first')
+    try:
+        parameters=verified_build_parameters(sim,args.p2)
+    except (OSError,ValueError) as e:
+        p.error(str(e))
     (out/'runner.pid').write_text(str(os.getpid())+'\n')
-    for name in ('results.json','results.csv'):
-        (out/name).unlink(missing_ok=True)
     source_names=['prof/deepseek_tiles.py','prof/deepseek_tiles.c','prof/deepseek_tiles.ld','acc/gemv_acc.sv',
-                  'acc/chip_axi_ddr_top.sv','sim_axi_ddr.cpp']
+                  'prof/deepseek_tiles_p2.ld','acc/chip_axi_ddr_top.sv','sim_axi_ddr.cpp']
     metadata=dict(start=datetime.datetime.now(datetime.timezone.utc).isoformat(),completed=False,
         git_head=subprocess.check_output(['git','rev-parse','HEAD'],cwd=ROOT,text=True).strip(),
         simulator_sha256=hashlib.sha256(sim.read_bytes()).hexdigest(),
         sources_sha256={n:hashlib.sha256((ROOT/n).read_bytes()).hexdigest() for n in source_names},
         synthetic=True,mutation=args.mutation,
-        simulator_config='D2, 4 MAC lanes, FPU latency 4, RUN 8, CRED 48, MAXB 16; default 1 MiB DDR/1 MiB SRAM',
+        verified_build_parameters=parameters,layout='p2-128k' if args.p2 else 'legacy-1m',
+        simulator_config='D2, 4 MAC lanes, FPU latency 4, RUN 8, CRED 48, MAXB 16',
         ddr_model='fixed latency/bandwidth, OUT 8, ROWBANK disabled')
     (out/'metadata.json').write_text(json.dumps(metadata,indent=2)+'\n')
     base=compile_firmware(out,args.mutation)
-    selected=cases()
+    selected=p2_cases() if args.p2 else cases()
     if args.case:
         selected=[c for c in selected if c['name']==args.case]
         if not selected:p.error('unknown case')
     if args.smoke:
         selected=[c for c in selected if c['name'] in ('tile_f32_64x128','gather_per_row_scattered')]
-    conditions=[(40,12.8)] if args.case or args.smoke else [(40,12.8),(80,12.8),(40,4.0)]
+    if not selected:
+        p.error('case/smoke selection is empty')
+    conditions=[(40,12.8)] if args.case or args.smoke else ([(40,12.8),(80,12.8)] if args.p2 else [(40,12.8),(80,12.8),(40,4.0)])
     results=[]
     start=time.monotonic()
     for lat,bw in conditions:

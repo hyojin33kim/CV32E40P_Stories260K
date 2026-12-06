@@ -39,6 +39,7 @@
 | E29 | 2026-12-06 | DeepSeek Profile: batch1 decode 정적 비용표와 산술 검사 | 정적 계산: 행렬 16,129,982,464 MAC/token, reference 형식 cold 가중치 15,729,942,528 B/token. 1M context global KV는 packed 가정 933,232,640 B 대 reference BF16 3,355 | deepseek_static_e29.out |
 | E30 | 2026-12-06 | DeepSeek Profile: 기존 RTL GEMV 타일·행 접근 54회 | 정상 54/54 PASS. 주소/N/sentinel 펌웨어 변이 3종이 각각 출력/출력/guard 불일치로 검출됨. 기본 조건 64×512: 연속 GEMV 11061 cycle, 행별 172567, CPU pack 후 GEMV 1582682. CPU pack AXI r | deepseek_tiles_e30.out |
 | E31 | 2026-12-06 | Profile 기준 RTL의 기존 quick 회귀 재확인 | 50/50 OK, 종료 코드 0. 기준 cycle delta +0. 선행 G0 HOLD 9회와 host 기준 파일 비교도 통과. vfu_exp2 33,554,432개 입력 불일치 0, VFU 28,672원소 불일치 0. DDR 로짓·KV와 W8 청크 경로, 8-toke | deepseek_quick_e31.out |
+| E32 | 2026-12-06 | DeepSeek Profile: P2 128 KiB의 분할 packing | P2 24/24 PASS, 주소/N/output guard/packing guard 펌웨어 변이 4/4 검출, legacy FP32/행별/W8 선택 3/3 통과. 64행 chunk16/32: staging 32/64 KiB, 기본 전체 1617559/1616099 cy | deepseek128_e32.out |
 
 ## 2. 실험별 기록
 
@@ -416,6 +417,17 @@
 - **정정 · 한계**: 모델은 기존 Stories260K이며 15M/DeepSeek 원본 실행을 뜻하지 않는다. 보드·합성·ISA 전체 적합성 시험은 이번 quick 범위가 아니다. c08b219에서 실행했으며 이후 문서·시험 추가 커밋을 보드 검증 릴리스로 취급하지 않는다.
 - **영향 · 후속**: V-I9의 현재 기준을 50개 항목으로 갱신하고 실측 근거를 추가. E30 결과와 함께 후속 Profile PR로 보관한다.
 - **원본 데이터 (docs/experiments/raw/)**: deepseek_quick_e31.out
+
+### E32 DeepSeek Profile: P2 128 KiB의 분할 packing (2026-12-06)
+
+- **목적**: E30의 SRAM 1 MiB component 시험에서 남긴 용량 제약을 확인하고 staging 크기와 copy/GEMV 비용을 분리한다.
+- **구성 / 명령**: 기준 main 1308a4a, 기존 obj_axi_ddr_p2 재사용. DDR_WIN 2097152/SRAM_LINES 8192, D2 15개 build 파라미터를 __verFiles.dat에서 검증. 64/65행×512 FP32, chunk 1/4/16/32 및 대조군 4종, latency 40/80, BW12.8. prof/check_deepseek_tiles.py --p2. 소스·binary hash와 결과 CSV 기록.
+- **결과 (측정값)**: P2 24/24 PASS, 주소/N/output guard/packing guard 펌웨어 변이 4/4 검출, legacy FP32/행별/W8 선택 3/3 통과. 64행 chunk16/32: staging 32/64 KiB, 기본 전체 1617559/1616099 cycle, engine 10836/9546 cycle. chunk16 copy 1606372 cycle(약99.3%). 65행 마지막 나머지와 guard 모두 일치.
+- **관찰**: 128 KiB 주소 공간에 component가 들어간다. 같은 행 수에서 모든 chunk의 AXI 읽기량이 같으며 CPU word-read 비용이 유지된다. 단일 query의 행별 GEMV 172632 cycle이 CPU pack16보다 빠르다. 잘못된 build layout·오래된 metadata·32행 초과 packing도 거부했다.
+- **의견 / 해석 (확신도)**: 후속 계측 기준은 16행/32 KiB(32행 대비 전체 차이 약0.09%). 현재 소프트웨어의 단일 query 최적 경로로 packing을 권하는 것은 아니다. 같은 KV의 head 재사용이 있으면 비용을 상쇄할 수 있으므로 query/score/누적값과 spill을 포함한 시험이 다음 단계다.
+- **정정 · 한계**: 단일 query, 합성 index, 기존 FP32/W8만 시험. 실제 모델·FP8/FP4·다중 head·double buffering/overlap·전체 모델 SRAM liveness·합성/보드 미검증. R≈10 재사용 교차점은 query/spill 비용이 없다는 단순 계산이지 실행 결과가 아니다. RTL·공용 firmware 변경 없음. 전체 quick은 재실행하지 않았고 동일 RTL의 E31 50/50을 이전 근거로 유지한다.
+- **영향 · 후속**: V-DP3 통과. 128 KiB용 linker와 chunk/guard 시험 추가, harness가 실제 build 파라미터를 검사하도록 보강. 신규 RTL·P5·V-G6 보류 유지.
+- **원본 데이터 (docs/experiments/raw/)**: deepseek128_e32.out
 
 ## 3. 판단 이력 (제가 드린 의견의 정정)
 

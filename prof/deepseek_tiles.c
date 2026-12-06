@@ -1,14 +1,23 @@
 // Synthetic kernel measurements on the existing RTL, not DeepSeek execution.
 // Weights/data are injected by deepseek_tiles.py. No RTL changes are required.
 #define G ((volatile unsigned*)0x30000000u)
+#ifdef PROFILE_P2
+#define CFG ((volatile unsigned*)0x213080u)
+#define RESULT ((volatile unsigned*)0x213000u)
+#define XV 0x210100u
+#define YV 0x211000u
+#define INDICES ((volatile unsigned*)0x212000u)
+#define PACK 0x200000u
+#else
 #define CFG ((volatile unsigned*)0x12ff80u)
 #define RESULT ((volatile unsigned*)0x12ff00u)
 #define XV 0x120000u
 #define YV 0x121000u
-// W8 LOADS follows the command's external-weight route, so scales must be DDR.
-#define SC 0x0f0000u
 #define INDICES ((volatile unsigned*)0x123000u)
 #define PACK 0x100000u
+#endif
+// W8 LOADS follows the command's external-weight route, so scales must be DDR.
+#define SC 0x0f0000u
 
 static inline unsigned cycles(void) {
     unsigned v;
@@ -45,6 +54,28 @@ void boot(void) {
             index^=1;
 #endif
             gemv(base+index*stride,YV+4*i,n,1,stride,1);
+        }
+    } else if (kind==4) {
+        unsigned chunk=CFG[6];
+        if (chunk==0 || chunk>32) {
+            errs=2;
+        } else for (unsigned first=0; first<d; first+=chunk) {
+            unsigned count=d-first<chunk ? d-first : chunk;
+            unsigned t=cycles();
+            volatile unsigned *dst=(volatile unsigned*)PACK;
+            for (unsigned i=0; i<count; i++) {
+                unsigned index=INDICES[first+i];
+#ifdef MUTATE_ADDRESS
+                index^=1;
+#endif
+                volatile unsigned *src=(volatile unsigned*)(base+index*stride);
+                for (unsigned j=0; j<n; j++) dst[i*n+j]=src[j];
+            }
+#ifdef MUTATE_PACK
+            dst[chunk*n]=0;
+#endif
+            packed+=cycles()-t;
+            gemv(PACK,YV+4*first,n,count,n*4,1);
         }
     } else {
         // CPU packing is intentionally serial. It quantifies an existing-path

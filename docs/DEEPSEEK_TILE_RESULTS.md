@@ -2,6 +2,8 @@
 
 작성: 2026-12-06. **정상 54/54회와 펌웨어 변이 3/3종 검출 완료**(E30, V-DP2). 기존 quick 회귀도 **50/50 OK, 종료 코드 0**으로 재확인했다(E31, [raw](experiments/raw/deepseek_quick_e31.out)).
 
+후속 [P2 128 KiB 분할 시험](DEEPSEEK_128K_RESULTS.md)은 E32에 기록한다. 아래 E30 수치와 SRAM 제약 설명은 당시 1 MiB 구성에 관한 과거 결과다. 다중 query head의 KV 재사용은 두 시험 모두 아직 측정하지 않았다.
+
 ## 결론과 측정값
 
 **현재 CPU word-read packing을 큰 gather의 해결책으로 삼기 어렵다.** 같은 64×512 연산에서 기본 DDR 조건의 연속 한 명령은 11,061 cycle, 행별 호출은 172,567 cycle, CPU packing 후 GEMV는 1,582,682 cycle이다. CPU packing 경로의 AXI 읽기량은 4배다. 임의 index를 burst로 공급하고 query head 사이에 KV를 공유하는 경로를 차기 구조의 요구사항으로 검토한다. 이것이 전체 모델의 최우선 병목이라는 뜻은 아니며, 실제 trace와 indexer 측정으로 우선순위를 확정해야 한다.
