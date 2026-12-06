@@ -69,3 +69,5 @@ python3 -u prof/check_deepseek_tiles.py --p2 --sim <run>/obj/Vchip_axi_ddr_top -
 ```
 
 E32에서는 E31 quick이 빌드한 `obj_axi_ddr_p2`를 사용하고 그 binary hash와 파라미터를 확인한다. 이번 변경은 Profile용 C/Python/linker에 한정한다. 전체 quick은 재실행하지 않으며 E31의 50/50은 기준 RTL의 이전 실행 근거로 유지한다. 이번 focused 시험 결과와 섞어 새 quick 통과로 표시하지 않는다.
+
+후속 E33의 query/softmax/AV/normalize/output 및 score spill 포함 실측은 [DEEPSEEK_HEAD_REUSE_RESULTS.md](DEEPSEEK_HEAD_REUSE_RESULTS.md) 참고. 위 R≈10은 QK-only 계산 가정으로 유지하며 E33의 전체 경로 실측과 구분한다.

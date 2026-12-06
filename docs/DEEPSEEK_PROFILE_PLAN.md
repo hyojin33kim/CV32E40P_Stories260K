@@ -14,7 +14,8 @@
 
 - 2026-12-06 사용자 지시: Profile 분석 우선, P5·V-G6 구현 보류. 1차 정적 비용표·시험 설계 결과는 [DEEPSEEK_PROFILE_ANALYSIS.md](DEEPSEEK_PROFILE_ANALYSIS.md) 참고(E29, V-DP1 부분).
 - 후속 합성 타일·행 접근은 기존 RTL에서 54/54회 통과, 펌웨어 변이 3종 검출(E30, V-DP2). 결과와 적용 한계는 [DEEPSEEK_TILE_RESULTS.md](DEEPSEEK_TILE_RESULTS.md)에 기록한다. 원본 모델 trace나 FP8/FP4 실행 결과가 아니다.
-- PR #28 병합 후 `profile/deepseek-128k`에서 P2 128 KiB component 시험 24/24, 변이 4종, legacy 호환 3종을 확인했다(E32, V-DP3). [DEEPSEEK_128K_RESULTS.md](DEEPSEEK_128K_RESULTS.md) 참고. 다음은 head 재사용과 query/중간값 저장·spill을 함께 포함하는 시험이다.
+- PR #28 병합 후 `profile/deepseek-128k`에서 P2 128 KiB component 시험 24/24, 변이 4종, legacy 호환 3종을 확인했다(E32, V-DP3). [DEEPSEEK_128K_RESULTS.md](DEEPSEEK_128K_RESULTS.md) 참고. 당시 후속 항목은 head 재사용과 query/중간값 저장·spill을 함께 포함하는 시험이었다(E33에서 완료).
+- E33에서 head 재사용·score spill과 기존 GEMV mode B AV를 포함한 합성 component 13/13, 펌웨어 변이7/7을 확인했다(V-DP4). [DEEPSEEK_HEAD_REUSE_RESULTS.md](DEEPSEEK_HEAD_REUSE_RESULTS.md) 참고. 실제640행은 VFU/AV buffer 한계 밖이며 다음은 실제 shape/dtype/group의 자원·지연 계산이다.
 - 텍스트, batch 1, 단일 토큰 decode를 먼저 분석한다. Prefill은 별도 비용표로 분리한다.
 - 모델 저장소와 revision, 설정·수치 형식·연산 의미를 고정한다. 최초 대화의 개략 계산은 검증된 모델 비용표로 취급하지 않는다.
 - 연산량(MAC/FLOP 정의 명시), 저장 용량, 실제 전송량, peak 활성값, 요청 크기·국소성·의존 관계를 구분한다.
