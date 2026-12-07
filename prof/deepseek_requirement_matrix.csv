@@ -1,0 +1,13 @@
+id,priority,requirement,acceptance,evidence,open_gap,status,rtl_authorized
+R01,P0,공식 source/revision·shape·dtype 고정,config/model/kernel/Engram hash와 실행 shape 대조,E29 전사값·revision,source hash/원본 실행 미검증,draft,False
+R02,P0,혼합 정밀도 decode·반올림 기준,FP4/FP8/BF16/FP32 및 scale layout별 C oracle와 HW bit-exact,E29 dtype 소계·E35 FP32 계약,실제 저정밀도·모델 품질 미검증,draft,False
+R03,P0,M/N 타일과 원래 순서 partial-sum carry,N최대20480/M최대129280 포함 C·HW 경계/재시작 교차,E29 행렬표·E35 AV carry 예,projection/FFN N축 HW 미검증,draft,False
+R04,P0,주소 폭·window/descriptor 체계,4 GiB 경계 넘는 주소·bounds·stride·overflow 변이 검출,현행GEMV32bit·distinct 열거39bit 가정,64bit descriptor/분산 address 설계 미정,draft,False
+R05,P0,메모리 계층·cold/cache 전송 계약,context/tps별 BW 조건과 expert hit/miss/traffic 실측,E29 cold bytes·E37 envelope,cache/trace/전체시스템 성능 미검증,draft,False
+R06,P0,global attention 상태·sink/mask 처리,640행64head 원래 lane/AV 순서 및 모델 sink 포함 검증,E35 host35+9·E33 component,새RTL·실제모델 미검증,draft,False
+R07,P1,shared SRAM·ingress·engine bank 장부,각 operator liveness·port·fanout·면적·timing·guard 검증,E34/E36 shared128/256 후보,전체chip peak/면적/주파수 미검증,draft,False
+R08,P1,coarse command·전송/연산 의존성,nested tile descriptor·발행 횟수·read-after-write/fence 검증,E33 관측·E36 launch 가정,새interface/overlap 미검증,draft,False
+R09,P1,index scan/candidate·streaming TopK,4K~1M에서 full/candidate MAC/traffic/TopK 결과 대조,E29 index 식·E37 context 곡선,mask시점·TopK liveness/원본trace 미검증,draft,False
+R10,P1,Engram·embedding lookup 계층,48개264 B row·hash/locality/충돌/scale 주소 추적,E29 열거·lookup 소계,실제hash 분포·cache·layout 미검증,draft,False
+R11,P1,LM output·logits 저장/후처리,129280 FP32 logits 보존 또는 명시된 sampling/argmax 계약 검증,E29 logits517120 B,전체모델 출력 경로 미검증·P5 착수 아님,draft,False
+R12,P0,시스템 성능·수치·회귀 인수 기준,소유자 context/tps/batch 지정 후 trace replay·SW/HW·mutation·quick 검증,E29~E37·기존120MHz/DM 유지 규칙,목표미정·prefill/통신/전력/비용 미검증,draft,False

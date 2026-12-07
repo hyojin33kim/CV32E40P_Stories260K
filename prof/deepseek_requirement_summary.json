@@ -1,0 +1,37 @@
+{
+  "analytical_only": true,
+  "revision": "314113f8a7dadb388215396ba5fbee2c610a04d6",
+  "inventory": {
+    "matrix_mac": 16129982464,
+    "matrix_cold_bytes": 15729942528,
+    "weight_fp4_mac": 8493465600,
+    "weight_fp8_mac": 5494538240,
+    "weight_bf16_mac": 1425014784,
+    "weight_fp32_mac": 716963840,
+    "matrix_enumerated_bytes": 299995619328,
+    "engram_table_bytes": 202758032400,
+    "embedding_table_bytes": 1323827200,
+    "enumerated_parameter_bytes": 504077478928,
+    "flat_parameter_address_bits": 39,
+    "max_matrix_inner": 20480,
+    "max_matrix_rows": 129280,
+    "logits_fp32_bytes": 517120
+  },
+  "envelopes": 12,
+  "targets": 72,
+  "tiles": 8,
+  "requirements": 12,
+  "source_sha256": "b4d2271b13987c41bdcaba9be228e5cd9f2351abf5230f0c5f36430cb1d342f5",
+  "precision": "work MAC counts by weight dtype; no assumption of equal hardware throughput",
+  "capacity": "enumeration sum assumes disjoint listed tables; not checkpoint size or verified resident minimum",
+  "scenarios": "cold matrix, two attention KV passes/group; full-index+concat diagnostic or packed candidate proposal",
+  "omitted": [
+    "activation/score/KV write traffic",
+    "weight quantization/activation conversion latency",
+    "nonlinear/router/TopK/norm/sink costs",
+    "TP/interconnect/host/storage transfers",
+    "SRAM/indexer liveness, cache/miss behavior, prefill",
+    "area/power/timing/model accuracy"
+  ],
+  "no_double_count": "E36 cycles are not added to aggregate MAC; stage timing integration remains open"
+}

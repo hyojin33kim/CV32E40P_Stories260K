@@ -44,6 +44,7 @@
 | E34 | 2026-12-07 | Profile: 512/640행·64-head 자원·cycle 기본항 | 계산 용량288조합/cycle기본항486조합, 소스 변이5/5 검출. E29 attention MAC1,610,612,736/token 및 이상적packed KV8,306,688 B/token 일치. group8 두pass 재읽기는132,907,008 B/token.  | deepseek_sizing_e34.out |
 | E35 | 2026-12-07 | Profile: global softmax·AV carry 독립 C 기준 | 정상35/35, E33 host geometry9/9에서 output/SUM 전 bit-exact. 보관 E33 RTL dump h4/s64의 입력/config/guard/completion/output까지1건 일치(새 RTL 실행아님). localmax/SUM초기화/ | deepseek_contract_e35.out |
 | E36 | 2026-12-07 | Profile: attention 공급·SRAM operand·명령 비용 연결 | 일정72·비용176조합 및 입력rate/slot/phase/합계검사 통과, 소스 변이7/7 검출. head공유없음 operand173342720 B/층, AVcarry10223616 B/층. packed shared예약123840/218496 B. 기준가정MAC256/ | deepseek_supply_e36.out |
+| E37 | 2026-12-07 | Profile: 차기 가속기 요구사항 초안v0.1 | envelope12/목표가정72/tile8/draft요구12, 소스변이5/5 검출. 1M packed g8 집계28,746,448,896 MAC/token,16,045,586,816 B/token; 10token/s효율0.8조건peak200,569,835,200 B/s | deepseek_requirements_e37.out |
 
 ## 2. 실험별 기록
 
@@ -476,6 +477,17 @@
 - **정정 · 한계**: 계산된가상일정이며실제RTL성능예측검증아님. bank분리·raw tile ingress·MAC/SRAM동시스트리밍·head multicast·E35 AVcarry와정밀도를요구한다. decode/반올림·trace·포트arbitration·bank/engine면적·주파수·모델전체token/s 미검증. 새RTL/보드/모델/합성·quick실행없음, production동일E31이전근거유지.
 - **영향 · 후속**: V-DP7부분. E34/E35누락main통합과E36을main대상PR로제시. 기존브랜치변경/삭제/forcepush/직접병합안함. 신규RTL·P5·V-G6보류.
 - **원본 데이터 (docs/experiments/raw/)**: deepseek_supply_e36.out
+
+### E37 Profile: 차기 가속기 요구사항 초안v0.1 (2026-12-07)
+
+- **목적**: E29~E36의연산/저장/전송/상태계약을통합하고목표context/tps/메모리계층결정에필요한조건을제시한다.
+- **구성 / 명령**: main eb87a91(PR33병합, E34/E35/E36모두반영). text batch1 decode 4K/32K/128K/1M, BF16full-index+concat진단 및packedcandidate g8/g16 두pass가정. 목표1/10/30token/s·링크효율0.5/0.8은비교가정. 기존행렬/attention/index공식과E36capacity재사용, schedule cycle은MAC에더하지않음.
+- **결과 (측정값)**: envelope12/목표가정72/tile8/draft요구12, 소스변이5/5 검출. 1M packed g8 집계28,746,448,896 MAC/token,16,045,586,816 B/token; 10token/s효율0.8조건peak200,569,835,200 B/s. matrixcold15,729,942,528 B/token. weight dtype별MAC소계교차. distinct parameter열거504,077,478,928 B, flat주소39bit 가정, innerN20480/outputM129280/logits517120 B.
+- **관찰**: cold가중치공급이packed진단전송량을지배한다. 긴context candidate index도1M에서11.005853696 GMAC/token이남는다. shared SRAM128/256과engine buffer만으로전체모델저장/주소/LM출력을설명할수없다. source/형식oracle·matrixcarry·주소·indexstream·메모리계층을별도요구로고정해야한다.
+- **의견 / 해석 (확신도)**: 다음결정은우선context/token-s/batch와memory tier/system경계다. 요구R01~R12는draft이며RTL착수승인이아니다. source/정밀도와시스템경계를고정한뒤최소RTL범위를정한다. 실제목표없이특정레인/clock/메모리부품을선택하지않는다.
+- **정정 · 한계**: 공식source파일hash/실제모델shape 미교차, 별도dtype별실행처리율미정. MAC/s합계를nativeTOPS로해석하지않음. traffic은cold·논리경계조건부부분합이며activation/KVwrite/통신/TopK/nonlinear/allocator/cache등누락. parameter504GB는distinct열거합계로alias/tie/실제dtype/tiers미검증; 체크포인트나필수DRAM최소값아님. 시스템token/s·prefill·면적/전력/주파수·모델정확도미검증. 새RTL/모델/보드/합성/quick실행없음; production동일E31근거유지.
+- **영향 · 후속**: V-DP8부분. Profile요구사항v0.1/CSV/원시근거/검증표·엑셀제공. 소유자목표/계층결정대기, 신규RTL·P5·V-G6보류유지.
+- **원본 데이터 (docs/experiments/raw/)**: deepseek_requirements_e37.out
 
 ## 3. 판단 이력 (제가 드린 의견의 정정)
 
