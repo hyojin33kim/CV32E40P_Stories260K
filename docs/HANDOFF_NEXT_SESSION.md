@@ -2,6 +2,10 @@
 
 ## 2026-12-06 방향 갱신: 차기 가속기 Profile
 
+- **소스 검증 준비(E38,12-07):** PR #34는main`d937732`에병합됐다. 브랜치`profile/deepseek-source-audit`에서고정revision의source7개 HEAD(size/ETag/commit)·취득manifest·정적검사기·offline fixture를준비했다. [DEEPSEEK_SOURCE_AUDIT.md](DEEPSEEK_SOURCE_AUDIT.md), `prof/deepseek_source_manifest.json`, `prof/deepseek_source_preparation_run.json`, raw `deepseek_source_prep_e38.out`. config31/AST의자체fixture와오류9종·사전guard3종확인. **실제source본문다운로드/bytehash/config/AST검사없음**, R01완료아님. V-DP9부분.
+- **승인 대기:** `AGENTS.md:21`에따라공식inference/config.json·model.py·kernel.py·engram.py·convert.py·README.md·requirements.txt7개총107164 B(약0.11MB)를저장소밖새빈/tmp폴더에받아정적검사하는승인을질문했다. 명시적답이오기전`--download-approved`를호출하지않는다. 이전승인은openpyxl의존패키지뿐이다. weights/설치/upstream실행은범위밖이다.
+- **목표 대기:** 초기context/token-s/batch와가속기내부/외부메모리포함시스템경계도질문했으며미정상태다. source정적검증은목표선택과독립이다. graph/alias/dtype의미/runtime shape와모델/RTL검증은별도남는다. 신규RTL·P5·V-G6보류. quick이번미실행(E31근거), 실행중작업없음.
+
 - **요구사항 초안 완료(E37,12-07):** PR #33이main`eb87a91`에병합되어E34/E35/E36반영누락은해소됐다. 새브랜치`profile/deepseek-requirements`에서 [DEEPSEEK_ACCELERATOR_REQUIREMENTS.md](DEEPSEEK_ACCELERATOR_REQUIREMENTS.md) v0.1과요구R01~R12(draft), envelope12/목표가정72/tile8을작성하고소스변이5/5를검출했다. `prof/deepseek_requirement_*.csv`/JSON, raw `deepseek_requirements_e37.out`. V-DP8부분(통합계산완료,시스템미검증).
 - **현재 핵심 수치:** matrixcold15.729942528 GB/token. 1M packed g8 집계28.746448896 GMAC/token·16.045586816 GB/token; 비교용10token/s·효율0.8이면peak200.5698352 GB/s조건이다. 실제달성속도아님. parameter504.077GB는distinct열거합계이며DRAM최소값/체크포인트크기가아니다. 형식별MAC처리율·source hash·alias/tie·actualtrace·시스템목표는미확정.
 - **다음 결정:** 소유자가우선context/token-s/batch및메모리계층/시스템경계를선택한뒤source/정밀도oracle와최소RTL범위를고정한다. R01~R12는착수승인이아니다. 신규RTL·P5·V-G6보류. 이번새다운로드·RTL/모델/보드/합성·quick실행없음(E31이전동일production근거), 실행중작업없음.

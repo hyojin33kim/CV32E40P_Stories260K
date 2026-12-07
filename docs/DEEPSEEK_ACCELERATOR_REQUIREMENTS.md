@@ -123,3 +123,5 @@ python3 prof/deepseek_requirements.py --out .scratch/deepseek_requirements
 **소유자 결정이 필요한 두 항목:** (1) 우선 검증할 context/token-s/batch 범위, (2) 파라미터 저장을 포함한 메모리 계층·시스템 경계. 결정 전까지는 위 곡선과12개 draft를 비교 기준으로 유지한다. 메모리 부품·core/레인 수·clock·면적·전력은 아직 선택하지 않는다.
 
 현재 플랫폼의 역할은 component 측정·trace 재생·golden 교차다. 새로운 다운로드·RTL/공용 firmware 변경·모델/보드/합성 실행은 없다. quick은 이번에 재실행하지 않았고 E31의 동일 production 소스50/50은 이전 근거로 유지한다.
+
+R01 후속 준비·다운로드 승인 범위는 [DEEPSEEK_SOURCE_AUDIT.md](DEEPSEEK_SOURCE_AUDIT.md) 참고. E38의 HEAD 메타데이터·합성 fixture 검사만으로 실제 source/hash/shape 검증을 완료한 것은 아니다.

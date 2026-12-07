@@ -27,6 +27,7 @@ MAX = 200_000
 
 # exact file name or prefix (ending with *) -> description. Only what is known for sure; everything else is listed without one.
 DESC = {
+ 'deepseek_source_prep_e38.out': 'E38: source-audit preparation only, HEAD metadata7/107164 B, synthetic fixture31 fields, nine faults/three guards; no real source body download or audit (12-07)',
  'deepseek_requirements_e37.out': 'E37: integrated requirements draft; 12 envelopes/72 target assumptions/8 tiles/12 draft requirements, five source faults; no system measurement (12-07)',
  'deepseek_supply_e36.out': 'E36: hypothetical supply/SRAM/launch schedule, 176 scenarios, 72 closed forms, E33 observations11, seven source faults; no new RTL execution (12-07)',
  'deepseek_contract_e35.out': 'E35: native C global softmax/AV carry; normal35 + legacy host9, archived E33 dump1, nine source faults, invalid input10; no new RTL execution (12-07)',

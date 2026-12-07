@@ -1,0 +1,120 @@
+E38 preparation only. Remote HEAD metadata, no source body download or actual source audit.
+
+FIXTURE PASS: seven files, 31 expected config keys, AST symbol checks; top-level raise never executed
+FAULT DETECTED: approval required
+FAULT DETECTED: outside repository
+FAULT DETECTED: empty directory
+FAULT DETECTED: size mismatch
+FAULT DETECTED: Git blob mismatch
+FAULT DETECTED: config mismatch: dim
+FAULT DETECTED: config mismatch: compress_ratios
+FAULT DETECTED: missing symbols
+FAULT DETECTED: missing symbols
+FAULT DETECTED: revision differs
+FAULT DETECTED: unpinned file URL
+FAULT DETECTED: total byte bound
+CLI PASS: offline plan, synthetic audit, invalid manifest clears stale report
+COMPLETE: fixture PASS, nine metadata/content faults detected; three pre-network download guards; no real source download/audit
+
+Offline plan:
+{
+  "phase": "plan_only",
+  "source_bodies_downloaded": false,
+  "total_bytes": 107164,
+  "files": [
+    "inference/config.json",
+    "inference/model.py",
+    "inference/kernel.py",
+    "inference/engram.py",
+    "inference/convert.py",
+    "inference/README.md",
+    "inference/requirements.txt"
+  ],
+  "approval_required": true,
+  "revision": "314113f8a7dadb388215396ba5fbee2c610a04d6"
+}
+
+HEAD metadata:
+[
+  {
+    "path": "inference/config.json",
+    "url": "https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash/resolve/314113f8a7dadb388215396ba5fbee2c610a04d6/inference/config.json",
+    "status": 200,
+    "size": "1982",
+    "etag": "\"7a915cc69e21abbc6d7fb939cef5d09c72aa0d24\"",
+    "commit": "314113f8a7dadb388215396ba5fbee2c610a04d6"
+  },
+  {
+    "path": "inference/model.py",
+    "url": "https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash/resolve/314113f8a7dadb388215396ba5fbee2c610a04d6/inference/model.py",
+    "status": 200,
+    "size": "61669",
+    "etag": "\"46cc8310bb64852f3c36c9cc5dd13d47acabf6ee\"",
+    "commit": "314113f8a7dadb388215396ba5fbee2c610a04d6"
+  },
+  {
+    "path": "inference/kernel.py",
+    "url": "https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash/resolve/314113f8a7dadb388215396ba5fbee2c610a04d6/inference/kernel.py",
+    "status": 200,
+    "size": "23790",
+    "etag": "\"6fa7bd5aafbe1bc62887080963cc9fdd838d89f5\"",
+    "commit": "314113f8a7dadb388215396ba5fbee2c610a04d6"
+  },
+  {
+    "path": "inference/engram.py",
+    "url": "https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash/resolve/314113f8a7dadb388215396ba5fbee2c610a04d6/inference/engram.py",
+    "status": 200,
+    "size": "8138",
+    "etag": "\"a36bc6c6b8cbf2d3dbac850863c23b55a7ecb5c7\"",
+    "commit": "314113f8a7dadb388215396ba5fbee2c610a04d6"
+  },
+  {
+    "path": "inference/convert.py",
+    "url": "https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash/resolve/314113f8a7dadb388215396ba5fbee2c610a04d6/inference/convert.py",
+    "status": 200,
+    "size": "9458",
+    "etag": "\"61bd2943648920ce599c4c86dc9bf6316e152fe8\"",
+    "commit": "314113f8a7dadb388215396ba5fbee2c610a04d6"
+  },
+  {
+    "path": "inference/README.md",
+    "url": "https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash/resolve/314113f8a7dadb388215396ba5fbee2c610a04d6/inference/README.md",
+    "status": 200,
+    "size": "2029",
+    "etag": "\"e0b1d6ddfb4ab06a0dc9b4542826e6d7aa07a77c\"",
+    "commit": "314113f8a7dadb388215396ba5fbee2c610a04d6"
+  },
+  {
+    "path": "inference/requirements.txt",
+    "url": "https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash/resolve/314113f8a7dadb388215396ba5fbee2c610a04d6/inference/requirements.txt",
+    "status": 200,
+    "size": "98",
+    "etag": "\"0ac24b86509757adc25e0d7518b16fffbf81a5b1\"",
+    "commit": "314113f8a7dadb388215396ba5fbee2c610a04d6"
+  }
+]
+
+Preparation provenance:
+{
+  "completed_phase": "preparation_only",
+  "real_source_downloaded": false,
+  "real_source_audited": false,
+  "metadata_method": "HTTPS HEAD only; GET source bodies not requested",
+  "download_approval": "pending",
+  "base_commit": "d93773233da5516c7182af1bfde11547741839e0",
+  "recorded_utc": "2026-12-07T14:24:31.379873+00:00",
+  "sources_sha256": {
+    "prof/deepseek_source_audit.py": "355cbc716acf13eacf4d4fa56f87c3f0a29fcfaac7369c862169aa939fc39e11",
+    "prof/check_deepseek_source_audit.py": "6159be19bec6116c0a2e7d9b3bb9f6c2f1d306620d50654cce5df28c98ad5be5",
+    "prof/deepseek_source_manifest.json": "399ed025737a1f01e5fbc3eb01e4f94e45314321612defdce46d51b60d1ca531"
+  },
+  "fixed_revision": "314113f8a7dadb388215396ba5fbee2c610a04d6",
+  "planned_files": 7,
+  "planned_bytes": 107164,
+  "offline_fixture": "self-authored synthetic files only, not DeepSeek source",
+  "config_keys_checked_in_fixture": 31,
+  "content_metadata_faults_detected": 9,
+  "pre_network_guards_checked": 3,
+  "new_rtl_model_run": false,
+  "quick_rerun": false
+}

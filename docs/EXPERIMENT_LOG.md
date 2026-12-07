@@ -45,6 +45,7 @@
 | E35 | 2026-12-07 | Profile: global softmax·AV carry 독립 C 기준 | 정상35/35, E33 host geometry9/9에서 output/SUM 전 bit-exact. 보관 E33 RTL dump h4/s64의 입력/config/guard/completion/output까지1건 일치(새 RTL 실행아님). localmax/SUM초기화/ | deepseek_contract_e35.out |
 | E36 | 2026-12-07 | Profile: attention 공급·SRAM operand·명령 비용 연결 | 일정72·비용176조합 및 입력rate/slot/phase/합계검사 통과, 소스 변이7/7 검출. head공유없음 operand173342720 B/층, AVcarry10223616 B/층. packed shared예약123840/218496 B. 기준가정MAC256/ | deepseek_supply_e36.out |
 | E37 | 2026-12-07 | Profile: 차기 가속기 요구사항 초안v0.1 | envelope12/목표가정72/tile8/draft요구12, 소스변이5/5 검출. 1M packed g8 집계28,746,448,896 MAC/token,16,045,586,816 B/token; 10token/s효율0.8조건peak200,569,835,200 B/s | deepseek_requirements_e37.out |
+| E38 | 2026-12-07 | Profile R01: source검증 준비·고정명세 | HEAD메타7개총107164 B와Git blob ETag/commit기록. fixture config31/AST심볼종류검사, 크기/hash/config값·type/심볼이름·type/revision/URL/합계 오류9종과사전승인/저장소내부/비어있지않은폴더거부3종 확인.  | deepseek_source_prep_e38.out |
 
 ## 2. 실험별 기록
 
@@ -488,6 +489,17 @@
 - **정정 · 한계**: 공식source파일hash/실제모델shape 미교차, 별도dtype별실행처리율미정. MAC/s합계를nativeTOPS로해석하지않음. traffic은cold·논리경계조건부부분합이며activation/KVwrite/통신/TopK/nonlinear/allocator/cache등누락. parameter504GB는distinct열거합계로alias/tie/실제dtype/tiers미검증; 체크포인트나필수DRAM최소값아님. 시스템token/s·prefill·면적/전력/주파수·모델정확도미검증. 새RTL/모델/보드/합성/quick실행없음; production동일E31근거유지.
 - **영향 · 후속**: V-DP8부분. Profile요구사항v0.1/CSV/원시근거/검증표·엑셀제공. 소유자목표/계층결정대기, 신규RTL·P5·V-G6보류유지.
 - **원본 데이터 (docs/experiments/raw/)**: deepseek_requirements_e37.out
+
+### E38 Profile R01: source검증 준비·고정명세 (2026-12-07)
+
+- **목적**: 공식source실제byte검증에필요한범위/기대metadata/검사기를review가능하게준비한다.
+- **구성 / 명령**: main d937732(PR34병합). 고정revision314113f8a7dadb388215396ba5fbee2c610a04d6의inference/config.json/model.py/kernel.py/engram.py/convert.py/README.md/requirements.txt7개를웹/HEAD로조회. 본문은다운로드하지않음. 자체합성fixture에서stdlib JSON/AST/hash검사, urlopen차단. 다운로드승인은별도요청하여대기.
+- **결과 (측정값)**: HEAD메타7개총107164 B와Git blob ETag/commit기록. fixture config31/AST심볼종류검사, 크기/hash/config값·type/심볼이름·type/revision/URL/합계 오류9종과사전승인/저장소내부/비어있지않은폴더거부3종 확인. CLI plan/audit/낡은report제거 검사통과. 실제source검증결과는없음.
+- **관찰**: HEAD ETag는기대Git blob값이며실제payload hash대조나SHA256실측이아니다. 검사기는upstreamimport/실행없이JSON/AST를읽는다. requirements파일은확인대상이지패키지설치승인이아니다. 별도빈외부폴더에만취득하도록명세했다.
+- **의견 / 해석 (확신도)**: 목표context/tps/시스템범위와독립인R01정적준비를먼저진행한다. 사용자승인후7개0.11MB만취득해byte/config/심볼대조하고alias/형식의미를코드위치별검토한다. R01/모델지원완료로표시하지않는다.
+- **정정 · 한계**: 실제source다운로드·hash/config/AST미실행. 합성fixture성공은DeepSeeksource검증아님. graph/alias/tie/정밀도/runtime shape/모델정확도/RTL성능미검증. 목표성능·메모리계층미정, 신규RTL/P5/V-G6보류. 새본문source/가중치/패키지다운로드·설치·실행없음; production동일E31이전근거, quick미실행.
+- **영향 · 후속**: V-DP9부분(preparation only). AGENTS.md21에따라107164 B·7개고정text의저장소밖새임시폴더다운로드승인요청. 검사기·manifest·fixture근거보관.
+- **원본 데이터 (docs/experiments/raw/)**: deepseek_source_prep_e38.out
 
 ## 3. 판단 이력 (제가 드린 의견의 정정)
 

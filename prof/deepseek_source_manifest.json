@@ -1,0 +1,58 @@
+{
+  "repository": "deepseek-ai/DeepSeek-V4.1-Flash",
+  "revision": "314113f8a7dadb388215396ba5fbee2c610a04d6",
+  "provenance": "HTTPS HEAD metadata; source bodies not downloaded",
+  "total_bytes": 107164,
+  "max_total_bytes": 200000,
+  "files": [
+    {
+      "path": "inference/config.json",
+      "url": "https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash/resolve/314113f8a7dadb388215396ba5fbee2c610a04d6/inference/config.json",
+      "size": 1982,
+      "git_blob_sha1": "7a915cc69e21abbc6d7fb939cef5d09c72aa0d24",
+      "observed_commit": "314113f8a7dadb388215396ba5fbee2c610a04d6"
+    },
+    {
+      "path": "inference/model.py",
+      "url": "https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash/resolve/314113f8a7dadb388215396ba5fbee2c610a04d6/inference/model.py",
+      "size": 61669,
+      "git_blob_sha1": "46cc8310bb64852f3c36c9cc5dd13d47acabf6ee",
+      "observed_commit": "314113f8a7dadb388215396ba5fbee2c610a04d6"
+    },
+    {
+      "path": "inference/kernel.py",
+      "url": "https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash/resolve/314113f8a7dadb388215396ba5fbee2c610a04d6/inference/kernel.py",
+      "size": 23790,
+      "git_blob_sha1": "6fa7bd5aafbe1bc62887080963cc9fdd838d89f5",
+      "observed_commit": "314113f8a7dadb388215396ba5fbee2c610a04d6"
+    },
+    {
+      "path": "inference/engram.py",
+      "url": "https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash/resolve/314113f8a7dadb388215396ba5fbee2c610a04d6/inference/engram.py",
+      "size": 8138,
+      "git_blob_sha1": "a36bc6c6b8cbf2d3dbac850863c23b55a7ecb5c7",
+      "observed_commit": "314113f8a7dadb388215396ba5fbee2c610a04d6"
+    },
+    {
+      "path": "inference/convert.py",
+      "url": "https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash/resolve/314113f8a7dadb388215396ba5fbee2c610a04d6/inference/convert.py",
+      "size": 9458,
+      "git_blob_sha1": "61bd2943648920ce599c4c86dc9bf6316e152fe8",
+      "observed_commit": "314113f8a7dadb388215396ba5fbee2c610a04d6"
+    },
+    {
+      "path": "inference/README.md",
+      "url": "https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash/resolve/314113f8a7dadb388215396ba5fbee2c610a04d6/inference/README.md",
+      "size": 2029,
+      "git_blob_sha1": "e0b1d6ddfb4ab06a0dc9b4542826e6d7aa07a77c",
+      "observed_commit": "314113f8a7dadb388215396ba5fbee2c610a04d6"
+    },
+    {
+      "path": "inference/requirements.txt",
+      "url": "https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash/resolve/314113f8a7dadb388215396ba5fbee2c610a04d6/inference/requirements.txt",
+      "size": 98,
+      "git_blob_sha1": "0ac24b86509757adc25e0d7518b16fffbf81a5b1",
+      "observed_commit": "314113f8a7dadb388215396ba5fbee2c610a04d6"
+    }
+  ]
+}

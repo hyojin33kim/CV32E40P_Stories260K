@@ -6,11 +6,11 @@
 
 ## 1. 요약
 
-전체 74개: 통과 55, 부분 9, 미실행 8, 미정 1, 제외 1
+전체 75개: 통과 55, 부분 10, 미실행 8, 미정 1, 제외 1
 
 | 단계 | 통과 | 부분 | 미실행 | 미정 | 제외 |
 |---|---|---|---|---|---|
-| L0 도구 점검 | 3 | 5 | 0 | 0 | 0 |
+| L0 도구 점검 | 3 | 6 | 0 | 0 | 0 |
 | L1 단위 | 6 | 0 | 0 | 0 | 0 |
 | L2 통합 | 23 | 0 | 0 | 1 | 0 |
 | L3 타이밍 | 6 | 1 | 0 | 0 | 1 |
@@ -36,6 +36,7 @@
 | V-T2 | 도구 | 시뮬레이션 환경 빌드 | CPU, CPU 프로파일러, SoC 시뮬레이터 빌드 | 빌드 성공 | reproduce.sh 첫 단계 | 통과 | reproduce.sh quick 42/42 | Ubuntu 24.04, verilator 5.038, riscv64 gcc + picolibc |
 | V-T3 | 도구 | 시험이 틀림을 잡는지(변이 시험) | 기대값 또는 RTL을 일부러 훼손한 뒤 단위 시험 실행 | 불일치가 검출됨 | w8/test_w8_gemv.c, w8/run_test_w8.py | 통과 | 불일치 1,019건 검출 | 새 단위 시험을 추가할 때마다 반복 |
 | V-DP1 | Profile 계산 | DeepSeek 정적 비용표와 reference/최적화 분리 | python3 prof/check_deepseek_budget.py; 행렬 그룹 독립 합계, grouped output, expert calls/copies, scale padding, context 경계, 계산값 오류 주입 3종 | 산술·경계 검사 통과 및 변이 검출; 모델 실행 shape·수치와 실제 trace는 후속 검증 | prof/deepseek_budget.py, prof/check_deepseek_budget.py, docs/DEEPSEEK_PROFILE_ANALYSIS.md | 부분 | 행렬 소계 16,129,982,464 MAC/token, cold 가중치 15,729,942,528 B/token(계산). 산술 검사 통과, scale/expert/grouped output 변이 3종 검출(E29) | 정적 계산만 검증. upstream 모델 실행·실제 trace·RTL 측정·prefill은 미실행. 기존 quick 회귀를 재실행하지 않음 |
+| V-DP9 | Profile source 검증 준비 | 고정 소스 명세·byte/hash/config/AST 검사기 준비 | python3 prof/check_deepseek_source_audit.py; 자체fixture, network차단, config31·심볼종류·stale report·다운로드전guard | 고정HEAD7개107164 B 기록; fixture검사와오류9종·사전guard3종 검출 | prof/deepseek_source_audit.py, check_deepseek_source_audit.py, deepseek_source_manifest.json | 부분 | E38 준비 완료. source7개 HEAD의revision/ETag/size만 확인. 자체합성fixture config31/AST 및 오류9종, 승인/저장소내부/비어있지않은폴더 guard3종 확인 | 실제source다운로드/bytehash대조/config/AST검사 미실행(별도승인대기). R01완료아님. graph/alias/dtype의미/실행shape/모델/RTL미검증. quick이번미실행(E31근거) |
 | V-DP8 | Profile 요구사항 통합 | expert/projection·attention·indexer·capacity·목표율 요구사항 초안 | python3 prof/check_deepseek_requirements.py; E29/E36 교차·1M 독립수치·dtype 소계·efficiency·tile·주소 폭 검사 | envelope12/목표가정72/tile8/draft요구12 및 소스변이5종 검출 | prof/deepseek_requirements.py, check_deepseek_requirements.py, docs/DEEPSEEK_ACCELERATOR_REQUIREMENTS.md | 부분 | E37: packed g8 1M 집계28.746448896 GMAC/token·16.045586816 GB/token. 비교용10 token/s·효율0.8에서200.5698352 GB/s. 요구R01~R12 전부draft | 실제모델·전체시스템성능·source hash·저정밀도정확도·면적/전력/주파수 미검증. 목표1/10/30은가정. capacity504.077GB는distinct열거합계이며DRAM최소요구가아님. quick이번미실행(E31근거) |
 | V-DP7 | Profile 공급 계산 | gather/decode·SRAM operand/carry·단일/이중 buffer 비용 연결 | python3 prof/check_deepseek_supply_cost.py; 일정 닫힌식, E33 관측, E34 carry, head 공유/대역폭/발행 sweep | 일정72조합·비용176조합·관측11행 교차, 소스 변이7종 검출 | prof/deepseek_supply_cost.py, check_deepseek_supply_cost.py | 부분 | E36 계산 완료. packed shared 예약 group8단일120.94 KiB, group16이중213.38 KiB + engine private별도. head 공유없는 operand173342720 B/층 및 AV carry10223616 B/층 | 가상별도ingress bank/operand port 및 처리율 가정. 실제 decoder/정확도/RTL/주파수/면적/전력/보드/모델성능 미검증. E33 CPU관측을 DMA속도로 사용하지 않음. quick이번미실행(E31근거) |
 | V-DP6 | Profile C 수치 기준 | global softmax·순차 AV carry의 chunk별 상태 보존 | python3 prof/check_deepseek_attention_contract.py; 비분할/분할 C O2/O0, 640행64-head 및 odd chunk, E33 host/dump 교차 | 정상35+host 교차9 bit-exact, 소스 변이9종 검출, 잘못된 입력10종 거부 | prof/deepseek_attention_reference.c, deepseek_attention_chunked.c, check_deepseek_attention_contract.py | 부분 | E35: 정상35/35, E33 host9/9, 보관 E33 dump1건 일치(새 RTL 아님), 변이9/9, 입력거부10종. output/SUM 전 비트 일치 | host C 합성 FP32 Option A만 확인. 실제모델·저정밀도·RTL carry/global softmax·SRAM group 배치·성능·면적/전력/보드 미검증. quick이번미실행(E31 이전근거) |
@@ -150,6 +151,7 @@
 | V-DP6 | global softmax·순차 AV carry의 chunk별 상태 보존 | Profile C 수치 기준 | 1 | host C 완료; RTL 미검증 | Profile 우선; 신규 RTL 보류 | 부분 | E35: 정상35/35, E33 host9/9, 보관 E33 dump1건 일치(새 RTL 아님), 변이9/9, 입력거부10종. output/SUM 전 비트 일치 | prof/deepseek_attention_reference.c, deepseek_attention_chunked.c, check_deepseek_attention_contract.py | 2026-12-07 |
 | V-DP7 | gather/decode·SRAM operand/carry·단일/이중 buffer 비용 연결 | Profile 공급 계산 | 1 | 계산 완료; 실제 공급 미검증 | Profile 우선; 신규 RTL 보류 | 부분 | E36 계산 완료. packed shared 예약 group8단일120.94 KiB, group16이중213.38 KiB + engine private별도. head 공유없는 operand173342720 B/층 및 AV carry10223616 B/층 | prof/deepseek_supply_cost.py, check_deepseek_supply_cost.py | 2026-12-07 |
 | V-DP8 | expert/projection·attention·indexer·capacity·목표율 요구사항 초안 | Profile 요구사항 통합 | 1 | 초안/계산 완료; 시스템 미검증 | 소유자 목표·계층 결정 전 RTL 보류 | 부분 | E37: packed g8 1M 집계28.746448896 GMAC/token·16.045586816 GB/token. 비교용10 token/s·효율0.8에서200.5698352 GB/s. 요구R01~R12 전부draft | prof/deepseek_requirements.py, check_deepseek_requirements.py, docs/DEEPSEEK_ACCELERATOR_REQUIREMENTS.md | 2026-12-07 |
+| V-DP9 | 고정 소스 명세·byte/hash/config/AST 검사기 준비 | Profile source 검증 준비 | 1 | 준비 완료; source 승인 대기 | AGENTS.md21 다운로드 별도 승인 | 부분 | E38 준비 완료. source7개 HEAD의revision/ETag/size만 확인. 자체합성fixture config31/AST 및 오류9종, 승인/저장소내부/비어있지않은폴더 guard3종 확인 | prof/deepseek_source_audit.py, check_deepseek_source_audit.py, deepseek_source_manifest.json | 2026-12-07 |
 | V-F3 | 펌웨어가 쓰지만 벡터에 없던 연산: SUB(fsub.s), F2I(fcvt.w.s, RTZ), 비교(flt.s, RTZ) | FPU | 1 | 0.5일 | 없음 | 통과 | xsim RTL, 네트리스트, Verilator RTL 모두 일치 | fpga/xsim/fpu_vectors.py | 2026-11-23 |
 | V-A2 | AXI 외부 읽기 경계: 4 KB 경계, 슬레이브 지연·정지·beat 간격, 오류 응답 | RTL | 2 | 1일 | 없음(오류 정책은 현재 동작을 확인, 변경 여부는 결정 D7) | 통과 | 5개 구성(MAXB/CRED/TD = 16/48/8, 8/16/2, 4/8/2, 32/48/8, 48/63/4) × 일반 21 seed(약 10.8만 line, 6,562 CPU 읽기, burst 약 2.4만) + 오류 주입 11 seed 모두 PASS. 변이 5건(4 KB 검사, 오류 플래그, 크레딧, CPU word 선택, TD 한도 제거)을 모두 검출 | acc/tb_axi_ext_rd/run.sh, checks.sh | 2026-11-23 |
 | V-F1 | FPU 경계값 벡터(subnormal, Inf, NaN, ±0) | FPU | 2 | 0.5일 | 없음 | 통과 | xsim RTL, 네트리스트, Verilator RTL(AFTER, DISTRIBUTED) 모두 3896/3896. 변이 시험(SUB→ADD 등 4건)이 모두 검출됨 | fpga/xsim/fpu_vectors.py (edge-*) | 2026-11-23 |
