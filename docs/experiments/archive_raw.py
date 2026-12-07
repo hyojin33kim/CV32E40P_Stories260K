@@ -27,6 +27,7 @@ MAX = 200_000
 
 # exact file name or prefix (ending with *) -> description. Only what is known for sure; everything else is listed without one.
 DESC = {
+    'deepseek_numeric_e40.out': 'E40 candidate C/Python numeric policy: O0/O2 formats/quant/dot/online attention and 9 mutations; GPU unverified',
  'deepseek_source_audit_e39.out': 'E39: approved source7/107164 B, real blob/SHA256/config31/AST checks; five semantic/five requirement faults; no upstream execution (12-07)',
  'deepseek_source_prep_e38.out': 'E38: source-audit preparation only, HEAD metadata7/107164 B, synthetic fixture31 fields, nine faults/three guards; no real source body download or audit (12-07)',
  'deepseek_requirements_e37.out': 'E37: integrated requirements draft; 12 envelopes/72 target assumptions/8 tiles/12 draft requirements, five source faults; no system measurement (12-07)',

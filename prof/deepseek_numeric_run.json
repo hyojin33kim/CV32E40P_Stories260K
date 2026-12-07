@@ -1,0 +1,127 @@
+{
+  "schema_version": 1,
+  "experiment": "E40",
+  "policy": "candidate RNE/SAT; serial FP32 reductions; host expf; BF16 probability; online64; sink",
+  "source_revision": "314113f8a7dadb388215396ba5fbee2c610a04d6",
+  "source_audit": {
+    "revision": "314113f8a7dadb388215396ba5fbee2c610a04d6",
+    "files": [
+      {
+        "path": "inference/config.json",
+        "size": 1982,
+        "git_blob_sha1": "7a915cc69e21abbc6d7fb939cef5d09c72aa0d24",
+        "sha256": "2e84f45cf1dac8c7fcbb200e96667d4b913275690668ed496f24c7747207a809"
+      },
+      {
+        "path": "inference/model.py",
+        "size": 61669,
+        "git_blob_sha1": "46cc8310bb64852f3c36c9cc5dd13d47acabf6ee",
+        "sha256": "e5decd76fe70fd56ef2f10124d245c6f64fb6a0003cc9068a1d3182a168b8d2d"
+      },
+      {
+        "path": "inference/kernel.py",
+        "size": 23790,
+        "git_blob_sha1": "6fa7bd5aafbe1bc62887080963cc9fdd838d89f5",
+        "sha256": "1236c3507019ed176f5dba5e04bcea58867cf654818c6cf138ed4845398c2455"
+      },
+      {
+        "path": "inference/engram.py",
+        "size": 8138,
+        "git_blob_sha1": "a36bc6c6b8cbf2d3dbac850863c23b55a7ecb5c7",
+        "sha256": "11f35ecbead8150c35aa002b3d180ef290b05a25afe883a11884f94d476d3897"
+      },
+      {
+        "path": "inference/convert.py",
+        "size": 9458,
+        "git_blob_sha1": "61bd2943648920ce599c4c86dc9bf6316e152fe8",
+        "sha256": "035028340479145594a81d6084a8424e57363adf83c0d5983914783d95614d76"
+      },
+      {
+        "path": "inference/README.md",
+        "size": 2029,
+        "git_blob_sha1": "e0b1d6ddfb4ab06a0dc9b4542826e6d7aa07a77c",
+        "sha256": "2834402823199ee24e9a42bdf36a0fc6daf94448f444cb062c042a057a798f1c"
+      },
+      {
+        "path": "inference/requirements.txt",
+        "size": 98,
+        "git_blob_sha1": "0ac24b86509757adc25e0d7518b16fffbf81a5b1",
+        "sha256": "be82bcd5775ccf8361ddd22cac53ef7b3b83434697fc3c61c75870450fb9437e"
+      }
+    ],
+    "config_keys_checked": 31,
+    "symbol_lines": {
+      "model.py": {
+        "Attention": 614,
+        "Engram": 328,
+        "Indexer": 488,
+        "Linear": 210,
+        "MoE": 856,
+        "ModelArgs": 45,
+        "ParallelEmbedding": 152,
+        "ParallelHead": 999,
+        "Transformer": 1186
+      },
+      "kernel.py": {
+        "act_quant": 98,
+        "fp4_act_quant": 184,
+        "fp4_gemm": 562,
+        "fp8_gemm": 277,
+        "hc_split_sinkhorn": 465,
+        "sparse_attn": 392
+      },
+      "engram.py": {
+        "EngramLayout": 87,
+        "NgramHashState": 129
+      },
+      "convert.py": {}
+    },
+    "scope": "static shape/definition checks only; no operator graph, alias, precision or runtime proof",
+    "model_executed": false,
+    "hashes_match_manifest": true,
+    "synthetic_fixture": false
+  },
+  "compiler": "cc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0",
+  "compiler_flags": "-O0/-O2 -std=c11 -ffp-contract=off -fno-tree-vectorize -fexcess-precision=standard -frounding-math -shared -fPIC",
+  "hashes": {
+    "prof/deepseek_numeric_ref.c": "1111e91b6bdf0fed6c1c839e50748c709429b605433bb8ef4b488e09075ffd95",
+    "prof/check_deepseek_numeric_ref.py": "49903efe12368466e043f254479fbc37ae6db972c28156c23feb74bd70fd2e3b",
+    "prof/deepseek_source_manifest.json": "399ed025737a1f01e5fbc3eb01e4f94e45314321612defdce46d51b60d1ca531"
+  },
+  "runs": [
+    {
+      "optimization": "O0",
+      "primitive_checks": 328792,
+      "packed_pairs": 256,
+      "quant_cases": 52,
+      "dot_cases": 4,
+      "attention_cases": 15,
+      "max_den_relative_error": 0.0
+    },
+    {
+      "optimization": "O2",
+      "primitive_checks": 328792,
+      "packed_pairs": 256,
+      "quant_cases": 52,
+      "dot_cases": 4,
+      "attention_cases": 15,
+      "max_den_relative_error": 0.0
+    }
+  ],
+  "mutations_detected": [
+    "TIE",
+    "ZERO",
+    "SCALE_BIAS",
+    "FLOOR",
+    "NIBBLE",
+    "WEIGHT_SCALE",
+    "RESCALE",
+    "PROB",
+    "SINK"
+  ],
+  "own_c_attention_optimization_bit_exact": true,
+  "gpu_compared": false,
+  "upstream_executed": false,
+  "new_rtl": false,
+  "model_accuracy_verified": false
+}
