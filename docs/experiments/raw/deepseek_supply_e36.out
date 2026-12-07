@@ -1,0 +1,49 @@
+E36 hypothetical attention supply schedule, not measured hardware performance.
+
+ACCOUNTING PASS: pipeline closed form 72 cases; 176 scenarios; E34 carry; E33 11 observations
+MUTATION DETECTED: ingress_port: ingress port cap missing
+MUTATION DETECTED: slot: buffer schedule wrong
+MUTATION DETECTED: ingress: ingress storage omitted
+MUTATION DETECTED: operand: operand head reads omitted
+MUTATION DETECTED: carry: AV checkpoint omitted
+MUTATION DETECTED: decode: decode rate ignored
+MUTATION DETECTED: barrier: phase/launch cost missing
+PASS: seven source faults and CLI; hypothetical schedule, no hardware performance proof
+
+CALCULATED 176 scenarios; E33 observations 11; no new RTL execution
+g8 B1 bcast=False shared=123840 private=4096 operand=173342720 carry=10223616 cycles=4059832
+g16 B2 bcast=False shared=218496 private=4096 operand=173342720 carry=10223616 cycles=3470516
+g8 B1 bcast=True shared=123840 private=32768 operand=26542080 carry=10223616 cycles=1766072
+g16 B2 bcast=True shared=218496 private=65536 operand=16056320 carry=10223616 cycles=1012916
+
+Completed analytical provenance:
+{
+  "completed": true,
+  "analytical_only": true,
+  "base_commit": "0bf16c48c29e69365389bedc6dd7856429c89d4e",
+  "observed_main": "c84ef04",
+  "recorded_utc": "2026-12-07T13:49:17.136574+00:00",
+  "sources_sha256": {
+    "prof/deepseek_supply_cost.py": "42e71ade01a76896f09f7ffb0f31f852af4cff161847db7a7bf46297e8a89a7b",
+    "prof/check_deepseek_supply_cost.py": "a33f37649d3855fbc0cabe7ff7a721dda51cc101fa5bd66ebe10852d776cfff0",
+    "prof/deepseek_attention_sizing.py": "30af10571d264bb9dd627d0a741bb032a6217f48b573c41f6d81cf5423462cc9"
+  },
+  "inputs_sha256": {
+    "prof/deepseek_heads_results.csv": "c75b0f81a4e8b4bf43f84642c0533447cb769f773ea47396773fb6bf2a63db5e",
+    "prof/deepseek_heads_avhw_results.csv": "a3ab920d11ab85c6c7cfd1e83bfd94c587abfcf59bced396102e84f704657127",
+    "prof/deepseek_attention_contract_run.json": "4a694cf53cc3cd607e65954ad2e7cef53621d7c901fbb467d54b271224a2eea4"
+  },
+  "artifacts_sha256": {
+    "prof/deepseek_supply_scenarios.csv": "d65ca7eab45ceebf1689c6220ed6ac56391b2a5183d08cd28e5af87bb9579cb8",
+    "prof/deepseek_supply_observations.csv": "5246e345eec8f18a49ff7cce4b1869d799f1e312a4322ac45a7b3cbc73e11128",
+    "prof/deepseek_supply_summary.json": "1fee6964507ed253ad327b8ba56629083e635e587caaafdae8471fd67a819e16"
+  },
+  "scenarios": 176,
+  "existing_e33_observations": 11,
+  "pipeline_closed_form_cases": 72,
+  "source_faults_detected": 7,
+  "new_rtl_model_run": false,
+  "quick_rerun": false,
+  "numeric_contract": "E35 host C FP32 state order, not rerun and not RTL support",
+  "integration": "PR30 in main; PR31/32 merged into former feature branches; main PR includes E34/E35/E36"
+}

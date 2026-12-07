@@ -55,3 +55,5 @@ python3 prof/check_deepseek_attention_contract.py --out .scratch/attention_contr
 이번 변경은 host Profile C/Python뿐이다. 새 모델·소스·패키지 다운로드, 신규 RTL·공용 firmware 변경, 새 RTL/보드/합성 실행은 없다. quick도 이번에는 재실행하지 않았다(E31의 동일 production 소스 50/50 이전 근거 유지). V-DP6는 **부분: host 수치 기준 확인, RTL 미검증**이다. E34의 용량/cycle 기본항을 실제 성능 예측으로 승격하지 않는다.
 
 다음 Profile은 **이 수치 순서를 전제로 gather/decode·SRAM checkpoint 공급률을 비용 모델에 연결**하는 것이다. 128 KiB/group8 단일과256 KiB/group16 이중의 비교를 유지하되, 비용이 빠진 완전중첩 하한을 달성 성능으로 보고하지 않는다. 새로운 RTL 착수·P5·V-G6의 보류 상태는 유지한다.
+
+후속 E36의 공급·SRAM·발행 비용 모델은 [DEEPSEEK_SUPPLY_COST.md](DEEPSEEK_SUPPLY_COST.md) 참고. E35 순서를 요구하는 가상일정이며 실제 decoder/RTL carry/성능을 검증한 것은 아니다.

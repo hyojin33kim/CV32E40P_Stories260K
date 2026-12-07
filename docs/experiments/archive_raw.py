@@ -27,6 +27,7 @@ MAX = 200_000
 
 # exact file name or prefix (ending with *) -> description. Only what is known for sure; everything else is listed without one.
 DESC = {
+ 'deepseek_supply_e36.out': 'E36: hypothetical supply/SRAM/launch schedule, 176 scenarios, 72 closed forms, E33 observations11, seven source faults; no new RTL execution (12-07)',
  'deepseek_contract_e35.out': 'E35: native C global softmax/AV carry; normal35 + legacy host9, archived E33 dump1, nine source faults, invalid input10; no new RTL execution (12-07)',
  'deepseek_sizing_e34.out': 'E34: analytical 512/640-row, 64-head SRAM/traffic/latency base terms; 288 capacity and 486 rate scenarios, five source faults; no RTL execution (12-07)',
  'deepseek_heads_e33.out': 'E33: shared-KV head reuse/score spill, CPU AV 9 + GEMV AV 4 cases, seven firmware mutations and SRAM calculation (12-06)',

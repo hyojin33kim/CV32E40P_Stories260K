@@ -2,9 +2,14 @@
 
 ## 2026-12-06 방향 갱신: 차기 가속기 Profile
 
+- **공급 비용 완료(E36, 12-07):** `profile/deepseek-supply-costs`(기준`0bf16c4`)에서 가상공급일정72닫힌식·비용176조합·E33기존관측11행·소스변이7/7 검출을 완료했다. [DEEPSEEK_SUPPLY_COST.md](DEEPSEEK_SUPPLY_COST.md), `prof/deepseek_supply_*.csv`/JSON, raw `deepseek_supply_e36.out`. V-DP7부분(계산완료,실제공급미검증). 신규RTL/모델/보드/합성실행없음.
+- **병합 경로 주의:** 소유자가#30/#31/#32를병합했으나 #30만main, #31은`profile/deepseek-head-reuse`, #32는`profile/deepseek-attention-sizing`으로들어갔다. 확인한main`c84ef04`는E34/E35파일이없고4502901과tree동일하다. 이번후속PR은**main대상으로E34/E35/E36을함께반영**한다. 기존feature branch변경/삭제/강제push/직접병합안함. 아래PR상태는각단계당시의기록이다.
+- **자원 갱신:** packed 원본tile ingress를포함하면 shared예약은group8단일120.94 KiB, group16이중213.38 KiB다. head공유를가정한engine전용query/AV저장은별도32/64 KiB이며칩전체면적/메모리가아니다. head별SRAM재읽기173342720 B/층과AVcarry10223616 B/층을분리했다. 모든cycle은가정일정이며실측성능아님.
+- **다음 Profile:** attention 공급조건을기존expert/projection·indexer비용표와통합해차기가속기요구사항초안작성. 실제decode정확도·bank/engine면적·주파수·명령interface가없어후보확정은아직아니다. 신규RTL·P5·V-G6보류. quick이번미실행(E31이전동일production근거), 실행중작업없음.
+
 - **C 수치 기준 완료(E35, 12-07):** PR #31은 아직 열려 있다(병합하지 않음). 기준 `8520ca1`의 `profile/deepseek-attention-contract`에서 독립 비분할/분할 C O2/O0 정상35/35 + E33 host9/9, 소스 변이9/9 검출, 잘못된입력10종 거부. 보관 E33 h4/s64 RTL dump1건도 입력·guard·output/SUM 일치했다(새 RTL 실행아님). [DEEPSEEK_ATTENTION_CONTRACT.md](DEEPSEEK_ATTENTION_CONTRACT.md), `prof/deepseek_attention_contract_results.csv`/`_run.json`, raw `deepseek_contract_e35.out` 참고. V-DP6 부분(host C완료,RTL미검증).
 - **고정할 수치 순서:** 전체 global max, 원래 위치 modulo4 lane SUM 유지, 원래 행 순서 AV carry, 마지막1회 정규화. phase/cursor/max/lane4/AV512를 매chunk volatile byte snapshot으로 왕복하고 복원한 cursor에서 진행했다. host 합성FP32 기준이며 실제모델·저정밀도·128/256 KiB 배치·RTL 지원을 검증한 것은 아니다.
-- **다음 Profile:** 이 수치 계약을 기준으로 gather/decode·SRAM checkpoint 공급률을 자원/지연 모델에 연결한다. 128 KiB/group8단일과256 KiB/group16이중 비교 유지. 신규 RTL·P5·V-G6 보류. quick이번미실행(E31 이전근거), 실행중인작업 없음.
+- **E35 당시 후속(현재 E36 계산 완료):** 이 수치 계약을 기준으로 gather/decode·SRAM checkpoint 공급률을 자원/지연 모델에 연결한다. 128 KiB/group8단일과256 KiB/group16이중 비교 유지. 신규 RTL·P5·V-G6 보류. quick이번미실행(E31 이전근거), 실행중인작업 없음.
 
 - **후속 계산 완료(E34, 12-07):** PR #30은 아직 열려 있다(병합하지 않음). 기준 `4502901`에서 `profile/deepseek-attention-sizing` 후속 브랜치로 용량288조합·cycle 기본항486조합 및 소스 변이5종 검출을 완료했다. [DEEPSEEK_ATTENTION_SIZING.md](DEEPSEEK_ATTENTION_SIZING.md), `prof/deepseek_attention_*.csv`/JSON, raw `deepseek_sizing_e34.out`. V-DP5는 계산 검증만 완료하여 부분 상태다. 실제640행·64-head·저정밀도·carry/global softmax·overlap은 실행하지 않았다.
 - **현재 후속 기준:** FP32 state를 유지하는640행의128 KiB/group8단일112.69 KiB와256 KiB/group16이중196.88 KiB를 비교 기준으로 둔다. 확정 설계가 아니다. E33 SRAM 계산에 global max/4-lane sum 상태20 B/head를 명시적으로 추가했다. 모든층640이 아니라38global+window와2window-only로 합산했다.

@@ -373,6 +373,20 @@ EXPERIMENTS.append(dict(
  impact='V-DP6 부분(host C완료,RTL미검증). PR31 의존 후속브랜치. 신규 RTL·P5·V-G6 보류 유지.',
  raw='deepseek_contract_e35.out'))
 
+
+EXPERIMENTS.append(dict(
+ id='E36',
+ date='2026-12-07',
+ topic='Profile: attention 공급·SRAM operand·명령 비용 연결',
+ purpose='E35 순서를 전제로 E34에서 제외한 gather/decode/SRAM operand/carry/비선형/발행 비용과 buffer 중첩을 연결한다.',
+ setup='기준0bf16c4, 실제main c84ef04. #31/#32는옛feature branch로병합되어 E34/E35가main에없음을확인; 이번main대상PR로함께반영. 합성640행64head16행tile, group8단일128 KiB/group16이중256 KiB, 별도ingressbank, blocking operand port. E33 CSV11행 관측정리. 비용176가정, 일정닫힌식72조합. 신규실측없음.',
+ result='일정72·비용176조합 및 입력rate/slot/phase/합계검사 통과, 소스 변이7/7 검출. head공유없음 operand173342720 B/층, AVcarry10223616 B/층. packed shared예약123840/218496 B. 기준가정MAC256/BW16eff0.5/decode64/SRAM64/발행64에서 g8단일/g16이중 cycle=4059832/3470516, head공유가정=1766072/1012916. engine전용buffer는별도4 KiB 또는32/64 KiB가정.',
+ observation='E33 CPU→SRAM복사48.0245~48.0248 cycle/값, CPU→DDR71.0020(64/65행기존관측). DMA/decoder처리율로사용하지않음. 새모델에서외부읽기만줄여도 head별SRAM재읽기는남는다. g16공유가정 SRAM64→16 B/cycle이면1012916→2778128, 발행64→256이면2057396. ingress원본tile저장도용량에추가됨.',
+ opinion='attention 내부에서는 SRAM operand공유·engine buffer·명령묶음과 gather/decode를 함께설계검토해야한다. shared128/256 KiB의전체칩면적/성능은미확정. 다음은expert/projection/indexer와통합한차기가속기요구사항초안이다. 모델전체우선순위로일반화하지않는다.',
+ caveat='계산된가상일정이며실제RTL성능예측검증아님. bank분리·raw tile ingress·MAC/SRAM동시스트리밍·head multicast·E35 AVcarry와정밀도를요구한다. decode/반올림·trace·포트arbitration·bank/engine면적·주파수·모델전체token/s 미검증. 새RTL/보드/모델/합성·quick실행없음, production동일E31이전근거유지.',
+ impact='V-DP7부분. E34/E35누락main통합과E36을main대상PR로제시. 기존브랜치변경/삭제/forcepush/직접병합안함. 신규RTL·P5·V-G6보류.',
+ raw='deepseek_supply_e36.out'))
+
 # (date, what was said, what was found, where recorded)
 CORRECTIONS = [
  ('11-23', 'xsim 전체 칩이 DONE에 도달하지 못한 원인은 SRAM 초기화 누락이라는 추정', '철회: 근거였던 trace 차이는 저장 응답의 의미 없는 값(Verilator 0 vs xsim x). 테스트벤치가 0 워드를 적재하지 않은 것은 보드 흐름과 다른 환경이라 고쳤지만 원인이라는 증거는 없음', 'E04'),
