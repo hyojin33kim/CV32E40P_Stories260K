@@ -1,0 +1,40 @@
+{
+  "kind": "static AST evidence, not runtime/numerical proof",
+  "block_size": 32,
+  "linear_activation": "FP8 for FP4 and FP8 weights",
+  "fp4_weight": "E2M1 packed, E8M0 scale per32 K",
+  "fp4_kernel_defaults": {
+    "output": "BF16",
+    "accumulator": "FP32",
+    "reduction_block": 32
+  },
+  "attention": {
+    "tile_rows": 64,
+    "io": "BF16",
+    "probability_cast": "BF16 before AV",
+    "sum": "online rescaled",
+    "sink": true
+  },
+  "index": "full einsum precedes candidate mask",
+  "aliases": "main embed/head constructed separately; MTP aliases main; checkpoint aliases not inspected",
+  "embedding": "torch default dtype dependency remains",
+  "evidence_lines": {
+    "linear": 181,
+    "gemm": 478,
+    "attention": 328,
+    "probability_cast": 339,
+    "sink": 383,
+    "index_dot": 557,
+    "index_mask": 576,
+    "embed": 1204,
+    "head": 1209
+  },
+  "integrity_revision": "314113f8a7dadb388215396ba5fbee2c610a04d6",
+  "semantic_faults_detected": [
+    "activation",
+    "block",
+    "cast",
+    "sink",
+    "alias"
+  ]
+}

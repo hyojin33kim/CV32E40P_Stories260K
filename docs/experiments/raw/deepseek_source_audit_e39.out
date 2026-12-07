@@ -1,0 +1,172 @@
+E39 approved source static audit. Seven source bodies downloaded outside repository; no upstream import/execution or weights/packages.
+
+Byte/config/AST result:
+{
+  "revision": "314113f8a7dadb388215396ba5fbee2c610a04d6",
+  "files": [
+    {
+      "path": "inference/config.json",
+      "size": 1982,
+      "git_blob_sha1": "7a915cc69e21abbc6d7fb939cef5d09c72aa0d24",
+      "sha256": "2e84f45cf1dac8c7fcbb200e96667d4b913275690668ed496f24c7747207a809"
+    },
+    {
+      "path": "inference/model.py",
+      "size": 61669,
+      "git_blob_sha1": "46cc8310bb64852f3c36c9cc5dd13d47acabf6ee",
+      "sha256": "e5decd76fe70fd56ef2f10124d245c6f64fb6a0003cc9068a1d3182a168b8d2d"
+    },
+    {
+      "path": "inference/kernel.py",
+      "size": 23790,
+      "git_blob_sha1": "6fa7bd5aafbe1bc62887080963cc9fdd838d89f5",
+      "sha256": "1236c3507019ed176f5dba5e04bcea58867cf654818c6cf138ed4845398c2455"
+    },
+    {
+      "path": "inference/engram.py",
+      "size": 8138,
+      "git_blob_sha1": "a36bc6c6b8cbf2d3dbac850863c23b55a7ecb5c7",
+      "sha256": "11f35ecbead8150c35aa002b3d180ef290b05a25afe883a11884f94d476d3897"
+    },
+    {
+      "path": "inference/convert.py",
+      "size": 9458,
+      "git_blob_sha1": "61bd2943648920ce599c4c86dc9bf6316e152fe8",
+      "sha256": "035028340479145594a81d6084a8424e57363adf83c0d5983914783d95614d76"
+    },
+    {
+      "path": "inference/README.md",
+      "size": 2029,
+      "git_blob_sha1": "e0b1d6ddfb4ab06a0dc9b4542826e6d7aa07a77c",
+      "sha256": "2834402823199ee24e9a42bdf36a0fc6daf94448f444cb062c042a057a798f1c"
+    },
+    {
+      "path": "inference/requirements.txt",
+      "size": 98,
+      "git_blob_sha1": "0ac24b86509757adc25e0d7518b16fffbf81a5b1",
+      "sha256": "be82bcd5775ccf8361ddd22cac53ef7b3b83434697fc3c61c75870450fb9437e"
+    }
+  ],
+  "config_keys_checked": 31,
+  "symbol_lines": {
+    "model.py": {
+      "Attention": 614,
+      "Engram": 328,
+      "Indexer": 488,
+      "Linear": 210,
+      "MoE": 856,
+      "ModelArgs": 45,
+      "ParallelEmbedding": 152,
+      "ParallelHead": 999,
+      "Transformer": 1186
+    },
+    "kernel.py": {
+      "act_quant": 98,
+      "fp4_act_quant": 184,
+      "fp4_gemm": 562,
+      "fp8_gemm": 277,
+      "hc_split_sinkhorn": 465,
+      "sparse_attn": 392
+    },
+    "engram.py": {
+      "EngramLayout": 87,
+      "NgramHashState": 129
+    },
+    "convert.py": {}
+  },
+  "scope": "static shape/definition checks only; no operator graph, alias, precision or runtime proof",
+  "model_executed": false,
+  "hashes_match_manifest": true,
+  "synthetic_fixture": false
+}
+Static semantic anchors and in-memory faults:
+MUTATION DETECTED: activation: linear FP8 activation contract differs
+MUTATION DETECTED: block: attention block differs
+MUTATION DETECTED: cast: probability cast differs
+MUTATION DETECTED: sink: attention sink differs
+MUTATION DETECTED: alias: main embed/head constructors differ
+{
+  "kind": "static AST evidence, not runtime/numerical proof",
+  "block_size": 32,
+  "linear_activation": "FP8 for FP4 and FP8 weights",
+  "fp4_weight": "E2M1 packed, E8M0 scale per32 K",
+  "fp4_kernel_defaults": {
+    "output": "BF16",
+    "accumulator": "FP32",
+    "reduction_block": 32
+  },
+  "attention": {
+    "tile_rows": 64,
+    "io": "BF16",
+    "probability_cast": "BF16 before AV",
+    "sum": "online rescaled",
+    "sink": true
+  },
+  "index": "full einsum precedes candidate mask",
+  "aliases": "main embed/head constructed separately; MTP aliases main; checkpoint aliases not inspected",
+  "embedding": "torch default dtype dependency remains",
+  "evidence_lines": {
+    "linear": 181,
+    "gemm": 478,
+    "attention": 328,
+    "probability_cast": 339,
+    "sink": 383,
+    "index_dot": 557,
+    "index_mask": 576,
+    "embed": 1204,
+    "head": 1209
+  },
+  "integrity_revision": "314113f8a7dadb388215396ba5fbee2c610a04d6",
+  "semantic_faults_detected": [
+    "activation",
+    "block",
+    "cast",
+    "sink",
+    "alias"
+  ]
+}
+
+Requirements arithmetic refresh (numeric CSVs unchanged):
+ACCOUNTING PASS: E29 MAC/dtype/bytes, E36 capacity, independent 1M anchors, address width, logits, tile scales, 12 envelopes/72 target assumptions
+MUTATION DETECTED: replay: head/group attention replay omitted
+MUTATION DETECTED: concat: concat read/write omitted
+MUTATION DETECTED: work: MAC composition double counted
+MUTATION DETECTED: capacity: parameter stores mixed or omitted
+MUTATION DETECTED: efficiency: link efficiency direction wrong
+PASS: five source faults, CLI; no measured system token/s or full-model proof
+
+Run provenance:
+{
+  "completed_phase": "source_static_audit",
+  "actual_source_downloaded": true,
+  "files": 7,
+  "total_bytes": 107164,
+  "config_fields_matched": 31,
+  "source_download_approved": "user go after explicit seven-file/107164 B request",
+  "upstream_module_imported": false,
+  "upstream_code_executed": false,
+  "packages_installed": false,
+  "weights_downloaded": false,
+  "runtime_graph_shape_verified": false,
+  "model_accuracy_verified": false,
+  "new_rtl_run": false,
+  "quick_rerun": false,
+  "local_source_pointer": ".scratch/deepseek_source_audit/source_directory.txt",
+  "base_commit": "80f0b8d69d86d971a2fdeae2b349f0b948ca9b5d",
+  "recorded_utc": "2026-12-07T14:40:29.407746+00:00",
+  "sources_sha256": {
+    "prof/deepseek_source_audit.py": "355cbc716acf13eacf4d4fa56f87c3f0a29fcfaac7369c862169aa939fc39e11",
+    "prof/deepseek_source_semantics.py": "ff57581ee9ff07319ecfd45ab973a8dbcec1f794ecb4ef3755ddcd2d0db9dbba",
+    "prof/deepseek_source_manifest.json": "399ed025737a1f01e5fbc3eb01e4f94e45314321612defdce46d51b60d1ca531",
+    "prof/deepseek_requirements.py": "55279823c4bdbe604518d25b7b6aa31e3ba71b762d36f0b221f9403e6a45ef85",
+    "prof/check_deepseek_requirements.py": "67d4f91f72aea97794d9eac685cbcac2db777f362dd50ec244572dcfab94712e"
+  },
+  "artifacts_sha256": {
+    "prof/deepseek_source_audit_result.json": "0d9f3347635479b3af04e1d79807f47d64bc2235eb63933624bec1280afb5dc2",
+    "prof/deepseek_source_static_findings.json": "c7741d1492e5e216e2feb36589b240029548ccbd9af9f537de4aefb4bd584ee8"
+  },
+  "semantic_faults_detected": 5,
+  "requirements_arithmetic_faults_rechecked": 5,
+  "requirements_numeric_csvs_unchanged": true,
+  "scope": "byte/hash/config/definitions and selected AST anchors; not upstream numerical execution"
+}

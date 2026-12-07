@@ -46,6 +46,7 @@
 | E36 | 2026-12-07 | Profile: attention 공급·SRAM operand·명령 비용 연결 | 일정72·비용176조합 및 입력rate/slot/phase/합계검사 통과, 소스 변이7/7 검출. head공유없음 operand173342720 B/층, AVcarry10223616 B/층. packed shared예약123840/218496 B. 기준가정MAC256/ | deepseek_supply_e36.out |
 | E37 | 2026-12-07 | Profile: 차기 가속기 요구사항 초안v0.1 | envelope12/목표가정72/tile8/draft요구12, 소스변이5/5 검출. 1M packed g8 집계28,746,448,896 MAC/token,16,045,586,816 B/token; 10token/s효율0.8조건peak200,569,835,200 B/s | deepseek_requirements_e37.out |
 | E38 | 2026-12-07 | Profile R01: source검증 준비·고정명세 | HEAD메타7개총107164 B와Git blob ETag/commit기록. fixture config31/AST심볼종류검사, 크기/hash/config값·type/심볼이름·type/revision/URL/합계 오류9종과사전승인/저장소내부/비어있지않은폴더거부3종 확인.  | deepseek_source_prep_e38.out |
+| E39 | 2026-12-07 | Profile R01: 승인 source취득·hash/config/AST대조 | 7/7총107164 B가명세size/Git blob과일치, SHA256기록. 실제config31/필요정의일치. AST정적조건확인과activation/block/cast/sink/alias의in-memory변이5/5 검출. 원본파일hash재확인. requirements산 | deepseek_source_audit_e39.out |
 
 ## 2. 실험별 기록
 
@@ -500,6 +501,17 @@
 - **정정 · 한계**: 실제source다운로드·hash/config/AST미실행. 합성fixture성공은DeepSeeksource검증아님. graph/alias/tie/정밀도/runtime shape/모델정확도/RTL성능미검증. 목표성능·메모리계층미정, 신규RTL/P5/V-G6보류. 새본문source/가중치/패키지다운로드·설치·실행없음; production동일E31이전근거, quick미실행.
 - **영향 · 후속**: V-DP9부분(preparation only). AGENTS.md21에따라107164 B·7개고정text의저장소밖새임시폴더다운로드승인요청. 검사기·manifest·fixture근거보관.
 - **원본 데이터 (docs/experiments/raw/)**: deepseek_source_prep_e38.out
+
+### E39 Profile R01: 승인 source취득·hash/config/AST대조 (2026-12-07)
+
+- **목적**: E38의고정7개파일을승인범위에서취득해실제bytes와전사값을대조하고수치경로차이를요구사항에반영한다.
+- **구성 / 명령**: 기준80f0b8d, 기존PR35갱신. 사용자가7파일107164 B 요청에go로승인. 별도새/tmp폴더에서고정revision314113f8a7dadb388215396ba5fbee2c610a04d6파일7개만취득. response commit/ETag·Git blob·SHA256·config31·AST대조. upstreamimport/실행·weights·설치없음.
+- **결과 (측정값)**: 7/7총107164 B가명세size/Git blob과일치, SHA256기록. 실제config31/필요정의일치. AST정적조건확인과activation/block/cast/sink/alias의in-memory변이5/5 검출. 원본파일hash재확인. requirements산술변이5/5 재검사, envelope/target/tile CSV3종이전과byte동일. R01/R02/R03/R06증거/표현갱신.
+- **관찰**: 원본Linear는FP4/FP8 weight모두FP8 activation/32를쓴다. FP4kernel은K32 scale누적·FP32 accumulator/BF16output기본값. attention은64행online softmax/BF16 probability/sink로E35 FP32OptionA두pass와다름. mainembed/head별도생성, MTP공유확인. embedding/cache defaultdtype는caller의존, checkpointalias/실제bytes는미검증. indexfull계산후candidate mask확인.
+- **의견 / 해석 (확신도)**: E35/E36은해당FP32OptionA실험경로의근거로보존하고원본DeepSeek golden/필수두pass로표시하지않는다. 다음은원본mixedprecision/online attention의독립oracle를고정하는R02다. 전체연산/전송량추정값은수치변경없이조건부범위유지.
+- **정정 · 한계**: 정적AST조건은graph/실제tensor결과/rounding/성능증명이아니다. 원본kernel/Cgolden/GPU비교미실행, runtime shape·전체alias/tie·모델정확도·RTL/면적/전력/보드미검증. canonicalloader는승인7개범위밖이므로defaultdtype경로확정안함. source본문저장소미포함. 신규RTL/P5/V-G6보류·quick미실행(E31동일production근거).
+- **영향 · 후속**: V-DP10부분(실제byte/정적대조완료,수치/runtime미검증). PR35승인대기표현해소,source결과/지문/원시근거보관. requirements원본수치경로보충.
+- **원본 데이터 (docs/experiments/raw/)**: deepseek_source_audit_e39.out
 
 ## 3. 판단 이력 (제가 드린 의견의 정정)
 

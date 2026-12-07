@@ -1,12 +1,12 @@
 {
   "completed": true,
   "analytical_only": true,
-  "upstream_sources_revalidated": false,
+  "upstream_sources_revalidated": true,
   "system_target_approved": false,
   "base_commit": "eb87a9189fc0aea3f2ba59f239403376613a7cb3",
   "recorded_utc": "2026-12-07T14:05:45.218535+00:00",
   "sources_sha256": {
-    "prof/deepseek_requirements.py": "b4d2271b13987c41bdcaba9be228e5cd9f2351abf5230f0c5f36430cb1d342f5",
+    "prof/deepseek_requirements.py": "55279823c4bdbe604518d25b7b6aa31e3ba71b762d36f0b221f9403e6a45ef85",
     "prof/check_deepseek_requirements.py": "67d4f91f72aea97794d9eac685cbcac2db777f362dd50ec244572dcfab94712e",
     "prof/deepseek_budget.py": "9fed5befcac8f4809ccb9e5d61d7fac7da53afdbf8cf986a9043612783abe374",
     "prof/deepseek_supply_cost.py": "42e71ade01a76896f09f7ffb0f31f852af4cff161847db7a7bf46297e8a89a7b",
@@ -16,8 +16,8 @@
     "prof/deepseek_requirement_envelopes.csv": "88f1b99862c9150e78062acfa5190ef32870c44fd60c94e78b83b090fcb2657e",
     "prof/deepseek_requirement_targets.csv": "5b0ef1f1906d4cba548972083747779d9af0d97fc24dae2614b166b99134228d",
     "prof/deepseek_requirement_tiles.csv": "f8dd289b6817bf5f8450e56931c653fcd11b829e094fb875d64255ce78e9a5cf",
-    "prof/deepseek_requirement_matrix.csv": "ed7a5ab90b6cefaab5760a535d284a19832878a472526519dc3536c57125c552",
-    "prof/deepseek_requirement_summary.json": "aaadaa5709ddcc52001f11c866d0ad865ec085558757153769c1494dd2f981b5"
+    "prof/deepseek_requirement_matrix.csv": "5b0a92e1c94ceefb0e730eeb62f458c5382ea4aa757f54c296784703e6e527b9",
+    "prof/deepseek_requirement_summary.json": "46a3839dbe0a1e1a4872598c25430f0fc57d8f6e740457f04161916aab516664"
   },
   "envelopes": 12,
   "target_assumptions": 72,
@@ -26,5 +26,9 @@
   "source_faults_detected": 5,
   "new_rtl_model_run": false,
   "quick_rerun": false,
-  "reference": "E29 transcribed revision and E34/E35/E36 evidence; no new measurement"
+  "reference": "E29 transcribed revision and E34/E35/E36 evidence; no new measurement",
+  "last_update_experiment": "E39",
+  "updated_utc": "2026-12-07T14:37:16.229088+00:00",
+  "upstream_validation_scope": "byte/hash/config and selected AST only; runtime/precision not executed",
+  "numeric_csv_unchanged_after_E39": true
 }

@@ -85,12 +85,12 @@ def tile_storage():
 
 def requirement_rows():
     items=[
-      ('R01','P0','공식 source/revision·shape·dtype 고정','config/model/kernel/Engram hash와 실행 shape 대조','E29 전사값·revision','source hash/원본 실행 미검증'),
-      ('R02','P0','혼합 정밀도 decode·반올림 기준','FP4/FP8/BF16/FP32 및 scale layout별 C oracle와 HW bit-exact','E29 dtype 소계·E35 FP32 계약','실제 저정밀도·모델 품질 미검증'),
-      ('R03','P0','M/N 타일과 원래 순서 partial-sum carry','N최대20480/M최대129280 포함 C·HW 경계/재시작 교차','E29 행렬표·E35 AV carry 예','projection/FFN N축 HW 미검증'),
+      ('R01','P0','공식 source/revision·shape·dtype 고정','config/model/kernel/Engram hash와 실행 shape 대조','E39 source7 hash/config31/AST','runtime shape/graph 교차 미검증'),
+      ('R02','P0','혼합 정밀도 decode·반올림 기준','FP4/FP8/BF16/FP32 및 scale layout별 C oracle와 HW bit-exact','E39 FP8 activation·FP4 weight·E8M0 scale 정적확인','dtype별 실제 oracle/모델 품질 미검증'),
+      ('R03','P0','M/N 타일과 dtype별 scale/partial-sum 계약','N최대20480/M최대129280 및 source block32 scale 순서 oracle 대조','E39 FP4 block32·E35는FP32 실험 계약','projection/FFN N축 HW 미검증'),
       ('R04','P0','주소 폭·window/descriptor 체계','4 GiB 경계 넘는 주소·bounds·stride·overflow 변이 검출','현행GEMV32bit·distinct 열거39bit 가정','64bit descriptor/분산 address 설계 미정'),
       ('R05','P0','메모리 계층·cold/cache 전송 계약','context/tps별 BW 조건과 expert hit/miss/traffic 실측','E29 cold bytes·E37 envelope','cache/trace/전체시스템 성능 미검증'),
-      ('R06','P0','global attention 상태·sink/mask 처리','640행64head 원래 lane/AV 순서 및 모델 sink 포함 검증','E35 host35+9·E33 component','새RTL·실제모델 미검증'),
+      ('R06','P0','attention online/BF16/sink·mask 수치 계약','원본64행 online/BF16 probability/sink oracle 및640행64head 검증','E39 원본 AST·E35 FP32 OptionA 별도계약','원본 runtime/RTL oracle·모델 정확도 미검증'),
       ('R07','P1','shared SRAM·ingress·engine bank 장부','각 operator liveness·port·fanout·면적·timing·guard 검증','E34/E36 shared128/256 후보','전체chip peak/면적/주파수 미검증'),
       ('R08','P1','coarse command·전송/연산 의존성','nested tile descriptor·발행 횟수·read-after-write/fence 검증','E33 관측·E36 launch 가정','새interface/overlap 미검증'),
       ('R09','P1','index scan/candidate·streaming TopK','4K~1M에서 full/candidate MAC/traffic/TopK 결과 대조','E29 index 식·E37 context 곡선','mask시점·TopK liveness/원본trace 미검증'),

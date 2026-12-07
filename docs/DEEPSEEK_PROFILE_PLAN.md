@@ -21,6 +21,7 @@
 - E36에서 gather/decode·SRAM operand/carry·발행을 포함한 가상공급일정72/비용176조합·변이7종을 검증했다(V-DP7 부분). [DEEPSEEK_SUPPLY_COST.md](DEEPSEEK_SUPPLY_COST.md) 참고. 다음은 expert/projection·indexer와 통합한 차기 가속기 요구사항 초안이다.
 - E37에서 [차기 가속기 요구사항 v0.1](DEEPSEEK_ACCELERATOR_REQUIREMENTS.md), 요구12개·envelope12/목표가정72/tile8 및 변이5종 검출을 완료했다(V-DP8 부분). 목표context/token-s/batch와메모리계층은소유자결정전이며RTL확정이나실제모델지원완료가아니다.
 - E38에서 [R01 source 정적검증 준비](DEEPSEEK_SOURCE_AUDIT.md)를 진행했다(V-DP9 부분). HEAD7개107164 B와manifest/검사기/합성fixture검증을준비했으나 실제source다운로드와검사는별도승인대기다.
+- E39에서 사용자승인후 고정source7개107164 B의실제byte/Git blob/SHA256/config31/정의AST를확인했다(V-DP10부분). 원본online/BF16/sink와FP8×FP4 경로를요구사항에보충했다. 실제모델수치/oracle/runtime는미검증이며다음은R02다.
 - 텍스트, batch 1, 단일 토큰 decode를 먼저 분석한다. Prefill은 별도 비용표로 분리한다.
 - 모델 저장소와 revision, 설정·수치 형식·연산 의미를 고정한다. 최초 대화의 개략 계산은 검증된 모델 비용표로 취급하지 않는다.
 - 연산량(MAC/FLOP 정의 명시), 저장 용량, 실제 전송량, peak 활성값, 요청 크기·국소성·의존 관계를 구분한다.
