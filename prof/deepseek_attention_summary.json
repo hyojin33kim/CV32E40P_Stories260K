@@ -1,0 +1,84 @@
+{
+  "analytical_only": true,
+  "capacity_cases": 288,
+  "latency_cases": 486,
+  "source_sha256": "30af10571d264bb9dd627d0a741bb032a6217f48b573c41f6d81cf5423462cc9",
+  "base_model_revision": "314113f8a7dadb388215396ba5fbee2c610a04d6",
+  "token_attention": [
+    {
+      "format": "fp32",
+      "group": 4,
+      "mac": 1610612736,
+      "ideal_shared_kv_read_bytes": 50331648,
+      "tile_replay_kv_read_bytes": 1610612736
+    },
+    {
+      "format": "fp32",
+      "group": 8,
+      "mac": 1610612736,
+      "ideal_shared_kv_read_bytes": 50331648,
+      "tile_replay_kv_read_bytes": 805306368
+    },
+    {
+      "format": "fp32",
+      "group": 16,
+      "mac": 1610612736,
+      "ideal_shared_kv_read_bytes": 50331648,
+      "tile_replay_kv_read_bytes": 402653184
+    },
+    {
+      "format": "bf16",
+      "group": 4,
+      "mac": 1610612736,
+      "ideal_shared_kv_read_bytes": 25165824,
+      "tile_replay_kv_read_bytes": 805306368
+    },
+    {
+      "format": "bf16",
+      "group": 8,
+      "mac": 1610612736,
+      "ideal_shared_kv_read_bytes": 25165824,
+      "tile_replay_kv_read_bytes": 402653184
+    },
+    {
+      "format": "bf16",
+      "group": 16,
+      "mac": 1610612736,
+      "ideal_shared_kv_read_bytes": 25165824,
+      "tile_replay_kv_read_bytes": 201326592
+    },
+    {
+      "format": "packed",
+      "group": 4,
+      "mac": 1610612736,
+      "ideal_shared_kv_read_bytes": 8306688,
+      "tile_replay_kv_read_bytes": 265814016
+    },
+    {
+      "format": "packed",
+      "group": 8,
+      "mac": 1610612736,
+      "ideal_shared_kv_read_bytes": 8306688,
+      "tile_replay_kv_read_bytes": 132907008
+    },
+    {
+      "format": "packed",
+      "group": 16,
+      "mac": 1610612736,
+      "ideal_shared_kv_read_bytes": 8306688,
+      "tile_replay_kv_read_bytes": 66453504
+    }
+  ],
+  "exclusions": [
+    "quantization/decode latency",
+    "softmax/reduction/divide latency",
+    "SRAM ports/carry traffic latency",
+    "launch/dependency cost",
+    "actual trace/burst efficiency",
+    "whole-model liveness and token/s"
+  ],
+  "schedules": "group-major, two KV passes; no overlap counted in capacity; double buffer allocation only",
+  "spill_schedule": "write all QK scores; read max pass; read exp/sum/AV pass; FP32 global sum retained",
+  "precision": "FP32 staging/scores/accumulators; query BF16 requires native consumer or additional conversion scratch",
+  "numerical_contract": "global max and continuous original-order accumulation required; independent chunk sums not bit-exact"
+}

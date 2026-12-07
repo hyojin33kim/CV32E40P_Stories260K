@@ -41,6 +41,7 @@
 | E31 | 2026-12-06 | Profile 기준 RTL의 기존 quick 회귀 재확인 | 50/50 OK, 종료 코드 0. 기준 cycle delta +0. 선행 G0 HOLD 9회와 host 기준 파일 비교도 통과. vfu_exp2 33,554,432개 입력 불일치 0, VFU 28,672원소 불일치 0. DDR 로짓·KV와 W8 청크 경로, 8-toke | deepseek_quick_e31.out |
 | E32 | 2026-12-06 | DeepSeek Profile: P2 128 KiB의 분할 packing | P2 24/24 PASS, 주소/N/output guard/packing guard 펌웨어 변이 4/4 검출, legacy FP32/행별/W8 선택 3/3 통과. 64행 chunk16/32: staging 32/64 KiB, 기본 전체 1617559/1616099 cy | deepseek128_e32.out |
 | E33 | 2026-12-06 | Profile: head 재사용·score spill·기존 GEMV AV | 정상9+4=13/13, 펌웨어 변이5+2=7/7 검출, 각17행 파일럿 통과. 4-head 행별/pack CPU AV/DDR cache GEMV AV 전체 cycle 8612684/5705232/2596028. 16-head SRAM group4/16 22820538/ | deepseek_heads_e33.out |
+| E34 | 2026-12-07 | Profile: 512/640행·64-head 자원·cycle 기본항 | 계산 용량288조합/cycle기본항486조합, 소스 변이5/5 검출. E29 attention MAC1,610,612,736/token 및 이상적packed KV8,306,688 B/token 일치. group8 두pass 재읽기는132,907,008 B/token.  | deepseek_sizing_e34.out |
 
 ## 2. 실험별 기록
 
@@ -440,6 +441,17 @@
 - **정정 · 한계**: 실제 모델·RoPE·SWA/sink·FP8/FP4·실제index·overlap·합성/보드·전체token/s 미검증. 640행은 기존 VFU BUF512와 AV XBUF512 범위 밖. SRAM 계산: group16/512행159808 B, group16/640행168512 B, group8/640행115232 B; 계산 변이1종 검출, 실제640 실행 아님. E32의 R≈10은QK-only 가정. quick은 이번 미실행, production 소스 변경없어 E31 50/50 이전 근거 유지.
 - **영향 · 후속**: V-DP4 통과. component 실측과 SRAM 계산 CSV/원시 결과 보관. 신규 RTL·P5·V-G6 보류 유지.
 - **원본 데이터 (docs/experiments/raw/)**: deepseek_heads_e33.out
+
+### E34 Profile: 512/640행·64-head 자원·cycle 기본항 (2026-12-07)
+
+- **목적**: 외부 dtype와 내부 FP32 state를 분리하고 gather 재읽기·score spill·AV carry·중첩 용량을 산정한다.
+- **구성 / 명령**: 기준4502901(PR30 열림). 자체 Python 계산, head64/dim512/16행 staging, FP32/BF16/packed 외부 KV, group1/4/8/16/32/64, query FP32/BF16, staging1/2, score SRAM/spill. MAC/cycle4/64/256, B/cycle4/16/64, 효율1/0.5/0.25. 코드·데이터 다운로드 없음.
+- **결과 (측정값)**: 계산 용량288조합/cycle기본항486조합, 소스 변이5/5 검출. E29 attention MAC1,610,612,736/token 및 이상적packed KV8,306,688 B/token 일치. group8 두pass 재읽기는132,907,008 B/token. 640행 SRAM: group8단일115392 B, 이중148160 B, group16이중201600 B. 512+128 AV 독립 부분합 결합 반례: 순차7 vs결합0.
+- **관찰**: 외부 packed 저장만으로 FP32 staging/score/누적값 SRAM은 줄지 않는다. group8·640행 packed 선택210 KiB, KV재읽기3,440,640 B/층. AV tile 상태를 매번 저장/복원하면 SRAM10,223,616 B/층이 추가된다. 기존512 buffer로 분할할 때 global softmax 및 AV 순서/carry가 필요하다.
+- **의견 / 해석 (확신도)**: 후속 수치/공급 기준은128 KiB/group8단일과256 KiB/group16이중으로 압축한다. 192 KiB는 중간 후보로 유지. 면적이나 실제 성능으로 확정한 설계 선택은 아니다. 독립 C global softmax/AV carry 기준을 먼저 검증한다.
+- **정정 · 한계**: 계산만 검증. 실제640행/64-head·dtype 수치·trace·decode/softmax/SRAM/발행 latency·overlap·합성/보드·면적/전력 미검증. 완전중첩max(Cmac,Cmem)은 하한, 무중첩합도 누락비용이 있는 기본항이다. 모든층640으로 집계하지 않음(38global+window,2window-only). quick이번미실행; production 변경없어 E31 이전근거 유지.
+- **영향 · 후속**: V-DP5 부분(산술완료,실행미검증). 신규 RTL·P5·V-G6 보류. PR30 의존 후속 브랜치에서 계산기/CSV/원시기록/문서 제공.
+- **원본 데이터 (docs/experiments/raw/)**: deepseek_sizing_e34.out
 
 ## 3. 판단 이력 (제가 드린 의견의 정정)
 

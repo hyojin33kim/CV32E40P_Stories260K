@@ -1,0 +1,27 @@
+{
+  "completed": true,
+  "analytical_only": true,
+  "base_commit": "4502901361955e6758b498cc623f5f5976b341d0",
+  "recorded_utc": "2026-12-07T12:39:16.712768+00:00",
+  "capacity_cases": 288,
+  "latency_cases": 486,
+  "source_faults_detected": 5,
+  "sources_sha256": {
+    "prof/deepseek_attention_sizing.py": "30af10571d264bb9dd627d0a741bb032a6217f48b573c41f6d81cf5423462cc9",
+    "prof/check_deepseek_attention_sizing.py": "e9e4559e32bef4bc17dab4716bd5bd47bf88716b3700654ae28f4364c15bf502",
+    "prof/deepseek_budget.py": "9fed5befcac8f4809ccb9e5d61d7fac7da53afdbf8cf986a9043612783abe374",
+    "prof/deepseek_heads_budget.py": "a1e25def8dbba56c8de1919bd656ad886b92b31a2828695061b77af4a28e5f0e"
+  },
+  "artifact_sha256": {
+    "prof/deepseek_attention_capacity.csv": "528c56be6db7c4fde7b276076c0c2b8ddc14a3e913737e8ee8878ae16bc2d87f",
+    "prof/deepseek_attention_latency.csv": "ba3d9e48624a963cf6481d75422f9dae337bf57111cba7fc90d48d03af92cc5a",
+    "prof/deepseek_attention_summary.json": "002345b84c91923e2a9f14e3b046fa547eaf426a86d100242657b3a26929adc2"
+  },
+  "commands": [
+    "python3 prof/check_deepseek_attention_sizing.py",
+    "python3 prof/deepseek_attention_sizing.py --out <scratch>"
+  ],
+  "rtl_model_execution": false,
+  "quick_rerun": false,
+  "dependency_pr": 30
+}

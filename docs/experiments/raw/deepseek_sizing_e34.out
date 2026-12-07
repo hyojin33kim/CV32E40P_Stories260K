@@ -1,0 +1,109 @@
+E34 analytical attention capacity and latency base terms; no model or RTL execution.
+
+ACCOUNTING PASS: 288 capacity/486 latency scenarios, E33 SRAM anchor, E29 token aggregate, spill/scale/carry/rate checks
+NUMERIC WITNESSES: sequential AV=7 vs independent 512+128 partials=0; chunk-local softmax differs from global
+MUTATION DETECTED: scale: packed scale bytes omitted
+MUTATION DETECTED: passes: KV passes/head groups omitted
+MUTATION DETECTED: acc: SRAM live state omitted
+MUTATION DETECTED: spill: spill pass omitted
+MUTATION DETECTED: layers: wrong layer aggregation
+PASS: CLI and five source faults; analytical checks only, no RTL/numerical implementation proof
+
+CALCULATED capacity=288 latency=486; no RTL/model execution
+fp32 g8 S640 SRAM=115392 selected=1310720 KVread=20971520 MAC=41943040
+bf16 g8 S640 SRAM=115392 selected=655360 KVread=10485760 MAC=41943040
+packed g8 S640 SRAM=115392 selected=215040 KVread=3440640 MAC=41943040
+[
+  {
+    "format": "fp32",
+    "group": 4,
+    "mac": 1610612736,
+    "ideal_shared_kv_read_bytes": 50331648,
+    "tile_replay_kv_read_bytes": 1610612736
+  },
+  {
+    "format": "fp32",
+    "group": 8,
+    "mac": 1610612736,
+    "ideal_shared_kv_read_bytes": 50331648,
+    "tile_replay_kv_read_bytes": 805306368
+  },
+  {
+    "format": "fp32",
+    "group": 16,
+    "mac": 1610612736,
+    "ideal_shared_kv_read_bytes": 50331648,
+    "tile_replay_kv_read_bytes": 402653184
+  },
+  {
+    "format": "bf16",
+    "group": 4,
+    "mac": 1610612736,
+    "ideal_shared_kv_read_bytes": 25165824,
+    "tile_replay_kv_read_bytes": 805306368
+  },
+  {
+    "format": "bf16",
+    "group": 8,
+    "mac": 1610612736,
+    "ideal_shared_kv_read_bytes": 25165824,
+    "tile_replay_kv_read_bytes": 402653184
+  },
+  {
+    "format": "bf16",
+    "group": 16,
+    "mac": 1610612736,
+    "ideal_shared_kv_read_bytes": 25165824,
+    "tile_replay_kv_read_bytes": 201326592
+  },
+  {
+    "format": "packed",
+    "group": 4,
+    "mac": 1610612736,
+    "ideal_shared_kv_read_bytes": 8306688,
+    "tile_replay_kv_read_bytes": 265814016
+  },
+  {
+    "format": "packed",
+    "group": 8,
+    "mac": 1610612736,
+    "ideal_shared_kv_read_bytes": 8306688,
+    "tile_replay_kv_read_bytes": 132907008
+  },
+  {
+    "format": "packed",
+    "group": 16,
+    "mac": 1610612736,
+    "ideal_shared_kv_read_bytes": 8306688,
+    "tile_replay_kv_read_bytes": 66453504
+  }
+]
+
+Completed analytical run provenance:
+{
+  "completed": true,
+  "analytical_only": true,
+  "base_commit": "4502901361955e6758b498cc623f5f5976b341d0",
+  "recorded_utc": "2026-12-07T12:39:16.712768+00:00",
+  "capacity_cases": 288,
+  "latency_cases": 486,
+  "source_faults_detected": 5,
+  "sources_sha256": {
+    "prof/deepseek_attention_sizing.py": "30af10571d264bb9dd627d0a741bb032a6217f48b573c41f6d81cf5423462cc9",
+    "prof/check_deepseek_attention_sizing.py": "e9e4559e32bef4bc17dab4716bd5bd47bf88716b3700654ae28f4364c15bf502",
+    "prof/deepseek_budget.py": "9fed5befcac8f4809ccb9e5d61d7fac7da53afdbf8cf986a9043612783abe374",
+    "prof/deepseek_heads_budget.py": "a1e25def8dbba56c8de1919bd656ad886b92b31a2828695061b77af4a28e5f0e"
+  },
+  "artifact_sha256": {
+    "prof/deepseek_attention_capacity.csv": "528c56be6db7c4fde7b276076c0c2b8ddc14a3e913737e8ee8878ae16bc2d87f",
+    "prof/deepseek_attention_latency.csv": "ba3d9e48624a963cf6481d75422f9dae337bf57111cba7fc90d48d03af92cc5a",
+    "prof/deepseek_attention_summary.json": "002345b84c91923e2a9f14e3b046fa547eaf426a86d100242657b3a26929adc2"
+  },
+  "commands": [
+    "python3 prof/check_deepseek_attention_sizing.py",
+    "python3 prof/deepseek_attention_sizing.py --out <scratch>"
+  ],
+  "rtl_model_execution": false,
+  "quick_rerun": false,
+  "dependency_pr": 30
+}
