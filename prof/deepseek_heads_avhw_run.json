@@ -1,0 +1,43 @@
+{
+  "completed": true,
+  "start": "2026-12-06T13:40:08.522064+00:00",
+  "git_head": "7a6e4e17128abb3d310f34c468e184b7b52a29b6",
+  "sources_sha256": {
+    "prof/deepseek_heads_avhw.py": "eb93bda4d98c1cf29dc30b5ca454e0a2d782830aea09317b54867e72ad3314c4",
+    "prof/deepseek_heads_avhw.c": "d9d10a32246d9ddb9f2ce27816d46d48f1690eab8ab35a20638bb0ee83655e66",
+    "prof/deepseek_heads_ref.c": "29ad58afd658fab85d973841d62a70b541ff8cd394a526283d981d0f381d4ead",
+    "prof/deepseek_heads.h": "9befbc4cfe46ade905cc8ea3a59b0311ac35a349b7fb59c34c023fc13dd45801",
+    "prof/deepseek_heads.ld": "f8d5d3048140f671d2b1d55442a2e154668d93c753b114a082e80c4697901403",
+    "prof/deepseek_tiles.py": "eca1e2eb7ba14b36350d3db7c9a32f11ab076e6200347dfd6d91e7a632a37072",
+    "opta/exp2q.h": "13573a298d2354e1ca861a25f92c67e9306647f9b101c3fec0c0310842f5c2e5",
+    "acc/gemv_acc.sv": "37537f9e92a4bba25cbf6248b1ee56bedd5135881324e4e2cfd07f90d775b1a3",
+    "acc/vfu.sv": "4415ccbdda481d1fa15a0ade85808e4a30e1181ccc2f4b9de81d8ef62d2d180c",
+    "sim_axi_ddr.cpp": "cb3ea12f974d19313f2de061767a0292564e33ac88ff1739da06b728a0723c5f"
+  },
+  "simulator_sha256": "a7284f5fee8e0c75caaf8c8768e8c437a37e4a85fd9e9ff2806333fc5a901675",
+  "verified_build_parameters": {
+    "ACC_LANES": "4",
+    "VFU_LANES": "4",
+    "ACC_RUN": "8",
+    "ACC_FDEPTH": "256",
+    "CPU_FPU_LAT": "4",
+    "ACC_FPU_LAT": "4",
+    "VFU_FPU_LAT": "4",
+    "SRAM_RLAT": "1",
+    "SRAM_RLAT_B": "2",
+    "SRAM_AREG": "0",
+    "AXI_MAXB": "16",
+    "AXI_WT": "3",
+    "AXI_CRED": "48",
+    "DDR_WIN": "2097152",
+    "SRAM_LINES": "8192"
+  },
+  "K512_bits": "0x3d8293ee",
+  "synthetic": true,
+  "ddr": "LAT40 BW12.8 OUT8 WLAT20, no row/bank/cache",
+  "av": "GEMV mode B, selected KV once-gathered in DDR, no FMA",
+  "overlap": false,
+  "cases": 4,
+  "mutations": 2,
+  "elapsed_seconds": 212.8110350730003
+}

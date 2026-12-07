@@ -40,6 +40,7 @@
 | E30 | 2026-12-06 | DeepSeek Profile: 기존 RTL GEMV 타일·행 접근 54회 | 정상 54/54 PASS. 주소/N/sentinel 펌웨어 변이 3종이 각각 출력/출력/guard 불일치로 검출됨. 기본 조건 64×512: 연속 GEMV 11061 cycle, 행별 172567, CPU pack 후 GEMV 1582682. CPU pack AXI r | deepseek_tiles_e30.out |
 | E31 | 2026-12-06 | Profile 기준 RTL의 기존 quick 회귀 재확인 | 50/50 OK, 종료 코드 0. 기준 cycle delta +0. 선행 G0 HOLD 9회와 host 기준 파일 비교도 통과. vfu_exp2 33,554,432개 입력 불일치 0, VFU 28,672원소 불일치 0. DDR 로짓·KV와 W8 청크 경로, 8-toke | deepseek_quick_e31.out |
 | E32 | 2026-12-06 | DeepSeek Profile: P2 128 KiB의 분할 packing | P2 24/24 PASS, 주소/N/output guard/packing guard 펌웨어 변이 4/4 검출, legacy FP32/행별/W8 선택 3/3 통과. 64행 chunk16/32: staging 32/64 KiB, 기본 전체 1617559/1616099 cy | deepseek128_e32.out |
+| E33 | 2026-12-06 | Profile: head 재사용·score spill·기존 GEMV AV | 정상9+4=13/13, 펌웨어 변이5+2=7/7 검출, 각17행 파일럿 통과. 4-head 행별/pack CPU AV/DDR cache GEMV AV 전체 cycle 8612684/5705232/2596028. 16-head SRAM group4/16 22820538/ | deepseek_heads_e33.out |
 
 ## 2. 실험별 기록
 
@@ -428,6 +429,17 @@
 - **정정 · 한계**: 단일 query, 합성 index, 기존 FP32/W8만 시험. 실제 모델·FP8/FP4·다중 head·double buffering/overlap·전체 모델 SRAM liveness·합성/보드 미검증. R≈10 재사용 교차점은 query/spill 비용이 없다는 단순 계산이지 실행 결과가 아니다. RTL·공용 firmware 변경 없음. 전체 quick은 재실행하지 않았고 동일 RTL의 E31 50/50을 이전 근거로 유지한다.
 - **영향 · 후속**: V-DP3 통과. 128 KiB용 linker와 chunk/guard 시험 추가, harness가 실제 build 파라미터를 검사하도록 보강. 신규 RTL·P5·V-G6 보류 유지.
 - **원본 데이터 (docs/experiments/raw/)**: deepseek128_e32.out
+
+### E33 Profile: head 재사용·score spill·기존 GEMV AV (2026-12-06)
+
+- **목적**: query/softmax/AV/normalize/output 및 gather/spill을 포함해 경로를 비교하고 128 KiB의 적용 한계를 구분한다.
+- **구성 / 명령**: main 7a6e4e1, P2 DDR 2 MiB/SRAM 128 KiB, LAT40 BW12.8 OUT8 WLAT20. 합성 FP32 shared KV, dim512, 선택64/65행, head1/4/16와 group1/4/16. CPU AV 대조군9종 및 한번 만든 DDR cache를 GEMV QK/AV로 공유하는4종. 독립 host C golden, FMA 없음, K512=0x3d8293ee.
+- **결과 (측정값)**: 정상9+4=13/13, 펌웨어 변이5+2=7/7 검출, 각17행 파일럿 통과. 4-head 행별/pack CPU AV/DDR cache GEMV AV 전체 cycle 8612684/5705232/2596028. 16-head SRAM group4/16 22820538/13229002; DDR cache GEMV AV 3294246. 전 출력·SUM bits, guard, AXI 전송량, 명령/busy 합 일치.
+- **관찰**: 1-head SRAM packing은 느리고4-head에서는 행별 CPU AV 대비 1.510배 빠르다. 4-head GEMV AV 경로는 pack CPU AV 대비 2.198배. DDR cache 생성비 포함. CPU AV만으로 경로 우열을 고정하면 안 된다.
+- **의견 / 해석 (확신도)**: 차기 요구량은 gather와 AV 가속 및 head 재사용률을 함께 산정한다. 실제 shape512/640·64-head와 dtype/group sweep의 자원/지연 계산이 다음 단계다. 새 RTL은 시작하지 않는다.
+- **정정 · 한계**: 실제 모델·RoPE·SWA/sink·FP8/FP4·실제index·overlap·합성/보드·전체token/s 미검증. 640행은 기존 VFU BUF512와 AV XBUF512 범위 밖. SRAM 계산: group16/512행159808 B, group16/640행168512 B, group8/640행115232 B; 계산 변이1종 검출, 실제640 실행 아님. E32의 R≈10은QK-only 가정. quick은 이번 미실행, production 소스 변경없어 E31 50/50 이전 근거 유지.
+- **영향 · 후속**: V-DP4 통과. component 실측과 SRAM 계산 CSV/원시 결과 보관. 신규 RTL·P5·V-G6 보류 유지.
+- **원본 데이터 (docs/experiments/raw/)**: deepseek_heads_e33.out
 
 ## 3. 판단 이력 (제가 드린 의견의 정정)
 

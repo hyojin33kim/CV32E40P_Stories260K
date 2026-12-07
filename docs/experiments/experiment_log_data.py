@@ -331,6 +331,20 @@ EXPERIMENTS.append(dict(
  impact='V-DP3 통과. 128 KiB용 linker와 chunk/guard 시험 추가, harness가 실제 build 파라미터를 검사하도록 보강. 신규 RTL·P5·V-G6 보류 유지.',
  raw='deepseek128_e32.out'))
 
+
+EXPERIMENTS.append(dict(
+ id='E33',
+ date='2026-12-06',
+ topic='Profile: head 재사용·score spill·기존 GEMV AV',
+ purpose='query/softmax/AV/normalize/output 및 gather/spill을 포함해 경로를 비교하고 128 KiB의 적용 한계를 구분한다.',
+ setup='main 7a6e4e1, P2 DDR 2 MiB/SRAM 128 KiB, LAT40 BW12.8 OUT8 WLAT20. 합성 FP32 shared KV, dim512, 선택64/65행, head1/4/16와 group1/4/16. CPU AV 대조군9종 및 한번 만든 DDR cache를 GEMV QK/AV로 공유하는4종. 독립 host C golden, FMA 없음, K512=0x3d8293ee.',
+ result='정상9+4=13/13, 펌웨어 변이5+2=7/7 검출, 각17행 파일럿 통과. 4-head 행별/pack CPU AV/DDR cache GEMV AV 전체 cycle 8612684/5705232/2596028. 16-head SRAM group4/16 22820538/13229002; DDR cache GEMV AV 3294246. 전 출력·SUM bits, guard, AXI 전송량, 명령/busy 합 일치.',
+ observation='1-head SRAM packing은 느리고4-head에서는 행별 CPU AV 대비 1.510배 빠르다. 4-head GEMV AV 경로는 pack CPU AV 대비 2.198배. DDR cache 생성비 포함. CPU AV만으로 경로 우열을 고정하면 안 된다.',
+ opinion='차기 요구량은 gather와 AV 가속 및 head 재사용률을 함께 산정한다. 실제 shape512/640·64-head와 dtype/group sweep의 자원/지연 계산이 다음 단계다. 새 RTL은 시작하지 않는다.',
+ caveat='실제 모델·RoPE·SWA/sink·FP8/FP4·실제index·overlap·합성/보드·전체token/s 미검증. 640행은 기존 VFU BUF512와 AV XBUF512 범위 밖. SRAM 계산: group16/512행159808 B, group16/640행168512 B, group8/640행115232 B; 계산 변이1종 검출, 실제640 실행 아님. E32의 R≈10은QK-only 가정. quick은 이번 미실행, production 소스 변경없어 E31 50/50 이전 근거 유지.',
+ impact='V-DP4 통과. component 실측과 SRAM 계산 CSV/원시 결과 보관. 신규 RTL·P5·V-G6 보류 유지.',
+ raw='deepseek_heads_e33.out'))
+
 # (date, what was said, what was found, where recorded)
 CORRECTIONS = [
  ('11-23', 'xsim 전체 칩이 DONE에 도달하지 못한 원인은 SRAM 초기화 누락이라는 추정', '철회: 근거였던 trace 차이는 저장 응답의 의미 없는 값(Verilator 0 vs xsim x). 테스트벤치가 0 워드를 적재하지 않은 것은 보드 흐름과 다른 환경이라 고쳤지만 원인이라는 증거는 없음', 'E04'),

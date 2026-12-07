@@ -27,6 +27,7 @@ MAX = 200_000
 
 # exact file name or prefix (ending with *) -> description. Only what is known for sure; everything else is listed without one.
 DESC = {
+ 'deepseek_heads_e33.out': 'E33: shared-KV head reuse/score spill, CPU AV 9 + GEMV AV 4 cases, seven firmware mutations and SRAM calculation (12-06)',
  'deepseek_static_e29.out': 'E29: static decode inventory and arithmetic fault checks; no model, GPU, or RTL execution (12-06)',
  'deepseek_tiles_e30.out': 'E30: 54 existing-RTL synthetic GEMV/row-access cases and three firmware mutations, with build/source hashes (12-06)',
  'deepseek_quick_e31.out': 'E31: existing reproduce.sh quick regression on c08b219 RTL, 50/50 OK and exit 0; full console output (12-06)',
