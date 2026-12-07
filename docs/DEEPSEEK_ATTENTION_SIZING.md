@@ -91,3 +91,5 @@ python3 prof/deepseek_attention_sizing.py --out .scratch/attention_sizing
 - [용량 CSV](../prof/deepseek_attention_capacity.csv), [cycle 기본항 CSV](../prof/deepseek_attention_latency.csv), [집계·가정 JSON](../prof/deepseek_attention_summary.json), [실행 기록](../prof/deepseek_attention_sizing_run.json), [원시 출력](experiments/raw/deepseek_sizing_e34.out).
 - 다음은 **신규 RTL에 앞서 640행의 global softmax·AV carry를 보존하는 독립 C 수치 기준**을 작성·검증하는 것이다. 이후 gather/decode/SRAM checkpoint의 공급률을 붙여 128/group8과256/group16의 latency 차이를 판단한다.
 - dtype 정확도·실제 head 공유율·메모리 효율 또는 전체 liveness가 가정과 다르면 자원 후보와 우선순위를 다시 산정한다.
+
+후속 E35의 독립 C 수치 기준·검증 범위는 [DEEPSEEK_ATTENTION_CONTRACT.md](DEEPSEEK_ATTENTION_CONTRACT.md) 참고. 정상35+E33 host9 bit-exact 및 변이9종 검출은 host 결과이며, 위 자원·cycle 계산을 실제 RTL 성능으로 승격하지 않는다.

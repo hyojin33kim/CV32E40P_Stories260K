@@ -359,6 +359,20 @@ EXPERIMENTS.append(dict(
  impact='V-DP5 부분(산술완료,실행미검증). 신규 RTL·P5·V-G6 보류. PR30 의존 후속 브랜치에서 계산기/CSV/원시기록/문서 제공.',
  raw='deepseek_sizing_e34.out'))
 
+
+EXPERIMENTS.append(dict(
+ id='E35',
+ date='2026-12-07',
+ topic='Profile: global softmax·AV carry 독립 C 기준',
+ purpose='640행의 분할 처리에서 global max/SUM lane/원래 AV 순서를 보존하는 수치 기준을 검증한다.',
+ setup='기준8520ca1(PR31 열림), 별도 reference/chunk C, 공통 fixture I/O와 기존exp2q. RNE FP32, FMA/vectorization 비활성, O2/O0 4개 binary. 합성dim512, 선택1/17/64/65/511/512/513/639/640, 최대64head, chunk1/3/16/31/127/128/511/512. 매chunk snapshot을volatile byte로 저장/live상태덮어쓰기/복원 후 cursor로 진행.',
+ result='정상35/35, E33 host geometry9/9에서 output/SUM 전 bit-exact. 보관 E33 RTL dump h4/s64의 입력/config/guard/completion/output까지1건 일치(새 RTL 실행아님). localmax/SUM초기화/lane위치초기화/AV초기화/부분합재결합/조기정규화/K512/cursor/guard 변이9/9 검출. 잘못된입력10종을 두O2구현 모두거부.',
+ observation='512+128 경계 외에 modulo4가 바뀌는127/3/31 chunk에서도 lane 누적을 계속해야 한다. 상쇄입력에서 AV 순차누적7과 부분합재결합0의 차이를 검출했다. 저장/복원에서 phase/cursor/max/lane4/AV512가 보존된다.',
+ opinion='global max→원래위치4-lane SUM→원래행순서 AV carry→마지막1회정규화를 후속 비용모델과 구현의 수치 계약으로 사용한다. 다음은 gather/decode·SRAM checkpoint 공급률을 붙인 자원 후보 비교다.',
+ caveat='host 합성FP32 Option A 시험이며 실제 DeepSeek 수치정확도나 RTL 지원완료가 아니다. host raw/prob/전체KV배열 사용; SRAM liveness·group8/16재사용·DDR spill·DMA/interrupt/프로세스재시작·이기종 snapshot ABI 미검증. 실제모델·RoPE/SWA/sink·저정밀도·특수값/overflow전수·면적/전력/보드/전체token/s 미검증. quick이번미실행, production 동일 E31 이전근거 유지.',
+ impact='V-DP6 부분(host C완료,RTL미검증). PR31 의존 후속브랜치. 신규 RTL·P5·V-G6 보류 유지.',
+ raw='deepseek_contract_e35.out'))
+
 # (date, what was said, what was found, where recorded)
 CORRECTIONS = [
  ('11-23', 'xsim 전체 칩이 DONE에 도달하지 못한 원인은 SRAM 초기화 누락이라는 추정', '철회: 근거였던 trace 차이는 저장 응답의 의미 없는 값(Verilator 0 vs xsim x). 테스트벤치가 0 워드를 적재하지 않은 것은 보드 흐름과 다른 환경이라 고쳤지만 원인이라는 증거는 없음', 'E04'),

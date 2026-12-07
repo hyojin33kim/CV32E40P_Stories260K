@@ -2,9 +2,13 @@
 
 ## 2026-12-06 방향 갱신: 차기 가속기 Profile
 
+- **C 수치 기준 완료(E35, 12-07):** PR #31은 아직 열려 있다(병합하지 않음). 기준 `8520ca1`의 `profile/deepseek-attention-contract`에서 독립 비분할/분할 C O2/O0 정상35/35 + E33 host9/9, 소스 변이9/9 검출, 잘못된입력10종 거부. 보관 E33 h4/s64 RTL dump1건도 입력·guard·output/SUM 일치했다(새 RTL 실행아님). [DEEPSEEK_ATTENTION_CONTRACT.md](DEEPSEEK_ATTENTION_CONTRACT.md), `prof/deepseek_attention_contract_results.csv`/`_run.json`, raw `deepseek_contract_e35.out` 참고. V-DP6 부분(host C완료,RTL미검증).
+- **고정할 수치 순서:** 전체 global max, 원래 위치 modulo4 lane SUM 유지, 원래 행 순서 AV carry, 마지막1회 정규화. phase/cursor/max/lane4/AV512를 매chunk volatile byte snapshot으로 왕복하고 복원한 cursor에서 진행했다. host 합성FP32 기준이며 실제모델·저정밀도·128/256 KiB 배치·RTL 지원을 검증한 것은 아니다.
+- **다음 Profile:** 이 수치 계약을 기준으로 gather/decode·SRAM checkpoint 공급률을 자원/지연 모델에 연결한다. 128 KiB/group8단일과256 KiB/group16이중 비교 유지. 신규 RTL·P5·V-G6 보류. quick이번미실행(E31 이전근거), 실행중인작업 없음.
+
 - **후속 계산 완료(E34, 12-07):** PR #30은 아직 열려 있다(병합하지 않음). 기준 `4502901`에서 `profile/deepseek-attention-sizing` 후속 브랜치로 용량288조합·cycle 기본항486조합 및 소스 변이5종 검출을 완료했다. [DEEPSEEK_ATTENTION_SIZING.md](DEEPSEEK_ATTENTION_SIZING.md), `prof/deepseek_attention_*.csv`/JSON, raw `deepseek_sizing_e34.out`. V-DP5는 계산 검증만 완료하여 부분 상태다. 실제640행·64-head·저정밀도·carry/global softmax·overlap은 실행하지 않았다.
 - **현재 후속 기준:** FP32 state를 유지하는640행의128 KiB/group8단일112.69 KiB와256 KiB/group16이중196.88 KiB를 비교 기준으로 둔다. 확정 설계가 아니다. E33 SRAM 계산에 global max/4-lane sum 상태20 B/head를 명시적으로 추가했다. 모든층640이 아니라38global+window와2window-only로 합산했다.
-- **다음 작업:** 신규 RTL에 앞서 global softmax와 원래 순서 AV carry를 보존하는 독립 C 수치 기준 작성·검증. 512+128 독립 부분합 결합이 FP32를 바꾸는 반례7 vs0을 확인했다. 이후 gather/decode/SRAM 공급률을 붙여 자원 후보를 평가한다. 신규 RTL·P5·V-G6 보류 유지. quick 이번 미실행(E31 이전 근거 유지), 실행 중인 작업 없음.
+- **E34 당시 후속(현재 E35 host C완료):** 신규 RTL에 앞서 global softmax와 원래 순서 AV carry를 보존하는 독립 C 수치 기준 작성·검증. 512+128 독립 부분합 결합이 FP32를 바꾸는 반례7 vs0을 확인했다. 이후 gather/decode/SRAM 공급률을 붙여 자원 후보를 평가한다. 신규 RTL·P5·V-G6 보류 유지. quick 이번 미실행(E31 이전 근거 유지), 실행 중인 작업 없음.
 
 - **후속 완료(E33):** PR #29 병합 후 `profile/deepseek-head-reuse`(기준 main `7a6e4e1`)에서 CPU AV 9/9 + 기존 GEMV AV 4/4, 펌웨어 변이 7/7 검출. QK→softmax2→AV→divide→DDR output/SUM을 host C와 bit-exact 비교했다. [DEEPSEEK_HEAD_REUSE_RESULTS.md](DEEPSEEK_HEAD_REUSE_RESULTS.md), `prof/deepseek_heads*_results.csv`/`*_run.json`, raw `deepseek_heads_e33.out`. 신규 RTL 없음. 이번 전체 quick은 미실행이며 E31의 동일 production 소스 50/50 근거 유지. 실행 중인 작업 없음.
 - **범위 주의:** 실행은 선택64/65행·head최대16의 합성 FP32 component다. global512+SWA128 최대640행은 기존 VFU BUF512와 AV XBUF512 한계를 넘는다. SRAM 계산상 group16/640행은164.56 KiB, group8/640행은112.53 KiB이나 실제640행 linker/softmax/AV는 미검증. `prof/deepseek_heads_budget.py`/CSV의 계산과 실행을 구분한다.
