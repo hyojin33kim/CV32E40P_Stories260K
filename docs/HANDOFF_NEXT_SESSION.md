@@ -2,9 +2,22 @@
 
 ## 2026-12-06 방향 갱신: 차기 가속기 Profile
 
+- **공급 비용 완료(E36, 12-07):** `profile/deepseek-supply-costs`(기준`0bf16c4`)에서 가상공급일정72닫힌식·비용176조합·E33기존관측11행·소스변이7/7 검출을 완료했다. [DEEPSEEK_SUPPLY_COST.md](DEEPSEEK_SUPPLY_COST.md), `prof/deepseek_supply_*.csv`/JSON, raw `deepseek_supply_e36.out`. V-DP7부분(계산완료,실제공급미검증). 신규RTL/모델/보드/합성실행없음.
+- **병합 경로 주의:** 소유자가#30/#31/#32를병합했으나 #30만main, #31은`profile/deepseek-head-reuse`, #32는`profile/deepseek-attention-sizing`으로들어갔다. 확인한main`c84ef04`는E34/E35파일이없고4502901과tree동일하다. 이번후속PR은**main대상으로E34/E35/E36을함께반영**한다. 기존feature branch변경/삭제/강제push/직접병합안함. 아래PR상태는각단계당시의기록이다.
+- **자원 갱신:** packed 원본tile ingress를포함하면 shared예약은group8단일120.94 KiB, group16이중213.38 KiB다. head공유를가정한engine전용query/AV저장은별도32/64 KiB이며칩전체면적/메모리가아니다. head별SRAM재읽기173342720 B/층과AVcarry10223616 B/층을분리했다. 모든cycle은가정일정이며실측성능아님.
+- **다음 Profile:** attention 공급조건을기존expert/projection·indexer비용표와통합해차기가속기요구사항초안작성. 실제decode정확도·bank/engine면적·주파수·명령interface가없어후보확정은아직아니다. 신규RTL·P5·V-G6보류. quick이번미실행(E31이전동일production근거), 실행중작업없음.
+
+- **C 수치 기준 완료(E35, 12-07):** PR #31은 아직 열려 있다(병합하지 않음). 기준 `8520ca1`의 `profile/deepseek-attention-contract`에서 독립 비분할/분할 C O2/O0 정상35/35 + E33 host9/9, 소스 변이9/9 검출, 잘못된입력10종 거부. 보관 E33 h4/s64 RTL dump1건도 입력·guard·output/SUM 일치했다(새 RTL 실행아님). [DEEPSEEK_ATTENTION_CONTRACT.md](DEEPSEEK_ATTENTION_CONTRACT.md), `prof/deepseek_attention_contract_results.csv`/`_run.json`, raw `deepseek_contract_e35.out` 참고. V-DP6 부분(host C완료,RTL미검증).
+- **고정할 수치 순서:** 전체 global max, 원래 위치 modulo4 lane SUM 유지, 원래 행 순서 AV carry, 마지막1회 정규화. phase/cursor/max/lane4/AV512를 매chunk volatile byte snapshot으로 왕복하고 복원한 cursor에서 진행했다. host 합성FP32 기준이며 실제모델·저정밀도·128/256 KiB 배치·RTL 지원을 검증한 것은 아니다.
+- **E35 당시 후속(현재 E36 계산 완료):** 이 수치 계약을 기준으로 gather/decode·SRAM checkpoint 공급률을 자원/지연 모델에 연결한다. 128 KiB/group8단일과256 KiB/group16이중 비교 유지. 신규 RTL·P5·V-G6 보류. quick이번미실행(E31 이전근거), 실행중인작업 없음.
+
+- **후속 계산 완료(E34, 12-07):** PR #30은 아직 열려 있다(병합하지 않음). 기준 `4502901`에서 `profile/deepseek-attention-sizing` 후속 브랜치로 용량288조합·cycle 기본항486조합 및 소스 변이5종 검출을 완료했다. [DEEPSEEK_ATTENTION_SIZING.md](DEEPSEEK_ATTENTION_SIZING.md), `prof/deepseek_attention_*.csv`/JSON, raw `deepseek_sizing_e34.out`. V-DP5는 계산 검증만 완료하여 부분 상태다. 실제640행·64-head·저정밀도·carry/global softmax·overlap은 실행하지 않았다.
+- **현재 후속 기준:** FP32 state를 유지하는640행의128 KiB/group8단일112.69 KiB와256 KiB/group16이중196.88 KiB를 비교 기준으로 둔다. 확정 설계가 아니다. E33 SRAM 계산에 global max/4-lane sum 상태20 B/head를 명시적으로 추가했다. 모든층640이 아니라38global+window와2window-only로 합산했다.
+- **E34 당시 후속(현재 E35 host C완료):** 신규 RTL에 앞서 global softmax와 원래 순서 AV carry를 보존하는 독립 C 수치 기준 작성·검증. 512+128 독립 부분합 결합이 FP32를 바꾸는 반례7 vs0을 확인했다. 이후 gather/decode/SRAM 공급률을 붙여 자원 후보를 평가한다. 신규 RTL·P5·V-G6 보류 유지. quick 이번 미실행(E31 이전 근거 유지), 실행 중인 작업 없음.
+
 - **후속 완료(E33):** PR #29 병합 후 `profile/deepseek-head-reuse`(기준 main `7a6e4e1`)에서 CPU AV 9/9 + 기존 GEMV AV 4/4, 펌웨어 변이 7/7 검출. QK→softmax2→AV→divide→DDR output/SUM을 host C와 bit-exact 비교했다. [DEEPSEEK_HEAD_REUSE_RESULTS.md](DEEPSEEK_HEAD_REUSE_RESULTS.md), `prof/deepseek_heads*_results.csv`/`*_run.json`, raw `deepseek_heads_e33.out`. 신규 RTL 없음. 이번 전체 quick은 미실행이며 E31의 동일 production 소스 50/50 근거 유지. 실행 중인 작업 없음.
 - **범위 주의:** 실행은 선택64/65행·head최대16의 합성 FP32 component다. global512+SWA128 최대640행은 기존 VFU BUF512와 AV XBUF512 한계를 넘는다. SRAM 계산상 group16/640행은164.56 KiB, group8/640행은112.53 KiB이나 실제640행 linker/softmax/AV는 미검증. `prof/deepseek_heads_budget.py`/CSV의 계산과 실행을 구분한다.
-- **다음 Profile:** 실제512/640행·64-head에 대해 dtype/group·gather 대역폭·softmax/AV 분할을 포함하는 자원/지연 계산. CPU AV만 둔 기존 비교로 경로 우열을 결정하지 않는다. 원본 trace·전체 모델·FP8/FP4·overlap은 아직 없으며 신규 RTL·P5·V-G6 보류 유지.
+- **E33 당시 후속(현재 E34 계산 완료):** 실제512/640행·64-head에 대해 dtype/group·gather 대역폭·softmax/AV 분할을 포함하는 자원/지연 계산. CPU AV만 둔 기존 비교로 경로 우열을 결정하지 않는다. 원본 trace·전체 모델·FP8/FP4·overlap은 아직 없으며 신규 RTL·P5·V-G6 보류 유지.
 - **이전 완료(E32):** PR #28은 소유자가 병합했다. `profile/deepseek-128k`(기준 main `1308a4a`)에서 P2 DDR 2 MiB/SRAM 128 KiB의 분할 packing 24/24, 펌웨어 변이 4/4, legacy 호환 3/3 통과. [DEEPSEEK_128K_RESULTS.md](DEEPSEEK_128K_RESULTS.md), `prof/deepseek128_results.csv`, `prof/deepseek128_run.json` 참고. 실행 중인 작업은 없다. 신규 RTL·P5·V-G6는 보류한다.
 - **E32 당시 후속 항목(현재 E33 완료):** 동일 KV의 query head 재사용과 128 KiB 내 query/score/누적값 저장·spill을 포함하는 시험. 단일 query CPU pack 결과만으로 다중 head의 경로를 결정하지 않는다. 현재 계측 기준은 16행·32 KiB이며 실사용 단일 query는 행별 GEMV가 더 빠르다. 이번 전체 quick은 재실행하지 않았고 E31의 50/50은 동일 RTL의 이전 근거로 유지한다.
 - **후속 측정 완료(E30):** 기존 RTL에서 합성 타일/행 접근 54/54회 통과, 주소·N·sentinel 펌웨어 변이 3종 검출. [DEEPSEEK_TILE_RESULTS.md](DEEPSEEK_TILE_RESULTS.md), `prof/deepseek_tiles_results.csv`, `prof/deepseek_tiles_run.json` 참고. 기본 1 MiB SRAM의 component 시험이며 P2 128 KiB 전체 모델 배치가 아니다. 신규 RTL 없음.

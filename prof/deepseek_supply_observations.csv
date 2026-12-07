@@ -1,0 +1,12 @@
+source,case,kind,selected_rows,heads,copied_values,measured_pack_cycles,cycles_per_copied_value,measured_softmax_cycles_per_value,measured_normalize_cycles_per_value
+prof/deepseek_heads_results.csv,h1_g1_d65_pack_resident,CPU_to_SRAM,65,1,66560,3196530,48.02478966346154,4.523076923076923,7.3828125
+prof/deepseek_heads_results.csv,h4_g4_d65_pack_resident,CPU_to_SRAM,65,4,66560,3196530,48.02478966346154,4.453846153846154,7.37109375
+prof/deepseek_heads_results.csv,h4_g4_d65_pack_spill,CPU_to_SRAM,65,4,66560,3196530,48.02478966346154,4.453846153846154,7.37109375
+prof/deepseek_heads_results.csv,h16_g4_d65_pack_resident,CPU_to_SRAM,65,16,266240,12786120,48.02478966346154,4.453846153846154,7.37109375
+prof/deepseek_heads_results.csv,h16_g16_d65_pack_resident,CPU_to_SRAM,65,16,66560,3196530,48.02478966346154,4.436538461538461,7.3681640625
+prof/deepseek_heads_results.csv,h16_g16_d65_pack_spill,CPU_to_SRAM,65,16,66560,3196530,48.02478966346154,4.436538461538461,7.3681640625
+prof/deepseek_heads_results.csv,h4_g4_d64_pack_resident,CPU_to_SRAM,64,4,65536,3147336,48.0245361328125,4.5234375,7.37109375
+prof/deepseek_heads_avhw_results.csv,h1_g1_d65_pack_resident,CPU_to_DDR,65,1,33280,2362945,71.001953125,4.661538461538462,7.396484375
+prof/deepseek_heads_avhw_results.csv,h4_g4_d65_pack_resident,CPU_to_DDR,65,4,33280,2362945,71.001953125,4.5115384615384615,7.3759765625
+prof/deepseek_heads_avhw_results.csv,h4_g4_d65_pack_spill,CPU_to_DDR,65,4,33280,2362945,71.001953125,4.5115384615384615,7.3759765625
+prof/deepseek_heads_avhw_results.csv,h16_g16_d65_pack_resident,CPU_to_DDR,65,16,33280,2362945,71.001953125,4.474038461538462,7.370849609375

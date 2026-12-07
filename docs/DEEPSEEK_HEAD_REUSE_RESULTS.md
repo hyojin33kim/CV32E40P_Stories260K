@@ -67,3 +67,5 @@ python3 prof/deepseek_heads_budget.py --check --csv .scratch/heads_budget.csv
 다음 Profile은 **512/640행 및 64-head를 대상으로 group 크기·dtype·gather 대역폭·softmax/AV 분할을 함께 넣은 자원/지연 계산**을 우선한다. DMA/gather, SRAM 증설, 640행 처리/분할 기능의 우선순위는 그 계산과 실제 trace에서 재사용률이 유지되는지로 결정한다. 실제 index의 head별 공유가 낮거나 수치 형식·KV layout이 달라지면 이번 경로 권고는 재검토해야 한다.
 
 원본 모델·RoPE·SWA/sink 결합·FP8/FP4·실제 sparse index·전체 모델 SRAM liveness·합성·보드·전체 token/s는 미검증이다. production RTL/공용 firmware는 E31과 같으며 전체 quick은 이번에 재실행하지 않았다(E31의 50/50, cycle delta0을 이전 근거로 유지). 신규 RTL·P5·V-G6 보류 유지.
+
+후속 E34의 실제 shape 자원·지연 기본항은 [DEEPSEEK_ATTENTION_SIZING.md](DEEPSEEK_ATTENTION_SIZING.md) 참고. E33 예약식에 global max/4-lane sum 상태20 B/head를 더해 계산했으며 실제640행 실행 결과는 아니다.

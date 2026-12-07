@@ -1,0 +1,40 @@
+{
+  "completed": true,
+  "host_c_only": true,
+  "start_utc": "2026-12-07T13:13:31.247949+00:00",
+  "base_commit": "8520ca1be2a5f7e60c70e32955c4e0651aaddbdc",
+  "sources_sha256": {
+    "prof/check_deepseek_attention_contract.py": "8f3e656bd188519e4309d9669c7f3419796890809873a5a7581eacf2fe63aeae",
+    "prof/deepseek_attention_contract.h": "c81a54d43293878004f95147366a8c87a8b9435e4e7f4fac80feae105c7f0dee",
+    "prof/deepseek_attention_reference.c": "47315d601982e7b41906a3b81e85a25cc7eea589b066efb62b78e2dda2d6d0ba",
+    "prof/deepseek_attention_chunked.c": "59fee524fa48de60f12ec64460910b86bdeba52fa7765ff73c2bdd5046a23264",
+    "prof/deepseek_heads_ref.c": "29ad58afd658fab85d973841d62a70b541ff8cd394a526283d981d0f381d4ead",
+    "prof/deepseek_heads.h": "9befbc4cfe46ade905cc8ea3a59b0311ac35a349b7fb59c34c023fc13dd45801",
+    "prof/deepseek_heads.py": "b64456f5837c08b275807b21b45dcd4c78a226731c3c87806b05c6b3e7df18ba",
+    "prof/deepseek_tiles.py": "eca1e2eb7ba14b36350d3db7c9a32f11ab076e6200347dfd6d91e7a632a37072",
+    "opta/exp2q.h": "13573a298d2354e1ca861a25f92c67e9306647f9b101c3fec0c0310842f5c2e5"
+  },
+  "flags": [
+    "-std=c11",
+    "-ffp-contract=off",
+    "-fno-tree-vectorize",
+    "-fexcess-precision=standard",
+    "-frounding-math"
+  ],
+  "compiler": "cc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0",
+  "scale_bits": "0x3d8293ee",
+  "new_rtl_run": false,
+  "archived_e33_dump_sha256": "50b6532e58c7a48a97d77b000c7c0f3ce54855f91ca6bff827eef9026f968023",
+  "normal_cases": 35,
+  "legacy_host_bridges": 9,
+  "archived_dump_bridge": true,
+  "source_faults_detected": 9,
+  "invalid_inputs_rejected": 10,
+  "binary_sha256": {
+    "deepseek_attention_reference_O2": "285c651484696222f7d22d60df5b5bcf103474c2547eac1d76a1f1dcf5a6856d",
+    "deepseek_attention_reference_O0": "e14b35d12dcb4a087ec9febbefece7b7a96aabd0b7f88add3a02aca44ac32afd",
+    "deepseek_attention_chunked_O2": "7224455bcf2c717b226b49140d12bc6133dcf4ce570988cb14c6fbeb9960263f",
+    "deepseek_attention_chunked_O0": "3f92aca544b2316a05bcc523609e2448eda23bd304de8ddc1b1ff0a3e96b3ecb",
+    "deepseek_heads_ref_O2": "c0ca4fe3df90b994b4ac66088ceed59affd229fbedf6acf378fa151c34529115"
+  }
+}

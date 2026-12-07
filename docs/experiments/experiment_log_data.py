@@ -345,6 +345,48 @@ EXPERIMENTS.append(dict(
  impact='V-DP4 통과. component 실측과 SRAM 계산 CSV/원시 결과 보관. 신규 RTL·P5·V-G6 보류 유지.',
  raw='deepseek_heads_e33.out'))
 
+
+EXPERIMENTS.append(dict(
+ id='E34',
+ date='2026-12-07',
+ topic='Profile: 512/640행·64-head 자원·cycle 기본항',
+ purpose='외부 dtype와 내부 FP32 state를 분리하고 gather 재읽기·score spill·AV carry·중첩 용량을 산정한다.',
+ setup='기준4502901(PR30 열림). 자체 Python 계산, head64/dim512/16행 staging, FP32/BF16/packed 외부 KV, group1/4/8/16/32/64, query FP32/BF16, staging1/2, score SRAM/spill. MAC/cycle4/64/256, B/cycle4/16/64, 효율1/0.5/0.25. 코드·데이터 다운로드 없음.',
+ result='계산 용량288조합/cycle기본항486조합, 소스 변이5/5 검출. E29 attention MAC1,610,612,736/token 및 이상적packed KV8,306,688 B/token 일치. group8 두pass 재읽기는132,907,008 B/token. 640행 SRAM: group8단일115392 B, 이중148160 B, group16이중201600 B. 512+128 AV 독립 부분합 결합 반례: 순차7 vs결합0.',
+ observation='외부 packed 저장만으로 FP32 staging/score/누적값 SRAM은 줄지 않는다. group8·640행 packed 선택210 KiB, KV재읽기3,440,640 B/층. AV tile 상태를 매번 저장/복원하면 SRAM10,223,616 B/층이 추가된다. 기존512 buffer로 분할할 때 global softmax 및 AV 순서/carry가 필요하다.',
+ opinion='후속 수치/공급 기준은128 KiB/group8단일과256 KiB/group16이중으로 압축한다. 192 KiB는 중간 후보로 유지. 면적이나 실제 성능으로 확정한 설계 선택은 아니다. 독립 C global softmax/AV carry 기준을 먼저 검증한다.',
+ caveat='계산만 검증. 실제640행/64-head·dtype 수치·trace·decode/softmax/SRAM/발행 latency·overlap·합성/보드·면적/전력 미검증. 완전중첩max(Cmac,Cmem)은 하한, 무중첩합도 누락비용이 있는 기본항이다. 모든층640으로 집계하지 않음(38global+window,2window-only). quick이번미실행; production 변경없어 E31 이전근거 유지.',
+ impact='V-DP5 부분(산술완료,실행미검증). 신규 RTL·P5·V-G6 보류. PR30 의존 후속 브랜치에서 계산기/CSV/원시기록/문서 제공.',
+ raw='deepseek_sizing_e34.out'))
+
+
+EXPERIMENTS.append(dict(
+ id='E35',
+ date='2026-12-07',
+ topic='Profile: global softmax·AV carry 독립 C 기준',
+ purpose='640행의 분할 처리에서 global max/SUM lane/원래 AV 순서를 보존하는 수치 기준을 검증한다.',
+ setup='기준8520ca1(PR31 열림), 별도 reference/chunk C, 공통 fixture I/O와 기존exp2q. RNE FP32, FMA/vectorization 비활성, O2/O0 4개 binary. 합성dim512, 선택1/17/64/65/511/512/513/639/640, 최대64head, chunk1/3/16/31/127/128/511/512. 매chunk snapshot을volatile byte로 저장/live상태덮어쓰기/복원 후 cursor로 진행.',
+ result='정상35/35, E33 host geometry9/9에서 output/SUM 전 bit-exact. 보관 E33 RTL dump h4/s64의 입력/config/guard/completion/output까지1건 일치(새 RTL 실행아님). localmax/SUM초기화/lane위치초기화/AV초기화/부분합재결합/조기정규화/K512/cursor/guard 변이9/9 검출. 잘못된입력10종을 두O2구현 모두거부.',
+ observation='512+128 경계 외에 modulo4가 바뀌는127/3/31 chunk에서도 lane 누적을 계속해야 한다. 상쇄입력에서 AV 순차누적7과 부분합재결합0의 차이를 검출했다. 저장/복원에서 phase/cursor/max/lane4/AV512가 보존된다.',
+ opinion='global max→원래위치4-lane SUM→원래행순서 AV carry→마지막1회정규화를 후속 비용모델과 구현의 수치 계약으로 사용한다. 다음은 gather/decode·SRAM checkpoint 공급률을 붙인 자원 후보 비교다.',
+ caveat='host 합성FP32 Option A 시험이며 실제 DeepSeek 수치정확도나 RTL 지원완료가 아니다. host raw/prob/전체KV배열 사용; SRAM liveness·group8/16재사용·DDR spill·DMA/interrupt/프로세스재시작·이기종 snapshot ABI 미검증. 실제모델·RoPE/SWA/sink·저정밀도·특수값/overflow전수·면적/전력/보드/전체token/s 미검증. quick이번미실행, production 동일 E31 이전근거 유지.',
+ impact='V-DP6 부분(host C완료,RTL미검증). PR31 의존 후속브랜치. 신규 RTL·P5·V-G6 보류 유지.',
+ raw='deepseek_contract_e35.out'))
+
+
+EXPERIMENTS.append(dict(
+ id='E36',
+ date='2026-12-07',
+ topic='Profile: attention 공급·SRAM operand·명령 비용 연결',
+ purpose='E35 순서를 전제로 E34에서 제외한 gather/decode/SRAM operand/carry/비선형/발행 비용과 buffer 중첩을 연결한다.',
+ setup='기준0bf16c4, 실제main c84ef04. #31/#32는옛feature branch로병합되어 E34/E35가main에없음을확인; 이번main대상PR로함께반영. 합성640행64head16행tile, group8단일128 KiB/group16이중256 KiB, 별도ingressbank, blocking operand port. E33 CSV11행 관측정리. 비용176가정, 일정닫힌식72조합. 신규실측없음.',
+ result='일정72·비용176조합 및 입력rate/slot/phase/합계검사 통과, 소스 변이7/7 검출. head공유없음 operand173342720 B/층, AVcarry10223616 B/층. packed shared예약123840/218496 B. 기준가정MAC256/BW16eff0.5/decode64/SRAM64/발행64에서 g8단일/g16이중 cycle=4059832/3470516, head공유가정=1766072/1012916. engine전용buffer는별도4 KiB 또는32/64 KiB가정.',
+ observation='E33 CPU→SRAM복사48.0245~48.0248 cycle/값, CPU→DDR71.0020(64/65행기존관측). DMA/decoder처리율로사용하지않음. 새모델에서외부읽기만줄여도 head별SRAM재읽기는남는다. g16공유가정 SRAM64→16 B/cycle이면1012916→2778128, 발행64→256이면2057396. ingress원본tile저장도용량에추가됨.',
+ opinion='attention 내부에서는 SRAM operand공유·engine buffer·명령묶음과 gather/decode를 함께설계검토해야한다. shared128/256 KiB의전체칩면적/성능은미확정. 다음은expert/projection/indexer와통합한차기가속기요구사항초안이다. 모델전체우선순위로일반화하지않는다.',
+ caveat='계산된가상일정이며실제RTL성능예측검증아님. bank분리·raw tile ingress·MAC/SRAM동시스트리밍·head multicast·E35 AVcarry와정밀도를요구한다. decode/반올림·trace·포트arbitration·bank/engine면적·주파수·모델전체token/s 미검증. 새RTL/보드/모델/합성·quick실행없음, production동일E31이전근거유지.',
+ impact='V-DP7부분. E34/E35누락main통합과E36을main대상PR로제시. 기존브랜치변경/삭제/forcepush/직접병합안함. 신규RTL·P5·V-G6보류.',
+ raw='deepseek_supply_e36.out'))
+
 # (date, what was said, what was found, where recorded)
 CORRECTIONS = [
  ('11-23', 'xsim 전체 칩이 DONE에 도달하지 못한 원인은 SRAM 초기화 누락이라는 추정', '철회: 근거였던 trace 차이는 저장 응답의 의미 없는 값(Verilator 0 vs xsim x). 테스트벤치가 0 워드를 적재하지 않은 것은 보드 흐름과 다른 환경이라 고쳤지만 원인이라는 증거는 없음', 'E04'),
