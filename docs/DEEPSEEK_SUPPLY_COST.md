@@ -91,3 +91,5 @@ python3 prof/deepseek_supply_cost.py --out .scratch/deepseek_supply
 [비용 CSV](../prof/deepseek_supply_scenarios.csv), [E33 관측 CSV](../prof/deepseek_supply_observations.csv), [가정/집계](../prof/deepseek_supply_summary.json), [source/artifact hash](../prof/deepseek_supply_run.json), [raw](experiments/raw/deepseek_supply_e36.out)에 기록한다. production RTL·공용 firmware 변경, 새 다운로드, 신규 RTL/모델/보드/합성 실행은 없다. quick도 이번에는 재실행하지 않았다(E31 50/50 이전 동일 소스 근거 유지).
 
 다음은 **attention의 공급 조건을 기존 expert/projection·indexer 비용표와 통합해 차기 가속기 요구사항 초안**으로 정리하는 것이다. attention 내부의 이번 우선순위를 모델 전체의 우선순위로 일반화하지 않는다. 실제 decoder 정확도·SRAM bank/engine buffer 면적·목표 주파수·명령 인터페이스가 검증되기 전에는 128/256 KiB 후보를 확정하지 않는다.
+
+E37의 통합 요구사항 초안·시스템 조건은 [DEEPSEEK_ACCELERATOR_REQUIREMENTS.md](DEEPSEEK_ACCELERATOR_REQUIREMENTS.md) 참고. E36 일정 cycle을 aggregate MAC에 더하지 않았으며 목표1/10/30 token/s는 비교 가정이다.
