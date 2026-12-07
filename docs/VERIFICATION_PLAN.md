@@ -6,11 +6,11 @@
 
 ## 1. 요약
 
-전체 70개: 통과 55, 부분 5, 미실행 8, 미정 1, 제외 1
+전체 71개: 통과 55, 부분 6, 미실행 8, 미정 1, 제외 1
 
 | 단계 | 통과 | 부분 | 미실행 | 미정 | 제외 |
 |---|---|---|---|---|---|
-| L0 도구 점검 | 3 | 1 | 0 | 0 | 0 |
+| L0 도구 점검 | 3 | 2 | 0 | 0 | 0 |
 | L1 단위 | 6 | 0 | 0 | 0 | 0 |
 | L2 통합 | 23 | 0 | 0 | 1 | 0 |
 | L3 타이밍 | 6 | 1 | 0 | 0 | 1 |
@@ -36,6 +36,7 @@
 | V-T2 | 도구 | 시뮬레이션 환경 빌드 | CPU, CPU 프로파일러, SoC 시뮬레이터 빌드 | 빌드 성공 | reproduce.sh 첫 단계 | 통과 | reproduce.sh quick 42/42 | Ubuntu 24.04, verilator 5.038, riscv64 gcc + picolibc |
 | V-T3 | 도구 | 시험이 틀림을 잡는지(변이 시험) | 기대값 또는 RTL을 일부러 훼손한 뒤 단위 시험 실행 | 불일치가 검출됨 | w8/test_w8_gemv.c, w8/run_test_w8.py | 통과 | 불일치 1,019건 검출 | 새 단위 시험을 추가할 때마다 반복 |
 | V-DP1 | Profile 계산 | DeepSeek 정적 비용표와 reference/최적화 분리 | python3 prof/check_deepseek_budget.py; 행렬 그룹 독립 합계, grouped output, expert calls/copies, scale padding, context 경계, 계산값 오류 주입 3종 | 산술·경계 검사 통과 및 변이 검출; 모델 실행 shape·수치와 실제 trace는 후속 검증 | prof/deepseek_budget.py, prof/check_deepseek_budget.py, docs/DEEPSEEK_PROFILE_ANALYSIS.md | 부분 | 행렬 소계 16,129,982,464 MAC/token, cold 가중치 15,729,942,528 B/token(계산). 산술 검사 통과, scale/expert/grouped output 변이 3종 검출(E29) | 정적 계산만 검증. upstream 모델 실행·실제 trace·RTL 측정·prefill은 미실행. 기존 quick 회귀를 재실행하지 않음 |
+| V-DP5 | Profile 계산 | 512/640행·64-head SRAM 및 공급/분할 비용 산정 | python3 prof/check_deepseek_attention_sizing.py; dtype/group/buffer/score spill sweep, E29/E33 교차, 분할 수치 반례 | 용량288·cycle 기본항486조합, 소스 변이5종 검출, 집계·scale·spill·carry 검사 | prof/deepseek_attention_sizing.py, check_deepseek_attention_sizing.py | 부분 | E34 계산 검증 완료. 640행 group8 단일112.69 KiB, group16 이중196.88 KiB. 512+128 AV 부분합 재결합의 FP32 반례7 vs0 | 산술 검사만 수행. 실제640행·64-head·dtype 정확도·carry/global softmax·gather/decode/overlap·면적/전력/보드 미검증. cycle은 비용 누락을 명시한 하한/기본항이며 전체 token/s가 아님 |
 
 ### L1 단위
 
@@ -142,6 +143,7 @@
 | V-DP2 | 기존 GEMV 타일과 합성 행 접근의 값·성능·전송량 | Profile RTL 측정 | 1 | — (측정 완료) | Profile 우선 지시; 기존 RTL만 사용 | 통과 | 54/54 PASS, 변이 3/3 검출(E30). 64×512 기본 조건의 연속/행별/CPU pack firmware cycles=11061/172567/1582682. W8 256×512 engine cycles 33886 대 FP32 41905 | prof/deepseek_tiles.c, deepseek_tiles.ld, deepseek_tiles.py, check_deepseek_tiles.py | 2026-12-06 |
 | V-DP3 | P2 128 KiB 분할 staging과 마지막 나머지 행 | Profile RTL 측정 | 1 | — (측정 완료) | P2 기존 파라미터; 신규 RTL 없음 | 통과 | 24/24, 변이 4/4, legacy 3/3(E32). 64행 chunk16/32의 기본 firmware cycles=1617559/1616099, staging=32/64 KiB. 65행 나머지 출력과 guard 일치 | prof/deepseek_tiles.py, deepseek_tiles.c, deepseek_tiles_p2.ld, check_deepseek_tiles.py | 2026-12-06 |
 | V-DP4 | head 재사용·score spill 및 기존 GEMV AV | Profile RTL 측정 | 1 | — (측정 완료) | Profile 우선; 기존 RTL만 사용 | 통과 | E33: 정상 13/13, 변이 7/7. 4-head 전체 cycle: 행별 CPU AV 8612684, SRAM pack CPU AV 5705232, DDR cache GEMV AV 2596028 | prof/deepseek_heads*, docs/DEEPSEEK_HEAD_REUSE_RESULTS.md | 2026-12-06 |
+| V-DP5 | 512/640행·64-head SRAM 및 공급/분할 비용 산정 | Profile 계산 | 1 | 계산 완료; 수치/RTL 미검증 | Profile 우선; 신규 RTL 보류 | 부분 | E34 계산 검증 완료. 640행 group8 단일112.69 KiB, group16 이중196.88 KiB. 512+128 AV 부분합 재결합의 FP32 반례7 vs0 | prof/deepseek_attention_sizing.py, check_deepseek_attention_sizing.py | 2026-12-07 |
 | V-F3 | 펌웨어가 쓰지만 벡터에 없던 연산: SUB(fsub.s), F2I(fcvt.w.s, RTZ), 비교(flt.s, RTZ) | FPU | 1 | 0.5일 | 없음 | 통과 | xsim RTL, 네트리스트, Verilator RTL 모두 일치 | fpga/xsim/fpu_vectors.py | 2026-11-23 |
 | V-A2 | AXI 외부 읽기 경계: 4 KB 경계, 슬레이브 지연·정지·beat 간격, 오류 응답 | RTL | 2 | 1일 | 없음(오류 정책은 현재 동작을 확인, 변경 여부는 결정 D7) | 통과 | 5개 구성(MAXB/CRED/TD = 16/48/8, 8/16/2, 4/8/2, 32/48/8, 48/63/4) × 일반 21 seed(약 10.8만 line, 6,562 CPU 읽기, burst 약 2.4만) + 오류 주입 11 seed 모두 PASS. 변이 5건(4 KB 검사, 오류 플래그, 크레딧, CPU word 선택, TD 한도 제거)을 모두 검출 | acc/tb_axi_ext_rd/run.sh, checks.sh | 2026-11-23 |
 | V-F1 | FPU 경계값 벡터(subnormal, Inf, NaN, ±0) | FPU | 2 | 0.5일 | 없음 | 통과 | xsim RTL, 네트리스트, Verilator RTL(AFTER, DISTRIBUTED) 모두 3896/3896. 변이 시험(SUB→ADD 등 4건)이 모두 검출됨 | fpga/xsim/fpu_vectors.py (edge-*) | 2026-11-23 |

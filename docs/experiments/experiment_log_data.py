@@ -345,6 +345,20 @@ EXPERIMENTS.append(dict(
  impact='V-DP4 통과. component 실측과 SRAM 계산 CSV/원시 결과 보관. 신규 RTL·P5·V-G6 보류 유지.',
  raw='deepseek_heads_e33.out'))
 
+
+EXPERIMENTS.append(dict(
+ id='E34',
+ date='2026-12-07',
+ topic='Profile: 512/640행·64-head 자원·cycle 기본항',
+ purpose='외부 dtype와 내부 FP32 state를 분리하고 gather 재읽기·score spill·AV carry·중첩 용량을 산정한다.',
+ setup='기준4502901(PR30 열림). 자체 Python 계산, head64/dim512/16행 staging, FP32/BF16/packed 외부 KV, group1/4/8/16/32/64, query FP32/BF16, staging1/2, score SRAM/spill. MAC/cycle4/64/256, B/cycle4/16/64, 효율1/0.5/0.25. 코드·데이터 다운로드 없음.',
+ result='계산 용량288조합/cycle기본항486조합, 소스 변이5/5 검출. E29 attention MAC1,610,612,736/token 및 이상적packed KV8,306,688 B/token 일치. group8 두pass 재읽기는132,907,008 B/token. 640행 SRAM: group8단일115392 B, 이중148160 B, group16이중201600 B. 512+128 AV 독립 부분합 결합 반례: 순차7 vs결합0.',
+ observation='외부 packed 저장만으로 FP32 staging/score/누적값 SRAM은 줄지 않는다. group8·640행 packed 선택210 KiB, KV재읽기3,440,640 B/층. AV tile 상태를 매번 저장/복원하면 SRAM10,223,616 B/층이 추가된다. 기존512 buffer로 분할할 때 global softmax 및 AV 순서/carry가 필요하다.',
+ opinion='후속 수치/공급 기준은128 KiB/group8단일과256 KiB/group16이중으로 압축한다. 192 KiB는 중간 후보로 유지. 면적이나 실제 성능으로 확정한 설계 선택은 아니다. 독립 C global softmax/AV carry 기준을 먼저 검증한다.',
+ caveat='계산만 검증. 실제640행/64-head·dtype 수치·trace·decode/softmax/SRAM/발행 latency·overlap·합성/보드·면적/전력 미검증. 완전중첩max(Cmac,Cmem)은 하한, 무중첩합도 누락비용이 있는 기본항이다. 모든층640으로 집계하지 않음(38global+window,2window-only). quick이번미실행; production 변경없어 E31 이전근거 유지.',
+ impact='V-DP5 부분(산술완료,실행미검증). 신규 RTL·P5·V-G6 보류. PR30 의존 후속 브랜치에서 계산기/CSV/원시기록/문서 제공.',
+ raw='deepseek_sizing_e34.out'))
+
 # (date, what was said, what was found, where recorded)
 CORRECTIONS = [
  ('11-23', 'xsim 전체 칩이 DONE에 도달하지 못한 원인은 SRAM 초기화 누락이라는 추정', '철회: 근거였던 trace 차이는 저장 응답의 의미 없는 값(Verilator 0 vs xsim x). 테스트벤치가 0 워드를 적재하지 않은 것은 보드 흐름과 다른 환경이라 고쳤지만 원인이라는 증거는 없음', 'E04'),
