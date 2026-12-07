@@ -1,0 +1,24 @@
+OFFLINE MIRROR PASS {'quant': 24, 'dot': 4, 'attention': 9}
+DETECTED synthetic provenance as GPU
+DETECTED wrong corpus
+DETECTED wrong revision
+DETECTED wrong source hash
+DETECTED missing case
+DETECTED duplicate case
+DETECTED wrong output shape
+DETECTED wrong output type
+DETECTED out of range
+DETECTED missing output field
+DETECTED numeric quant scales
+DETECTED numeric quant packed
+DETECTED numeric dot output
+DETECTED numeric attention output
+DETECTED old torch
+DETECTED wrong tilelang
+DETECTED SM86
+DETECTED bundle content changed
+DETECTED missing packages before upstream import
+DETECTED SM86 before upstream import
+STALE OUTPUT REMOVAL PASS
+ACTUAL CLI PREFLIGHT STOP PASS (missing packages; no upstream import)
+E41 PASS OFFLINE ONLY; adapter/GPU result absent 20
