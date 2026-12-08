@@ -1,0 +1,58 @@
+{
+  "experiment": "E43",
+  "source_revision": "314113f8a7dadb388215396ba5fbee2c610a04d6",
+  "source_hashes": {
+    "inference/config.json": "2e84f45cf1dac8c7fcbb200e96667d4b913275690668ed496f24c7747207a809",
+    "inference/model.py": "e5decd76fe70fd56ef2f10124d245c6f64fb6a0003cc9068a1d3182a168b8d2d",
+    "inference/kernel.py": "1236c3507019ed176f5dba5e04bcea58867cf654818c6cf138ed4845398c2455",
+    "inference/engram.py": "11f35ecbead8150c35aa002b3d180ef290b05a25afe883a11884f94d476d3897",
+    "inference/convert.py": "035028340479145594a81d6084a8424e57363adf83c0d5983914783d95614d76",
+    "inference/README.md": "2834402823199ee24e9a42bdf36a0fc6daf94448f444cb062c042a057a798f1c",
+    "inference/requirements.txt": "be82bcd5775ccf8361ddd22cac53ef7b3b83434697fc3c61c75870450fb9437e"
+  },
+  "formulas_sha256": "ed734014f0d6f03e219c90450a0c1b4414f4912b455adfc6c6be74564d1c5a2f",
+  "counts": {
+    "plans": 48,
+    "slots": 366,
+    "phases": 156
+  },
+  "schedule": "40 layers; 23 phase labels/layer plus head collapse, LM head, output return; one expert at a time; no inter-phase overlap",
+  "assumptions": [
+    "BF16 data/selected FP32 accumulations",
+    "all weight/KV caches external, packed candidate proposal",
+    "streaming TopK; no full score/concat tensor",
+    "HC ping-pong; one engine-private query/AV pair; optional shared copies",
+    "native weight tile K512; 64-byte alignment; greedy placement, not optimal minimum",
+    "norm/RoPE/HC/Engram gate tile fusion and serialized q/o IO are unverified proposals",
+    "FP4 raw tile and FP8-capacity expansion bank reserved together; no all-FP32 weight expansion",
+    "aux late-layer snapshots optional, resident when retained; forward_spec/MTP not executed"
+  ],
+  "exclusions": [
+    "sampling workspace and host consumption",
+    "hash/tokenizer/vision/DSpark and TP buffers",
+    "full compiler/runtime lifetimes and allocator metadata",
+    "bank/port/DMA queues/ECC/interconnect/code beyond assumed control allowance",
+    "numeric/trace/throughput/area/power/timing validation"
+  ],
+  "full_chip_verified": false,
+  "gpu_compared": false,
+  "new_rtl": false,
+  "mutations_detected": [
+    "carry",
+    "control",
+    "engine query/AV",
+    "aux snapshots",
+    "logits contract",
+    "HC post overlap",
+    "FP4 raw staging",
+    "lifetime placement",
+    "alias validator"
+  ],
+  "stale_output_removed": true,
+  "checker_sha256": "c0d03a42dc4fd08ebc597da6e5fcc7bd5c9953fbbd9504717dc23c7d32d57727",
+  "artifact_sha256": {
+    "deepseek_buffer_plans.csv": "4289dde5b2bc72453e63386975893c23f0b30c682960c025906d8741d9fded32",
+    "deepseek_buffer_slots.csv": "d6504d0a1e87c56b3e62c7643112918e7c89d2d7d8396ab932ec092f2578938b",
+    "deepseek_buffer_phases.csv": "439d479d3a7d8e3a2493f5b699ebf4c86c545cac5d9b700481d1605fba3824df"
+  }
+}

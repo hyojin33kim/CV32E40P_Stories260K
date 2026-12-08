@@ -462,6 +462,17 @@ EXPERIMENTS.append(dict(
  impact='V-DP13부분. CSV6종·생산기/검사기·source/artifact hash·raw·검증표/엑셀·인계보관. 기존E37 CSV수치보존. 신규RTL/P5/V-G6보류,목표미정. 새다운로드/설치/upstream/GPU/RTL/quick없음(E31동일production근거).',
  raw='deepseek_memory_e42.out'))
 
+EXPERIMENTS.append(dict(
+ id='E43',date='2026-12-08',topic='Profile: phase별 buffer map·출력배치',
+ purpose='E42공존사례를phase별live role/주소·shared/private로구체화하고SRAM배치와출력spill선택을비교한다.',
+ setup='기준5ef6fd9, profile/deepseek-buffer-map. text batch1/even/T>=1024 가정. 40층23phase+head/LM/return 총923event. QO/logits3배치·group8/16·weighttile16b1/64b2·queryAV1/2벌·aux보존유무 48안. allweights/KV외부,packed/streamTopK/fusion·serialexperts제안. 64B정렬greedy고정offset·privatebank상시예약.',
+ result='48안lifetime/event/주소alias/HCpost old-new/output계약/E36역할대조, 소스변이9/9·stale제거통과. 상세6안slots366·phase최대156. smalltile/한벌/aux보존 QO/logits외부 g8 shared257216+private32768=289984 B(283.1875KiB),g16 306688+65536=372224 B(363.5KiB). g8전용pool하한246368 B,livepeak228384 B. logits내부안g8/g16 685120/717888 B로LM지배.',
+ observation='E36shared와private에query/AV가각각예약되어있어한벌/전달copy두벌선택으로분리했다. 한벌은operand/port/checkpoint경로가허용해야하며자동으로지울저장은아니다. config37/38/39층main_hidden snapshot30720 B와별도concat30720 B가원본forward에존재하여보존축에추가했다. candidate records는layer36까지라lateexport와겹치지않는다. QOspill10,485,760 B/token,externalfull-logitswrite517120 B+consumerread별도.',
+ opinion='group8 smalltile·외부QO/full-logits를다음시스템산정비교기준으로권고하되SRAM확정안아님. 목표context/tps/batch·출력/시스템경계를정하고bank/port/DMA/sampling을보완한다. g8고정배치가256KiB초과해도하한은아래라256불가능단정못함. g16은local용량과KV재읽기절감교환을비교한다.',
+ caveat='선택한버퍼와미구현fusion/streamTopK·FP32attention계약의capacity계산뿐. greedy주소span은최적최소값/실제allocatorpeak아님. sampling/output_ids/host·hash/vision/DSpark/TP·ECC/DMAqueue/interconnect/ports등미포함. private32/64KiB는비attention에서도물리예약. 한벌인터페이스·원본수치·runtime/throughput/면적/전력미검증. wholechip peak확정아님.',
+ impact='V-DP14부분. CSV3종/생산기/검사기/source·artifact hash/raw/검증표·엑셀·인계보관. GPU연기,신규RTL/P5/V-G6보류·목표미정. sourcecache읽기/hash와자체계산만,새취득/설치/upstream/GPU/RTL/quick없음(E31동일production근거).',
+ raw='deepseek_buffers_e43.out'))
+
 # (date, what was said, what was found, where recorded)
 CORRECTIONS = [
  ('11-23', 'xsim 전체 칩이 DONE에 도달하지 못한 원인은 SRAM 초기화 누락이라는 추정', '철회: 근거였던 trace 차이는 저장 응답의 의미 없는 값(Verilator 0 vs xsim x). 테스트벤치가 0 워드를 적재하지 않은 것은 보드 흐름과 다른 환경이라 고쳤지만 원인이라는 증거는 없음', 'E04'),

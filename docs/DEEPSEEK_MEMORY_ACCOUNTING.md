@@ -98,3 +98,5 @@ python3 prof/check_deepseek_memory_accounting.py --source-dir <이미_취득한_
 생산기·검사기와 CSV의 SHA256, 승인 cache의 hash, 포함/누락 가정은 `prof/deepseek_memory_run.json`에 있다. 원시 출력은 `docs/experiments/raw/deepseek_memory_e42.out`. E42/V-DP13은 **부분(산술/장부 검증, runtime·시스템 미검증)**이다. production RTL/공용 firmware 변경·quick 재실행 없음(E31 동일 production 근거).
 
 **다음 행동:** GPU 작업 없이 phase별 buffer map을 작성해 Q/output staging·compressor carry·LM output의 내부/외부 배치를 좁힌다. 그 전까지 특정 SRAM 크기·메모리 부품·token/s를 확정하지 않는다.
+
+E43 후속: 위의 다음 행동을 수행한 [phase별 buffer map](DEEPSEEK_BUFFER_MAP.md)을 추가했다. E42의 공존 사례·전송 CSV는 그대로 유지하고, 고정 주소·private/shared 역할·출력 배치 가정을 E43에서 구체화했다.

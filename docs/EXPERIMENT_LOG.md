@@ -50,6 +50,7 @@
 | E40 | 2026-12-07 | Profile R02: 독립 C 수치 기준 후보 | 각 O0/O2 형식328792/packing256/quant52/K32dot4/attention15 통과. attention C/Python BF16 출력일치, denominator 최대 상대오차0(기준2e-6). 자체 C O0/O2 attention 출력/den bi | deepseek_numeric_e40.out |
 | E41 | 2026-12-08 | Profile R02: GPU backend 대조 묶음 준비 | quant24/K32dot4/attention9 총37 fixture C/Python 대조. N512/20480, K32/64/512/20480, attention dim512/16·64heads/indices63~640. bundle約33.8MB scratch JSO | deepseek_backend_e41.out |
 | E42 | 2026-12-08 | Profile: activation·KV 쓰기·중간buffer 요구량 보완 | matrix18/cache4/vector3/score8/capacity8/envelope24. 행렬activation37,403,520+HC/attention벡터26,542,080=63,945,600 B/token 경계. evenKVwrite BF1646080/pack | deepseek_memory_e42.out |
+| E43 | 2026-12-08 | Profile: phase별 buffer map·출력배치 | 48안lifetime/event/주소alias/HCpost old-new/output계약/E36역할대조, 소스변이9/9·stale제거통과. 상세6안slots366·phase최대156. smalltile/한벌/aux보존 QO/logits외부 g8 shared257216+ | deepseek_buffers_e43.out |
 
 ## 2. 실험별 기록
 
@@ -548,6 +549,17 @@
 - **정정 · 한계**: namedpartialtraffic만계산,시나리오두값은물리traffic상하한아님. 모든기존E37byte/KVwrite외부·compressorcarry내부가정. packedcandidate/no-concat/fusion/streamTopK는미구현제안. norm/RoPE/router/TopK/expert비선형/HC내부/Engramgate/allocator/cache/TP/prefill등누락. capacity사례합계는wholechippeak아님. runtime/GPU/RTL/모델정확도미검증.
 - **영향 · 후속**: V-DP13부분. CSV6종·생산기/검사기·source/artifact hash·raw·검증표/엑셀·인계보관. 기존E37 CSV수치보존. 신규RTL/P5/V-G6보류,목표미정. 새다운로드/설치/upstream/GPU/RTL/quick없음(E31동일production근거).
 - **원본 데이터 (docs/experiments/raw/)**: deepseek_memory_e42.out
+
+### E43 Profile: phase별 buffer map·출력배치 (2026-12-08)
+
+- **목적**: E42공존사례를phase별live role/주소·shared/private로구체화하고SRAM배치와출력spill선택을비교한다.
+- **구성 / 명령**: 기준5ef6fd9, profile/deepseek-buffer-map. text batch1/even/T>=1024 가정. 40층23phase+head/LM/return 총923event. QO/logits3배치·group8/16·weighttile16b1/64b2·queryAV1/2벌·aux보존유무 48안. allweights/KV외부,packed/streamTopK/fusion·serialexperts제안. 64B정렬greedy고정offset·privatebank상시예약.
+- **결과 (측정값)**: 48안lifetime/event/주소alias/HCpost old-new/output계약/E36역할대조, 소스변이9/9·stale제거통과. 상세6안slots366·phase최대156. smalltile/한벌/aux보존 QO/logits외부 g8 shared257216+private32768=289984 B(283.1875KiB),g16 306688+65536=372224 B(363.5KiB). g8전용pool하한246368 B,livepeak228384 B. logits내부안g8/g16 685120/717888 B로LM지배.
+- **관찰**: E36shared와private에query/AV가각각예약되어있어한벌/전달copy두벌선택으로분리했다. 한벌은operand/port/checkpoint경로가허용해야하며자동으로지울저장은아니다. config37/38/39층main_hidden snapshot30720 B와별도concat30720 B가원본forward에존재하여보존축에추가했다. candidate records는layer36까지라lateexport와겹치지않는다. QOspill10,485,760 B/token,externalfull-logitswrite517120 B+consumerread별도.
+- **의견 / 해석 (확신도)**: group8 smalltile·외부QO/full-logits를다음시스템산정비교기준으로권고하되SRAM확정안아님. 목표context/tps/batch·출력/시스템경계를정하고bank/port/DMA/sampling을보완한다. g8고정배치가256KiB초과해도하한은아래라256불가능단정못함. g16은local용량과KV재읽기절감교환을비교한다.
+- **정정 · 한계**: 선택한버퍼와미구현fusion/streamTopK·FP32attention계약의capacity계산뿐. greedy주소span은최적최소값/실제allocatorpeak아님. sampling/output_ids/host·hash/vision/DSpark/TP·ECC/DMAqueue/interconnect/ports등미포함. private32/64KiB는비attention에서도물리예약. 한벌인터페이스·원본수치·runtime/throughput/면적/전력미검증. wholechip peak확정아님.
+- **영향 · 후속**: V-DP14부분. CSV3종/생산기/검사기/source·artifact hash/raw/검증표·엑셀·인계보관. GPU연기,신규RTL/P5/V-G6보류·목표미정. sourcecache읽기/hash와자체계산만,새취득/설치/upstream/GPU/RTL/quick없음(E31동일production근거).
+- **원본 데이터 (docs/experiments/raw/)**: deepseek_buffers_e43.out
 
 ## 3. 판단 이력 (제가 드린 의견의 정정)
 
