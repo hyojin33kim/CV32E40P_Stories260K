@@ -80,3 +80,7 @@ status는 OK0/REJECTED1/BUS_ERROR2다. flags bit0은 effect/destination valid이
 192B/64B codec roundtrip, reserved/unused/type/폭,4GiB 이상 pointer, overflow/range/readonly/alias, scale stride/tail, gather -1/duplicate/OOB 사전 검사와3억8400만행 수준의합성Engram table row/64bit주소도 확인했다. request/response/CQ stall, fence, bus error, reset/stale epoch,128 credit 점유와 상한,4KiB 경계 분할도 Python 모델에서 검사했다. 숫자 연산이나 현재 SoC bus 신호를 실행한 시험은 아니다.
 
 DAG9종과 ABI의 gather bound/CQ stall/reset pending/byte count/page boundary/credit cap/bus-error write/dependency wait/duplicate tag9종 변이가 기대 assertion을 실패시켰다. matrix RTL, completion memory publication, coherency, 실제 bus out-of-order/drain, host ring driver/MMIO는 미구현·미검증이다. 구현 시 이 계약의 시험을 RTL로 옮기고120MHz/DM/기존 회귀를 유지해야 한다.
+
+## E48 독립 제어부 구현 갱신
+
+[R0-F 구현](DEEPSEEK_TRANSFER_CONTROL.md)은 이 ABI의 copy/gather/fence 제어를 standalone RTL로 옮겼다. 실제 DMA/AXI/SoC 연결은 없다. MATRIX는 payload 검사 전에 capability로 UNSUPPORTED를 반환하고, malformed header의 CQ tag는 raw snapshot tag를 반환한다. E46 당시의 미착수 설명/JSON은 역사적 snapshot이다. 현재 승인 범위와 시험 결과는 E48 문서/metadata/실험 기록이 기준이다.

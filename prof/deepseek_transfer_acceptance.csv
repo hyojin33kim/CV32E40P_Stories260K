@@ -1,0 +1,27 @@
+id,area,status,scope
+R0-C01,descriptor,rtl_control_tested,single-slot control + mock byte-operation backend
+R0-C02,tag_epoch,rtl_control_tested,single-slot control + mock byte-operation backend
+R0-C03,dependency,rtl_control_tested,single-slot control + mock byte-operation backend
+R0-C04,capability,rtl_control_tested,single-slot control + mock byte-operation backend
+R0-C05,address64,rtl_control_tested,single-slot control + mock byte-operation backend
+R0-C06,overflow,rtl_control_tested,single-slot control + mock byte-operation backend
+R0-C07,permissions,rtl_control_tested,single-slot control + mock byte-operation backend
+R0-C08,copy_alias,rtl_control_tested,single-slot control + mock byte-operation backend
+R0-C09,copy_tails,rtl_control_tested,single-slot control + mock byte-operation backend
+R0-C10,page_boundary,rtl_control_tested,single-slot control + mock byte-operation backend
+R0-C11,gather_masks,rtl_control_tested,single-slot control + mock byte-operation backend
+R0-C12,gather_preflight,rtl_control_tested,single-slot control + mock byte-operation backend
+R0-C13,request_stall,rtl_control_tested,single-slot control + mock byte-operation backend
+R0-C14,response_stall,rtl_control_tested,single-slot control + mock byte-operation backend
+R0-C15,index_error,rtl_control_tested,single-slot control + mock byte-operation backend
+R0-C16,bus_error,rtl_control_tested,single-slot control + mock byte-operation backend
+R0-C17,fence,rtl_control_tested,single-slot control + mock byte-operation backend
+R0-C18,CQ_stall,rtl_control_tested,single-slot control + mock byte-operation backend
+R0-C19,quiesce,rtl_control_tested,single-slot control + mock byte-operation backend
+R0-C20,late_response,rtl_control_tested,single-slot control + mock byte-operation backend
+R0-C21,epoch_wrap,rtl_control_tested,single-slot control + mock byte-operation backend
+R0-C22,parameter1,rtl_control_tested,single-slot control + mock byte-operation backend
+R0-C23,transport_bytes,deferred,actual DMA/AXI/pipeline/SoC outside this implementation
+R0-C24,write_response,deferred,actual DMA/AXI/pipeline/SoC outside this implementation
+R0-C25,pipeline128,deferred,actual DMA/AXI/pipeline/SoC outside this implementation
+R0-C26,integration,deferred,actual DMA/AXI/pipeline/SoC outside this implementation

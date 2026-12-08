@@ -1,0 +1,107 @@
+{
+  "experiment": "E48",
+  "scope": "standalone R0-F transfer control, mock backend; no physical DMA/AXI",
+  "source_sha256": {
+    "acc/deepseek_r0/r0_contract_pkg.sv": "5f159233c0ef8de18ef25490a27a08eaaf21fc689a672a04f366d21a2600f67e",
+    "acc/deepseek_r0/r0_desc_frontend.sv": "748a96672b255ecb93e43a02fd362dcd8309c8eb09f4b7f24e16c0eb7da29678",
+    "acc/deepseek_r0/r0_region_guard.sv": "94d45223ed5b26981db80ff51b0afba738537010148f0b776ba66b729f2668d8",
+    "acc/deepseek_r0/r0_retire_epoch.sv": "6226e7ff0df7e1e618765444be5786cc079277de5ab4172a4e0a99c759b7ca7b",
+    "acc/deepseek_r0/r0_top.sv": "60789eaadb50ad3829dfff882a45e52a7d504394e49cb535b4740d92109dc6d6",
+    "acc/deepseek_r0/r0_transfer_planner.sv": "413604efb04f3fdd3d735f184d1f18e863166aaf4f177cd078a0df84d7b9160b",
+    "acc/deepseek_r0/tb/tb.cpp": "e26290f8b7f79b47ae9adc179bf85cc5c546eee947610d3382d196245388b8b6",
+    "acc/deepseek_r0/tb/run.sh": "906056a6db4c41de4a2559c048da1b20e52400963d6facb52096c9f1243ff28c",
+    "prof/check_deepseek_transfer_control.py": "7654fdc451fd6c7f49dfc87778669c43c0f7fc8fb478d4f5494604a0f30e69e4",
+    "prof/deepseek_command_contract.py": "d0e5ee20a9c455dfc66fff011899cc16827fc13b0a82d27f50e8fd3e78758570"
+  },
+  "fixture_sha256": "dea4b3be6f5b97b5d63d57d21b981fc6f82ead53a03397fb21ceb2dbd37c5afe",
+  "fixture_count": 185,
+  "direct_cases_per_seed": 6,
+  "normal_results": [
+    {
+      "seed": 1,
+      "cases": 191,
+      "cycles": 13420
+    },
+    {
+      "seed": 2,
+      "cases": 191,
+      "cycles": 13481
+    },
+    {
+      "seed": 3,
+      "cases": 191,
+      "cycles": 13574
+    },
+    {
+      "seed": 4,
+      "cases": 191,
+      "cycles": 13293
+    },
+    {
+      "seed": 5,
+      "cases": 191,
+      "cycles": 13763
+    },
+    {
+      "seed": 6,
+      "cases": 191,
+      "cycles": 13518
+    },
+    {
+      "seed": 7,
+      "cases": 191,
+      "cycles": 13418
+    },
+    {
+      "seed": 8,
+      "cases": 191,
+      "cycles": 13534
+    }
+  ],
+  "mutations": [
+    {
+      "name": "PAGE",
+      "semantic_failure": "FAIL transfer-control copy_tail_15: request mismatch at 0",
+      "exit_code": 1
+    },
+    {
+      "name": "INDEX",
+      "semantic_failure": "FAIL transfer-control bad_last_index_8: unexpected request",
+      "exit_code": 1
+    },
+    {
+      "name": "CQ",
+      "semantic_failure": "FAIL transfer-control copy_tail_1: CQ dropped during stall",
+      "exit_code": 1
+    },
+    {
+      "name": "QUIESCE",
+      "semantic_failure": "FAIL transfer-control reset before drain ACK",
+      "exit_code": 1
+    },
+    {
+      "name": "ADDR32",
+      "semantic_failure": "FAIL transfer-control copy_tail_1: request mismatch at 0",
+      "exit_code": 1
+    },
+    {
+      "name": "BOUNDS",
+      "semantic_failure": "FAIL transfer-control gather_huge_extent: unexpected request",
+      "exit_code": 1
+    }
+  ],
+  "epoch_wrap_test": true,
+  "strict_lint": true,
+  "strict_lint_exceptions": [
+    "UNUSEDSIGNAL"
+  ],
+  "mutation_build_only_additional_exception": "UNUSEDPARAM",
+  "acceptance_sha256": "34ff46cd4708e7d3cdc569aed5c37f8f6567b8d64994665666abae900b657072",
+  "matrix_rejection": "capability first; matrix payload validation not implemented",
+  "bad_descriptor_tag": "captured raw tag; software decode failure previously reported0",
+  "full_quick": "separate existing SoC regression; see E48 quick raw log",
+  "timing_synthesis_board_verified": false,
+  "actual_DMA_AXI_verified": false,
+  "model_numeric_verified": false,
+  "production_integration": false
+}
