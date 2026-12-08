@@ -1,0 +1,27 @@
+id,area,stimulus,required_result,status
+R0-C01,descriptor,192B little-endian/reserved/unused/version,bad fields reject before transfer,planned_R0_not_run
+R0-C02,tag_epoch,duplicate/out-of-sequence/stale tag,"single rejected completion, no data side effects",planned_R0_not_run
+R0-C03,dependency,wait_tag not retired,reject/stop; never speculative execution,planned_R0_not_run
+R0-C04,capability,valid MATRIX_JOB on R0-F,REJECTED/UNSUPPORTED; no arithmetic or fake result,planned_R0_not_run
+R0-C05,address64,above4GiB and Engram row384006167,full address preserved; no truncation,planned_R0_not_run
+R0-C06,overflow,base+length and stride-product carry,reject before backend request,planned_R0_not_run
+R0-C07,permissions,readonly destination / span across regions,reject,planned_R0_not_run
+R0-C08,copy_alias,source/dest overlap,reject; not memmove,planned_R0_not_run
+R0-C09,copy_tails,1/15/16/17/255/256/257 bytes,exact segment bytes and byte enables delegated to backend,planned_R0_not_run
+R0-C10,page_boundary,source and destination different offsets near4KiB,all segments <=256B and within both boundaries,planned_R0_not_run
+R0-C11,gather_masks,duplicate IDs and -1 mask,"ordered copy/zero plan, no arithmetic interpretation",planned_R0_not_run
+R0-C12,gather_preflight,last ID OOB/-2/count17,no destination operation until all16 indices validated,planned_R0_not_run
+R0-C13,request_stall,backend ready low,request header stable until handshake,planned_R0_not_run
+R0-C14,response_stall,response pending/consumer blocked,no overwrite/lost completion or credit,planned_R0_not_run
+R0-C15,index_error,index-fetch service error,reject/fault before destination operations,planned_R0_not_run
+R0-C16,bus_error,error after some successful segments,bytes_done success prefix only; dst/token invalid,planned_R0_not_run
+R0-C17,fence,prior service response/write visibility pending,no early success/publication,planned_R0_not_run
+R0-C18,CQ_stall,cpl_ready low,64B completion stable; no next command acceptance,planned_R0_not_run
+R0-C19,quiesce,soft reset while transport outstanding,stop new requests; wait backend quiescent before epoch reuse,planned_R0_not_run
+R0-C20,late_response,old epoch response around quiesce,cannot write newly owned buffer,planned_R0_not_run
+R0-C21,epoch_wrap,0xffffffff reset request,reject/context reinitialization; no silent wrap,planned_R0_not_run
+R0-C22,parameter1,R0-F single outstanding slot,explicit valid bit; no reuse of legacy TD=1 FIFO,planned_R0_not_run
+R0-C23,transport_bytes,R0-T real data/unaligned/read overfetch,"exact bytes, no unauthorized aligned over-read",planned_R0_not_run
+R0-C24,write_response,R0-T independent AW/W/B stalls/error,completion only after successful write responses,planned_R0_not_run
+R0-C25,pipeline128,R0-P credits2/8/128 + reordered responses,capacity/ID/poison/drain checked before A-rate claims,planned_R0_not_run
+R0-C26,integration,R0-I new wrapper with existingSoC,"full quick50/50,120MHz+DM preserved; no FPGA-only primitives",planned_R0_not_run

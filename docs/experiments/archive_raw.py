@@ -27,6 +27,7 @@ MAX = 200_000
 
 # exact file name or prefix (ending with *) -> description. Only what is known for sure; everything else is listed without one.
 DESC = {
+    'deepseek_r0_scope_e47.out': 'E47 R0 scope review: unchanged legacy read32/write6 seeds and2 mutants; no new R0 RTL acceptance',
     'deepseek_execution_e46.out': 'E46 logical DAG/tile/ABI and DMA-only software control: 18 source faults; no tensor arithmetic/RTL',
     'deepseek_system_e45.out': 'E45 A tier/target/capacity-only cost packet: 12 faults; workload/tier not selected, no price/RTL claims',
     'deepseek_v02_e44.out': 'E44 requirements v0.2: residual work/resources/batch/bank/DMA ceilings, 12 mutations, A selected; no runtime/RTL',

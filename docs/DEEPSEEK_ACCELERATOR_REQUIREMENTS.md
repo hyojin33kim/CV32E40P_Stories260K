@@ -51,3 +51,5 @@ GPU 대조는 RTL 수치 계약 확정 전으로 연기했다. 신규 RTL/P5/V-G
 E45 후속: [A 기준 시스템 목표·메모리 계층 결정 자료](DEEPSEEK_SYSTEM_ENVELOPE.md)를 추가했다. matrix상주+lookup backing분리(F1)와4K/batch1/1tps부터의검토순서는권고이며아직소유자목표/계층승인이아니다. 실제금액없이용량단가비로만비교했고A선택과기존v0.2수치artifact는유지한다.
 
 E46 후속: [한 토큰 실행 명세](DEEPSEEK_EXECUTION_CONTRACT.md)와[DMA·coarse matrix ABI 초안](DEEPSEEK_COMMAND_ABI.md)을 추가했다. 논리DAG·일부buffer role/수명·192B command/64B completion·주소/오류/control software model이며실제수치프로그램/RTL이아니다. coarse matrix1470jobs와내부2057376tiles를분리했고fusion/lowering/수치계약은후속gate다. R0는독립front-end/DMA검토범위로제시하며신규RTL착수승인은아직없다.
+
+E47 후속: [R0 RTL 범위 검토](DEEPSEEK_R0_SCOPE.md)에서첫구현을standalone front-end/transfer planner(R0-F)로권고하고actualtransport/AXI·128pipeline·SoC통합을분리했다. legacyread32/write6seed재검증·변이2종은기존module근거이며새R0인수26사례는planned상태다. 새RTL은작성하지않았다.

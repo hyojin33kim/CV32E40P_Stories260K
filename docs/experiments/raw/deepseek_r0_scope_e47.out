@@ -1,0 +1,59 @@
+LEGACY_UNIT read_baseline exit 0 expected_failure False
+AXI_EXT_RD MAXB=16 CRED=48 TD=8 seeds 0..20: PASS | acc lines 107914, cpu words 6562, bursts 24788, beats 114476, cycles 598997 | longest burst 16 lines, max bursts outstanding 8, max lines outstanding 49
+AXI_EXT_RD MAXB=16 CRED=48 TD=8 seeds 100..110 inject: PASS | acc lines 52280, cpu words 3310, bursts 29248, beats 55590, cycles 480772 | longest burst 16 lines, max bursts outstanding 8, max lines outstanding 49
+LEGACY_UNIT read_no_error_flag exit 1 expected_failure True
+AXI_EXT_RD MAXB=16 CRED=48 TD=8 seeds 0..6: PASS | acc lines 34001, cpu words 2117, bursts 5594, beats 36118, cycles 142830 | longest burst 16 lines, max bursts outstanding 8, max lines outstanding 49
+  FAIL: seed 100: err_o not set after an error response (injected at cycle 1864)
+  FAIL: seed 100: err_o cleared without reset
+  FAIL: seed 101: err_o not set after an error response (injected at cycle 1546)
+  FAIL: seed 101: err_o cleared without reset
+  FAIL: seed 102: err_o not set after an error response (injected at cycle 3355)
+  FAIL: seed 102: err_o cleared without reset
+  FAIL: seed 103: err_o not set after an error response (injected at cycle 1617)
+  FAIL: seed 103: err_o cleared without reset
+AXI_EXT_RD MAXB=16 CRED=48 TD=8 seeds 100..103 inject: FAIL | acc lines 19861, cpu words 1077, bursts 13282, beats 20938, cycles 200749 | longest burst 12 lines, max bursts outstanding 4, max lines outstanding 12
+LEGACY_UNIT write_baseline exit 0 expected_failure False
+seed 1: cycles 200038, stores 35090, AXI writes 15385 (2.28 stores per write), ordering checks 75382, violations 0, final memory equal, busy 0, err 0 -> PASS
+seed 2: cycles 200000, stores 39475, AXI writes 17339 (2.28 stores per write), ordering checks 118246, violations 0, final memory equal, busy 0, err 0 -> PASS
+seed 3: cycles 200010, stores 22512, AXI writes 12073 (1.86 stores per write), ordering checks 27337, violations 0, final memory equal, busy 0, err 0 -> PASS
+seed 4: cycles 200010, stores 39090, AXI writes 17681 (2.21 stores per write), ordering checks 123728, violations 0, final memory equal, busy 0, err 0 -> PASS
+seed 5: cycles 200114, stores 20173, AXI writes 9609 (2.10 stores per write), ordering checks 5849, violations 0, final memory equal, busy 0, err 0 -> PASS
+seed 6: cycles 200006, stores 38168, AXI writes 16650 (2.29 stores per write), ordering checks 105042, violations 0, final memory equal, busy 0, err 0 -> PASS
+LEGACY_UNIT write_no_pending_busy exit 1 expected_failure True
+VIOLATION cycle 43: busy_o = 0 but memory != reference of earlier stores
+VIOLATION cycle 44: busy_o = 0 but memory != reference of earlier stores
+VIOLATION cycle 45: busy_o = 0 but memory != reference of earlier stores
+VIOLATION cycle 46: busy_o = 0 but memory != reference of earlier stores
+VIOLATION cycle 47: busy_o = 0 but memory != reference of earlier stores
+seed 1: cycles 200038, stores 35090, AXI writes 15385 (2.28 stores per write), ordering checks 105206, violations 29824, final memory equal, busy 0, err 0 -> FAIL
+VIOLATION cycle 14: busy_o = 0 but memory != reference of earlier stores
+VIOLATION cycle 15: busy_o = 0 but memory != reference of earlier stores
+VIOLATION cycle 100: busy_o = 0 but memory != reference of earlier stores
+VIOLATION cycle 101: busy_o = 0 but memory != reference of earlier stores
+VIOLATION cycle 102: busy_o = 0 but memory != reference of earlier stores
+seed 2: cycles 200000, stores 39475, AXI writes 17339 (2.28 stores per write), ordering checks 124264, violations 6018, final memory equal, busy 0, err 0 -> FAIL
+VIOLATION cycle 36: busy_o = 0 but memory != reference of earlier stores
+VIOLATION cycle 37: busy_o = 0 but memory != reference of earlier stores
+VIOLATION cycle 84: busy_o = 0 but memory != reference of earlier stores
+VIOLATION cycle 85: busy_o = 0 but memory != reference of earlier stores
+VIOLATION cycle 86: busy_o = 0 but memory != reference of earlier stores
+seed 3: cycles 200010, stores 22512, AXI writes 12073 (1.86 stores per write), ordering checks 61636, violations 34265, final memory equal, busy 0, err 0 -> FAIL
+VIOLATION cycle 36: busy_o = 0 but memory != reference of earlier stores
+VIOLATION cycle 77: busy_o = 0 but memory != reference of earlier stores
+VIOLATION cycle 145: busy_o = 0 but memory != reference of earlier stores
+VIOLATION cycle 192: busy_o = 0 but memory != reference of earlier stores
+VIOLATION cycle 314: busy_o = 0 but memory != reference of earlier stores
+seed 4: cycles 200010, stores 39090, AXI writes 17681 (2.21 stores per write), ordering checks 126835, violations 3107, final memory equal, busy 0, err 0 -> FAIL
+VIOLATION cycle 65: busy_o = 0 but memory != reference of earlier stores
+VIOLATION cycle 66: busy_o = 0 but memory != reference of earlier stores
+VIOLATION cycle 67: busy_o = 0 but memory != reference of earlier stores
+VIOLATION cycle 68: busy_o = 0 but memory != reference of earlier stores
+VIOLATION cycle 69: busy_o = 0 but memory != reference of earlier stores
+seed 5: cycles 200114, stores 20173, AXI writes 9609 (2.10 stores per write), ordering checks 26744, violations 20895, final memory equal, busy 0, err 0 -> FAIL
+VIOLATION cycle 57: busy_o = 0 but memory != reference of earlier stores
+VIOLATION cycle 105: busy_o = 0 but memory != reference of earlier stores
+VIOLATION cycle 106: busy_o = 0 but memory != reference of earlier stores
+VIOLATION cycle 107: busy_o = 0 but memory != reference of earlier stores
+VIOLATION cycle 108: busy_o = 0 but memory != reference of earlier stores
+seed 6: cycles 200006, stores 38168, AXI writes 16650 (2.29 stores per write), ordering checks 119672, violations 14623, final memory equal, busy 0, err 0 -> FAIL
+E47 REVIEW PASS legacy read32/write6 seeds and2 semantic mutations; R0 acceptance cases planned only

@@ -1,0 +1,65 @@
+{
+  "experiment": "E47",
+  "review": "R0-F standalone front-end/transfer planner first; no new R0 RTL",
+  "source_sha256": {
+    "acc/axi_ext_rd.sv": "4f8927cfc57d73a3c2998f19c9c7f1f7d4552483b37749b48aedbe6149d2c6b3",
+    "acc/axi_ext_wr.sv": "f4d8958da84d351846b18f7d7cc3099a6d5aa27581579b4db845b70d7fae77d8",
+    "acc/sram_dp.sv": "e6d0946ffdf9f3d91df6e9e37ce90770db49ee71e93bcf01dc72f67de1edc815",
+    "acc/chip_axi_ddr_top.sv": "cf7b30a8edd4aa433a492b8c7336fc6af25f5d3d62b390310b0a4c19716fcc39",
+    "sim_axi_ddr.cpp": "cb3ea12f974d19313f2de061767a0292564e33ac88ff1739da06b728a0723c5f",
+    "acc/tb_axi_ext_rd/run.sh": "e471c6c9c84fc195f8fe354963af2a3ff37d1c95088d2935ea591911d984fd48",
+    "acc/tb_axi_ext_rd/tb.cpp": "f3e4052f7daa729445a4d57dfd9017fbe0aa685822eeac9d6fd0d665150fbc20",
+    "acc/tb_axi_ext_wr/run.sh": "4f2c4fb6347f124474327ef82c7127c6ebf180ab005c4fe97574fbdeaf98e298",
+    "acc/tb_axi_ext_wr/tb.cpp": "6a8c4574ae3462a4c723d95626c95b5179b19f57f9c0656e2d2f418a025fa37f"
+  },
+  "reviewer_sha256": "410bf498017acacee788f2ea67d0dc590b0a404c57ea3acda18e812c11033887",
+  "artifact_sha256": {
+    "deepseek_r0_reuse.csv": "f2e2c3669028a7b00757a739d81021e9e51b73a1b0b3eece3d540ad578d790b7",
+    "deepseek_r0_modules.csv": "c3297461dd5292810e49db31943a68de5eadafe903108ddecdedf629564878a1",
+    "deepseek_r0_acceptance.csv": "a65efdf962f174de76ba37253cdab859e94223778983e1d64e5d391450073ff4"
+  },
+  "facts": 12,
+  "proposed_modules": 10,
+  "planned_acceptance_cases": 26,
+  "legacy_units": [
+    {
+      "name": "read_baseline",
+      "exit_code": 0,
+      "expected_failure": false,
+      "scope": "legacy module only"
+    },
+    {
+      "name": "read_no_error_flag",
+      "exit_code": 1,
+      "expected_failure": true,
+      "scope": "legacy module only"
+    },
+    {
+      "name": "write_baseline",
+      "exit_code": 0,
+      "expected_failure": false,
+      "scope": "legacy module only"
+    },
+    {
+      "name": "write_no_pending_busy",
+      "exit_code": 1,
+      "expected_failure": true,
+      "scope": "legacy module only"
+    }
+  ],
+  "legacy_read_baseline": {
+    "parameters": "MAXB16/WT3/CRED48/TD8",
+    "normal_seeds": "0..20",
+    "injected_error_seeds": "100..110"
+  },
+  "legacy_write_baseline": {
+    "seeds": "1..6",
+    "cycles_per_seed": 200000
+  },
+  "new_R0_RTL_written": false,
+  "new_R0_RTL_tested": false,
+  "production_sources_unchanged": true,
+  "full_quick_rerun": false,
+  "integration_and_timing_verified": false,
+  "reference_level": "text anchors plus unchanged legacy module simulation; not full SV elaboration or R0 acceptance"
+}

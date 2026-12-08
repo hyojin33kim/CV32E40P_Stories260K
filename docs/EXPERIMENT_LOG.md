@@ -54,6 +54,7 @@
 | E44 | 2026-12-08 | Profile 자율분석묶음: 요구사항v0.2·후보비교/A선택 | CSV14종: work140/precision18/nonlinearIO3/supplements4/resources18/demands324/ceilings288/DMA36+DMAceiling108/bank27/cache108/vector420/candidates3/req | deepseek_v02_e44.out |
 | E45 | 2026-12-08 | A 기준 목표·계층·비용 결정 자료 | CSV6종inventory1/lookupIO6/latency24/targets216/cost48/milestone4, 소스변이12/12·stale제거. 1M/B1 F0fast505550285840B→F1fast301468426240+backing204081859600B | deepseek_system_e45.out |
 | E46 | 2026-12-08 | A 한token 실행 DAG·DMA/coarse matrix ABI 초안 | evenDAG2939nodes,matrix18그룹1470jobs/2057376tiles,MAC16129982464/index/attention기존식일치. oddmatrix1467jobs/MAC16129785856. 대표nodes473·logicalresource487/ | deepseek_execution_e46.out |
+| E47 | 2026-12-08 | R0 RTL 범위검토·legacy 재사용 근거 갱신 | read MAXB16/WT3/CRED48/TD8 normal21+errorinject11=32seeds통과,write6seeds×200000cycles기본ordering/finalmemory통과. readRRESPerrorflag제거scratch복사와writeMUT_B | deepseek_r0_scope_e47.out |
 
 ## 2. 실험별 기록
 
@@ -596,6 +597,17 @@
 - **정정 · 한계**: fulltensor/numeric/runtime/RTL/합성/성능미검증. ABIgeometry와numericpolicy1은모든pairgolden보증아님. modelreset은가상cancel이며실busquiesce/drain·cache/tokencheckpoint복구아님. 완전한buffer배치·weightloader·vector/index/attn명령lowering및norm/RoPE/packfusion미완으로실traffic/command수변경가능. 512KiB가상datawindow는physicalmacro/ECC검증아님. CQmodel은latch이며realdriver/coherence미구현.
 - **영향 · 후속**: V-DP17부분. 명세2종/codec/control+생산기/검사기/CSV4+ABIjson/hash/raw/검증표·엑셀·인계. GPU연기·신규RTL/P5/V-G6보류,새취득/설치/upstream/GPU/RTL/quick없음(E31동일production).
 - **원본 데이터 (docs/experiments/raw/)**: deepseek_execution_e46.out
+
+### E47 R0 RTL 범위검토·legacy 재사용 근거 갱신 (2026-12-08)
+
+- **목적**: 새RTL착수전에기존AXI/SRAM/test의재사용gap과첫standalone구현범위/인수기준을구체화한다.
+- **구성 / 명령**: 기준2e38162, profile/deepseek-r0-scope. 소유자go로범위검토만. 기존source9개hash·textanchor12개대조. 기존read/write standalone Verilator unit을timestamp scratch/PID로그로독립실행. ccachereadonly로첫build실패후CCACHE_DISABLE=1로회피,source변경없음.
+- **결과 (측정값)**: read MAXB16/WT3/CRED48/TD8 normal21+errorinject11=32seeds통과,write6seeds×200000cycles기본ordering/finalmemory통과. readRRESPerrorflag제거scratch복사와writeMUT_BUSY_NO_OUT의2semantic변이가expectedFAIL/exit1로검출. source9개전후hash동일. reuse12/moduleproposal10/acceptance26CSV·raw/hash보관. 새R0case26개는전부planned,실제실행아님.
+- **관찰**: read32bit·RREADY1·CRED16Bline/TD8,writeCPU32store→singlebeat/BREADY1이라R0 64bitbyte/gather/CQ/epochtransport에drop-in불가. sramacceleratorwrite32·systemwriteAWLEN0도gap. legacyTD1은지원제약위반이라R0-Fsingle slot은별도validstate로설계해야한다. 기존writeTB는BRESP0이라Berror근거가아니다.
+- **의견 / 해석 (확신도)**: R0-F를standalonefront-end/regionguard/transferplanner/retire-epoch/top으로먼저구현하도록권고. actualcopy/zero/index-read는mocktransportagent에두며데이터DMA완성으로보고하지않는다. R0-Tactualdatapath/AXI,R0-P128pipeline,R0-Iintegration,R1matrix는후속분리. 소유자채택후이범위로RTL시작한다.
+- **정정 · 한계**: 정적textanchor는SV전체elaboration아님. legacydefaultunit통과는새R0ABI/64bit/realquiesce/128throughput검증아님. E46reset은abstractcancel이라hardwaredrainagent추가필요. unalignedphysicalover-read/AXInarrow/independentAW-W-B·coherence/timeoutdrain/회귀·합성은미검증. A512KiB·BW조건을R0-F가충족한것으로표시하지않는다.
+- **영향 · 후속**: V-DP18부분. 구현scope/신호·module/인수기준/legacy근거·검증표·엑셀·인계제공. 새R0RTL·SoC/firmware수정/GPU/model/합성/보드/quick실행없음(E31동일production). A선택유지,F1/P0권고미승인,GPU/P5/V-G6보류. 다운로드/설치/유료없음.
+- **원본 데이터 (docs/experiments/raw/)**: deepseek_r0_scope_e47.out
 
 ## 3. 판단 이력 (제가 드린 의견의 정정)
 
