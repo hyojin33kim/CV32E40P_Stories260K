@@ -1,0 +1,69 @@
+{
+  "schema": 1,
+  "experiment": "E42",
+  "source_revision": "314113f8a7dadb388215396ba5fbee2c610a04d6",
+  "source_hashes": {
+    "inference/config.json": "2e84f45cf1dac8c7fcbb200e96667d4b913275690668ed496f24c7747207a809",
+    "inference/model.py": "e5decd76fe70fd56ef2f10124d245c6f64fb6a0003cc9068a1d3182a168b8d2d",
+    "inference/kernel.py": "1236c3507019ed176f5dba5e04bcea58867cf654818c6cf138ed4845398c2455",
+    "inference/engram.py": "11f35ecbead8150c35aa002b3d180ef290b05a25afe883a11884f94d476d3897",
+    "inference/convert.py": "035028340479145594a81d6084a8424e57363adf83c0d5983914783d95614d76",
+    "inference/README.md": "2834402823199ee24e9a42bdf36a0fc6daf94448f444cb062c042a057a798f1c",
+    "inference/requirements.txt": "be82bcd5775ccf8361ddd22cac53ef7b3b83434697fc3c61c75870450fb9437e"
+  },
+  "formulas_sha256": "10b47a636147b0748674c464a6e464e4ad646696091110ec39c3b1dbc43b8b4c",
+  "matrix_boundary_bytes": 37403520,
+  "vector_boundary_bytes": 26542080,
+  "source_even_fake_quant_bytes": {
+    "window": 164480,
+    "compressed": 16512,
+    "index_key": 4112,
+    "index_query": 263168,
+    "attention_output": 10526720
+  },
+  "counts": {
+    "matrix": 18,
+    "cache": 4,
+    "vector": 3,
+    "score": 8,
+    "liveness": 8,
+    "envelopes": 24
+  },
+  "scope": "text batch1 even-context decode, BF16 activation and selected FP32 ops; named partial traffic only",
+  "policies": "all old E37 named bytes assumed external; all KV caches external; compressor states internal; activation internal/streamed or selected named boundaries external",
+  "no_double_count": "E37 weights/KV reads/index-key reads/prefix concat/lookup unchanged; only cache writes/window concat/selected activation/score ops added. No liveness capacity summed into traffic.",
+  "packed": "packed cache/candidate-only index/no concat and fused fake quant are proposals, not reference runtime",
+  "omitted": [
+    "norm/RoPE/router/TopK and expert elementwise intermediates",
+    "HC internal broadcast/FP32 temporaries and Engram gating",
+    "all other allocator/lifetime/padding/alignment/scale padding",
+    "physical burst/cache/bank/coherence/TP/host/storage",
+    "prefill, model accuracy, whole-model peak, latency/power/area"
+  ],
+  "upstream_executed": false,
+  "gpu_compared": false,
+  "new_rtl": false,
+  "mutations_detected": [
+    "window ownership",
+    "source cadence",
+    "packed index scale",
+    "activation scale",
+    "window concat direction",
+    "score materialization",
+    "expression coexistence",
+    "baseline duplicate",
+    "efficiency",
+    "compressor carry",
+    "fake quant copy"
+  ],
+  "stale_output_removed": true,
+  "checker_sha256": "3fead21cfa7d66f3e5576f1a684f19c52f2acd43d97106daa59237d29a7ca265",
+  "artifact_sha256": {
+    "deepseek_memory_matrix.csv": "d7d71af64c8ad4b3e9f551d3fa689306b248f8a31807c14166c3cfcf5589c731",
+    "deepseek_memory_cache.csv": "248629d7dc5a3e1475842d3f1f176db24a237a3451f95eea028babda197d163a",
+    "deepseek_memory_vector.csv": "0595e924d75f83b08fa904dd121346f0cbf9061abe9ecf142a075ec4e8e4e380",
+    "deepseek_memory_score.csv": "454f8023f624d79b6287aefc50221248bb1fa416b017c04cd9e90e13d4a87258",
+    "deepseek_memory_liveness.csv": "844167d3f1cd3b6998f176fc7125e021f71241ffd1d64afad1989c5f14ab67ec",
+    "deepseek_memory_envelopes.csv": "90d087af65bce7eb7ec7f6ae9050fa372937d818320fcf5c3027ea3b6509e1aa"
+  }
+}

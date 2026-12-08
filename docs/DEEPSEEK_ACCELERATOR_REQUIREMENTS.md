@@ -6,6 +6,8 @@
 
 E39 보충: 승인된 고정source7개에 대해 byte/hash·config31·정의AST·선택적정적사실을 확인했다([source audit](DEEPSEEK_SOURCE_AUDIT.md)). 아래 E37 수치 CSV는 변경되지 않았다. 원본 attention은64행online/BF16 probability/sink이며 E35의FP32 OptionA 두pass와다르다. R02/R03/R06를operator별실제oracle 확인으로 보충한다. 실행graph/shape·모델정확도·RTL검증은 여전히 남아 있다.
 
+E42 보충: [메모리 요구량 장부](DEEPSEEK_MEMORY_ACCOUNTING.md)에 activation/KV append/score·concat 임시값과 공존 사례를 분리했다. packed g8·1M의 조건부 전송 부분합은16.045609360~16.109554960 GB/token(배치 가정별, 전체 상하한 아님)이다. full Q/output/HC residual168 KiB, LM 입력+전체 logits525 KiB 사례 때문에 attention128/256 KiB를 칩 전체 SRAM 요구로 사용할 수 없다. 아래 E37 표/CSV는 기존 조건의 역사적 기준으로 유지한다. R05/R07/R09/R11 추가 근거이며 모든 요구는 계속draft다. GPU 대조는 RTL 수치 계약 확정 전으로 연기하며 현재 요구량 Profile의 선행조건이 아니다.
+
 ## 1. 근거와 완료 범위
 
 - 기준 main `eb87a91`: PR #33 병합을 확인했고 E34/E35/E36이 main에 모두 반영되었다. 이번 브랜치는 `profile/deepseek-requirements`다.
