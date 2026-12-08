@@ -1,0 +1,4 @@
+operator,fused_boundary_data_bytes,named_unfused_data_bytes,scope
+RMSNorm,1955840,19559076,BF16 input/output; FP32 cast/square/reduce/normalize/weight product/cast; scalar work incomplete
+RoPE,1388544,6942720,BF16 complex-pair boundary; FP32 cast/product/copy; frequency reads counted separately
+SwiGLU,3870720,39260160,BF16 gate/up read and hidden write; named FP32 casts/clamps/silu/products; scalar weights separate

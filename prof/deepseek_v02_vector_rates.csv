@@ -1,0 +1,421 @@
+context,assumed_tps,operator,unit,units_per_s
+4096,1,activation/cache quantization,quantized_values,5689856
+4096,1,activation/cache quantization,scale_groups,177872
+4096,1,RMSNorm,square,488960
+4096,1,RMSNorm,reduction_add,488791
+4096,1,RMSNorm,rsqrt,169
+4096,1,RMSNorm,multiply,977920
+4096,1,HC statistics,square,1638400
+4096,1,HC statistics,rsqrt,80
+4096,1,HC pre,multiply,1638400
+4096,1,HC pre,reduction_add,1228800
+4096,1,HC post,multiply,8192000
+4096,1,HC post,add,6553600
+4096,1,HC Sinkhorn,sigmoid,640
+4096,1,HC Sinkhorn,exp,1280
+4096,1,HC Sinkhorn,divide,51200
+4096,1,SwiGLU,silu,645120
+4096,1,SwiGLU,multiply,645120
+4096,1,SwiGLU,clamp_compare,1935360
+4096,1,routing weights,divide,240
+4096,1,routing,softplus_sqrt,15360
+4096,1,routing,heap_compare_upper,107520
+4096,1,index non-dot,relu,851968
+4096,1,index non-dot,multiply,851968
+4096,1,index non-dot,reduction_add,825344
+4096,1,fine TopK,heap_compare_upper,505856
+4096,1,candidate block max,compare,3584
+4096,1,fine id sort,sort_compare_upper,36864
+4096,1,candidate TopK,heap_compare_upper,11776
+4096,1,RoPE,multiply,694272
+4096,1,RoPE,add,347136
+4096,1,reference online attention,exp,1600000
+4096,1,reference online attention,divide,1310720
+4096,1,compress pool,softmax_elements,3072
+4096,1,Engram gate,weighted_dot_elements,40960
+4096,1,Engram gate,sigmoid,8
+4096,10,activation/cache quantization,quantized_values,56898560
+4096,10,activation/cache quantization,scale_groups,1778720
+4096,10,RMSNorm,square,4889600
+4096,10,RMSNorm,reduction_add,4887910
+4096,10,RMSNorm,rsqrt,1690
+4096,10,RMSNorm,multiply,9779200
+4096,10,HC statistics,square,16384000
+4096,10,HC statistics,rsqrt,800
+4096,10,HC pre,multiply,16384000
+4096,10,HC pre,reduction_add,12288000
+4096,10,HC post,multiply,81920000
+4096,10,HC post,add,65536000
+4096,10,HC Sinkhorn,sigmoid,6400
+4096,10,HC Sinkhorn,exp,12800
+4096,10,HC Sinkhorn,divide,512000
+4096,10,SwiGLU,silu,6451200
+4096,10,SwiGLU,multiply,6451200
+4096,10,SwiGLU,clamp_compare,19353600
+4096,10,routing weights,divide,2400
+4096,10,routing,softplus_sqrt,153600
+4096,10,routing,heap_compare_upper,1075200
+4096,10,index non-dot,relu,8519680
+4096,10,index non-dot,multiply,8519680
+4096,10,index non-dot,reduction_add,8253440
+4096,10,fine TopK,heap_compare_upper,5058560
+4096,10,candidate block max,compare,35840
+4096,10,fine id sort,sort_compare_upper,368640
+4096,10,candidate TopK,heap_compare_upper,117760
+4096,10,RoPE,multiply,6942720
+4096,10,RoPE,add,3471360
+4096,10,reference online attention,exp,16000000
+4096,10,reference online attention,divide,13107200
+4096,10,compress pool,softmax_elements,30720
+4096,10,Engram gate,weighted_dot_elements,409600
+4096,10,Engram gate,sigmoid,80
+4096,30,activation/cache quantization,quantized_values,170695680
+4096,30,activation/cache quantization,scale_groups,5336160
+4096,30,RMSNorm,square,14668800
+4096,30,RMSNorm,reduction_add,14663730
+4096,30,RMSNorm,rsqrt,5070
+4096,30,RMSNorm,multiply,29337600
+4096,30,HC statistics,square,49152000
+4096,30,HC statistics,rsqrt,2400
+4096,30,HC pre,multiply,49152000
+4096,30,HC pre,reduction_add,36864000
+4096,30,HC post,multiply,245760000
+4096,30,HC post,add,196608000
+4096,30,HC Sinkhorn,sigmoid,19200
+4096,30,HC Sinkhorn,exp,38400
+4096,30,HC Sinkhorn,divide,1536000
+4096,30,SwiGLU,silu,19353600
+4096,30,SwiGLU,multiply,19353600
+4096,30,SwiGLU,clamp_compare,58060800
+4096,30,routing weights,divide,7200
+4096,30,routing,softplus_sqrt,460800
+4096,30,routing,heap_compare_upper,3225600
+4096,30,index non-dot,relu,25559040
+4096,30,index non-dot,multiply,25559040
+4096,30,index non-dot,reduction_add,24760320
+4096,30,fine TopK,heap_compare_upper,15175680
+4096,30,candidate block max,compare,107520
+4096,30,fine id sort,sort_compare_upper,1105920
+4096,30,candidate TopK,heap_compare_upper,353280
+4096,30,RoPE,multiply,20828160
+4096,30,RoPE,add,10414080
+4096,30,reference online attention,exp,48000000
+4096,30,reference online attention,divide,39321600
+4096,30,compress pool,softmax_elements,92160
+4096,30,Engram gate,weighted_dot_elements,1228800
+4096,30,Engram gate,sigmoid,240
+32768,1,activation/cache quantization,quantized_values,5689856
+32768,1,activation/cache quantization,scale_groups,177872
+32768,1,RMSNorm,square,488960
+32768,1,RMSNorm,reduction_add,488791
+32768,1,RMSNorm,rsqrt,169
+32768,1,RMSNorm,multiply,977920
+32768,1,HC statistics,square,1638400
+32768,1,HC statistics,rsqrt,80
+32768,1,HC pre,multiply,1638400
+32768,1,HC pre,reduction_add,1228800
+32768,1,HC post,multiply,8192000
+32768,1,HC post,add,6553600
+32768,1,HC Sinkhorn,sigmoid,640
+32768,1,HC Sinkhorn,exp,1280
+32768,1,HC Sinkhorn,divide,51200
+32768,1,SwiGLU,silu,645120
+32768,1,SwiGLU,multiply,645120
+32768,1,SwiGLU,clamp_compare,1935360
+32768,1,routing weights,divide,240
+32768,1,routing,softplus_sqrt,15360
+32768,1,routing,heap_compare_upper,107520
+32768,1,index non-dot,relu,4718592
+32768,1,index non-dot,multiply,4718592
+32768,1,index non-dot,reduction_add,4571136
+32768,1,fine TopK,heap_compare_upper,2801664
+32768,1,candidate block max,compare,28672
+32768,1,fine id sort,sort_compare_upper,36864
+32768,1,candidate TopK,heap_compare_upper,94208
+32768,1,RoPE,multiply,694272
+32768,1,RoPE,add,347136
+32768,1,reference online attention,exp,1600000
+32768,1,reference online attention,divide,1310720
+32768,1,compress pool,softmax_elements,3072
+32768,1,Engram gate,weighted_dot_elements,40960
+32768,1,Engram gate,sigmoid,8
+32768,10,activation/cache quantization,quantized_values,56898560
+32768,10,activation/cache quantization,scale_groups,1778720
+32768,10,RMSNorm,square,4889600
+32768,10,RMSNorm,reduction_add,4887910
+32768,10,RMSNorm,rsqrt,1690
+32768,10,RMSNorm,multiply,9779200
+32768,10,HC statistics,square,16384000
+32768,10,HC statistics,rsqrt,800
+32768,10,HC pre,multiply,16384000
+32768,10,HC pre,reduction_add,12288000
+32768,10,HC post,multiply,81920000
+32768,10,HC post,add,65536000
+32768,10,HC Sinkhorn,sigmoid,6400
+32768,10,HC Sinkhorn,exp,12800
+32768,10,HC Sinkhorn,divide,512000
+32768,10,SwiGLU,silu,6451200
+32768,10,SwiGLU,multiply,6451200
+32768,10,SwiGLU,clamp_compare,19353600
+32768,10,routing weights,divide,2400
+32768,10,routing,softplus_sqrt,153600
+32768,10,routing,heap_compare_upper,1075200
+32768,10,index non-dot,relu,47185920
+32768,10,index non-dot,multiply,47185920
+32768,10,index non-dot,reduction_add,45711360
+32768,10,fine TopK,heap_compare_upper,28016640
+32768,10,candidate block max,compare,286720
+32768,10,fine id sort,sort_compare_upper,368640
+32768,10,candidate TopK,heap_compare_upper,942080
+32768,10,RoPE,multiply,6942720
+32768,10,RoPE,add,3471360
+32768,10,reference online attention,exp,16000000
+32768,10,reference online attention,divide,13107200
+32768,10,compress pool,softmax_elements,30720
+32768,10,Engram gate,weighted_dot_elements,409600
+32768,10,Engram gate,sigmoid,80
+32768,30,activation/cache quantization,quantized_values,170695680
+32768,30,activation/cache quantization,scale_groups,5336160
+32768,30,RMSNorm,square,14668800
+32768,30,RMSNorm,reduction_add,14663730
+32768,30,RMSNorm,rsqrt,5070
+32768,30,RMSNorm,multiply,29337600
+32768,30,HC statistics,square,49152000
+32768,30,HC statistics,rsqrt,2400
+32768,30,HC pre,multiply,49152000
+32768,30,HC pre,reduction_add,36864000
+32768,30,HC post,multiply,245760000
+32768,30,HC post,add,196608000
+32768,30,HC Sinkhorn,sigmoid,19200
+32768,30,HC Sinkhorn,exp,38400
+32768,30,HC Sinkhorn,divide,1536000
+32768,30,SwiGLU,silu,19353600
+32768,30,SwiGLU,multiply,19353600
+32768,30,SwiGLU,clamp_compare,58060800
+32768,30,routing weights,divide,7200
+32768,30,routing,softplus_sqrt,460800
+32768,30,routing,heap_compare_upper,3225600
+32768,30,index non-dot,relu,141557760
+32768,30,index non-dot,multiply,141557760
+32768,30,index non-dot,reduction_add,137134080
+32768,30,fine TopK,heap_compare_upper,84049920
+32768,30,candidate block max,compare,860160
+32768,30,fine id sort,sort_compare_upper,1105920
+32768,30,candidate TopK,heap_compare_upper,2826240
+32768,30,RoPE,multiply,20828160
+32768,30,RoPE,add,10414080
+32768,30,reference online attention,exp,48000000
+32768,30,reference online attention,divide,39321600
+32768,30,compress pool,softmax_elements,92160
+32768,30,Engram gate,weighted_dot_elements,1228800
+32768,30,Engram gate,sigmoid,240
+131072,1,activation/cache quantization,quantized_values,5689856
+131072,1,activation/cache quantization,scale_groups,177872
+131072,1,RMSNorm,square,488960
+131072,1,RMSNorm,reduction_add,488791
+131072,1,RMSNorm,rsqrt,169
+131072,1,RMSNorm,multiply,977920
+131072,1,HC statistics,square,1638400
+131072,1,HC statistics,rsqrt,80
+131072,1,HC pre,multiply,1638400
+131072,1,HC pre,reduction_add,1228800
+131072,1,HC post,multiply,8192000
+131072,1,HC post,add,6553600
+131072,1,HC Sinkhorn,sigmoid,640
+131072,1,HC Sinkhorn,exp,1280
+131072,1,HC Sinkhorn,divide,51200
+131072,1,SwiGLU,silu,645120
+131072,1,SwiGLU,multiply,645120
+131072,1,SwiGLU,clamp_compare,1935360
+131072,1,routing weights,divide,240
+131072,1,routing,softplus_sqrt,15360
+131072,1,routing,heap_compare_upper,107520
+131072,1,index non-dot,relu,12582912
+131072,1,index non-dot,multiply,12582912
+131072,1,index non-dot,reduction_add,12189696
+131072,1,fine TopK,heap_compare_upper,7471104
+131072,1,candidate block max,compare,114688
+131072,1,fine id sort,sort_compare_upper,36864
+131072,1,candidate TopK,heap_compare_upper,376832
+131072,1,RoPE,multiply,694272
+131072,1,RoPE,add,347136
+131072,1,reference online attention,exp,1600000
+131072,1,reference online attention,divide,1310720
+131072,1,compress pool,softmax_elements,3072
+131072,1,Engram gate,weighted_dot_elements,40960
+131072,1,Engram gate,sigmoid,8
+131072,10,activation/cache quantization,quantized_values,56898560
+131072,10,activation/cache quantization,scale_groups,1778720
+131072,10,RMSNorm,square,4889600
+131072,10,RMSNorm,reduction_add,4887910
+131072,10,RMSNorm,rsqrt,1690
+131072,10,RMSNorm,multiply,9779200
+131072,10,HC statistics,square,16384000
+131072,10,HC statistics,rsqrt,800
+131072,10,HC pre,multiply,16384000
+131072,10,HC pre,reduction_add,12288000
+131072,10,HC post,multiply,81920000
+131072,10,HC post,add,65536000
+131072,10,HC Sinkhorn,sigmoid,6400
+131072,10,HC Sinkhorn,exp,12800
+131072,10,HC Sinkhorn,divide,512000
+131072,10,SwiGLU,silu,6451200
+131072,10,SwiGLU,multiply,6451200
+131072,10,SwiGLU,clamp_compare,19353600
+131072,10,routing weights,divide,2400
+131072,10,routing,softplus_sqrt,153600
+131072,10,routing,heap_compare_upper,1075200
+131072,10,index non-dot,relu,125829120
+131072,10,index non-dot,multiply,125829120
+131072,10,index non-dot,reduction_add,121896960
+131072,10,fine TopK,heap_compare_upper,74711040
+131072,10,candidate block max,compare,1146880
+131072,10,fine id sort,sort_compare_upper,368640
+131072,10,candidate TopK,heap_compare_upper,3768320
+131072,10,RoPE,multiply,6942720
+131072,10,RoPE,add,3471360
+131072,10,reference online attention,exp,16000000
+131072,10,reference online attention,divide,13107200
+131072,10,compress pool,softmax_elements,30720
+131072,10,Engram gate,weighted_dot_elements,409600
+131072,10,Engram gate,sigmoid,80
+131072,30,activation/cache quantization,quantized_values,170695680
+131072,30,activation/cache quantization,scale_groups,5336160
+131072,30,RMSNorm,square,14668800
+131072,30,RMSNorm,reduction_add,14663730
+131072,30,RMSNorm,rsqrt,5070
+131072,30,RMSNorm,multiply,29337600
+131072,30,HC statistics,square,49152000
+131072,30,HC statistics,rsqrt,2400
+131072,30,HC pre,multiply,49152000
+131072,30,HC pre,reduction_add,36864000
+131072,30,HC post,multiply,245760000
+131072,30,HC post,add,196608000
+131072,30,HC Sinkhorn,sigmoid,19200
+131072,30,HC Sinkhorn,exp,38400
+131072,30,HC Sinkhorn,divide,1536000
+131072,30,SwiGLU,silu,19353600
+131072,30,SwiGLU,multiply,19353600
+131072,30,SwiGLU,clamp_compare,58060800
+131072,30,routing weights,divide,7200
+131072,30,routing,softplus_sqrt,460800
+131072,30,routing,heap_compare_upper,3225600
+131072,30,index non-dot,relu,377487360
+131072,30,index non-dot,multiply,377487360
+131072,30,index non-dot,reduction_add,365690880
+131072,30,fine TopK,heap_compare_upper,224133120
+131072,30,candidate block max,compare,3440640
+131072,30,fine id sort,sort_compare_upper,1105920
+131072,30,candidate TopK,heap_compare_upper,11304960
+131072,30,RoPE,multiply,20828160
+131072,30,RoPE,add,10414080
+131072,30,reference online attention,exp,48000000
+131072,30,reference online attention,divide,39321600
+131072,30,compress pool,softmax_elements,92160
+131072,30,Engram gate,weighted_dot_elements,1228800
+131072,30,Engram gate,sigmoid,240
+1048576,1,activation/cache quantization,quantized_values,5689856
+1048576,1,activation/cache quantization,scale_groups,177872
+1048576,1,RMSNorm,square,488960
+1048576,1,RMSNorm,reduction_add,488791
+1048576,1,RMSNorm,rsqrt,169
+1048576,1,RMSNorm,multiply,977920
+1048576,1,HC statistics,square,1638400
+1048576,1,HC statistics,rsqrt,80
+1048576,1,HC pre,multiply,1638400
+1048576,1,HC pre,reduction_add,1228800
+1048576,1,HC post,multiply,8192000
+1048576,1,HC post,add,6553600
+1048576,1,HC Sinkhorn,sigmoid,640
+1048576,1,HC Sinkhorn,exp,1280
+1048576,1,HC Sinkhorn,divide,51200
+1048576,1,SwiGLU,silu,645120
+1048576,1,SwiGLU,multiply,645120
+1048576,1,SwiGLU,clamp_compare,1935360
+1048576,1,routing weights,divide,240
+1048576,1,routing,softplus_sqrt,15360
+1048576,1,routing,heap_compare_upper,107520
+1048576,1,index non-dot,relu,85983232
+1048576,1,index non-dot,multiply,85983232
+1048576,1,index non-dot,reduction_add,83296256
+1048576,1,fine TopK,heap_compare_upper,51052544
+1048576,1,candidate block max,compare,917504
+1048576,1,fine id sort,sort_compare_upper,36864
+1048576,1,candidate TopK,heap_compare_upper,3014656
+1048576,1,RoPE,multiply,694272
+1048576,1,RoPE,add,347136
+1048576,1,reference online attention,exp,1600000
+1048576,1,reference online attention,divide,1310720
+1048576,1,compress pool,softmax_elements,3072
+1048576,1,Engram gate,weighted_dot_elements,40960
+1048576,1,Engram gate,sigmoid,8
+1048576,10,activation/cache quantization,quantized_values,56898560
+1048576,10,activation/cache quantization,scale_groups,1778720
+1048576,10,RMSNorm,square,4889600
+1048576,10,RMSNorm,reduction_add,4887910
+1048576,10,RMSNorm,rsqrt,1690
+1048576,10,RMSNorm,multiply,9779200
+1048576,10,HC statistics,square,16384000
+1048576,10,HC statistics,rsqrt,800
+1048576,10,HC pre,multiply,16384000
+1048576,10,HC pre,reduction_add,12288000
+1048576,10,HC post,multiply,81920000
+1048576,10,HC post,add,65536000
+1048576,10,HC Sinkhorn,sigmoid,6400
+1048576,10,HC Sinkhorn,exp,12800
+1048576,10,HC Sinkhorn,divide,512000
+1048576,10,SwiGLU,silu,6451200
+1048576,10,SwiGLU,multiply,6451200
+1048576,10,SwiGLU,clamp_compare,19353600
+1048576,10,routing weights,divide,2400
+1048576,10,routing,softplus_sqrt,153600
+1048576,10,routing,heap_compare_upper,1075200
+1048576,10,index non-dot,relu,859832320
+1048576,10,index non-dot,multiply,859832320
+1048576,10,index non-dot,reduction_add,832962560
+1048576,10,fine TopK,heap_compare_upper,510525440
+1048576,10,candidate block max,compare,9175040
+1048576,10,fine id sort,sort_compare_upper,368640
+1048576,10,candidate TopK,heap_compare_upper,30146560
+1048576,10,RoPE,multiply,6942720
+1048576,10,RoPE,add,3471360
+1048576,10,reference online attention,exp,16000000
+1048576,10,reference online attention,divide,13107200
+1048576,10,compress pool,softmax_elements,30720
+1048576,10,Engram gate,weighted_dot_elements,409600
+1048576,10,Engram gate,sigmoid,80
+1048576,30,activation/cache quantization,quantized_values,170695680
+1048576,30,activation/cache quantization,scale_groups,5336160
+1048576,30,RMSNorm,square,14668800
+1048576,30,RMSNorm,reduction_add,14663730
+1048576,30,RMSNorm,rsqrt,5070
+1048576,30,RMSNorm,multiply,29337600
+1048576,30,HC statistics,square,49152000
+1048576,30,HC statistics,rsqrt,2400
+1048576,30,HC pre,multiply,49152000
+1048576,30,HC pre,reduction_add,36864000
+1048576,30,HC post,multiply,245760000
+1048576,30,HC post,add,196608000
+1048576,30,HC Sinkhorn,sigmoid,19200
+1048576,30,HC Sinkhorn,exp,38400
+1048576,30,HC Sinkhorn,divide,1536000
+1048576,30,SwiGLU,silu,19353600
+1048576,30,SwiGLU,multiply,19353600
+1048576,30,SwiGLU,clamp_compare,58060800
+1048576,30,routing weights,divide,7200
+1048576,30,routing,softplus_sqrt,460800
+1048576,30,routing,heap_compare_upper,3225600
+1048576,30,index non-dot,relu,2579496960
+1048576,30,index non-dot,multiply,2579496960
+1048576,30,index non-dot,reduction_add,2498887680
+1048576,30,fine TopK,heap_compare_upper,1531576320
+1048576,30,candidate block max,compare,27525120
+1048576,30,fine id sort,sort_compare_upper,1105920
+1048576,30,candidate TopK,heap_compare_upper,90439680
+1048576,30,RoPE,multiply,20828160
+1048576,30,RoPE,add,10414080
+1048576,30,reference online attention,exp,48000000
+1048576,30,reference online attention,divide,39321600
+1048576,30,compress pool,softmax_elements,92160
+1048576,30,Engram gate,weighted_dot_elements,1228800
+1048576,30,Engram gate,sigmoid,240

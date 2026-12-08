@@ -1,0 +1,96 @@
+{
+  "experiment": "E44",
+  "version": "0.2",
+  "owner_decision": {
+    "date": "2026-12-08",
+    "candidate": "g8_external",
+    "scope": "selected planning baseline A; 512KiB review envelope; host sampling/full external logits; workload targets not selected; no RTL authorization"
+  },
+  "source_revision": "314113f8a7dadb388215396ba5fbee2c610a04d6",
+  "source_hashes": {
+    "inference/config.json": "2e84f45cf1dac8c7fcbb200e96667d4b913275690668ed496f24c7747207a809",
+    "inference/model.py": "e5decd76fe70fd56ef2f10124d245c6f64fb6a0003cc9068a1d3182a168b8d2d",
+    "inference/kernel.py": "1236c3507019ed176f5dba5e04bcea58867cf654818c6cf138ed4845398c2455",
+    "inference/engram.py": "11f35ecbead8150c35aa002b3d180ef290b05a25afe883a11884f94d476d3897",
+    "inference/convert.py": "035028340479145594a81d6084a8424e57363adf83c0d5983914783d95614d76",
+    "inference/README.md": "2834402823199ee24e9a42bdf36a0fc6daf94448f444cb062c042a057a798f1c",
+    "inference/requirements.txt": "be82bcd5775ccf8361ddd22cac53ef7b3b83434697fc3c61c75870450fb9437e"
+  },
+  "counts": {
+    "work": 140,
+    "precision": 18,
+    "nonlinear_io": 3,
+    "supplements": 4,
+    "resources": 18,
+    "demands": 324,
+    "ceilings": 288,
+    "dma": 36,
+    "dma_ceilings": 108,
+    "bank_rates": 27,
+    "cache_sensitivity": 108,
+    "vector_rates": 420,
+    "candidates": 3,
+    "requirements": 12
+  },
+  "formulas_sha256": "0388763bedf39199a8d134b527c663d376ef83fed98451182e6c49d18eac8aec",
+  "matrix_local_traffic": {
+    "weight_ingress_and_operand_read_bytes": 24537980928,
+    "weight_ingress_and_expansion_write_bytes": 24537980928,
+    "tiled_activation_read_bytes": 1244725248,
+    "partial_checkpoint_read_write_bytes": 224150528,
+    "named_matrix_local_bytes": 50544837632
+  },
+  "completed": "named residual operator work, router cast/rope/sampling supplements, service reservations, port/DMA stress, batch/reuse/cache sensitivity, candidate comparison",
+  "assumptions": [
+    "text batch1 baseline; batch4/16 sensitivity only",
+    "source ModelArgs runtime defaults max_batch_size4/max_seq_len4096; axes require explicit runtime overrides, not executed",
+    "all positive rates/queues/ECC/granules are assumptions",
+    "E42 internal baseline plus E43 placement, no duplicate activation spill",
+    "logical MAC rate proxy does not establish native mixed-precision throughput",
+    "host sampling and complete logits retained; auxiliary main_hidden retained",
+    "DMA return payload fully buffered for service capacity stress; not mandatory minimum"
+  ],
+  "unverified": [
+    "source runtime precision/trace and actual weight reuse/cache",
+    "TopK tie semantics and heap implementation vs torch",
+    "DMA bank/ports/ECC area and timing",
+    "complete nonlinear/Engram/norm physical traffic",
+    "batch schedules, host latency, whole model correctness/performance/area/power"
+  ],
+  "no_download": true,
+  "upstream_executed": false,
+  "gpu_compared": false,
+  "new_rtl": false,
+  "mutations_detected": [
+    "shared nonlinear",
+    "router precision",
+    "router materialization",
+    "router tile",
+    "granule floor",
+    "ECC",
+    "double spill",
+    "batch reuse",
+    "aggregate MAC",
+    "DMA credits",
+    "ceiling max",
+    "FP4 expansion"
+  ],
+  "stale_output_removed": true,
+  "checker_sha256": "51501a65b9cc5056ade2139fdbee0ec86652071368af07723b81b24d500dad4d",
+  "artifact_sha256": {
+    "deepseek_v02_bank_rates.csv": "922a8f2da24a8eb26b6866e5e3c57f782cf1f6a88679ba9d5fd185df33e8d736",
+    "deepseek_v02_cache_sensitivity.csv": "03bcc8abfef5f6a68f5875ed649095636acc2ef858b43d3894464c1971283a34",
+    "deepseek_v02_candidates.csv": "bf1934f3baf96560b18dd985670320409a826d2094317522e2d959970c5eec63",
+    "deepseek_v02_ceilings.csv": "963ee63598df700af222d026f1b8a3e768a71e41360d0f77cb92c49f323d5c3c",
+    "deepseek_v02_demands.csv": "f62a98697c7b9f7171dfa29c8efc1ad9de167755c8cb6e7877100f9ae5fbe84a",
+    "deepseek_v02_dma.csv": "44df7a3f51a6fab436aa8e0d1b188f2695b9a3db08b1350bf21be3875002c6b5",
+    "deepseek_v02_dma_ceilings.csv": "83c03a5b1630d226d3c8105fced36d4572954816ca2231310b8471bb9a4fd8bf",
+    "deepseek_v02_nonlinear_io.csv": "d03097617cc7dc15c6ccb048ced5f95a1a7c2426fb324c1c0db01310063acb84",
+    "deepseek_v02_precision.csv": "4a2df212dcf3cb62e90013dc83096f865fc3450c4fabc403499fb710bf54f18a",
+    "deepseek_v02_requirements.csv": "0b2526170262a5ebcfd5a8c16a00066184cd8c773cfee7a2ffa93e9a897a7823",
+    "deepseek_v02_resources.csv": "d334a408c50f9a24e2034fc1a07fe8a3a980e4384e8e6833fea482bfb42f8497",
+    "deepseek_v02_supplements.csv": "91ac06f009c46dd52d5287cfa7559fed38b67e99caab6a999ec2e257c2d1d931",
+    "deepseek_v02_vector_rates.csv": "eefd9d6987640f6bc7bc6a67e4afcddd3631d8e38df01024cf83dee9f181f4a4",
+    "deepseek_v02_work.csv": "f72c7181945730d3903c5cd3d545f71121070eda17d6726ee7ca34f6fc2bb244"
+  }
+}

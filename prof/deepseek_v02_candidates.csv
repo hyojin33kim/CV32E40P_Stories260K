@@ -1,0 +1,4 @@
+candidate,rounded_data_bytes,optional_coded_storage_bytes,example_1M_10tps_peak_GBps,example_1M_10tps_logical_GMACps,assumed_dma_credits,assumed_dma_burst_bytes,planning_combined_envelope_KiB,priority,rationale,owner_selected_baseline,rtl_authorized,approved_target,whole_chip_feasible
+g8_external,344064,387072,200.7233642,287.46448896,128,256,512,primary,small local set,True,False,False,False
+g16_external,409600,460800,199.8926954,287.46448896,128,256,512,alternative,"less KV reread, larger local set",False,False,False,False
+g8_internal_logits,737280,829440,200.7169002,287.46448896,128,256,1024,alternative,resident logits; postprocess location/workspace unresolved,False,False,False,False
