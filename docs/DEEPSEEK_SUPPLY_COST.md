@@ -93,3 +93,5 @@ python3 prof/deepseek_supply_cost.py --out .scratch/deepseek_supply
 다음은 **attention의 공급 조건을 기존 expert/projection·indexer 비용표와 통합해 차기 가속기 요구사항 초안**으로 정리하는 것이다. attention 내부의 이번 우선순위를 모델 전체의 우선순위로 일반화하지 않는다. 실제 decoder 정확도·SRAM bank/engine buffer 면적·목표 주파수·명령 인터페이스가 검증되기 전에는 128/256 KiB 후보를 확정하지 않는다.
 
 E37의 통합 요구사항 초안·시스템 조건은 [DEEPSEEK_ACCELERATOR_REQUIREMENTS.md](DEEPSEEK_ACCELERATOR_REQUIREMENTS.md) 참고. E36 일정 cycle을 aggregate MAC에 더하지 않았으며 목표1/10/30 token/s는 비교 가정이다.
+
+E39 source 대조에서 원본attention은online/BF16/sink 경로임을 확인했다([source audit](DEEPSEEK_SOURCE_AUDIT.md)). 위두pass·재읽기 일정은E35 FP32/OptionA 경로의조건부시나리오이며원본의필수KV pass수나실제latency가아니다.

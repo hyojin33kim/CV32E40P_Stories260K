@@ -57,3 +57,5 @@ python3 prof/check_deepseek_attention_contract.py --out .scratch/attention_contr
 다음 Profile은 **이 수치 순서를 전제로 gather/decode·SRAM checkpoint 공급률을 비용 모델에 연결**하는 것이다. 128 KiB/group8 단일과256 KiB/group16 이중의 비교를 유지하되, 비용이 빠진 완전중첩 하한을 달성 성능으로 보고하지 않는다. 새로운 RTL 착수·P5·V-G6의 보류 상태는 유지한다.
 
 후속 E36의 공급·SRAM·발행 비용 모델은 [DEEPSEEK_SUPPLY_COST.md](DEEPSEEK_SUPPLY_COST.md) 참고. E35 순서를 요구하는 가상일정이며 실제 decoder/RTL carry/성능을 검증한 것은 아니다.
+
+E39 source 대조 보충: 원본kernel은64행online softmax/BF16 probability/sink를 사용한다([source audit](DEEPSEEK_SOURCE_AUDIT.md)). 이 E35 FP32 OptionA 기준은 별도 실험 계약이며 원본 DeepSeek attention golden이 아니다. 원본 정밀도 oracle와 HW 검증은 남아 있다.

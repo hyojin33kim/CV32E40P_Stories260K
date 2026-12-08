@@ -4,10 +4,12 @@
 
 현재 산출물은 **산정·수치 계약을 통합한 요구사항 초안**이다. 실제 모델 지원 완료, 달성 token/s, ASIC 면적·전력·주파수, 부품 선정안이 아니다. 신규 RTL·P5·V-G6 착수는 보류 상태다. 소유자가 목표 context/token-s/batch와 메모리 계층을 정한 뒤 우선 구현 범위를 좁힌다.
 
+E39 보충: 승인된 고정source7개에 대해 byte/hash·config31·정의AST·선택적정적사실을 확인했다([source audit](DEEPSEEK_SOURCE_AUDIT.md)). 아래 E37 수치 CSV는 변경되지 않았다. 원본 attention은64행online/BF16 probability/sink이며 E35의FP32 OptionA 두pass와다르다. R02/R03/R06를operator별실제oracle 확인으로 보충한다. 실행graph/shape·모델정확도·RTL검증은 여전히 남아 있다.
+
 ## 1. 근거와 완료 범위
 
 - 기준 main `eb87a91`: PR #33 병합을 확인했고 E34/E35/E36이 main에 모두 반영되었다. 이번 브랜치는 `profile/deepseek-requirements`다.
-- 모델 기준은 E29의 전사값과 revision `314113f8a7dadb388215396ba5fbee2c610a04d6`다. 이번에 upstream source를 재열람·다운로드하거나 file hash/실제 shape를 대조하지 않았다.
+- 모델 기준은 E29의 전사값과 revision `314113f8a7dadb388215396ba5fbee2c610a04d6`다. E37 산정 당시에는 upstream source의 재열람·다운로드/file hash·실제shape대조를하지않았다. E39에서byte/hash/config/선택AST를후속확인했으며runtime shape는아직미검증이다.
 - E29 행렬/context 공식, E30/E32/E33 기존 RTL component 측정, E35 host C 상태 계약, E36 가상 공급 일정의 **증거 수준을 유지**해 통합했다. E36 cycle을 전체 MAC 비용에 더하지 않는다. 그러면 attention 연산·전송이 중복 계상되고 서로 다른 처리율/주파수 가정도 섞이기 때문이다.
 - E37 신규 검증은 **계산 envelope12개·성능 목표 가정72개·tile8개·요구사항12개**, 독립 수치 대조와 소스 오류 주입5종 검출이다. V-DP8은 부분(통합 계산 완료, 시스템 구현 미검증)이다. 기존 RTL/host 시험은 이번에 재실행하지 않았다.
 
@@ -81,7 +83,7 @@ TopK512의 score+ID 목록만 세면4 KiB지만, 이는 논리 목록 크기다.
 
 ## 6. 행렬 엔진의 추가 요구
 
-열거한 행렬의 최대 inner N은**20,480**(HC mix), 최대 output rows는**129,280**(LM head)다. 현 XBUF/YBUF512만으로 한 번에 처리되지 않는다. feature 축 타일에서 원래 FP32 합산 순서와 partial sum을 이어가야 한다. E35의 AV640 검증을 FFN/projection N축 전체 검증으로 간주하지 않는다.
+열거한 행렬의 최대 inner N은**20,480**(HC mix), 최대 output rows는**129,280**(LM head)다. 현 XBUF/YBUF512만으로 한 번에 처리되지 않는다. feature 축 타일은 고정한 operator별 oracle의 누적/반올림/scale 순서를 따라야 한다. E39에서 원본 FP4 kernel의 K32 scale 누적을 확인했으며 이를 단순 FP32 순차 합산과 동일시하지 않는다. E35의 AV640 검증을 FFN/projection N축 전체 검증으로 간주하지 않는다.
 
 | tile | FP4 원본(scale 포함) | FP32로 전개한 weight |
 |---|---:|---:|
@@ -97,11 +99,11 @@ TopK512의 score+ID 목록만 세면4 KiB지만, 이는 논리 목록 크기다.
 | ID | 우선 | 요구사항 | 확정 전 필요한 근거 |
 |---|---|---|---|
 | R01 | P0 | 공식 revision/source·shape·dtype 고정 | config/model/kernel/Engram hash와 실행 shape 교차 |
-| R02 | P0 | 혼합 형식 decode·scale·반올림 계약 | 형식별 C oracle·HW bit-exact·모델 품질 평가 |
-| R03 | P0 | M/N tiling·partial-sum carry | N20480·M129280·경계/복원·실제 opcode 검증 |
+| R02 | P0 | FP8 activation×FP4/FP8 weight·scale·반올림 | 원본 block32 및 dtype별 C oracle·HW bit-exact·모델 품질 |
+| R03 | P0 | M/N tiling·dtype별 block/scale/partial sum | N20480·M129280·원본 block32 순서·경계/복원 |
 | R04 | P0 | 주소 폭·window/descriptor | 4 GiB 경계·stride/bounds/overflow 변이 및 host mapping |
 | R05 | P0 | 메모리 계층·cold/cache 공급 | 목표context/tps/batch·expert/cache trace·실제 link 효율 |
-| R06 | P0 | attention global state·sink/mask | E35 순서의640행64-head HW 및 실제 모델 교차 |
+| R06 | P0 | attention online/BF16/sink/mask | 원본64행 tile oracle·640행64-head; E35 FP32는 별도 |
 | R07 | P1 | shared/ingress/engine SRAM 분리 | operator liveness·ports·fanout·면적·주파수 |
 | R08 | P1 | coarse command·의존성/전송 | nested tile 발행·RAW/fence·실제 overlap 검증 |
 | R09 | P1 | full/candidate index·streaming TopK | 4K~1M 결과·traffic·mask 시점·중간값 장부 |
@@ -122,4 +124,6 @@ python3 prof/deepseek_requirements.py --out .scratch/deepseek_requirements
 
 **소유자 결정이 필요한 두 항목:** (1) 우선 검증할 context/token-s/batch 범위, (2) 파라미터 저장을 포함한 메모리 계층·시스템 경계. 결정 전까지는 위 곡선과12개 draft를 비교 기준으로 유지한다. 메모리 부품·core/레인 수·clock·면적·전력은 아직 선택하지 않는다.
 
-현재 플랫폼의 역할은 component 측정·trace 재생·golden 교차다. 새로운 다운로드·RTL/공용 firmware 변경·모델/보드/합성 실행은 없다. quick은 이번에 재실행하지 않았고 E31의 동일 production 소스50/50은 이전 근거로 유지한다.
+현재 플랫폼의 역할은 component 측정·trace 재생·golden 교차다. E37은새다운로드없이산정했고E39에서승인된source7개를후속취득했다. RTL/공용firmware변경·모델/보드/합성실행은없다. quick은 이번에 재실행하지 않았고 E31의 동일 production 소스50/50은 이전 근거로 유지한다.
+
+R01의E38준비/E39승인취득·정적결과는 [DEEPSEEK_SOURCE_AUDIT.md](DEEPSEEK_SOURCE_AUDIT.md) 참고. E38의 HEAD 메타데이터·합성 fixture 검사만으로 실제 source/hash/shape 검증을 완료한 것은 아니다.

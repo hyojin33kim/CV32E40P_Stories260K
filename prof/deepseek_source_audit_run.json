@@ -1,0 +1,34 @@
+{
+  "completed_phase": "source_static_audit",
+  "actual_source_downloaded": true,
+  "files": 7,
+  "total_bytes": 107164,
+  "config_fields_matched": 31,
+  "source_download_approved": "user go after explicit seven-file/107164 B request",
+  "upstream_module_imported": false,
+  "upstream_code_executed": false,
+  "packages_installed": false,
+  "weights_downloaded": false,
+  "runtime_graph_shape_verified": false,
+  "model_accuracy_verified": false,
+  "new_rtl_run": false,
+  "quick_rerun": false,
+  "local_source_pointer": ".scratch/deepseek_source_audit/source_directory.txt",
+  "base_commit": "80f0b8d69d86d971a2fdeae2b349f0b948ca9b5d",
+  "recorded_utc": "2026-12-07T14:40:29.407746+00:00",
+  "sources_sha256": {
+    "prof/deepseek_source_audit.py": "355cbc716acf13eacf4d4fa56f87c3f0a29fcfaac7369c862169aa939fc39e11",
+    "prof/deepseek_source_semantics.py": "ff57581ee9ff07319ecfd45ab973a8dbcec1f794ecb4ef3755ddcd2d0db9dbba",
+    "prof/deepseek_source_manifest.json": "399ed025737a1f01e5fbc3eb01e4f94e45314321612defdce46d51b60d1ca531",
+    "prof/deepseek_requirements.py": "55279823c4bdbe604518d25b7b6aa31e3ba71b762d36f0b221f9403e6a45ef85",
+    "prof/check_deepseek_requirements.py": "67d4f91f72aea97794d9eac685cbcac2db777f362dd50ec244572dcfab94712e"
+  },
+  "artifacts_sha256": {
+    "prof/deepseek_source_audit_result.json": "0d9f3347635479b3af04e1d79807f47d64bc2235eb63933624bec1280afb5dc2",
+    "prof/deepseek_source_static_findings.json": "c7741d1492e5e216e2feb36589b240029548ccbd9af9f537de4aefb4bd584ee8"
+  },
+  "semantic_faults_detected": 5,
+  "requirements_arithmetic_faults_rechecked": 5,
+  "requirements_numeric_csvs_unchanged": true,
+  "scope": "byte/hash/config/definitions and selected AST anchors; not upstream numerical execution"
+}

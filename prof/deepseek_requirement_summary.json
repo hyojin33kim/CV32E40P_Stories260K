@@ -21,7 +21,7 @@
   "targets": 72,
   "tiles": 8,
   "requirements": 12,
-  "source_sha256": "b4d2271b13987c41bdcaba9be228e5cd9f2351abf5230f0c5f36430cb1d342f5",
+  "source_sha256": "55279823c4bdbe604518d25b7b6aa31e3ba71b762d36f0b221f9403e6a45ef85",
   "precision": "work MAC counts by weight dtype; no assumption of equal hardware throughput",
   "capacity": "enumeration sum assumes disjoint listed tables; not checkpoint size or verified resident minimum",
   "scenarios": "cold matrix, two attention KV passes/group; full-index+concat diagnostic or packed candidate proposal",

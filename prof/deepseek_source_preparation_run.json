@@ -1,0 +1,23 @@
+{
+  "completed_phase": "preparation_only",
+  "real_source_downloaded": false,
+  "real_source_audited": false,
+  "metadata_method": "HTTPS HEAD only; GET source bodies not requested",
+  "download_approval": "pending",
+  "base_commit": "d93773233da5516c7182af1bfde11547741839e0",
+  "recorded_utc": "2026-12-07T14:24:31.379873+00:00",
+  "sources_sha256": {
+    "prof/deepseek_source_audit.py": "355cbc716acf13eacf4d4fa56f87c3f0a29fcfaac7369c862169aa939fc39e11",
+    "prof/check_deepseek_source_audit.py": "6159be19bec6116c0a2e7d9b3bb9f6c2f1d306620d50654cce5df28c98ad5be5",
+    "prof/deepseek_source_manifest.json": "399ed025737a1f01e5fbc3eb01e4f94e45314321612defdce46d51b60d1ca531"
+  },
+  "fixed_revision": "314113f8a7dadb388215396ba5fbee2c610a04d6",
+  "planned_files": 7,
+  "planned_bytes": 107164,
+  "offline_fixture": "self-authored synthetic files only, not DeepSeek source",
+  "config_keys_checked_in_fixture": 31,
+  "content_metadata_faults_detected": 9,
+  "pre_network_guards_checked": 3,
+  "new_rtl_model_run": false,
+  "quick_rerun": false
+}

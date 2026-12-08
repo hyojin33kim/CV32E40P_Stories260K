@@ -401,6 +401,34 @@ EXPERIMENTS.append(dict(
  impact='V-DP8부분. Profile요구사항v0.1/CSV/원시근거/검증표·엑셀제공. 소유자목표/계층결정대기, 신규RTL·P5·V-G6보류유지.',
  raw='deepseek_requirements_e37.out'))
 
+
+EXPERIMENTS.append(dict(
+ id='E38',
+ date='2026-12-07',
+ topic='Profile R01: source검증 준비·고정명세',
+ purpose='공식source실제byte검증에필요한범위/기대metadata/검사기를review가능하게준비한다.',
+ setup='main d937732(PR34병합). 고정revision314113f8a7dadb388215396ba5fbee2c610a04d6의inference/config.json/model.py/kernel.py/engram.py/convert.py/README.md/requirements.txt7개를웹/HEAD로조회. 본문은다운로드하지않음. 자체합성fixture에서stdlib JSON/AST/hash검사, urlopen차단. 다운로드승인은별도요청하여대기.',
+ result='HEAD메타7개총107164 B와Git blob ETag/commit기록. fixture config31/AST심볼종류검사, 크기/hash/config값·type/심볼이름·type/revision/URL/합계 오류9종과사전승인/저장소내부/비어있지않은폴더거부3종 확인. CLI plan/audit/낡은report제거 검사통과. 실제source검증결과는없음.',
+ observation='HEAD ETag는기대Git blob값이며실제payload hash대조나SHA256실측이아니다. 검사기는upstreamimport/실행없이JSON/AST를읽는다. requirements파일은확인대상이지패키지설치승인이아니다. 별도빈외부폴더에만취득하도록명세했다.',
+ opinion='목표context/tps/시스템범위와독립인R01정적준비를먼저진행한다. 사용자승인후7개0.11MB만취득해byte/config/심볼대조하고alias/형식의미를코드위치별검토한다. R01/모델지원완료로표시하지않는다.',
+ caveat='실제source다운로드·hash/config/AST미실행. 합성fixture성공은DeepSeeksource검증아님. graph/alias/tie/정밀도/runtime shape/모델정확도/RTL성능미검증. 목표성능·메모리계층미정, 신규RTL/P5/V-G6보류. 새본문source/가중치/패키지다운로드·설치·실행없음; production동일E31이전근거, quick미실행.',
+ impact='V-DP9부분(preparation only). AGENTS.md21에따라107164 B·7개고정text의저장소밖새임시폴더다운로드승인요청. 검사기·manifest·fixture근거보관.',
+ raw='deepseek_source_prep_e38.out'))
+
+
+EXPERIMENTS.append(dict(
+ id='E39',
+ date='2026-12-07',
+ topic='Profile R01: 승인 source취득·hash/config/AST대조',
+ purpose='E38의고정7개파일을승인범위에서취득해실제bytes와전사값을대조하고수치경로차이를요구사항에반영한다.',
+ setup='기준80f0b8d, 기존PR35갱신. 사용자가7파일107164 B 요청에go로승인. 별도새/tmp폴더에서고정revision314113f8a7dadb388215396ba5fbee2c610a04d6파일7개만취득. response commit/ETag·Git blob·SHA256·config31·AST대조. upstreamimport/실행·weights·설치없음.',
+ result='7/7총107164 B가명세size/Git blob과일치, SHA256기록. 실제config31/필요정의일치. AST정적조건확인과activation/block/cast/sink/alias의in-memory변이5/5 검출. 원본파일hash재확인. requirements산술변이5/5 재검사, envelope/target/tile CSV3종이전과byte동일. R01/R02/R03/R06증거/표현갱신.',
+ observation='원본Linear는FP4/FP8 weight모두FP8 activation/32를쓴다. FP4kernel은K32 scale누적·FP32 accumulator/BF16output기본값. attention은64행online softmax/BF16 probability/sink로E35 FP32OptionA두pass와다름. mainembed/head별도생성, MTP공유확인. embedding/cache defaultdtype는caller의존, checkpointalias/실제bytes는미검증. indexfull계산후candidate mask확인.',
+ opinion='E35/E36은해당FP32OptionA실험경로의근거로보존하고원본DeepSeek golden/필수두pass로표시하지않는다. 다음은원본mixedprecision/online attention의독립oracle를고정하는R02다. 전체연산/전송량추정값은수치변경없이조건부범위유지.',
+ caveat='정적AST조건은graph/실제tensor결과/rounding/성능증명이아니다. 원본kernel/Cgolden/GPU비교미실행, runtime shape·전체alias/tie·모델정확도·RTL/면적/전력/보드미검증. canonicalloader는승인7개범위밖이므로defaultdtype경로확정안함. source본문저장소미포함. 신규RTL/P5/V-G6보류·quick미실행(E31동일production근거).',
+ impact='V-DP10부분(실제byte/정적대조완료,수치/runtime미검증). PR35승인대기표현해소,source결과/지문/원시근거보관. requirements원본수치경로보충.',
+ raw='deepseek_source_audit_e39.out'))
+
 # (date, what was said, what was found, where recorded)
 CORRECTIONS = [
  ('11-23', 'xsim 전체 칩이 DONE에 도달하지 못한 원인은 SRAM 초기화 누락이라는 추정', '철회: 근거였던 trace 차이는 저장 응답의 의미 없는 값(Verilator 0 vs xsim x). 테스트벤치가 0 워드를 적재하지 않은 것은 보드 흐름과 다른 환경이라 고쳤지만 원인이라는 증거는 없음', 'E04'),
