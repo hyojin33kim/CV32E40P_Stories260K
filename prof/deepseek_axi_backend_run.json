@@ -1,0 +1,30 @@
+{
+  "experiment": "E49",
+  "scope": "proposed backend port/byte/burst/drain contract; no backend RTL",
+  "plan_cases": 65536,
+  "copy_zero_index_roundtrips": 7936,
+  "boundary_cases": 512,
+  "invalid_services": 12,
+  "drain_scenarios": 10,
+  "focused_contracts": 9,
+  "mutations_detected": 10,
+  "max_transactions_per_phase": 9,
+  "max_beats_per_phase": 22,
+  "ports": 58,
+  "planned_RTL_acceptance": 25,
+  "software_only": true,
+  "new_RTL_written": false,
+  "new_RTL_tested": false,
+  "physical_bus_drain_verified": false,
+  "quick_rerun": false,
+  "quick_reference": "E48:50/50 OK, unchanged RTL/firmware",
+  "source_sha256": {
+    "prof/deepseek_axi_backend_plan.py": "9a41c90b1e57e6381e263e319541c09781d3a29d2261264b0defe7f8fc872e1c",
+    "prof/check_deepseek_axi_backend_plan.py": "7887d9ec705f7e2b8a358c4883009c54daac14434ec90b751457cbee501cee7b"
+  },
+  "artifact_sha256": {
+    "deepseek_axi_backend_ports.csv": "19c72412192afe45ee92b41c208c8e682a10cbb86394791f20f74760477fbe4c",
+    "deepseek_axi_backend_acceptance.csv": "d2780d97b501152986e3a5852fb40d1ad1b15f87544648f4c4428ccc6493855b",
+    "deepseek_axi_backend_examples.csv": "6b666ca3c51c975837ef68c0291e8166c2a5c1169219556cae83c4c31ade49df"
+  }
+}

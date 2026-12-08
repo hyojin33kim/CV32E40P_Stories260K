@@ -1,0 +1,59 @@
+port,bits,direction,contract,status
+clk_i,1,in,one clock; hard reset requires external bus isolation,proposed_not_RTL
+rst_ni,1,in,one clock; hard reset requires external bus isolation,proposed_not_RTL
+req_valid_i,1,in,E48 request snapshot,proposed_not_RTL
+req_ready_o,1,out,one service outstanding; no accept under quiesce/fault,proposed_not_RTL
+req_kind_i,2,in,COPY0/ZERO1/INDEX_READ2,proposed_not_RTL
+req_epoch_i,32,in,captured and returned unchanged,proposed_not_RTL
+req_tag_i,32,in,captured and returned unchanged,proposed_not_RTL
+req_src_i,64,in,byte addresses; no implicit truncation,proposed_not_RTL
+req_dst_i,64,in,byte addresses; no implicit truncation,proposed_not_RTL
+req_length_i,9,in,"1..256; INDEX_READ1..64, fragments need not be multiple4",proposed_not_RTL
+rsp_valid_o,1,out,stable until ready; response only after drain/last B,proposed_not_RTL
+rsp_ready_i,1,in,E48 WAIT/quiesce consumer,proposed_not_RTL
+rsp_epoch_o,32,out,request echo,proposed_not_RTL
+rsp_tag_o,32,out,request echo,proposed_not_RTL
+rsp_error_o,1,out,nonzero response/protocol/invalid service,proposed_not_RTL
+rsp_bytes_o,9,out,whole service length on success; zero on any service error,proposed_not_RTL
+rsp_indices_o,512,out,INDEX_READ low bytes in request order; COPY/ZERO0,proposed_not_RTL
+quiesce_i,1,in,stop accepting; preserve already-presented AXI VALIDs,proposed_not_RTL
+quiesce_ack_o,1,out,ACK only after all irrevocable obligations and service response retire,proposed_not_RTL
+quiescent_o,1,out,ACK only after all irrevocable obligations and service response retire,proposed_not_RTL
+protocol_fault_o,1,out,bad framing/ID requires explicit isolation recovery,proposed_not_RTL
+isolation_req_o,1,out,bad framing/ID requires explicit isolation recovery,proposed_not_RTL
+bus_isolated_i,1,in,external guarantee: no old R/B or writes can emerge; not a timeout,proposed_not_RTL
+m_araddr_o,64,out,naturally aligned to AxSIZE; logical service may be unaligned,proposed_not_RTL
+m_arlen_o,8,out,"0..15, beats-1",proposed_not_RTL
+m_arsize_o,3,out,"0..4, bytes1/2/4/8/16",proposed_not_RTL
+m_arburst_o,2,out,INCR01 only,proposed_not_RTL
+m_arid_o,4,out,fixed0,proposed_not_RTL
+m_arlock_o,1,out,"0, no exclusive",proposed_not_RTL
+m_arcache_o,4,out,prototype0/non-bufferable; platform attributes require integration review,proposed_not_RTL
+m_arprot_o,3,out,prototype0; platform privilege/security policy not established,proposed_not_RTL
+m_arvalid_o,1,out,"stable header until READY, independent of channel READY",proposed_not_RTL
+m_arready_i,1,in,independent channel backpressure,proposed_not_RTL
+m_awaddr_o,64,out,naturally aligned to AxSIZE; logical service may be unaligned,proposed_not_RTL
+m_awlen_o,8,out,"0..15, beats-1",proposed_not_RTL
+m_awsize_o,3,out,"0..4, bytes1/2/4/8/16",proposed_not_RTL
+m_awburst_o,2,out,INCR01 only,proposed_not_RTL
+m_awid_o,4,out,fixed0,proposed_not_RTL
+m_awlock_o,1,out,"0, no exclusive",proposed_not_RTL
+m_awcache_o,4,out,prototype0/non-bufferable; platform attributes require integration review,proposed_not_RTL
+m_awprot_o,3,out,prototype0; platform privilege/security policy not established,proposed_not_RTL
+m_awvalid_o,1,out,"stable header until READY, independent of channel READY",proposed_not_RTL
+m_awready_i,1,in,independent channel backpressure,proposed_not_RTL
+m_wdata_o,128,out,little-endian lanes from staging buffer,proposed_not_RTL
+m_wstrb_o,16,out,"exact valid lanes, no RMW",proposed_not_RTL
+m_wlast_o,1,out,stable beat until WREADY,proposed_not_RTL
+m_wvalid_o,1,out,stable beat until WREADY,proposed_not_RTL
+m_wready_i,1,in,independent of AWREADY,proposed_not_RTL
+m_rdata_i,128,in,use only lanes allowed by ARADDR/ARSIZE,proposed_not_RTL
+m_rresp_i,2,in,OKAY00 only succeeds,proposed_not_RTL
+m_bresp_i,2,in,OKAY00 only succeeds,proposed_not_RTL
+m_rid_i,4,in,must match fixed0,proposed_not_RTL
+m_bid_i,4,in,must match fixed0,proposed_not_RTL
+m_rlast_i,1,in,framing/handshake monitored,proposed_not_RTL
+m_rvalid_i,1,in,framing/handshake monitored,proposed_not_RTL
+m_bvalid_i,1,in,framing/handshake monitored,proposed_not_RTL
+m_rready_o,1,out,receive expected responses; drain even after legal response error,proposed_not_RTL
+m_bready_o,1,out,receive expected responses; drain even after legal response error,proposed_not_RTL

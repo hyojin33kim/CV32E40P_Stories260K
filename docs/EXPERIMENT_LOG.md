@@ -56,6 +56,7 @@
 | E46 | 2026-12-08 | A 한token 실행 DAG·DMA/coarse matrix ABI 초안 | evenDAG2939nodes,matrix18그룹1470jobs/2057376tiles,MAC16129982464/index/attention기존식일치. oddmatrix1467jobs/MAC16129785856. 대표nodes473·logicalresource487/ | deepseek_execution_e46.out |
 | E47 | 2026-12-08 | R0 RTL 범위검토·legacy 재사용 근거 갱신 | read MAXB16/WT3/CRED48/TD8 normal21+errorinject11=32seeds통과,write6seeds×200000cycles기본ordering/finalmemory통과. readRRESPerrorflag제거scratch복사와writeMUT_B | deepseek_r0_scope_e47.out |
 | E48 | 2026-12-08 | 독립 데이터 이동 제어부 RTL 구현 | ABI fixture185+직접 protocol6=191개×8 seeds(1528 case-runs) PASS. 요청 trace/64B CQ/mock memory digest 대조. strict lint(UNUSEDSIGNAL 제외), 별도 최대 epoch build의 | deepseek_transfer_e48.out; deepseek_transfer_quick_e48.out |
+| E49 | 2026-12-08 | 실제 AXI 전송부 포트·범위 및 byte/drain 명세 | COPY 계획65536(16×16×256), COPY/ZERO/INDEX byte 조립7936, 경계512, invalid12, drain10/focused9, software source 변이10종 검출. source2/CSV3 hash 보존. ports58/인수25 | deepseek_axi_backend_e49.out |
 
 ## 2. 실험별 기록
 
@@ -620,6 +621,17 @@
 - **정정 · 한계**: 실제 DMA byte data/AXI AW-W-R-B·SRAM byte enable/물리 quiesce·coherence·SoC/MMIO/합성/120MHz/면적/전력/보드·모델/수치 backend 미검증. hard reset은 외부 bus isolation 전제. MATRIX는 payload 검사 전 UNSUPPORTED, malformed header tag는 raw snapshot tag(E46 decode 실패 tag0와 차이). epoch reset은 cache/token rollback이 아니다. C++ memory agent 결과는 실제 DMA datapath 증거가 아니다.
 - **영향 · 후속**: V-DP19부분(독립 제어 RTL 검증, backend/integration 미완). A 선택 유지, F1/P0 권고 미승인. P5/V-G6·기존 production/firmware 변경 없음. 검증표/엑셀·raw·source/fixture/coverage hash·인계 동시 기록. 직접 main push/병합 없음.
 - **원본 데이터 (docs/experiments/raw/)**: deepseek_transfer_e48.out; deepseek_transfer_quick_e48.out
+
+### E49 실제 AXI 전송부 포트·범위 및 byte/drain 명세 (2026-12-08)
+
+- **목적**: E48 제어부가 내는 추상 copy/zero/index 요청을 실제 AXI로 옮길 첫 backend의 범위와 검증 기준을 구체화한다.
+- **구성 / 명령**: 기준953e6fd, profile/deepseek-axi-backend-scope. 소유자 go는 직전 안내한 포트/규칙/검증 범위 작업으로 진행. PR44는 소유자가 main6537c64에 병합, 기준과 tree 동일. Arm IHI0022H/AMD PG267 규칙을 web으로 확인했으며 코드/데이터를 새로 받지 않음. Python byte/burst 계획기와 의무 ledger·독립 checker, 새 backend RTL 없음.
+- **결과 (측정값)**: COPY 계획65536(16×16×256), COPY/ZERO/INDEX byte 조립7936, 경계512, invalid12, drain10/focused9, software source 변이10종 검출. source2/CSV3 hash 보존. ports58/인수25 모두 proposed/planned_RTL_not_run. mixed burst 최악 phase당9 transactions/22 beats; aligned COPY256은 read1/write1 transaction·각16 beats, all-single 대안은 각16 transactions.
+- **관찰**: INDEX fragment는 1..64B로4의 배수 제한을 두면 page split과 충돌한다. narrow head/tail+정렬 body burst로 논리 범위 밖 over-read 없이 byte를 옮기는 계약이다. soft quiesce에도 이미 제시한 AXI VALID를 철회하지 않고 AW/W 어느 쪽이 먼저여도 전체 burst/B 의무를 이행해야 한다. framing/ID fault나 timeout으로 drain을 추정하지 않는다.
+- **의견 / 해석 (확신도)**: 단일 service/단일 AXI burst·256B staging·serial read/write backend와 E48 wrapper를 다음 독립 RTL 범위로 권고한다. actual SRAM은 native port이므로 첫 시험은 AXI memory-model의 source/destination으로 한정하고 물리 bridge/SoC/128pipeline은 후속으로 둔다.
+- **정정 · 한계**: software ledger는 channel 명세일 뿐 AXI cycle simulator/RTL/formal/물리 drain 증거가 아니다. backend RTL/합성/성능/보드/SoC·controller narrow/주소폭/isolation 지원은 미확인. 최초 overfetch 변이가 비진행을 일으켜 중단했고 progress assertion·60초 wall timeout 추가 후 전체 재실행했다. timeout은 mutation 성공으로 세지 않는다. 실제 bus isolation은 외부 장치의 보증이 필요하다.
+- **영향 · 후속**: V-DP20부분. 범위 문서/포트58/계획·검사기/예제CSV/인수25/hash/raw·검증표/엑셀·인계. E48 RTL/기존 production/firmware는 동일하며 quick 재실행 없음(E48 50/50 OK 유지). A/F1/P0 상태 유지, P5/V-G6·R0-P/I·수치 backend 보류. 신규 RTL 착수 전 구체 범위 제공, 새 설치/유료 없음.
+- **원본 데이터 (docs/experiments/raw/)**: deepseek_axi_backend_e49.out
 
 ## 3. 판단 이력 (제가 드린 의견의 정정)
 

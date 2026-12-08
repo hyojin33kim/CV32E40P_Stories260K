@@ -55,3 +55,5 @@ E46 후속: [한 토큰 실행 명세](DEEPSEEK_EXECUTION_CONTRACT.md)와[DMA·c
 E47 후속: [R0 RTL 범위 검토](DEEPSEEK_R0_SCOPE.md)에서첫구현을standalone front-end/transfer planner(R0-F)로권고하고actualtransport/AXI·128pipeline·SoC통합을분리했다. legacyread32/write6seed재검증·변이2종은기존module근거이며새R0인수26사례는planned상태다. 새RTL은작성하지않았다.
 
 E48 후속: [독립 데이터 이동 제어부](DEEPSEEK_TRANSFER_CONTROL.md)를 구현했다. command/address/gather/segment/CQ/quiesce의 단일-slot RTL이며 실제 DMA/AXI/SoC·수치 backend는 미구현이다. 검증과 승인은 E48 기록을 따른다. A 메모리/성능 가정을 실현한 것으로 해석하지 않는다.
+
+E49 후속: [실제 AXI 전송부 범위](DEEPSEEK_AXI_BACKEND_SCOPE.md)를 제안했다. 첫 구현은 256B/단일 service·순차 read/write이며 실제 local SRAM 연결/128 pipeline/SoC는 후속이다. byte·burst/drain software 검사와 실제 bus 검증을 구분하며 A 성능 실현으로 세지 않는다.
