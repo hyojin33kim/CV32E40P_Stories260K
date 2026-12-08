@@ -539,6 +539,17 @@ EXPERIMENTS.append(dict(
  impact='V-DP20부분. 범위 문서/포트58/계획·검사기/예제CSV/인수25/hash/raw·검증표/엑셀·인계. E48 RTL/기존 production/firmware는 동일하며 quick 재실행 없음(E48 50/50 OK 유지). A/F1/P0 상태 유지, P5/V-G6·R0-P/I·수치 backend 보류. 신규 RTL 착수 전 구체 범위 제공, 새 설치/유료 없음.',
  raw='deepseek_axi_backend_e49.out'))
 
+EXPERIMENTS.append(dict(
+ id='E50',date='2026-12-08',topic='독립 AXI 전송부 RTL·frontend 연결 검증',
+ purpose='E49 범위의 실제 byte 이동·AXI handshake/오류/quiesce를 RTL로 구현하고 E48 명령/CQ까지 연결해 검사한다.',
+ setup='기준3e868d1, feature/deepseek-axi-transport. 소유자 go로 standalone backend6+wrapper1·AXI시험기 승인, 작업 중 go는 계속 진행. PR45 소유자 main536e095 병합·기준과tree동일 확인. 64bit 주소/128bit AXI/ID0/256B generic register staging/한service·한burst·serialread/write. C++는 AXI subordinate와 독립 monitor, 실제 copy는 RTL. fresh timestamp scratch/PID/source hash·wall timeout, CCACHE_DISABLE=1.',
+ result='backend oracle71196+직접21=71217 cases(seed1),subset3154+직접21=3175×3seed,합80742 case-runs PASS. joint179+직접6=185×4seed=740 PASS. strictlint(UNUSEDSIGNAL 제외),RTL 변이9종 semantic failure/exit1·정확한 실패사유 검출. source21/fixture3/coverage hash·raw 보존. 별도 기존 production quick50/50 OK·exit0·committed cycle delta0도 통과(새 wrapper 미연결).',
+ observation='COPY16×16×길이256 전수, ZERO/INDEX lane·길이 전수와 큰주소/끝주소2^64/page끝, 정확한 Rlane/WSTRB/메모리guard를 대조했다. R/B 오류·AWfirst/Wfirst·stall·부분write·reset중현재burst·영구stall·wrongID/RLAST/unsolicited/조기B를 검사했다. idle quiesce/ACK held와 예상 밖 응답의 동시도착에서 ACK 선행 버그를 추가시험으로 재현했고 현재R/BVALID까지 ACK에 반영하여 수정했다.',
+ opinion='추상 byte-operation 경계를 실제 RTL AXI memory-model 전송으로 옮겼다. 다음은 platform의64bit window mapping/native SRAM bridge·port/controller narrow/clock/reset/isolation 지원 점검으로 연결 범위를 정한다. 단일 service prototype에서 A BW·512KiB·128pipeline 성능을 추정하지 않는다.',
+ caveat='기존 production SoC/DDRC/SRAM/CPU/MMIO·보드·합성/120MHz/면적/전력·128outstanding·수치 연산은 미검증. bus_isolated는 외부 장치의 보증을 시험 agent로 가정한 입력이며 실제 격리 장치가 아니다. watchdog는 미구현, timeout은 drain으로 세지 않음. joint는 E48 185개 중 abstract response tag/epoch/bytes 직접 변조6개를 제외한179개, 실제 AXI ID/framing은 별도시험. pre-fix ACK regression은 실패를 보존했고 현재 RTL은 통과한다.',
+ impact='V-DP21부분. RTL7(backend6+wrapper1)+tb4/fixture생산·metadata/인수표/설계·raw3종·검증표/엑셀·인계. A선택/F1·P0권고 상태유지. 기존 frontend/production/firmware/DM·합성script 불변. P5/V-G6·SoC연결·128pipeline·수치backend 미착수, 신규취득/설치/유료 없음. 직접 main push/병합 없음.',
+ raw='deepseek_axi_transport_e50.out; deepseek_axi_transport_race_e50.out; deepseek_axi_transport_quick_e50.out'))
+
 # (date, what was said, what was found, where recorded)
 CORRECTIONS = [
  ('11-23', 'xsim 전체 칩이 DONE에 도달하지 못한 원인은 SRAM 초기화 누락이라는 추정', '철회: 근거였던 trace 차이는 저장 응답의 의미 없는 값(Verilator 0 vs xsim x). 테스트벤치가 0 워드를 적재하지 않은 것은 보드 흐름과 다른 환경이라 고쳤지만 원인이라는 증거는 없음', 'E04'),

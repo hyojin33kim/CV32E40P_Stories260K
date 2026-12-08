@@ -87,3 +87,5 @@ python3 prof/check_deepseek_axi_backend_plan.py > .scratch/deepseek_axi_backend_
 다음 구현에서는 이25개 인수 항목을 C++ AXI subordinate와 RTL monitor/결함 주입으로 옮긴다. 버스 monitor는 계획기와 별도로 주소·byte 범위·WSTRB·VALID 안정성·R/B 의무를 검사해야 한다. 제어부와 연결한 wrapper에서는 E48 command/CQ/gather/reset fixture를 재사용해 end-to-end 메모리 결과를 확인한다.
 
 **다음 행동:** 위7개 파일의 standalone 전송부 RTL과 wrapper·AXI 시험기를 구현한다. 128 pipeline·실제 SRAM/DDR top/CPU·수치 연산기는 포함하지 않는다. **권고를 뒤집을 조건:** 목표 memory fabric이 narrow 접근이나 주소 폭을 지원하지 않으면 endpoint/주소 mapping·허용 padding 계약을 다시 정해야 한다. 실제 controller의 해당 기능과 isolation 경계는 지금 미확인이다.
+
+E50 갱신: [독립 AXI 전송부와 연결 wrapper](DEEPSEEK_AXI_TRANSPORT.md)를 구현하고 실제 RTL AXI 신호·메모리 결과를 simulation으로 검사했다. E49의 planned 표는 당시 snapshot으로 보존한다. 현재 결과와 한계는 E50 문서/metadata/인수 표가 기준이다.

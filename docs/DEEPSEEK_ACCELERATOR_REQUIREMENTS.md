@@ -57,3 +57,5 @@ E47 후속: [R0 RTL 범위 검토](DEEPSEEK_R0_SCOPE.md)에서첫구현을standa
 E48 후속: [독립 데이터 이동 제어부](DEEPSEEK_TRANSFER_CONTROL.md)를 구현했다. command/address/gather/segment/CQ/quiesce의 단일-slot RTL이며 실제 DMA/AXI/SoC·수치 backend는 미구현이다. 검증과 승인은 E48 기록을 따른다. A 메모리/성능 가정을 실현한 것으로 해석하지 않는다.
 
 E49 후속: [실제 AXI 전송부 범위](DEEPSEEK_AXI_BACKEND_SCOPE.md)를 제안했다. 첫 구현은 256B/단일 service·순차 read/write이며 실제 local SRAM 연결/128 pipeline/SoC는 후속이다. byte·burst/drain software 검사와 실제 bus 검증을 구분하며 A 성능 실현으로 세지 않는다.
+
+E50 후속: [독립 AXI 전송 RTL](DEEPSEEK_AXI_TRANSPORT.md)과 frontend 연결을 simulation으로 검증했다. 단일 service/256B·순차 read/write이며 실제 SoC/isolation 장치·128 성능·120MHz/물리 메모리 실현은 아직 검증하지 않았다.

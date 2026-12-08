@@ -1,0 +1,30 @@
+E50 oracle fixtures direct71196 smoke3154 joint179
+PASS strict joint RTL lint (UNUSEDSIGNAL excluded)
+PASS AXI backend cases 71217 cycles 6913516 AWfirst 271349 Wfirst 67746
+PASS AXI backend cases 3175 cycles 257126 AWfirst 10135 Wfirst 2553
+PASS AXI backend cases 3175 cycles 257334 AWfirst 10095 Wfirst 2593
+PASS AXI backend cases 3175 cycles 257301 AWfirst 10139 Wfirst 2549
+PASS AXI joint cases 185 cycles 151255
+PASS AXI joint cases 185 cycles 151463
+PASS AXI joint cases 185 cycles 151118
+PASS AXI joint cases 185 cycles 151407
+FAIL AXI backend AR oracle mismatch/overfetch
+PASS RTL mutation detected OVERFETCH (exit1)
+FAIL AXI backend WSTRB oracle mismatch
+PASS RTL mutation detected STROBE (exit1)
+FAIL AXI backend AW oracle mismatch
+PASS RTL mutation detected RERROR (exit1)
+FAIL AXI backend AW oracle mismatch
+PASS RTL mutation detected BERROR (exit1)
+FAIL AXI backend protocol fault not detected
+PASS RTL mutation detected LAST (exit1)
+FAIL AXI backend AR oracle mismatch/overfetch
+PASS RTL mutation detected ADDR32 (exit1)
+FAIL AXI backend protocol fault reused before isolation
+PASS RTL mutation detected DRAIN (exit1)
+FAIL AXI backend protocol fault reused before isolation
+PASS RTL mutation detected ISOLATE (exit1)
+FAIL AXI backend held ACK admitted unregistered response
+PASS RTL mutation detected ACKRACE (exit1)
+PASS E50 source hash stability and metadata/coverage
+E50 PASS standalone AXI backend+frontend RTL; no production SoC/physical isolation/timing claim

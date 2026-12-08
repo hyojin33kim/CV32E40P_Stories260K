@@ -1,0 +1,143 @@
+{
+  "experiment": "E50",
+  "scope": "standalone backend+frontend wrapper RTL; C++ AXI subordinate",
+  "fixture_counts": {
+    "direct": 71196,
+    "direct_smoke": 3154,
+    "joint": 179
+  },
+  "results": [
+    {
+      "kind": "backend",
+      "seed": 1,
+      "cases": 71217,
+      "cycles": 6913516
+    },
+    {
+      "kind": "backend",
+      "seed": 2,
+      "cases": 3175,
+      "cycles": 257126
+    },
+    {
+      "kind": "backend",
+      "seed": 3,
+      "cases": 3175,
+      "cycles": 257334
+    },
+    {
+      "kind": "backend",
+      "seed": 4,
+      "cases": 3175,
+      "cycles": 257301
+    },
+    {
+      "kind": "joint",
+      "seed": 1,
+      "cases": 185,
+      "cycles": 151255
+    },
+    {
+      "kind": "joint",
+      "seed": 2,
+      "cases": 185,
+      "cycles": 151463
+    },
+    {
+      "kind": "joint",
+      "seed": 3,
+      "cases": 185,
+      "cycles": 151118
+    },
+    {
+      "kind": "joint",
+      "seed": 4,
+      "cases": 185,
+      "cycles": 151407
+    }
+  ],
+  "mutations": [
+    {
+      "name": "OVERFETCH",
+      "semantic_failure": "FAIL AXI backend AR oracle mismatch/overfetch",
+      "exit_code": 1
+    },
+    {
+      "name": "STROBE",
+      "semantic_failure": "FAIL AXI backend WSTRB oracle mismatch",
+      "exit_code": 1
+    },
+    {
+      "name": "RERROR",
+      "semantic_failure": "FAIL AXI backend AW oracle mismatch",
+      "exit_code": 1
+    },
+    {
+      "name": "BERROR",
+      "semantic_failure": "FAIL AXI backend AW oracle mismatch",
+      "exit_code": 1
+    },
+    {
+      "name": "LAST",
+      "semantic_failure": "FAIL AXI backend protocol fault not detected",
+      "exit_code": 1
+    },
+    {
+      "name": "ADDR32",
+      "semantic_failure": "FAIL AXI backend AR oracle mismatch/overfetch",
+      "exit_code": 1
+    },
+    {
+      "name": "DRAIN",
+      "semantic_failure": "FAIL AXI backend protocol fault reused before isolation",
+      "exit_code": 1
+    },
+    {
+      "name": "ISOLATE",
+      "semantic_failure": "FAIL AXI backend protocol fault reused before isolation",
+      "exit_code": 1
+    },
+    {
+      "name": "ACKRACE",
+      "semantic_failure": "FAIL AXI backend held ACK admitted unregistered response",
+      "exit_code": 1
+    }
+  ],
+  "source_sha256": {
+    "acc/deepseek_r0/r0_axi_backend.sv": "1c9a965b467d2de8bc149e2fe7b7798584b1dad5ae4cf0ba50aa84277960da6c",
+    "acc/deepseek_r0/r0_axi_bytebuf.sv": "60a6bff1d1e361cff46e5706de2c374d6a9cf8dbf142cbe7ab1431db2c3dc415",
+    "acc/deepseek_r0/r0_axi_drain.sv": "3f45be010a68cca87643a449240fb995fd6ca05e5324cd13806cdf636c0892a5",
+    "acc/deepseek_r0/r0_axi_read.sv": "c98639471a466af3a577db44efe2c9f1e4b24920044fe37b4d4026b60e37e4a4",
+    "acc/deepseek_r0/r0_axi_span_plan.sv": "7501379b85198fdc0c404185683d795c37e0d68ac348bfa1cb3ccd34e9179aa1",
+    "acc/deepseek_r0/r0_axi_write.sv": "5b323a3183d26856341aef39a9ed01db2d141b1b317616d1b7c3f8840e83e230",
+    "acc/deepseek_r0/r0_contract_pkg.sv": "5f159233c0ef8de18ef25490a27a08eaaf21fc689a672a04f366d21a2600f67e",
+    "acc/deepseek_r0/r0_desc_frontend.sv": "748a96672b255ecb93e43a02fd362dcd8309c8eb09f4b7f24e16c0eb7da29678",
+    "acc/deepseek_r0/r0_region_guard.sv": "94d45223ed5b26981db80ff51b0afba738537010148f0b776ba66b729f2668d8",
+    "acc/deepseek_r0/r0_retire_epoch.sv": "6226e7ff0df7e1e618765444be5786cc079277de5ab4172a4e0a99c759b7ca7b",
+    "acc/deepseek_r0/r0_top.sv": "60789eaadb50ad3829dfff882a45e52a7d504394e49cb535b4740d92109dc6d6",
+    "acc/deepseek_r0/r0_transfer_axi_top.sv": "e88e7c63fc74fc8485df2a4cd6eb790b3913f8afd0dbe803e292c3a7c6d0171d",
+    "acc/deepseek_r0/r0_transfer_planner.sv": "413604efb04f3fdd3d735f184d1f18e863166aaf4f177cd078a0df84d7b9160b",
+    "acc/deepseek_r0/tb_axi/axi_memory.hpp": "7086b9788186dd6784ff98ab05bdf9b5f9450d76de9ef3b2383f0f2abe9837a4",
+    "acc/deepseek_r0/tb_axi/backend.cpp": "1d139236d5331ba9d8e4c71bc6b11fbcef393e79b856e7732b6a2337d9282199",
+    "acc/deepseek_r0/tb_axi/joint.cpp": "83ca8873f403e9459730e1f5f561d81631b0098464d5dc706601e6e11db0cbd8",
+    "acc/deepseek_r0/tb_axi/run.sh": "a48d5c2416408379d47bb9eff23e6205edd3a7a6ee5041cde22b809a7cce5829",
+    "prof/check_deepseek_axi_transport.py": "843e1b84fba8e15fc6798f99c21c72589c73c92c2a82ba37a18f7165f9465c16",
+    "prof/deepseek_axi_backend_plan.py": "9a41c90b1e57e6381e263e319541c09781d3a29d2261264b0defe7f8fc872e1c",
+    "prof/check_deepseek_transfer_control.py": "7654fdc451fd6c7f49dfc87778669c43c0f7fc8fb478d4f5494604a0f30e69e4",
+    "prof/deepseek_command_contract.py": "d0e5ee20a9c455dfc66fff011899cc16827fc13b0a82d27f50e8fd3e78758570"
+  },
+  "fixture_sha256": {
+    "direct.txt": "3b5f648d0ec88a71cc01b1b409cce6fd2a5cadf73364ea51d887faa3c75b3458",
+    "direct_smoke.txt": "663c896f6503c3267fe60314c08ff7fa4e788c01c15d5c0db09686d1f9cbb8bf",
+    "joint.txt": "b950e5ccfef4c9e26c8ef3dadf265a8b38d2dbc0e94c0451ae612a1aee59d094"
+  },
+  "acceptance_sha256": "7d10a1d4b564b05a6cb0916bf598d19ae9ac5b90134c8ff19e1868c189ebf40b",
+  "strict_lint": true,
+  "strict_lint_exception": "UNUSEDSIGNAL",
+  "actual_AXI_RTL_signals_tested": true,
+  "physical_bus_isolation_implemented": false,
+  "production_SoC_integrated": false,
+  "pipeline128_verified": false,
+  "timing_synthesis_board_verified": false,
+  "full_quick": "separate existing production regression; see E50 quick raw"
+}
