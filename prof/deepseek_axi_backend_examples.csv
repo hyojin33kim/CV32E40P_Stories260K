@@ -1,0 +1,11 @@
+mode,kind,src_offset,dst_offset,bytes,read_transactions,write_transactions,read_beats,write_beats
+mixed,0,0,0,256,1,1,16,16
+single,0,0,0,256,16,16,16,16
+mixed,0,1,7,256,6,6,20,20
+single,0,1,7,256,20,20,20,20
+mixed,0,1,1,254,9,9,22,22
+single,0,1,1,254,22,22,22,22
+mixed,0,0,8,8,1,1,1,1
+single,0,0,8,8,1,1,1,1
+mixed,0,3,5,64,6,6,8,8
+single,0,3,5,64,8,8,8,8

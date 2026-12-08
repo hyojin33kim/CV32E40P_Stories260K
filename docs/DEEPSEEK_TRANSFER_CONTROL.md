@@ -52,3 +52,5 @@ bash acc/deepseek_r0/tb/run.sh > .scratch/deepseek_transfer_e48.out 2>&1
 ## 다음 행동
 
 **실제 DMA read/write backend(R0-T)의 포트·전송 규칙·검증 범위를 먼저 확정한다.** 현재 추상 byte-operation을 128bit bus의 unaligned/narrow 접근, AW/W/R/B 독립 stall/오류, write-response 완료, 실제 drain으로 바꾸는 작업이다. 새 RTL 착수는 이 범위를 구체화한 뒤 진행한다. 128개 동시 요청과 기존 SoC 연결, 행렬/attention 수치 RTL은 아직 후속 단계다. 현재 결과로 token/s·메모리 대역폭·면적·전력 달성을 주장하지 않는다.
+
+E49 갱신: [실제 전송부 포트·범위](DEEPSEEK_AXI_BACKEND_SCOPE.md)를 구체화했다. 64bit 주소/128bit AXI, narrow head/tail+full-width burst, 256B staging, quiesce의 미완료 channel 의무를 software 명세로 검사했다. backend RTL은 아직 없다.

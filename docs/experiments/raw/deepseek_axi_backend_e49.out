@@ -1,0 +1,12 @@
+PASS specification mutation detected overfetch
+PASS specification mutation detected address32
+PASS specification mutation detected strobes
+PASS specification mutation detected beats
+PASS specification mutation detected indexlimit
+PASS specification mutation detected held_AR
+PASS specification mutation detected early_B
+PASS specification mutation detected RLAST
+PASS specification mutation detected response_owed
+PASS specification mutation detected withdraw
+E49 SOFTWARE SPEC PASS plans65536 bytechecks7936 boundaries512 invalid12 drain10 focused9 faults10 maxTx9/maxBeats22 per phase
+Backend RTL/AXI signals/integration/timing not implemented or tested

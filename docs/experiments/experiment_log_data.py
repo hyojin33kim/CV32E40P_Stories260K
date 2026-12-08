@@ -528,6 +528,17 @@ EXPERIMENTS.append(dict(
  impact='V-DP19부분(독립 제어 RTL 검증, backend/integration 미완). A 선택 유지, F1/P0 권고 미승인. P5/V-G6·기존 production/firmware 변경 없음. 검증표/엑셀·raw·source/fixture/coverage hash·인계 동시 기록. 직접 main push/병합 없음.',
  raw='deepseek_transfer_e48.out; deepseek_transfer_quick_e48.out'))
 
+EXPERIMENTS.append(dict(
+ id='E49',date='2026-12-08',topic='실제 AXI 전송부 포트·범위 및 byte/drain 명세',
+ purpose='E48 제어부가 내는 추상 copy/zero/index 요청을 실제 AXI로 옮길 첫 backend의 범위와 검증 기준을 구체화한다.',
+ setup='기준953e6fd, profile/deepseek-axi-backend-scope. 소유자 go는 직전 안내한 포트/규칙/검증 범위 작업으로 진행. PR44는 소유자가 main6537c64에 병합, 기준과 tree 동일. Arm IHI0022H/AMD PG267 규칙을 web으로 확인했으며 코드/데이터를 새로 받지 않음. Python byte/burst 계획기와 의무 ledger·독립 checker, 새 backend RTL 없음.',
+ result='COPY 계획65536(16×16×256), COPY/ZERO/INDEX byte 조립7936, 경계512, invalid12, drain10/focused9, software source 변이10종 검출. source2/CSV3 hash 보존. ports58/인수25 모두 proposed/planned_RTL_not_run. mixed burst 최악 phase당9 transactions/22 beats; aligned COPY256은 read1/write1 transaction·각16 beats, all-single 대안은 각16 transactions.',
+ observation='INDEX fragment는 1..64B로4의 배수 제한을 두면 page split과 충돌한다. narrow head/tail+정렬 body burst로 논리 범위 밖 over-read 없이 byte를 옮기는 계약이다. soft quiesce에도 이미 제시한 AXI VALID를 철회하지 않고 AW/W 어느 쪽이 먼저여도 전체 burst/B 의무를 이행해야 한다. framing/ID fault나 timeout으로 drain을 추정하지 않는다.',
+ opinion='단일 service/단일 AXI burst·256B staging·serial read/write backend와 E48 wrapper를 다음 독립 RTL 범위로 권고한다. actual SRAM은 native port이므로 첫 시험은 AXI memory-model의 source/destination으로 한정하고 물리 bridge/SoC/128pipeline은 후속으로 둔다.',
+ caveat='software ledger는 channel 명세일 뿐 AXI cycle simulator/RTL/formal/물리 drain 증거가 아니다. backend RTL/합성/성능/보드/SoC·controller narrow/주소폭/isolation 지원은 미확인. 최초 overfetch 변이가 비진행을 일으켜 중단했고 progress assertion·60초 wall timeout 추가 후 전체 재실행했다. timeout은 mutation 성공으로 세지 않는다. 실제 bus isolation은 외부 장치의 보증이 필요하다.',
+ impact='V-DP20부분. 범위 문서/포트58/계획·검사기/예제CSV/인수25/hash/raw·검증표/엑셀·인계. E48 RTL/기존 production/firmware는 동일하며 quick 재실행 없음(E48 50/50 OK 유지). A/F1/P0 상태 유지, P5/V-G6·R0-P/I·수치 backend 보류. 신규 RTL 착수 전 구체 범위 제공, 새 설치/유료 없음.',
+ raw='deepseek_axi_backend_e49.out'))
+
 # (date, what was said, what was found, where recorded)
 CORRECTIONS = [
  ('11-23', 'xsim 전체 칩이 DONE에 도달하지 못한 원인은 SRAM 초기화 누락이라는 추정', '철회: 근거였던 trace 차이는 저장 응답의 의미 없는 값(Verilator 0 vs xsim x). 테스트벤치가 0 워드를 적재하지 않은 것은 보드 흐름과 다른 환경이라 고쳤지만 원인이라는 증거는 없음', 'E04'),
