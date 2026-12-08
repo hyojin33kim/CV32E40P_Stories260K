@@ -52,6 +52,7 @@
 | E42 | 2026-12-08 | Profile: activation·KV 쓰기·중간buffer 요구량 보완 | matrix18/cache4/vector3/score8/capacity8/envelope24. 행렬activation37,403,520+HC/attention벡터26,542,080=63,945,600 B/token 경계. evenKVwrite BF1646080/pack | deepseek_memory_e42.out |
 | E43 | 2026-12-08 | Profile: phase별 buffer map·출력배치 | 48안lifetime/event/주소alias/HCpost old-new/output계약/E36역할대조, 소스변이9/9·stale제거통과. 상세6안slots366·phase최대156. smalltile/한벌/aux보존 QO/logits외부 g8 shared257216+ | deepseek_buffers_e43.out |
 | E44 | 2026-12-08 | Profile 자율분석묶음: 요구사항v0.2·후보비교/A선택 | CSV14종: work140/precision18/nonlinearIO3/supplements4/resources18/demands324/ceilings288/DMA36+DMAceiling108/bank27/cache108/vector420/candidates3/req | deepseek_v02_e44.out |
+| E45 | 2026-12-08 | A 기준 목표·계층·비용 결정 자료 | CSV6종inventory1/lookupIO6/latency24/targets216/cost48/milestone4, 소스변이12/12·stale제거. 1M/B1 F0fast505550285840B→F1fast301468426240+backing204081859600B | deepseek_system_e45.out |
 
 ## 2. 실험별 기록
 
@@ -572,6 +573,17 @@
 - **정정 · 한계**: 모든R01~R12draft/RTLfalse. mixedMACproxy는native형식처리율검증아님. namedservice min은비선형/host/DAG지연미포함상한. TopKheap상한/streaming/fusion/sourceprecision/원본결과/batch/cache/routing/physicaltraffic/전체capacity/bank/port/ECC/DMA/면적/전력/timing미검증. runtime기본maxbatch4/maxseq4096이며분석축override는미실행. 후처리출력/RNG상세계약남음.
 - **영향 · 후속**: V-DP15부분. v0.2현재요구·상세분석·v0.1보관본·CSV14/코드/hash/raw·검증표/엑셀·인계. 자율분석묶음완료·A소유자선택반영. GPU연기·신규RTL/P5/V-G6보류. 새취득/설치/유료/upstream/GPU/RTL/quick없음(E31동일production근거).
 - **원본 데이터 (docs/experiments/raw/)**: deepseek_v02_e44.out
+
+### E45 A 기준 목표·계층·비용 결정 자료 (2026-12-08)
+
+- **목적**: 소유자A선택을유지하면서목표/workload순서·externalcapacity/BW·비용구조를미확정가정으로비교한다.
+- **구성 / 명령**: 기준3181d48, profile/deepseek-system-envelope. A선택후go를추가분석요청으로해석하고목표/tier/비용을임의확정하지않음. 승인cache읽기/hash·stdlib산술. F0전체상주/F1matrix상주·lookupbacking/F2densepin+16/32/64/128GiBstaticroutecache·batch/context/tps·alignment/latency/단가비가정. 실제제품·가격·지출없음.
+- **결과 (측정값)**: CSV6종inventory1/lookupIO6/latency24/targets216/cost48/milestone4, 소스변이12/12·stale제거. 1M/B1 F0fast505550285840B→F1fast301468426240+backing204081859600B.4KiB source-split lookup405504B/token.16GiBstatic routecache uniformhit1.55%예miss4.442GB/token→10tpsbacking44.424GB/s. cost는alpha1/4/16/64 capacity-onlyindex.
+- **관찰**: matrix resident299.996GB/cold15.73GBtoken과lookup204.082GB/유효22912Btoken은다른계층요구. sourceEngram weight/scale분리read와264Bcompactrecord stride/pagecrossing을구분했다.200us/concurrency8 lookup서비스가정2.6ms이며실제latency아님. F2batch16/1M/16GiB는dense+state용량부족행을false표시. 현재DDRsim12.8Bcycle/120MHz만으로wholeDeepSeek1tps검증이가능하다고해석하지않는다.
+- **의견 / 해석 (확신도)**: F1과4K/B1/1tps→32K/1tps→32K/10tps→1M/10tps 검토순서권고. 이는개발검토순서이며owner제품목표/RTL승인아님. F1lookup latency가허용되지않으면F0/cache로,actualroutinghit/backingBW가충분하면F2로재평가한다.
+- **정정 · 한계**: 열거parameter/KV/RoPE가정으로DRAM최소값/실제checkpoint아님. batch스케줄·alias/hit/hash/trace/physicalfetch/BW/latency미검증. F2missbypass로fastrefillwrite제외. cost는무차원capacity-only로bandwidth/controller/packaging/host/power비용누락·시장금액/TCO아님. sourcefetchgranule/cache가정에의존하며제품추천없음.
+- **영향 · 후속**: V-DP16부분. A/v0.2과거artifact유지·계층결정자료/코드/hash/raw/검증표·엑셀·인계보관. owner미정은firstworkload/finaltarget·tier·실제예산. GPU연기·신규RTL/P5/V-G6보류. 새취득/설치/유료/upstream/GPU/RTL/quick없음(E31동일production근거).
+- **원본 데이터 (docs/experiments/raw/)**: deepseek_system_e45.out
 
 ## 3. 판단 이력 (제가 드린 의견의 정정)
 

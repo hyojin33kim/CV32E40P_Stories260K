@@ -47,3 +47,5 @@ small tile·query/AV 한 벌·main_hidden 보존, router FP32 tile/HC post scrat
 GPU 대조는 RTL 수치 계약 확정 전으로 연기했다. 신규 RTL/P5/V-G6 보류, 다운로드/패키지 설치/유료 자원 사용 없음. production RTL/공용 firmware 변경 및 quick 재실행 없음(E31 동일 production 50/50 근거 유지).
 
 **다음 소유자 결정:** 목표 context·token/s·batch와 외부 메모리 계층·대역폭·비용 범위를 정한다. A의 외부 full-logits/host sampling 경계를 기준으로 전송·후처리 계약과 최소 RTL 범위를 구체화한다. B/C는 A를 뒤집는 근거가 생길 때의 대안으로 유지한다.
+
+E45 후속: [A 기준 시스템 목표·메모리 계층 결정 자료](DEEPSEEK_SYSTEM_ENVELOPE.md)를 추가했다. matrix상주+lookup backing분리(F1)와4K/batch1/1tps부터의검토순서는권고이며아직소유자목표/계층승인이아니다. 실제금액없이용량단가비로만비교했고A선택과기존v0.2수치artifact는유지한다.
