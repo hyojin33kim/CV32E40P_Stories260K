@@ -1,0 +1,13 @@
+id,file,line,observed,reuse_decision,gap
+RD01,acc/axi_ext_rd.sv,34,32-bit read address,reference only; not drop-in,R0 64-bit address requires a new checked backend/adapter
+RD02,acc/axi_ext_rd.sv,100,RREADY always asserted,reference only; not drop-in,R0 stalled response contract cannot be wired directly
+RD03,acc/axi_ext_rd.sv,14,CRED48 counts 16-byte lines,reference only; not drop-in,Not 128 whole 256-byte transactions
+RD04,acc/axi_ext_rd.sv,15,TD8 outstanding bursts,reference only; not drop-in,Do not use TD=1 legacy FIFO; R0-F single slot uses explicit valid state
+WR01,acc/axi_ext_wr.sv,28,32-bit write address,reference only; not drop-in,Not a global model DMA address path
+WR02,acc/axi_ext_wr.sv,84,single-beat AXI writes,reference only; not drop-in,No bulk DMA write datapath
+WR03,acc/axi_ext_wr.sv,24,32-bit CPU word-store input,reference only; not drop-in,Does not consume a DMA byte vector
+WR04,acc/axi_ext_wr.sv,90,BREADY always asserted,reference only; not drop-in,R0 completion/error lifecycle is separate
+TOP01,acc/chip_axi_ddr_top.sv,128,reads held while stores not visible,reference only; not drop-in,"Reuse ordering principle, not current address/control integration"
+RAM01,acc/sram_dp.sv,29,accelerator SRAM writes are 32-bit words,reference only; not drop-in,128-bit byte-write memory service needs a new adapter
+TB01,acc/tb_axi_ext_wr/tb.cpp,32,write unit slave drives only OKAY B response,reference only; not drop-in,Baseline PASS is not R0 BRESP/error/reset coverage
+SIM01,sim_axi_ddr.cpp,117,system write model expects AWLEN0,reference only; not drop-in,Cannot call existing simulator a multi-beat R0 DMA backend

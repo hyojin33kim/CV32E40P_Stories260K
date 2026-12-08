@@ -1,0 +1,11 @@
+module,stage,responsibility,status,production_touch
+r0_contract_pkg,R0-F,wire offsets/status/capability constants; no model arithmetic,proposed_not_implemented,False
+r0_desc_frontend,R0-F,"one 192-byte snapshot, header/epoch/tag/unused-field validation",proposed_not_implemented,False
+r0_region_guard,R0-F,64-bit byte spans/65-bit overflow/permissions/strides; region config frozen while busy,proposed_not_implemented,False
+r0_transfer_planner,R0-F,copy/gather/zero segments <=256B and no 4KiB crossings; all-index precheck,proposed_not_implemented,False
+r0_retire_epoch,R0-F,"one 64-byte completion latch, fence/error/poison/quiesce/epoch lifecycle",proposed_not_implemented,False
+r0_top,R0-F,standalone command and abstract transport ports; one transaction at a time,proposed_not_implemented,False
+r0_transport_backend,R0-T,actual 128-bit read/write datapath and bounded unaligned/narrow transfers,proposed_not_implemented,False
+r0_axi_adapter,R0-T,64-bit AXI transport and R/B response/drain; no silent address truncation,proposed_not_implemented,False
+r0_credit_pipeline,R0-P,"up to128 transactions, returned-data buffering/ID tracking and throughput stress",proposed_not_implemented,False
+r0_soc_wrapper,R0-I,"later bus/MMIO/CPU/cache integration, DM/120MHz/regression gates",proposed_not_implemented,False
