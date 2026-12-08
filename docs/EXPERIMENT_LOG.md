@@ -48,6 +48,7 @@
 | E38 | 2026-12-07 | Profile R01: source검증 준비·고정명세 | HEAD메타7개총107164 B와Git blob ETag/commit기록. fixture config31/AST심볼종류검사, 크기/hash/config값·type/심볼이름·type/revision/URL/합계 오류9종과사전승인/저장소내부/비어있지않은폴더거부3종 확인.  | deepseek_source_prep_e38.out |
 | E39 | 2026-12-07 | Profile R01: 승인 source취득·hash/config/AST대조 | 7/7총107164 B가명세size/Git blob과일치, SHA256기록. 실제config31/필요정의일치. AST정적조건확인과activation/block/cast/sink/alias의in-memory변이5/5 검출. 원본파일hash재확인. requirements산 | deepseek_source_audit_e39.out |
 | E40 | 2026-12-07 | Profile R02: 독립 C 수치 기준 후보 | 각 O0/O2 형식328792/packing256/quant52/K32dot4/attention15 통과. attention C/Python BF16 출력일치, denominator 최대 상대오차0(기준2e-6). 자체 C O0/O2 attention 출력/den bi | deepseek_numeric_e40.out |
+| E41 | 2026-12-08 | Profile R02: GPU backend 대조 묶음 준비 | quant24/K32dot4/attention9 총37 fixture C/Python 대조. N512/20480, K32/64/512/20480, attention dim512/16·64heads/indices63~640. bundle約33.8MB scratch JSO | deepseek_backend_e41.out |
 
 ## 2. 실험별 기록
 
@@ -524,6 +525,17 @@
 - **정정 · 한계**: RNE/SAT/NaN·누적순서·sqrt/exp/FTZ/FMA backend 미검증. FP8×FP8 GEMM 미포함. fixture 일치는 전체 IEEE/모델정확도/메모리안전/RTL bit-exact 보증아님. production RTL/공용 firmware 변경·quick 재실행 없음(E31 동일production근거). 신규RTL/P5/V-G6보류, 시스템목표미정.
 - **영향 · 후속**: V-DP11부분. C/Python 후보·hash/실행정책·attention digest·원시출력·검증표/엑셀·인계 보관. R02 backend 수치검증 남음.
 - **원본 데이터 (docs/experiments/raw/)**: deepseek_numeric_e40.out
+
+### E41 Profile R02: GPU backend 대조 묶음 준비 (2026-12-08)
+
+- **목적**: GPU 대조가 가능한 환경에서 재사용할 고정 fixture·C 후보 출력·비교기를 준비하고 현재 실행 가능성을 확인한다.
+- **구성 / 명령**: 기준e01c823, profile/deepseek-backend-contract. 승인 source7개 cache 재대조. RTX3060/12288MiB/SM86/driver610.88 read-only 조회. torch/TileLang없음, 기본경로nvcc없음. source·패키지 새취득/설치/upstream실행없음. 자체 C/Python 입력과 합성결과로 offline검사.
+- **결과 (측정값)**: quant24/K32dot4/attention9 총37 fixture C/Python 대조. N512/20480, K32/64/512/20480, attention dim512/16·64heads/indices63~640. bundle約33.8MB scratch JSON/hash만보관. offline mirror통과·metadata/provenance/shape/hash/수치·환경 결함20종 검출 및 stale success 출력제거. GPU adapter작성만, 실제compile/runtime미실행.
+- **관찰**: sandbox NVML실패는 GPU부재가 아니며 sandbox밖조회에서SM86확인. NVIDIA PTX상FP8 MMA는SM89이상필요하므로현재PC에의존성부터설치하지않음. SM89조건만으로FP4cast/E8M0/TileLang전체호환보장못함. GPU결과는아직없다.
+- **의견 / 해석 (확신도)**: 별도사용가능GPU서버확인후dtype/compiler/kernel smoke부터진행한다. fixture출력차이는각bit불일치로보고하고허용오차를임의승인하지않는다. synthetic비교통과를원본GPU일치로보고하지않는다.
+- **정정 · 한계**: 실제torch/TileLang API·FP4packing·TensorCore reduction/exp/cast 미검증, adapter실행환경guard는mock검사. GPU자기보고metadata는실행서명아님. final출력37fixture일치로전체graph/모델정확도/성능/RTL증명불가. production/quick변경없음(E31근거), 신규RTL/P5/V-G6보류·시스템목표미정.
+- **영향 · 후속**: V-DP12부분(준비완료·GPU미실행), R02부분유지. 고정corpus digest·검사코드/결과·raw·검증표/엑셀·인계보관. 별도GPU서버여부질문, 미응답은설치/비용승인으로해석하지않음.
+- **원본 데이터 (docs/experiments/raw/)**: deepseek_backend_e41.out
 
 ## 3. 판단 이력 (제가 드린 의견의 정정)
 

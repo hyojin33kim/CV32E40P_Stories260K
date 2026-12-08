@@ -440,6 +440,17 @@ EXPERIMENTS.append(dict(
  impact='V-DP11부분. C/Python 후보·hash/실행정책·attention digest·원시출력·검증표/엑셀·인계 보관. R02 backend 수치검증 남음.',
  raw='deepseek_numeric_e40.out'))
 
+EXPERIMENTS.append(dict(
+ id='E41',date='2026-12-08',topic='Profile R02: GPU backend 대조 묶음 준비',
+ purpose='GPU 대조가 가능한 환경에서 재사용할 고정 fixture·C 후보 출력·비교기를 준비하고 현재 실행 가능성을 확인한다.',
+ setup='기준e01c823, profile/deepseek-backend-contract. 승인 source7개 cache 재대조. RTX3060/12288MiB/SM86/driver610.88 read-only 조회. torch/TileLang없음, 기본경로nvcc없음. source·패키지 새취득/설치/upstream실행없음. 자체 C/Python 입력과 합성결과로 offline검사.',
+ result='quant24/K32dot4/attention9 총37 fixture C/Python 대조. N512/20480, K32/64/512/20480, attention dim512/16·64heads/indices63~640. bundle約33.8MB scratch JSON/hash만보관. offline mirror통과·metadata/provenance/shape/hash/수치·환경 결함20종 검출 및 stale success 출력제거. GPU adapter작성만, 실제compile/runtime미실행.',
+ observation='sandbox NVML실패는 GPU부재가 아니며 sandbox밖조회에서SM86확인. NVIDIA PTX상FP8 MMA는SM89이상필요하므로현재PC에의존성부터설치하지않음. SM89조건만으로FP4cast/E8M0/TileLang전체호환보장못함. GPU결과는아직없다.',
+ opinion='별도사용가능GPU서버확인후dtype/compiler/kernel smoke부터진행한다. fixture출력차이는각bit불일치로보고하고허용오차를임의승인하지않는다. synthetic비교통과를원본GPU일치로보고하지않는다.',
+ caveat='실제torch/TileLang API·FP4packing·TensorCore reduction/exp/cast 미검증, adapter실행환경guard는mock검사. GPU자기보고metadata는실행서명아님. final출력37fixture일치로전체graph/모델정확도/성능/RTL증명불가. production/quick변경없음(E31근거), 신규RTL/P5/V-G6보류·시스템목표미정.',
+ impact='V-DP12부분(준비완료·GPU미실행), R02부분유지. 고정corpus digest·검사코드/결과·raw·검증표/엑셀·인계보관. 별도GPU서버여부질문, 미응답은설치/비용승인으로해석하지않음.',
+ raw='deepseek_backend_e41.out'))
+
 # (date, what was said, what was found, where recorded)
 CORRECTIONS = [
  ('11-23', 'xsim 전체 칩이 DONE에 도달하지 못한 원인은 SRAM 초기화 누락이라는 추정', '철회: 근거였던 trace 차이는 저장 응답의 의미 없는 값(Verilator 0 vs xsim x). 테스트벤치가 0 워드를 적재하지 않은 것은 보드 흐름과 다른 환경이라 고쳤지만 원인이라는 증거는 없음', 'E04'),

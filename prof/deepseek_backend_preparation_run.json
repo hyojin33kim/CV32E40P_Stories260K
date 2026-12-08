@@ -1,0 +1,69 @@
+{
+  "adapter_gpu_tested": false,
+  "bundle_bytes": 33815675,
+  "bundle_file_sha256": "25029b6ca984a29a5a7e27b2ea3445d6d5fc8b776c8eb59debbc9549e6465125",
+  "bundle_sha256": "4a770b0d9378763ddaeffd133173c2e58a3d84e375ff0d7e129690f7af838ecf",
+  "case_counts": {
+    "attention": 9,
+    "dot": 4,
+    "quant": 24
+  },
+  "detected_faults": [
+    "synthetic provenance as GPU",
+    "wrong corpus",
+    "wrong revision",
+    "wrong source hash",
+    "missing case",
+    "duplicate case",
+    "wrong output shape",
+    "wrong output type",
+    "out of range",
+    "missing output field",
+    "quant scales",
+    "quant packed",
+    "dot output",
+    "attention output",
+    "old torch",
+    "wrong tilelang",
+    "SM86",
+    "bundle content changed",
+    "missing packages before upstream import",
+    "SM86 before upstream import"
+  ],
+  "experiment": "E41",
+  "gpu_comparison_performed": false,
+  "local_gpu_probe": "NVIDIA GeForce RTX 3060, 610.88, 12288 MiB, 8.6",
+  "new_rtl": false,
+  "phase": "offline preparation only",
+  "preflight": {
+    "gpu_executed": false,
+    "packages": {
+      "tilelang": {
+        "available": false,
+        "version": null
+      },
+      "torch": {
+        "available": false,
+        "version": null
+      }
+    },
+    "ready_for_import": false,
+    "upstream_imported": false
+  },
+  "schema": 1,
+  "source_hashes": {
+    "inference/README.md": "2834402823199ee24e9a42bdf36a0fc6daf94448f444cb062c042a057a798f1c",
+    "inference/config.json": "2e84f45cf1dac8c7fcbb200e96667d4b913275690668ed496f24c7747207a809",
+    "inference/convert.py": "035028340479145594a81d6084a8424e57363adf83c0d5983914783d95614d76",
+    "inference/engram.py": "11f35ecbead8150c35aa002b3d180ef290b05a25afe883a11884f94d476d3897",
+    "inference/kernel.py": "1236c3507019ed176f5dba5e04bcea58867cf654818c6cf138ed4845398c2455",
+    "inference/model.py": "e5decd76fe70fd56ef2f10124d245c6f64fb6a0003cc9068a1d3182a168b8d2d",
+    "inference/requirements.txt": "be82bcd5775ccf8361ddd22cac53ef7b3b83434697fc3c61c75870450fb9437e"
+  },
+  "stale_output_removal": true,
+  "tool_hashes": {
+    "prof/check_deepseek_backend_contract.py": "e263ced21db9d92db0a9960b60ed26602140d391215adfab0d82c4f5c55c6d2c",
+    "prof/deepseek_backend_contract.py": "075586294f7877f79ff97bd6007d4301b115d19d0aa00044d734fbe41d6278f3"
+  },
+  "upstream_executed": false
+}
