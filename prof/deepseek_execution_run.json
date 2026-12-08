@@ -1,0 +1,72 @@
+{
+  "experiment": "E46",
+  "source_revision": "314113f8a7dadb388215396ba5fbee2c610a04d6",
+  "source_hashes": {
+    "inference/config.json": "2e84f45cf1dac8c7fcbb200e96667d4b913275690668ed496f24c7747207a809",
+    "inference/model.py": "e5decd76fe70fd56ef2f10124d245c6f64fb6a0003cc9068a1d3182a168b8d2d",
+    "inference/kernel.py": "1236c3507019ed176f5dba5e04bcea58867cf654818c6cf138ed4845398c2455",
+    "inference/engram.py": "11f35ecbead8150c35aa002b3d180ef290b05a25afe883a11884f94d476d3897",
+    "inference/convert.py": "035028340479145594a81d6084a8424e57363adf83c0d5983914783d95614d76",
+    "inference/README.md": "2834402823199ee24e9a42bdf36a0fc6daf94448f444cb062c042a057a798f1c",
+    "inference/requirements.txt": "be82bcd5775ccf8361ddd22cac53ef7b3b83434697fc3c61c75870450fb9437e"
+  },
+  "counts": {
+    "operator_nodes": 2939,
+    "example_nodes": 473,
+    "resource_examples": 487,
+    "matrix_groups": 18,
+    "contexts": 4
+  },
+  "formulas_sha256": "43521bdf87030c329536d76e5e78e2bc37cd96295f7b143a8a9851d2ce2b0eb1",
+  "full_node_csv_sha256": "5ede7cca563f4670275c6bce740ec147c2153c5b6c3a62c9a1922f2f155c88e3",
+  "scope": "logical SSA resources, conservative serial DAG, symbolic routing/weights, even/odd decode; not a lowered executable tensor program",
+  "missing": [
+    "numeric execution/backend contracts",
+    "concrete weight loader/address allocation and all tensor materialization",
+    "A RoPE/norm/pack fusion paths are not expressed by primitive MATRIX_JOB ABI; naive lowering can increase traffic",
+    "vector/index/attention opcode lowering",
+    "prefill/TP/batch/runtime traces and true command/latency counts"
+  ],
+  "original_source_executed": false,
+  "new_rtl": false,
+  "controls": {
+    "codec_and_address": true,
+    "dma_backpressure": true,
+    "cq_stable": true,
+    "gather_masks": true,
+    "preflight_atomic_reject": true,
+    "bus_error_poison": true,
+    "reset_epoch": true,
+    "arithmetic_model_executed": false
+  },
+  "mutations_detected": [
+    "matrix calls",
+    "candidate edge",
+    "append parity",
+    "HC pre handoff",
+    "cache visibility",
+    "tile first",
+    "tile last",
+    "partial cast",
+    "route bounds",
+    "gather bound",
+    "CQ backpressure",
+    "reset pending",
+    "DMA bytes",
+    "page boundary",
+    "credit cap",
+    "bus fault writes",
+    "dependency wait",
+    "duplicate tag"
+  ],
+  "stale_output_removed": true,
+  "checker_sha256": "9cce409b15af2bc2ef09839af746eb53c89ff49ddbc09bc015ebfdb2c13083be",
+  "abi_source_sha256": "d0e5ee20a9c455dfc66fff011899cc16827fc13b0a82d27f50e8fd3e78758570",
+  "artifact_sha256": {
+    "deepseek_execution_example_nodes.csv": "51d244eb967e8d33108673c3e588da8c5f93af9999411452ce2e7c5d8eca43f1",
+    "deepseek_execution_resources.csv": "5a8a37cfc4a13bcf66d5ec262e1b59018fd5c4fd0e3119e8c2a64d3af88e1489",
+    "deepseek_execution_matrices.csv": "c246311c9c13359e4aac543f35852db7603d4513d03d12a86c43a39ee3a609f6",
+    "deepseek_execution_contexts.csv": "17cb229f0f9c0874f5956338b77e4cc0fee994f2193c88a4220c8327c3e52348",
+    "deepseek_command_abi.json": "f5bf27e5940641a3a5fbbfcd86ee34d815174a7800e11abaf14360605d4e61bf"
+  }
+}

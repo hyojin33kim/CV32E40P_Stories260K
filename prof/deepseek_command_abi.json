@@ -1,0 +1,254 @@
+{
+  "status": "draft",
+  "endianness": "little",
+  "descriptor_bytes": 192,
+  "descriptor_alignment": 64,
+  "completion_bytes": 64,
+  "fields": [
+    {
+      "name": "magic",
+      "byte_offset": 0,
+      "bits": 32
+    },
+    {
+      "name": "version",
+      "byte_offset": 4,
+      "bits": 16
+    },
+    {
+      "name": "opcode",
+      "byte_offset": 6,
+      "bits": 16
+    },
+    {
+      "name": "epoch",
+      "byte_offset": 8,
+      "bits": 32
+    },
+    {
+      "name": "tag",
+      "byte_offset": 12,
+      "bits": 32
+    },
+    {
+      "name": "wait_tag",
+      "byte_offset": 16,
+      "bits": 32
+    },
+    {
+      "name": "flags",
+      "byte_offset": 20,
+      "bits": 32
+    },
+    {
+      "name": "src0",
+      "byte_offset": 24,
+      "bits": 64
+    },
+    {
+      "name": "src1",
+      "byte_offset": 32,
+      "bits": 64
+    },
+    {
+      "name": "scale0",
+      "byte_offset": 40,
+      "bits": 64
+    },
+    {
+      "name": "scale1",
+      "byte_offset": 48,
+      "bits": 64
+    },
+    {
+      "name": "dst",
+      "byte_offset": 56,
+      "bits": 64
+    },
+    {
+      "name": "partial",
+      "byte_offset": 64,
+      "bits": 64
+    },
+    {
+      "name": "index",
+      "byte_offset": 72,
+      "bits": 64
+    },
+    {
+      "name": "rows",
+      "byte_offset": 80,
+      "bits": 32
+    },
+    {
+      "name": "cols",
+      "byte_offset": 84,
+      "bits": 32
+    },
+    {
+      "name": "n_total",
+      "byte_offset": 88,
+      "bits": 32
+    },
+    {
+      "name": "n_offset",
+      "byte_offset": 92,
+      "bits": 32
+    },
+    {
+      "name": "stride0",
+      "byte_offset": 96,
+      "bits": 32
+    },
+    {
+      "name": "stride1",
+      "byte_offset": 100,
+      "bits": 32
+    },
+    {
+      "name": "stride_dst",
+      "byte_offset": 104,
+      "bits": 32
+    },
+    {
+      "name": "count",
+      "byte_offset": 108,
+      "bits": 32
+    },
+    {
+      "name": "max_index",
+      "byte_offset": 112,
+      "bits": 32
+    },
+    {
+      "name": "row_bytes",
+      "byte_offset": 116,
+      "bits": 32
+    },
+    {
+      "name": "fmt0",
+      "byte_offset": 120,
+      "bits": 16
+    },
+    {
+      "name": "fmt1",
+      "byte_offset": 122,
+      "bits": 16
+    },
+    {
+      "name": "fmt_dst",
+      "byte_offset": 124,
+      "bits": 16
+    },
+    {
+      "name": "numeric_policy",
+      "byte_offset": 126,
+      "bits": 16
+    },
+    {
+      "name": "scale_stride",
+      "byte_offset": 128,
+      "bits": 32
+    },
+    {
+      "name": "qid",
+      "byte_offset": 132,
+      "bits": 32
+    },
+    {
+      "name": "byte_length",
+      "byte_offset": 136,
+      "bits": 64
+    },
+    {
+      "name": "aux0",
+      "byte_offset": 144,
+      "bits": 64
+    },
+    {
+      "name": "aux1",
+      "byte_offset": 152,
+      "bits": 64
+    }
+  ],
+  "reserved_bytes": [
+    160,
+    191
+  ],
+  "opcode": {
+    "DMA_COPY": 1,
+    "GATHER": 2,
+    "MATRIX_JOB": 3,
+    "FENCE": 4
+  },
+  "format": {
+    "BF16": 1,
+    "FP32": 2,
+    "FP8_E4M3": 3,
+    "FP4_E2M1": 4
+  },
+  "numeric_policy_1": "E40 independent candidate, not source/GPU-approved",
+  "scope": "one in-order logical queue, one CQ latch, internal DMA credits separate; model has no matrix arithmetic",
+  "completion_fields": [
+    {
+      "name": "epoch",
+      "byte_offset": 0,
+      "bits": 32
+    },
+    {
+      "name": "tag",
+      "byte_offset": 4,
+      "bits": 32
+    },
+    {
+      "name": "status",
+      "byte_offset": 8,
+      "bits": 32
+    },
+    {
+      "name": "flags",
+      "byte_offset": 12,
+      "bits": 32
+    },
+    {
+      "name": "bytes_done",
+      "byte_offset": 16,
+      "bits": 64
+    },
+    {
+      "name": "fault_addr",
+      "byte_offset": 24,
+      "bits": 64
+    },
+    {
+      "name": "detail_code",
+      "byte_offset": 32,
+      "bits": 32
+    }
+  ],
+  "completion_status": {
+    "OK": 0,
+    "REJECTED": 1,
+    "BUS_ERROR": 2
+  },
+  "completion_detail": {
+    "NONE": 0,
+    "DESCRIPTOR": 1,
+    "EPOCH_TAG": 2,
+    "DEPENDENCY": 3,
+    "BOUNDS": 4,
+    "FORMAT_POLICY": 5,
+    "INDEX": 6,
+    "UNSUPPORTED": 7,
+    "BUS_RESPONSE": 8
+  },
+  "address_contract": {
+    "global_bits": 64,
+    "shared_data_window_bytes": 491520,
+    "private_data_window_bytes": 32768,
+    "windows_are_not_physical_macros": true
+  },
+  "reset_model": "atomic cancellation of simulated events; real hardware must quiesce/drain old epoch before buffer reuse",
+  "completion_binary_codec_implemented": true,
+  "rtl_authorized": false
+}
