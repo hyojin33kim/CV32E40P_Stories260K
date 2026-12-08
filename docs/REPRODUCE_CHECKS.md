@@ -118,3 +118,9 @@
 ## 10. ISA 적합성 시험 (V-R1, 2026-12-01 추가, `reproduce.sh`에는 포함되지 않음)
 
 `isa_conf/run_isa.py <riscv-arch-test 2.7.4 폴더> [I M C F]`가 표준 적합성 시험의 I, M, C, F 확장을 CPU 시뮬레이터에서 돌려 참조 서명과 비교한다. 시험 모음은 저장소에 없다: 빈 폴더에 `git clone --depth 1 --branch 2.7.4 https://github.com/riscv-non-isa/riscv-arch-test.git`로 내려받는다(약 1.2 GB). 시뮬레이터는 메모리를 키워 따로 빌드한다: `MDIR=obj_isa MEMSZ=0x4000000 ./build_sim.sh`. 결과: **218/219**(E28), 약 30초. 통과하지 못한 것은 `C/cebreak-01`(원인 미규명), `I/jalr-01`은 소스 한 줄을 고쳐 `PASS-PATCHED`. 특권 동작(trap, 인터럽트)은 시험하지 않는다.
+
+## E48: 독립 데이터 이동 제어부 시험은 별도
+
+`bash acc/deepseek_r0/tb/run.sh`는 새 RTL 제어부를 191개×8 seeds, RTL 변이6종, epoch wrap/strict lint로 검사한다. fixture는 E46 ABI Python 모델에서 만들고 C++ mock backend와 trace/CQ/byte digest를 대조한다. 상세/한계는 [DEEPSEEK_TRANSFER_CONTROL.md](DEEPSEEK_TRANSFER_CONTROL.md)에 있다.
+
+기존 `./reproduce.sh quick`의 50항목에는 새 독립 RTL이 들어가지 않는다. E48에서 별도 실행한 quick은 기존 top/firmware의 회귀 근거이며 새 DMA/AXI/SoC 통합 증거로 계산하지 않는다.

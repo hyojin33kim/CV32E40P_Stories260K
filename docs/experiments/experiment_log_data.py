@@ -517,6 +517,17 @@ EXPERIMENTS.append(dict(
  impact='V-DP18부분. 구현scope/신호·module/인수기준/legacy근거·검증표·엑셀·인계제공. 새R0RTL·SoC/firmware수정/GPU/model/합성/보드/quick실행없음(E31동일production). A선택유지,F1/P0권고미승인,GPU/P5/V-G6보류. 다운로드/설치/유료없음.',
  raw='deepseek_r0_scope_e47.out'))
 
+EXPERIMENTS.append(dict(
+ id='E48',date='2026-12-08',topic='독립 데이터 이동 제어부 RTL 구현',
+ purpose='E47에서 구체화한 command/address/gather/segment/CQ/quiesce 제어를 독립 RTL로 구현하고 software ABI 기준과 대조한다.',
+ setup='기준219d865, feature/deepseek-transfer-control. 사용자는 R0 설명 뒤 go로 R0-F 구현 승인. package/frontend/region guard/planner/retire epoch/top 6 RTL, C++ mock byte-operation backend. 8 regions, command1/transaction1/CQ1, 64bit 주소. 실제 AXI/SoC data path는 연결하지 않음. fresh scratch build/PID, CCACHE_DISABLE=1, 다운로드/설치/유료 없음.',
+ result='ABI fixture185+직접 protocol6=191개×8 seeds(1528 case-runs) PASS. 요청 trace/64B CQ/mock memory digest 대조. strict lint(UNUSEDSIGNAL 제외), 별도 최대 epoch build의 wrap 거부 PASS. PAGE/INDEX/CQ/QUIESCE/ADDR32/BOUNDS RTL 변이6종 semantic FAIL/exit1 검출. source 전후 hash 동일. 제어 인수22항목 시험, actual data/AXI/128pipeline/SoC4항목 deferred. 별도 기존 production quick50/50 OK/exit0, committed cycle delta0.',
+ observation='4GiB 이상/큰 Engram row/끝주소2^64, tail/page/index-list fragment, gather duplicate/mask/마지막 invalid, extent/permission/alias/overflow, malformed backend 응답·성공 prefix, CQ/request stall·zero-latency response 유지, fence/tag/dependency/fault, active/CQ reset·ACK 지연을 확인했다. ACK 전 늦은 old-epoch write는 mock backend에서만 주입했고 buffer/epoch 재사용이 막힘을 확인했다.',
+ opinion='데이터 이동 제어는 standalone에서 재현 가능하게 검증됐다. 다음은 실제 128bit DMA/AXI backend의 포트·좁은/비정렬 접근·응답/오류/drain 인수 범위를 먼저 고정한다. 한 slot 결과로 128-request 처리율이나 A의 BW/512KiB 실현을 외삽하지 않는다.',
+ caveat='실제 DMA byte data/AXI AW-W-R-B·SRAM byte enable/물리 quiesce·coherence·SoC/MMIO/합성/120MHz/면적/전력/보드·모델/수치 backend 미검증. hard reset은 외부 bus isolation 전제. MATRIX는 payload 검사 전 UNSUPPORTED, malformed header tag는 raw snapshot tag(E46 decode 실패 tag0와 차이). epoch reset은 cache/token rollback이 아니다. C++ memory agent 결과는 실제 DMA datapath 증거가 아니다.',
+ impact='V-DP19부분(독립 제어 RTL 검증, backend/integration 미완). A 선택 유지, F1/P0 권고 미승인. P5/V-G6·기존 production/firmware 변경 없음. 검증표/엑셀·raw·source/fixture/coverage hash·인계 동시 기록. 직접 main push/병합 없음.',
+ raw='deepseek_transfer_e48.out; deepseek_transfer_quick_e48.out'))
+
 # (date, what was said, what was found, where recorded)
 CORRECTIONS = [
  ('11-23', 'xsim 전체 칩이 DONE에 도달하지 못한 원인은 SRAM 초기화 누락이라는 추정', '철회: 근거였던 trace 차이는 저장 응답의 의미 없는 값(Verilator 0 vs xsim x). 테스트벤치가 0 워드를 적재하지 않은 것은 보드 흐름과 다른 환경이라 고쳤지만 원인이라는 증거는 없음', 'E04'),

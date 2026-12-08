@@ -1,0 +1,25 @@
+E48 ABI model fixtures 185
+PASS strict RTL lint (unused field/bit warnings excluded)
+PASS transfer-control seed 1 cases 191 cycles 13420
+PASS transfer-control seed 2 cases 191 cycles 13481
+PASS transfer-control seed 3 cases 191 cycles 13574
+PASS transfer-control seed 4 cases 191 cycles 13293
+PASS transfer-control seed 5 cases 191 cycles 13763
+PASS transfer-control seed 6 cases 191 cycles 13518
+PASS transfer-control seed 7 cases 191 cycles 13418
+PASS transfer-control seed 8 cases 191 cycles 13534
+FAIL transfer-control copy_tail_15: request mismatch at 0
+PASS mutation PAGE detected (exit1)
+FAIL transfer-control bad_last_index_8: unexpected request
+PASS mutation INDEX detected (exit1)
+FAIL transfer-control copy_tail_1: CQ dropped during stall
+PASS mutation CQ detected (exit1)
+FAIL transfer-control reset before drain ACK
+PASS mutation QUIESCE detected (exit1)
+FAIL transfer-control copy_tail_1: request mismatch at 0
+PASS mutation ADDR32 detected (exit1)
+FAIL transfer-control gather_huge_extent: unexpected request
+PASS mutation BOUNDS detected (exit1)
+PASS transfer-control epoch wrap rejected after quiesce ACK
+PASS source hash stability, metadata and control acceptance22/deferred4
+E48 PASS standalone transfer-control RTL; actual DMA/AXI/128-request/SoC/timing not tested
