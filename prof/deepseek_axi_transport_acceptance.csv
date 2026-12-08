@@ -1,0 +1,26 @@
+id,area,required,status
+BT-01,preflight,kind/length/overflow/4KiB/alias/unused fields reject before any AXI VALID,rtl_simulated
+BT-02,all_lanes,source16 x destination16 x lengths1..256 exact byte sequence,rtl_simulated
+BT-03,index_fragments,"1..64B fragments at unaligned addresses, not only multiples4",rtl_simulated
+BT-04,narrow,"head/tail AxSIZE0..3, natural alignment, correct R lanes/WSTRB",rtl_simulated
+BT-05,burst,aligned interior AxSIZE4/INCR/LEN0..15; exact RLAST/WLAST,rtl_simulated
+BT-06,no_overfetch,logical source extent exact; no aligned line over-read,rtl_simulated
+BT-07,write_guards,destination gaps/sentinels unchanged; no read-modify-write,rtl_simulated
+BT-08,address64,above4GiB/Engram/highest address and no silent32bit truncation,rtl_simulated
+BT-09,AR_stall,ARVALID/header stable even if quiesce arrives,rtl_simulated
+BT-10,AW_W_independent,AWfirst/Wfirst/both blocked; VALID must not depend on READY,rtl_simulated
+BT-11,W_stall,WDATA/WSTRB/WLAST stable and complete presented burst despite quiesce,rtl_simulated
+BT-12,R_B_stall,"inter-beat delays, R/B response delays, rsp backpressure",rtl_simulated
+BT-13,read_error,"RRESP error on first/middle/last beat: finish promised burst, no destination write",rtl_simulated
+BT-14,write_error,BRESP error after partial writes: whole service error/bytes0; no next burst,rtl_simulated
+BT-15,early_B,B before AW handshake or final W handshake is protocol fault,rtl_simulated
+BT-16,RLAST,early/missing/extra RLAST cannot be declared drained by beat count alone,rtl_simulated
+BT-17,ID_response,wrong/unsolicited RID/BID quarantined; no success,rtl_simulated
+BT-18,response_hold,epoch/tag/bytes/index response stable until ready,rtl_simulated
+BT-19,quiesce_AR_R,reset under AR stall/R wait drains entire committed read obligation,rtl_simulated
+BT-20,quiesce_AW_W_B,reset with AW-only/W-only/partial-W/B-wait still completes AW+all W+B,rtl_simulated
+BT-21,quiesce_response,service response retires before ACK; ACK held until request drops,rtl_simulated
+BT-22,timeout,"timeout reports lack of progress, never proves drain or withdraws VALID",rtl_no_false_ack; watchdog_deferred
+BT-23,isolation,bad framing/wrongID needs external bus isolation guarantee before reset reuse,rtl_simulated; external_isolation_assumed
+BT-24,frontend_joint,E48 command/CQ/gather/reset tests repeated through real transport RTL,rtl_simulated
+BT-25,performance_later,no128 pipeline/timing/BW claims from single service serial read/write,deferred128_performance

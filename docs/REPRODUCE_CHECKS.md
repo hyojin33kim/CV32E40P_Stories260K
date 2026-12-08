@@ -124,3 +124,7 @@
 `bash acc/deepseek_r0/tb/run.sh`는 새 RTL 제어부를 191개×8 seeds, RTL 변이6종, epoch wrap/strict lint로 검사한다. fixture는 E46 ABI Python 모델에서 만들고 C++ mock backend와 trace/CQ/byte digest를 대조한다. 상세/한계는 [DEEPSEEK_TRANSFER_CONTROL.md](DEEPSEEK_TRANSFER_CONTROL.md)에 있다.
 
 기존 `./reproduce.sh quick`의 50항목에는 새 독립 RTL이 들어가지 않는다. E48에서 별도 실행한 quick은 기존 top/firmware의 회귀 근거이며 새 DMA/AXI/SoC 통합 증거로 계산하지 않는다.
+
+## E50: 실제 AXI 전송 RTL은 전용 시험으로 확인
+
+`bash acc/deepseek_r0/tb_axi/run.sh`는 backend80742/joint740 case-runs와 RTL 변이9종·strict lint를 검사한다. 기존 quick50항목은 새 wrapper를 포함하지 않는다. [E50 구현/재현/한계](DEEPSEEK_AXI_TRANSPORT.md)에서 전용 RTL simulation, 기존 production 회귀, 미구현인 실제 SoC/isolation 장치를 구분한다.

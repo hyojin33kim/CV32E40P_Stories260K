@@ -27,6 +27,9 @@ MAX = 200_000
 
 # exact file name or prefix (ending with *) -> description. Only what is known for sure; everything else is listed without one.
 DESC = {
+    'deepseek_axi_transport_e50.out': 'E50 actual backend+frontend AXI RTL simulation:80742 backend/740 joint case-runs and9 RTL mutations',
+    'deepseek_axi_transport_race_e50.out': 'E50 pre-fix regression failure:coincident response/quiesce ACK race; fixed and tested in E50 final suite',
+    'deepseek_axi_transport_quick_e50.out': 'E50 separate existing-production reproduce.sh quick regression; new standalone wrapper not integrated',
     'deepseek_axi_backend_e49.out': 'E49 backend scope software specification:65536 plans,7936 byte cases,10 mutations; no backend RTL/physical AXI',
     'deepseek_transfer_e48.out': 'E48 standalone transfer-control RTL:191 cases x8 seeds,6 RTL faults,epoch wrap; mock backend only',
     'deepseek_transfer_quick_e48.out': 'E48 separate unchanged-production reproduce.sh quick regression; no new transfer RTL integration',
