@@ -1,0 +1,5 @@
+priority,context,batch,per_sequence_tps_assumption,logical_GMACps,combined_link_peak_eff80_GBps,full_burst_requests_200ns_256B,F1_fast_peak_eff80_GBps,F1_backing_peak_eff80_GBps,owner_approved_workload,rtl_authorized
+P0_method_check,4096,1,1,17.849647104,19.8462065,13,19.84617786,0.00050688,False,False
+P1_capacity_index,32768,1,1,18.344574976,19.85647722,13,19.85644858,0.00050688,False,False
+P2_rate_stress,32768,1,10,183.44574976,198.5647722,125,198.5644858,0.0050688,False,False
+P3_long_context,1048576,1,10,287.46448896,200.7233642,126,200.7230778,0.0050688,False,False

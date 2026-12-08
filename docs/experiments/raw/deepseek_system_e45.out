@@ -1,0 +1,18 @@
+E45 CHECK PASS capacity conservation/lookup alignment/cache pin/batch/rates/dimensionless cost
+MUTATION DETECTED lookup scales split weights/scales granules
+MUTATION DETECTED packed alignment packed modular alignment
+MUTATION DETECTED Engram dependency sequential Engram sites
+MUTATION DETECTED shared RoPE shared RoPE batch
+MUTATION DETECTED dense pin dense pin/cache hit
+MUTATION DETECTED expert coverage dense pin/cache hit
+MUTATION DETECTED capacity conservation capacity conservation
+MUTATION DETECTED miss bypass miss bypass split
+MUTATION DETECTED rate batch
+MUTATION DETECTED efficiency efficiency
+MUTATION DETECTED price direction
+MUTATION DETECTED capacity precondition cache capacity precondition
+COUNTS {'inventory': 1, 'lookup_io': 6, 'lookup_latency': 24, 'targets': 216, 'cost_index': 48, 'milestones': 4}
+EXAMPLE {"aggregate_tps": 10, "backing_bytes_per_token": 0, "backing_capacity_if_util80_bytes": 0, "backing_data_bytes": 0, "backing_peak_if_eff80_GBps": 0.0, "backing_useful_GBps": 0.0, "batch": 1, "capacity_precondition_met": true, "context": 1048576, "enumeration_not_minimum": true, "fast_bytes_per_token": 16057869136, "fast_capacity_if_util80_bytes": 631937857300, "fast_data_bytes": 505550285840, "fast_peak_if_eff80_GBps": 200.7233642, "fast_useful_GBps": 160.57869136, "lookup_bytes_per_token": 0, "model_performance_verified": false, "per_sequence_tps": 10, "routed_miss_read_bytes_per_token": 0, "runtime_state_named_bytes": 1472806912, "schedule_and_hit_verified": false, "tier": "F0_all_resident", "uniform_routed_hit_fraction": 1.0}
+EXAMPLE {"aggregate_tps": 10, "backing_bytes_per_token": 405504, "backing_capacity_if_util80_bytes": 255102324500, "backing_data_bytes": 204081859600, "backing_peak_if_eff80_GBps": 0.0050688, "backing_useful_GBps": 0.00405504, "batch": 1, "capacity_precondition_met": true, "context": 1048576, "enumeration_not_minimum": true, "fast_bytes_per_token": 16057846224, "fast_capacity_if_util80_bytes": 376835532800, "fast_data_bytes": 301468426240, "fast_peak_if_eff80_GBps": 200.7230778, "fast_useful_GBps": 160.57846224, "lookup_bytes_per_token": 405504, "model_performance_verified": false, "per_sequence_tps": 10, "routed_miss_read_bytes_per_token": 0, "runtime_state_named_bytes": 1472806912, "schedule_and_hit_verified": false, "tier": "F1_matrix_resident", "uniform_routed_hit_fraction": 1.0}
+EXAMPLE {"aggregate_tps": 10, "backing_bytes_per_token": 4442414208.0, "backing_capacity_if_util80_bytes": 616074612500, "backing_data_bytes": 492859690000, "backing_peak_if_eff80_GBps": 55.5301776, "backing_useful_GBps": 44.42414208, "batch": 1, "capacity_precondition_met": true, "context": 1048576, "enumeration_not_minimum": true, "fast_bytes_per_token": 11615837520.0, "fast_capacity_if_util80_bytes": 21474836480, "fast_data_bytes": 17179869184, "fast_peak_if_eff80_GBps": 145.197969, "fast_useful_GBps": 116.1583752, "lookup_bytes_per_token": 405504, "model_performance_verified": false, "per_sequence_tps": 10, "routed_miss_read_bytes_per_token": 4442008704.0, "runtime_state_named_bytes": 1472806912, "schedule_and_hit_verified": false, "tier": "F2_static_route_cache_16GiB", "uniform_routed_hit_fraction": 0.015545768654684097}
+E45 PASS decision packet only; targets/tiers/prices/runtime not approved or verified 12

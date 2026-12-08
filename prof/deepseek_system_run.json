@@ -1,0 +1,70 @@
+{
+  "experiment": "E45",
+  "selected_accelerator": "A",
+  "tier_recommendation": "F1_matrix_resident",
+  "suggested_first_analysis_workload": "4K/batch1/1tps; proposed validation milestone, not product target",
+  "source_revision": "314113f8a7dadb388215396ba5fbee2c610a04d6",
+  "source_hashes": {
+    "inference/config.json": "2e84f45cf1dac8c7fcbb200e96667d4b913275690668ed496f24c7747207a809",
+    "inference/model.py": "e5decd76fe70fd56ef2f10124d245c6f64fb6a0003cc9068a1d3182a168b8d2d",
+    "inference/kernel.py": "1236c3507019ed176f5dba5e04bcea58867cf654818c6cf138ed4845398c2455",
+    "inference/engram.py": "11f35ecbead8150c35aa002b3d180ef290b05a25afe883a11884f94d476d3897",
+    "inference/convert.py": "035028340479145594a81d6084a8424e57363adf83c0d5983914783d95614d76",
+    "inference/README.md": "2834402823199ee24e9a42bdf36a0fc6daf94448f444cb062c042a057a798f1c",
+    "inference/requirements.txt": "be82bcd5775ccf8361ddd22cac53ef7b3b83434697fc3c61c75870450fb9437e"
+  },
+  "counts": {
+    "inventory": 1,
+    "lookup_io": 6,
+    "lookup_latency": 24,
+    "targets": 216,
+    "cost_index": 48,
+    "milestones": 4
+  },
+  "formulas_sha256": "608b183cb5228453294e2821f802e4b6fe0ad74dd7b336916340686a4914af27",
+  "assumptions": [
+    "distinct parameter enumeration/packed KV/complex64 rope tables; not verified residency minimum",
+    "batch capacity scales; batch execution schedule not established",
+    "F1 lookup source-split 4KiB granule worst-case fetching, base aligned, zero block-cache hits",
+    "F2 static dense-pinned cache, uniform independent expert selection, direct backing-to-engine bypass; no refill write counted",
+    "physical granule/latency/concurrency/80pct capacity utilization are illustrative",
+    "price ratios dimensionless; no quotes, currency, products or cost commitment"
+  ],
+  "exclusions": [
+    "source runtime/aliases/checkpoint size",
+    "cache lookup/address/hash traces",
+    "backing fabric/burst arbitration and compute overlap",
+    "cost of bandwidth/controllers/packaging/host/energy/software",
+    "full allocator/system slack/sampling and output temporary capacity",
+    "prefill, TP and batch design"
+  ],
+  "no_product_recommendation": true,
+  "no_market_price_claim": true,
+  "upstream_executed": false,
+  "new_rtl": false,
+  "physical_feasibility_verified": false,
+  "mutations_detected": [
+    "lookup scales",
+    "packed alignment",
+    "Engram dependency",
+    "shared RoPE",
+    "dense pin",
+    "expert coverage",
+    "capacity conservation",
+    "miss bypass",
+    "rate batch",
+    "efficiency",
+    "price direction",
+    "capacity precondition"
+  ],
+  "stale_output_removed": true,
+  "checker_sha256": "6c1ea1ab323a4dffa4a66e1142687e46f13c869e9c09f18fee76b7bb188fdabe",
+  "artifact_sha256": {
+    "deepseek_system_cost_index.csv": "966278c9258abf73dba6528c81f67c192847816d11d479a2bbeac379a31df044",
+    "deepseek_system_inventory.csv": "80749b5031f455281a8b1e1775197eda5578d832fbdd43299b0c806b4684179c",
+    "deepseek_system_lookup_io.csv": "163e90ae314b1ea25681c4ecec22d7382c6130767b835459919f3730e4e061cd",
+    "deepseek_system_lookup_latency.csv": "e3b2853f48f336185994e863317a803d30dfb3b1e6d446c8d8c3361958f812dc",
+    "deepseek_system_milestones.csv": "deac473725ac5d4f5d0c14d04576541fd9a4640369666a2601ef53bab8a42f18",
+    "deepseek_system_targets.csv": "ef889647ca32a092c6151b77a940ee6f853398e1f69460bec6eb887f9b16247e"
+  }
+}

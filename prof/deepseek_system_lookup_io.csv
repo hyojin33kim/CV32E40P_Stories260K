@@ -1,0 +1,7 @@
+layout,granule_bytes,logical_lookup_bytes,mean_fetched_bytes,worst_fetched_bytes,engram_worst_requests_per_row,embedding_worst_requests,base_alignment_assumed,cache_hits_assumed,physical_trace_verified
+source_split,256,22912,34816.0,34816,2,40,True,0,False
+packed_row,256,22912,34816.0,34816,2,40,True,0,False
+source_split,4096,22912,405504.0,405504,2,3,True,0,False
+packed_row,4096,22912,221184.0,405504,2,3,True,0,False
+source_split,65536,22912,6365184.0,6422528,2,2,True,0,False
+packed_row,65536,22912,3231744.0,6422528,2,2,True,0,False
