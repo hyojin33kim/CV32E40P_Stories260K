@@ -495,6 +495,17 @@ EXPERIMENTS.append(dict(
  impact='V-DP16부분. A/v0.2과거artifact유지·계층결정자료/코드/hash/raw/검증표·엑셀·인계보관. owner미정은firstworkload/finaltarget·tier·실제예산. GPU연기·신규RTL/P5/V-G6보류. 새취득/설치/유료/upstream/GPU/RTL/quick없음(E31동일production근거).',
  raw='deepseek_system_e45.out'))
 
+EXPERIMENTS.append(dict(
+ id='E46',date='2026-12-08',topic='A 한token 실행 DAG·DMA/coarse matrix ABI 초안',
+ purpose='operator shape/호출/공유cache/의존·값수명과DMA·matrixtile·완료/error계약을RTL검토가능한명세로연결한다.',
+ setup='기준4aa611b, profile/deepseek-execution-contract. 소유자go는명세·software검사기범위,신규RTL미착수. 고정sourcecache읽기/hash. context4096/4097/32768/1M,textB1/evenodd,직렬logicalSSA. matrix는M16/K512내부tile,CPU는operatorjob단위. Pythoncontrol model은copy/gather/fence만실행,MATRIX는unsupported거부.',
+ result='evenDAG2939nodes,matrix18그룹1470jobs/2057376tiles,MAC16129982464/index/attention기존식일치. oddmatrix1467jobs/MAC16129785856. 대표nodes473·logicalresource487/contexts4 CSV·machineABI. 192Bdescriptor matrixpayload282240Btoken vspertile395016192B,64BCQpayload94080B. codec/address/stall/gather/fence/128credit/4KiBsplit/buserror/epoch·소스변이18/18·stale제거통과.',
+ observation='HCpre는previousFFNpre/같은층attnpre를구분하고indexkey가latentRoPE전에소비되며currentcachepublish뒤attention이읽는다. source20candidate·6routed+1shared·짝홀append·M/Ntail·FP32partial최종cast만을명시했다. gather는3억8400만행규모합성table/64bitbyte주소검사포함. 예시주소는실제모델할당이아니다.',
+ opinion='hostpertile발행대신coarsejob내nestedloop를채택하는초안이적합하다. R0standalonefront-end/DMA·R1matrixbackend로검토범위를나누고수치/주소lowering/fusion gate뒤RTL범위를승인한다. A선택은유지하고F1/P0목표는권고로남긴다.',
+ caveat='fulltensor/numeric/runtime/RTL/합성/성능미검증. ABIgeometry와numericpolicy1은모든pairgolden보증아님. modelreset은가상cancel이며실busquiesce/drain·cache/tokencheckpoint복구아님. 완전한buffer배치·weightloader·vector/index/attn명령lowering및norm/RoPE/packfusion미완으로실traffic/command수변경가능. 512KiB가상datawindow는physicalmacro/ECC검증아님. CQmodel은latch이며realdriver/coherence미구현.',
+ impact='V-DP17부분. 명세2종/codec/control+생산기/검사기/CSV4+ABIjson/hash/raw/검증표·엑셀·인계. GPU연기·신규RTL/P5/V-G6보류,새취득/설치/upstream/GPU/RTL/quick없음(E31동일production).',
+ raw='deepseek_execution_e46.out'))
+
 # (date, what was said, what was found, where recorded)
 CORRECTIONS = [
  ('11-23', 'xsim 전체 칩이 DONE에 도달하지 못한 원인은 SRAM 초기화 누락이라는 추정', '철회: 근거였던 trace 차이는 저장 응답의 의미 없는 값(Verilator 0 vs xsim x). 테스트벤치가 0 워드를 적재하지 않은 것은 보드 흐름과 다른 환경이라 고쳤지만 원인이라는 증거는 없음', 'E04'),

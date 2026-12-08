@@ -1,0 +1,27 @@
+E46 DAG/TILES PASS matrix/index/attention/cadence/HC/cache edges/tails/routes
+E46 ABI/CONTROL PASS {'codec_and_address': True, 'dma_backpressure': True, 'cq_stable': True, 'gather_masks': True, 'preflight_atomic_reject': True, 'bus_error_poison': True, 'reset_epoch': True, 'arithmetic_model_executed': False}
+MUTATION DETECTED matrix calls matrix calls/parity
+MUTATION DETECTED candidate edge candidate source edge
+MUTATION DETECTED append parity matrix calls/parity
+MUTATION DETECTED HC pre handoff HC coefficient handoff
+MUTATION DETECTED cache visibility read after write publication
+MUTATION DETECTED tile first tile first
+MUTATION DETECTED tile last tile last
+MUTATION DETECTED partial cast partial cast
+MUTATION DETECTED route bounds route guard
+MUTATION DETECTED gather bound all-index preflight before writes
+MUTATION DETECTED CQ backpressure CQ stable backpressure
+MUTATION DETECTED reset pending reset ghost completion
+MUTATION DETECTED DMA bytes
+MUTATION DETECTED page boundary page splitting
+MUTATION DETECTED credit cap
+MUTATION DETECTED bus fault writes bus-error prefix
+MUTATION DETECTED dependency wait unsatisfied wait
+MUTATION DETECTED duplicate tag duplicate tag replay
+COUNTS {'operator_nodes': 2939, 'example_nodes': 473, 'resource_examples': 487, 'matrix_groups': 18, 'contexts': 4}
+context,parity,matrix_mac,index_mac,attention_mac,matrix_coarse_jobs,internal_matrix_tiles,operator_nodes,proposed_host_command_bytes,proposed_host_completion_bytes,per_tile_command_bytes_if_host
+4096,even,16129982464,109051904,1610612736,1470,2057376,2939,282240,94080,395016192
+4097,odd,16129785856,109072384,1610612736,1467,2057352,2915,281664,93888,395011584
+32768,even,16129982464,603979776,1610612736,1470,2057376,2939,282240,94080,395016192
+1048576,even,16129982464,11005853696,1610612736,1470,2057376,2939,282240,94080,395016192
+E46 PASS logical/control contract; full tensor/numeric/RTL/performance unverified 18
