@@ -47,6 +47,7 @@
 | E37 | 2026-12-07 | Profile: 차기 가속기 요구사항 초안v0.1 | envelope12/목표가정72/tile8/draft요구12, 소스변이5/5 검출. 1M packed g8 집계28,746,448,896 MAC/token,16,045,586,816 B/token; 10token/s효율0.8조건peak200,569,835,200 B/s | deepseek_requirements_e37.out |
 | E38 | 2026-12-07 | Profile R01: source검증 준비·고정명세 | HEAD메타7개총107164 B와Git blob ETag/commit기록. fixture config31/AST심볼종류검사, 크기/hash/config값·type/심볼이름·type/revision/URL/합계 오류9종과사전승인/저장소내부/비어있지않은폴더거부3종 확인.  | deepseek_source_prep_e38.out |
 | E39 | 2026-12-07 | Profile R01: 승인 source취득·hash/config/AST대조 | 7/7총107164 B가명세size/Git blob과일치, SHA256기록. 실제config31/필요정의일치. AST정적조건확인과activation/block/cast/sink/alias의in-memory변이5/5 검출. 원본파일hash재확인. requirements산 | deepseek_source_audit_e39.out |
+| E40 | 2026-12-07 | Profile R02: 독립 C 수치 기준 후보 | 각 O0/O2 형식328792/packing256/quant52/K32dot4/attention15 통과. attention C/Python BF16 출력일치, denominator 최대 상대오차0(기준2e-6). 자체 C O0/O2 attention 출력/den bi | deepseek_numeric_e40.out |
 
 ## 2. 실험별 기록
 
@@ -512,6 +513,17 @@
 - **정정 · 한계**: 정적AST조건은graph/실제tensor결과/rounding/성능증명이아니다. 원본kernel/Cgolden/GPU비교미실행, runtime shape·전체alias/tie·모델정확도·RTL/면적/전력/보드미검증. canonicalloader는승인7개범위밖이므로defaultdtype경로확정안함. source본문저장소미포함. 신규RTL/P5/V-G6보류·quick미실행(E31동일production근거).
 - **영향 · 후속**: V-DP10부분(실제byte/정적대조완료,수치/runtime미검증). PR35승인대기표현해소,source결과/지문/원시근거보관. requirements원본수치경로보충.
 - **원본 데이터 (docs/experiments/raw/)**: deepseek_source_audit_e39.out
+
+### E40 Profile R02: 독립 C 수치 기준 후보 (2026-12-07)
+
+- **목적**: 원본 mixedprecision/online attention 구조를 반영한 후보 정책과 형식 경계 검사를 고정한다.
+- **구성 / 명령**: 기준51380fb, profile/deepseek-numeric-reference. 승인된 source7개 cache hash/config 재대조만 수행. 독립 C O0/O2, RNE/SAT·직렬 FP32·host expf·BF16 probability·online64/sink. Python 유리수 형식 열거 및 독립 대조. 새 다운로드/설치/upstream import·실행 없음.
+- **결과 (측정값)**: 각 O0/O2 형식328792/packing256/quant52/K32dot4/attention15 통과. attention C/Python BF16 출력일치, denominator 최대 상대오차0(기준2e-6). 자체 C O0/O2 attention 출력/den bit일치. tie/zero/scale bias/floor/nibble/weight scale/rescale/probability/sink 변이9/9 검출. FMA contraction/vectorization off, objdump FMA 부재검사.
+- **관찰**: 형식 encode는 C 비트 반올림과 Python 표현값 유리수 거리 비교로 대조했다. 양자화 길이16~20480, attention 64행경계와64heads×640×512 포함. 큰 fixture2개는 구조입력, 실제 모델trace아님. FP4 packed code8 signed zero와 converter Python codebook0의 backend 대조 필요.
+- **의견 / 해석 (확신도)**: C 후보를 형식/상태 요구 검토에 쓰되 원본 GPU golden으로 쓰지 않는다. 다음 gate는 동일 입력 backend cast·packing·K32 GEMM·attention exp/reduce 비교이며 환경/실행범위를 먼저 정한다. R02와 신규RTL 착수는 확정하지 않는다.
+- **정정 · 한계**: RNE/SAT/NaN·누적순서·sqrt/exp/FTZ/FMA backend 미검증. FP8×FP8 GEMM 미포함. fixture 일치는 전체 IEEE/모델정확도/메모리안전/RTL bit-exact 보증아님. production RTL/공용 firmware 변경·quick 재실행 없음(E31 동일production근거). 신규RTL/P5/V-G6보류, 시스템목표미정.
+- **영향 · 후속**: V-DP11부분. C/Python 후보·hash/실행정책·attention digest·원시출력·검증표/엑셀·인계 보관. R02 backend 수치검증 남음.
+- **원본 데이터 (docs/experiments/raw/)**: deepseek_numeric_e40.out
 
 ## 3. 판단 이력 (제가 드린 의견의 정정)
 

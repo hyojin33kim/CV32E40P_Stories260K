@@ -6,11 +6,11 @@
 
 ## 1. 요약
 
-전체 76개: 통과 55, 부분 11, 미실행 8, 미정 1, 제외 1
+전체 77개: 통과 55, 부분 12, 미실행 8, 미정 1, 제외 1
 
 | 단계 | 통과 | 부분 | 미실행 | 미정 | 제외 |
 |---|---|---|---|---|---|
-| L0 도구 점검 | 3 | 7 | 0 | 0 | 0 |
+| L0 도구 점검 | 3 | 8 | 0 | 0 | 0 |
 | L1 단위 | 6 | 0 | 0 | 0 | 0 |
 | L2 통합 | 23 | 0 | 0 | 1 | 0 |
 | L3 타이밍 | 6 | 1 | 0 | 0 | 1 |
@@ -36,6 +36,7 @@
 | V-T2 | 도구 | 시뮬레이션 환경 빌드 | CPU, CPU 프로파일러, SoC 시뮬레이터 빌드 | 빌드 성공 | reproduce.sh 첫 단계 | 통과 | reproduce.sh quick 42/42 | Ubuntu 24.04, verilator 5.038, riscv64 gcc + picolibc |
 | V-T3 | 도구 | 시험이 틀림을 잡는지(변이 시험) | 기대값 또는 RTL을 일부러 훼손한 뒤 단위 시험 실행 | 불일치가 검출됨 | w8/test_w8_gemv.c, w8/run_test_w8.py | 통과 | 불일치 1,019건 검출 | 새 단위 시험을 추가할 때마다 반복 |
 | V-DP1 | Profile 계산 | DeepSeek 정적 비용표와 reference/최적화 분리 | python3 prof/check_deepseek_budget.py; 행렬 그룹 독립 합계, grouped output, expert calls/copies, scale padding, context 경계, 계산값 오류 주입 3종 | 산술·경계 검사 통과 및 변이 검출; 모델 실행 shape·수치와 실제 trace는 후속 검증 | prof/deepseek_budget.py, prof/check_deepseek_budget.py, docs/DEEPSEEK_PROFILE_ANALYSIS.md | 부분 | 행렬 소계 16,129,982,464 MAC/token, cold 가중치 15,729,942,528 B/token(계산). 산술 검사 통과, scale/expert/grouped output 변이 3종 검출(E29) | 정적 계산만 검증. upstream 모델 실행·실제 trace·RTL 측정·prefill은 미실행. 기존 quick 회귀를 재실행하지 않음 |
+| V-DP11 | Profile 수치 기준 후보 | FP4/FP8/BF16/scale·K32 dot·online64 attention 독립 C/Python 대조 | python3 prof/check_deepseek_numeric_ref.py; 자체 C O0/O2·유리수 형식 기준·변이 compile | 각 빌드 형식328792/packing256/quant52/dot4/attention15 통과; 변이9종 검출 | prof/deepseek_numeric_ref.c, check_deepseek_numeric_ref.py, deepseek_numeric_run.json | 부분 | E40 후보 RNE/SAT/직렬 FP32·host expf. attention BF16출력 및 C O0/O2 일치, denominator 최대 상대오차0. 승인 cache7개 재대조 | GPU/upstream 실행·TensorCore reduction/exp/cast·모델정확도·RTL bit-exact 미검증. FP8×FP8 GEMM미포함. E35와 별도 후보이며R02확정아님. quick미실행(E31근거) |
 | V-DP10 | Profile 실제 source 정적 대조 | 고정source7개 byte/config/AST 및원본정밀도경로 대조 | prof/deepseek_source_audit.py --source-dir <외부폴더>; deepseek_source_semantics.py --check-mutations; requirement 산술 재검사 | 7개107164 B/Git blob/SHA256/config31/정의 일치, 선택AST변이5종·산술변이5종 검출 | prof/deepseek_source_audit_result.json, deepseek_source_semantics.py, deepseek_source_static_findings.json | 부분 | E39 승인취득·정적대조완료. 원본attention64행online/BF16 probability/sink 및FP8 activation×FP4 weight확인. R02/R03/R06 표현보충, numeric CSV3종동일 | JSON/AST/text만검사. upstream import/실행·모델정확도·runtime graph/shape·전체alias·RTL미검증. E35 FP32OptionA는원본golden아님. quick이번미실행(E31근거) |
 | V-DP9 | Profile source 검증 준비 | 고정 소스 명세·byte/hash/config/AST 검사기 준비 | python3 prof/check_deepseek_source_audit.py; 자체fixture, network차단, config31·심볼종류·stale report·다운로드전guard | 고정HEAD7개107164 B 기록; fixture검사와오류9종·사전guard3종 검출 | prof/deepseek_source_audit.py, check_deepseek_source_audit.py, deepseek_source_manifest.json | 부분 | E38 준비 완료. source7개 HEAD의revision/ETag/size만 확인. 자체합성fixture config31/AST 및 오류9종, 승인/저장소내부/비어있지않은폴더 guard3종 확인 | E38당시실제source검사미실행, 후속E39에서승인취득·정적대조. R01전체완료아님. graph/alias/dtype의미/실행shape/모델/RTL미검증. quick이번미실행(E31근거) |
 | V-DP8 | Profile 요구사항 통합 | expert/projection·attention·indexer·capacity·목표율 요구사항 초안 | python3 prof/check_deepseek_requirements.py; E29/E36 교차·1M 독립수치·dtype 소계·efficiency·tile·주소 폭 검사 | envelope12/목표가정72/tile8/draft요구12 및 소스변이5종 검출 | prof/deepseek_requirements.py, check_deepseek_requirements.py, docs/DEEPSEEK_ACCELERATOR_REQUIREMENTS.md | 부분 | E37: packed g8 1M 집계28.746448896 GMAC/token·16.045586816 GB/token. 비교용10 token/s·효율0.8에서200.5698352 GB/s. 요구R01~R12 전부draft | 실제모델·전체시스템성능·source hash·저정밀도정확도·면적/전력/주파수 미검증. 목표1/10/30은가정. capacity504.077GB는distinct열거합계이며DRAM최소요구가아님. quick이번미실행(E31근거) |
@@ -146,6 +147,7 @@
 | ID | 시험 | 분류 | 우선순위 | 추정 작업량 | 선행 결정 | 상태 | 결과 / 근거 | 구현 위치 | 갱신일 |
 |---|---|---|---|---|---|---|---|---|---|
 | V-DP10 | 고정source7개 byte/config/AST 및원본정밀도경로 대조 | Profile 실제 source 정적 대조 | 1 | 정적 대조 완료; 수치/runtime 미검증 | source7개 107164 B 사용자 승인 | 부분 | E39 승인취득·정적대조완료. 원본attention64행online/BF16 probability/sink 및FP8 activation×FP4 weight확인. R02/R03/R06 표현보충, numeric CSV3종동일 | prof/deepseek_source_audit_result.json, deepseek_source_semantics.py, deepseek_source_static_findings.json | 2026-12-07 |
+| V-DP11 | FP4/FP8/BF16/scale·K32 dot·online64 attention 독립 C/Python 대조 | Profile 수치 기준 후보 | 1 | 독립 후보 통과; GPU/모델/RTL 미검증 | 승인 cache7개 읽기만; 새 취득/설치 없음 | 부분 | E40 후보 RNE/SAT/직렬 FP32·host expf. attention BF16출력 및 C O0/O2 일치, denominator 최대 상대오차0. 승인 cache7개 재대조 | prof/deepseek_numeric_ref.c, check_deepseek_numeric_ref.py, deepseek_numeric_run.json | 2026-12-07 |
 | V-DP2 | 기존 GEMV 타일과 합성 행 접근의 값·성능·전송량 | Profile RTL 측정 | 1 | — (측정 완료) | Profile 우선 지시; 기존 RTL만 사용 | 통과 | 54/54 PASS, 변이 3/3 검출(E30). 64×512 기본 조건의 연속/행별/CPU pack firmware cycles=11061/172567/1582682. W8 256×512 engine cycles 33886 대 FP32 41905 | prof/deepseek_tiles.c, deepseek_tiles.ld, deepseek_tiles.py, check_deepseek_tiles.py | 2026-12-06 |
 | V-DP3 | P2 128 KiB 분할 staging과 마지막 나머지 행 | Profile RTL 측정 | 1 | — (측정 완료) | P2 기존 파라미터; 신규 RTL 없음 | 통과 | 24/24, 변이 4/4, legacy 3/3(E32). 64행 chunk16/32의 기본 firmware cycles=1617559/1616099, staging=32/64 KiB. 65행 나머지 출력과 guard 일치 | prof/deepseek_tiles.py, deepseek_tiles.c, deepseek_tiles_p2.ld, check_deepseek_tiles.py | 2026-12-06 |
 | V-DP4 | head 재사용·score spill 및 기존 GEMV AV | Profile RTL 측정 | 1 | — (측정 완료) | Profile 우선; 기존 RTL만 사용 | 통과 | E33: 정상 13/13, 변이 7/7. 4-head 전체 cycle: 행별 CPU AV 8612684, SRAM pack CPU AV 5705232, DDR cache GEMV AV 2596028 | prof/deepseek_heads*, docs/DEEPSEEK_HEAD_REUSE_RESULTS.md | 2026-12-06 |

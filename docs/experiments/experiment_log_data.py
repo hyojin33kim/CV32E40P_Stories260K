@@ -429,6 +429,17 @@ EXPERIMENTS.append(dict(
  impact='V-DP10부분(실제byte/정적대조완료,수치/runtime미검증). PR35승인대기표현해소,source결과/지문/원시근거보관. requirements원본수치경로보충.',
  raw='deepseek_source_audit_e39.out'))
 
+EXPERIMENTS.append(dict(
+ id='E40', date='2026-12-07', topic='Profile R02: 독립 C 수치 기준 후보',
+ purpose='원본 mixedprecision/online attention 구조를 반영한 후보 정책과 형식 경계 검사를 고정한다.',
+ setup='기준51380fb, profile/deepseek-numeric-reference. 승인된 source7개 cache hash/config 재대조만 수행. 독립 C O0/O2, RNE/SAT·직렬 FP32·host expf·BF16 probability·online64/sink. Python 유리수 형식 열거 및 독립 대조. 새 다운로드/설치/upstream import·실행 없음.',
+ result='각 O0/O2 형식328792/packing256/quant52/K32dot4/attention15 통과. attention C/Python BF16 출력일치, denominator 최대 상대오차0(기준2e-6). 자체 C O0/O2 attention 출력/den bit일치. tie/zero/scale bias/floor/nibble/weight scale/rescale/probability/sink 변이9/9 검출. FMA contraction/vectorization off, objdump FMA 부재검사.',
+ observation='형식 encode는 C 비트 반올림과 Python 표현값 유리수 거리 비교로 대조했다. 양자화 길이16~20480, attention 64행경계와64heads×640×512 포함. 큰 fixture2개는 구조입력, 실제 모델trace아님. FP4 packed code8 signed zero와 converter Python codebook0의 backend 대조 필요.',
+ opinion='C 후보를 형식/상태 요구 검토에 쓰되 원본 GPU golden으로 쓰지 않는다. 다음 gate는 동일 입력 backend cast·packing·K32 GEMM·attention exp/reduce 비교이며 환경/실행범위를 먼저 정한다. R02와 신규RTL 착수는 확정하지 않는다.',
+ caveat='RNE/SAT/NaN·누적순서·sqrt/exp/FTZ/FMA backend 미검증. FP8×FP8 GEMM 미포함. fixture 일치는 전체 IEEE/모델정확도/메모리안전/RTL bit-exact 보증아님. production RTL/공용 firmware 변경·quick 재실행 없음(E31 동일production근거). 신규RTL/P5/V-G6보류, 시스템목표미정.',
+ impact='V-DP11부분. C/Python 후보·hash/실행정책·attention digest·원시출력·검증표/엑셀·인계 보관. R02 backend 수치검증 남음.',
+ raw='deepseek_numeric_e40.out'))
+
 # (date, what was said, what was found, where recorded)
 CORRECTIONS = [
  ('11-23', 'xsim 전체 칩이 DONE에 도달하지 못한 원인은 SRAM 초기화 누락이라는 추정', '철회: 근거였던 trace 차이는 저장 응답의 의미 없는 값(Verilator 0 vs xsim x). 테스트벤치가 0 워드를 적재하지 않은 것은 보드 흐름과 다른 환경이라 고쳤지만 원인이라는 증거는 없음', 'E04'),

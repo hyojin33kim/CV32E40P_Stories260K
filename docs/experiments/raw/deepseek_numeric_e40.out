@@ -1,0 +1,13 @@
+CACHED SOURCE AUDIT PASS
+PASS {"attention_cases": 15, "dot_cases": 4, "max_den_relative_error": 0.0, "optimization": "O0", "packed_pairs": 256, "primitive_checks": 328792, "quant_cases": 52}
+PASS {"attention_cases": 15, "dot_cases": 4, "max_den_relative_error": 0.0, "optimization": "O2", "packed_pairs": 256, "primitive_checks": 328792, "quant_cases": 52}
+MUTATION DETECTED TIE
+MUTATION DETECTED ZERO
+MUTATION DETECTED SCALE_BIAS
+MUTATION DETECTED FLOOR
+MUTATION DETECTED NIBBLE
+MUTATION DETECTED WEIGHT_SCALE
+MUTATION DETECTED RESCALE
+MUTATION DETECTED PROB
+MUTATION DETECTED SINK
+E40 PASS candidate numeric contract; GPU/whole-model/RTL unverified
