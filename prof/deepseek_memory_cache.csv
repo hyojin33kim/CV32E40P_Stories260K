@@ -1,0 +1,5 @@
+parity,layout,window_rows,main_rows,index_rows,window_write_bytes,main_write_bytes,index_write_bytes,cache_write_bytes,compressor_slot_write_bytes,compressor_pool_read_bytes,compressor_persistent_bytes
+even,bf16_assumption,40,4,4,40960,4096,1024,46080,12288,24576,24576
+even,packed_proposal,40,4,4,21120,1152,272,22544,12288,24576,24576
+odd,bf16_assumption,40,1,1,40960,1024,256,42240,12288,0,24576
+odd,packed_proposal,40,1,1,21120,288,68,21476,12288,0,24576

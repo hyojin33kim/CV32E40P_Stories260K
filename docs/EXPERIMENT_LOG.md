@@ -49,6 +49,7 @@
 | E39 | 2026-12-07 | Profile R01: 승인 source취득·hash/config/AST대조 | 7/7총107164 B가명세size/Git blob과일치, SHA256기록. 실제config31/필요정의일치. AST정적조건확인과activation/block/cast/sink/alias의in-memory변이5/5 검출. 원본파일hash재확인. requirements산 | deepseek_source_audit_e39.out |
 | E40 | 2026-12-07 | Profile R02: 독립 C 수치 기준 후보 | 각 O0/O2 형식328792/packing256/quant52/K32dot4/attention15 통과. attention C/Python BF16 출력일치, denominator 최대 상대오차0(기준2e-6). 자체 C O0/O2 attention 출력/den bi | deepseek_numeric_e40.out |
 | E41 | 2026-12-08 | Profile R02: GPU backend 대조 묶음 준비 | quant24/K32dot4/attention9 총37 fixture C/Python 대조. N512/20480, K32/64/512/20480, attention dim512/16·64heads/indices63~640. bundle約33.8MB scratch JSO | deepseek_backend_e41.out |
+| E42 | 2026-12-08 | Profile: activation·KV 쓰기·중간buffer 요구량 보완 | matrix18/cache4/vector3/score8/capacity8/envelope24. 행렬activation37,403,520+HC/attention벡터26,542,080=63,945,600 B/token 경계. evenKVwrite BF1646080/pack | deepseek_memory_e42.out |
 
 ## 2. 실험별 기록
 
@@ -536,6 +537,17 @@
 - **정정 · 한계**: 실제torch/TileLang API·FP4packing·TensorCore reduction/exp/cast 미검증, adapter실행환경guard는mock검사. GPU자기보고metadata는실행서명아님. final출력37fixture일치로전체graph/모델정확도/성능/RTL증명불가. production/quick변경없음(E31근거), 신규RTL/P5/V-G6보류·시스템목표미정.
 - **영향 · 후속**: V-DP12부분(준비완료·GPU미실행), R02부분유지. 고정corpus digest·검사코드/결과·raw·검증표/엑셀·인계보관. 별도GPU서버여부질문, 미응답은설치/비용승인으로해석하지않음.
 - **원본 데이터 (docs/experiments/raw/)**: deepseek_backend_e41.out
+
+### E42 Profile: activation·KV 쓰기·중간buffer 요구량 보완 (2026-12-08)
+
+- **목적**: 요구량산정으로복귀해기존E37의누락항목을이름있는메모리경계와공존사례로분리하고중복합산을막는다.
+- **구성 / 명령**: 소유자go로GPU대조를현재Profile선행에서제외·RTL수치계약전으로연기. 기준373e6f6, profile/deepseek-memory-accounting. 승인cache7개 hash/config 읽기, 자체stdlib산술. text batch1/world1/evencontext·BF16activation/선택FP32경로가정. 기존E3712envelope에배치2종을붙이며기존수치CSV불변.
+- **결과 (측정값)**: matrix18/cache4/vector3/score8/capacity8/envelope24. 행렬activation37,403,520+HC/attention벡터26,542,080=63,945,600 B/token 경계. evenKVwrite BF1646080/packed22544, odd42240/21476 B. carry24KiB. packedg8/1M조건부소계16.045609360~16.109554960 GB/token,10tps효율.8가정200.570117~201.369437 GB/s. 소스변이11/11·stale제거확인.
+- **관찰**: coldweight15.729942528GB/token지배유지. fullQ/output/HCres168KiB·LMinput/fullFP32logits525KiB는attention128/256KiB와다른공존사례. source式index A/B/C공존은1M BF16130MiB/FP32260MiB가정,concat output1,073,872,896 B. score dtype/fusion/allocator runtime미검증. 최초window component변이는총합검사에서빠져나가component소유층·합계검사를보강후검출했다.
+- **의견 / 해석 (확신도)**: GPU확보/설치보다phase별buffer map·내외부배치와logits출력계약을먼저구체화한다. R05/R07/R09/R11추가근거로사용하되특정SRAM/부품/token-s는확정하지않는다. GPU대조는RTL수치계약확정전gate로남긴다.
+- **정정 · 한계**: namedpartialtraffic만계산,시나리오두값은물리traffic상하한아님. 모든기존E37byte/KVwrite외부·compressorcarry내부가정. packedcandidate/no-concat/fusion/streamTopK는미구현제안. norm/RoPE/router/TopK/expert비선형/HC내부/Engramgate/allocator/cache/TP/prefill등누락. capacity사례합계는wholechippeak아님. runtime/GPU/RTL/모델정확도미검증.
+- **영향 · 후속**: V-DP13부분. CSV6종·생산기/검사기·source/artifact hash·raw·검증표/엑셀·인계보관. 기존E37 CSV수치보존. 신규RTL/P5/V-G6보류,목표미정. 새다운로드/설치/upstream/GPU/RTL/quick없음(E31동일production근거).
+- **원본 데이터 (docs/experiments/raw/)**: deepseek_memory_e42.out
 
 ## 3. 판단 이력 (제가 드린 의견의 정정)
 

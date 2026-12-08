@@ -1,0 +1,4 @@
+operator,calls,read_bytes,write_bytes
+hc_pre_post,80,7372800,4096000
+hc_mix_input_cast,80,3276800,6553600
+attention_query_and_output,40,2621440,2621440

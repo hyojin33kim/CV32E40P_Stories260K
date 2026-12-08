@@ -1,0 +1,13 @@
+E42 ACCOUNTING PASS {'matrix': 18, 'cache': 4, 'vector': 3, 'score': 8, 'liveness': 8, 'envelopes': 24}
+MUTATION DETECTED window ownership window write ownership
+MUTATION DETECTED source cadence cache ownership/scale
+MUTATION DETECTED packed index scale cache ownership/scale
+MUTATION DETECTED activation scale matrix boundary/scale
+MUTATION DETECTED window concat direction window concat R/W
+MUTATION DETECTED score materialization score operator IO
+MUTATION DETECTED expression coexistence expression coexistence
+MUTATION DETECTED baseline duplicate double-counted baseline
+MUTATION DETECTED efficiency efficiency
+MUTATION DETECTED compressor carry compressor state
+MUTATION DETECTED fake quant copy fake quant copy/scale
+E42 PASS analytical only; runtime/physical traffic/whole-chip peak unverified 11

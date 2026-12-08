@@ -451,6 +451,17 @@ EXPERIMENTS.append(dict(
  impact='V-DP12부분(준비완료·GPU미실행), R02부분유지. 고정corpus digest·검사코드/결과·raw·검증표/엑셀·인계보관. 별도GPU서버여부질문, 미응답은설치/비용승인으로해석하지않음.',
  raw='deepseek_backend_e41.out'))
 
+EXPERIMENTS.append(dict(
+ id='E42',date='2026-12-08',topic='Profile: activation·KV 쓰기·중간buffer 요구량 보완',
+ purpose='요구량산정으로복귀해기존E37의누락항목을이름있는메모리경계와공존사례로분리하고중복합산을막는다.',
+ setup='소유자go로GPU대조를현재Profile선행에서제외·RTL수치계약전으로연기. 기준373e6f6, profile/deepseek-memory-accounting. 승인cache7개 hash/config 읽기, 자체stdlib산술. text batch1/world1/evencontext·BF16activation/선택FP32경로가정. 기존E3712envelope에배치2종을붙이며기존수치CSV불변.',
+ result='matrix18/cache4/vector3/score8/capacity8/envelope24. 행렬activation37,403,520+HC/attention벡터26,542,080=63,945,600 B/token 경계. evenKVwrite BF1646080/packed22544, odd42240/21476 B. carry24KiB. packedg8/1M조건부소계16.045609360~16.109554960 GB/token,10tps효율.8가정200.570117~201.369437 GB/s. 소스변이11/11·stale제거확인.',
+ observation='coldweight15.729942528GB/token지배유지. fullQ/output/HCres168KiB·LMinput/fullFP32logits525KiB는attention128/256KiB와다른공존사례. source式index A/B/C공존은1M BF16130MiB/FP32260MiB가정,concat output1,073,872,896 B. score dtype/fusion/allocator runtime미검증. 최초window component변이는총합검사에서빠져나가component소유층·합계검사를보강후검출했다.',
+ opinion='GPU확보/설치보다phase별buffer map·내외부배치와logits출력계약을먼저구체화한다. R05/R07/R09/R11추가근거로사용하되특정SRAM/부품/token-s는확정하지않는다. GPU대조는RTL수치계약확정전gate로남긴다.',
+ caveat='namedpartialtraffic만계산,시나리오두값은물리traffic상하한아님. 모든기존E37byte/KVwrite외부·compressorcarry내부가정. packedcandidate/no-concat/fusion/streamTopK는미구현제안. norm/RoPE/router/TopK/expert비선형/HC내부/Engramgate/allocator/cache/TP/prefill등누락. capacity사례합계는wholechippeak아님. runtime/GPU/RTL/모델정확도미검증.',
+ impact='V-DP13부분. CSV6종·생산기/검사기·source/artifact hash·raw·검증표/엑셀·인계보관. 기존E37 CSV수치보존. 신규RTL/P5/V-G6보류,목표미정. 새다운로드/설치/upstream/GPU/RTL/quick없음(E31동일production근거).',
+ raw='deepseek_memory_e42.out'))
+
 # (date, what was said, what was found, where recorded)
 CORRECTIONS = [
  ('11-23', 'xsim 전체 칩이 DONE에 도달하지 못한 원인은 SRAM 초기화 누락이라는 추정', '철회: 근거였던 trace 차이는 저장 응답의 의미 없는 값(Verilator 0 vs xsim x). 테스트벤치가 0 워드를 적재하지 않은 것은 보드 흐름과 다른 환경이라 고쳤지만 원인이라는 증거는 없음', 'E04'),
