@@ -27,6 +27,7 @@ MAX = 200_000
 
 # exact file name or prefix (ending with *) -> description. Only what is known for sure; everything else is listed without one.
 DESC = {
+    'deepseek_v02_e44.out': 'E44 requirements v0.2: residual work/resources/batch/bank/DMA ceilings, 12 mutations, A selected; no runtime/RTL',
     'deepseek_buffers_e43.out': 'E43 selected buffer lifetimes/placement: 48 proposals, 9 mutations; no runtime/RTL',
     'deepseek_memory_e42.out': 'E42 named memory accounting: activation/cache writes/score/concat/liveness; 11 mutations, no runtime/RTL',
     'deepseek_backend_e41.out': 'E41 offline backend corpus/comparator: 37 candidates, 20 faults; no GPU execution',

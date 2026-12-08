@@ -1,0 +1,21 @@
+E44 CHECK PASS source casts/residual units/role reservations/batch reuse/ports/DMA/resource ceilings
+MUTATION DETECTED shared nonlinear shared expert nonlinear
+MUTATION DETECTED router precision router tensor dtype
+MUTATION DETECTED router materialization router materialization
+MUTATION DETECTED router tile router tile
+MUTATION DETECTED granule floor macro granules
+MUTATION DETECTED ECC code bit overhead
+MUTATION DETECTED double spill placed activation duplicate/missing
+MUTATION DETECTED batch reuse batch no reuse
+MUTATION DETECTED aggregate MAC aggregate MAC
+MUTATION DETECTED DMA credits DMA credits
+MUTATION DETECTED ceiling max resource ceiling min
+MUTATION DETECTED FP4 expansion local staged matrix traffic
+COUNTS {'work': 140, 'precision': 18, 'nonlinear_io': 3, 'supplements': 4, 'resources': 18, 'demands': 324, 'ceilings': 288, 'dma': 36, 'dma_ceilings': 108, 'bank_rates': 27, 'cache_sensitivity': 108, 'vector_rates': 420, 'candidates': 3, 'requirements': 12}
+MATRIX_LOCAL_BYTES 50544837632
+CANDIDATE {"added_dma_role_bytes": 36864, "added_hc_post_tile_bytes": 24576, "added_router_weight_tile_bytes": 32768, "base_e43_address_bytes": 289984, "burst_bytes": 256, "candidate": "g8_external", "descriptor_bytes": 4096, "dma_credits": 128, "ecc_9_over_8": true, "fits_selected_384k": true, "fits_selected_512k": true, "full_return_reserve_bytes": 32768, "optional_code_storage_bytes": 387072, "private_reserved_bytes": 32768, "queue_profile": "deep", "rounded_data_bytes": 344064, "supplemented_shared_span_bytes": 302336, "whole_chip_feasible": false}
+CANDIDATE {"added_dma_role_bytes": 36864, "added_hc_post_tile_bytes": 24576, "added_router_weight_tile_bytes": 32768, "base_e43_address_bytes": 372224, "burst_bytes": 256, "candidate": "g16_external", "descriptor_bytes": 4096, "dma_credits": 128, "ecc_9_over_8": true, "fits_selected_384k": false, "fits_selected_512k": true, "full_return_reserve_bytes": 32768, "optional_code_storage_bytes": 460800, "private_reserved_bytes": 65536, "queue_profile": "deep", "rounded_data_bytes": 409600, "supplemented_shared_span_bytes": 343552, "whole_chip_feasible": false}
+CANDIDATE {"added_dma_role_bytes": 36864, "added_hc_post_tile_bytes": 24576, "added_router_weight_tile_bytes": 32768, "base_e43_address_bytes": 685120, "burst_bytes": 256, "candidate": "g8_internal_logits", "descriptor_bytes": 4096, "dma_credits": 128, "ecc_9_over_8": true, "fits_selected_384k": false, "fits_selected_512k": false, "full_return_reserve_bytes": 32768, "optional_code_storage_bytes": 829440, "private_reserved_bytes": 32768, "queue_profile": "deep", "rounded_data_bytes": 737280, "supplemented_shared_span_bytes": 689216, "whole_chip_feasible": false}
+EXAMPLE_DEMAND {"aggregate_tps": 10, "batch": 1, "candidate": "g8_external", "compute_schedule_and_capacity_verified": false, "conditional_bytes_per_batch": 16057869136, "context": 1048576, "logical_mac_per_s": 287464488960, "packed_kv_capacity_bytes": 935936000, "per_sequence_tps": 10, "reuse_assumption": "none", "useful_link_bytes_per_s": 160578691360}
+EXAMPLE_DMA {"assumed_descriptor_bytes": 4032, "assumed_latency_ns": 200, "bandwidth_delay_credits": 126, "burst_bytes": 256, "full_inflight_payload_bytes": 32256, "measured": false, "useful_bytes_per_s": 160578691360}
+E44 PASS analytical requirements v0.2; full runtime/physical performance unverified 12

@@ -1,0 +1,5 @@
+context,assumed_max_seq_len,router_fp32_weight_elements,router_extra_source_materialized_rw_bytes,router_parameter_bf16_bytes,norm_weight_bf16_bytes,norm_weight_fp32_bytes,hc_base_scale_fp32_bytes,attention_sink_fp32_bytes,route_bias_fp32_bytes,engram_qk_weight_bf16_bytes,rope_two_tables_complex64_bytes,rope_ideal_row_reads_bytes,host_sampling_positive_peak_bytes,host_sampling_exp_random_values,host_sampling_argmax_compares,host_temperature_zero_extra_arrays_bytes
+4096,4096,78643200,629145600,157286400,977920,1955840,8640,10240,61440,163840,2097152,34816,2068480,129280,129279,0
+32768,32768,78643200,629145600,157286400,977920,1955840,8640,10240,61440,163840,16777216,34816,2068480,129280,129279,0
+131072,131072,78643200,629145600,157286400,977920,1955840,8640,10240,61440,163840,67108864,34816,2068480,129280,129279,0
+1048576,1048576,78643200,629145600,157286400,977920,1955840,8640,10240,61440,163840,536870912,34816,2068480,129280,129279,0

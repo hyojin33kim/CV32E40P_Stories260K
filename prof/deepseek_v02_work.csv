@@ -1,0 +1,141 @@
+context,operator,unit,count,evidence
+4096,activation/cache quantization,quantized_values,5689856,named source conversions; fused implementation latency unknown
+4096,activation/cache quantization,scale_groups,177872,per32 except compressed KV per16
+4096,RMSNorm,square,488960,model.py:RMSNorm; BF16 data/FP32 reduction assumption
+4096,RMSNorm,reduction_add,488791,"named norm calls, even decode"
+4096,RMSNorm,rsqrt,169,one per normalized vector
+4096,RMSNorm,multiply,977920,normalize and learned weight
+4096,HC statistics,square,1638400,hc_mixes; matrix MAC already counted
+4096,HC statistics,rsqrt,80,one flattened residual statistic
+4096,HC pre,multiply,1638400,collapse HC streams
+4096,HC pre,reduction_add,1228800,collapse HC streams
+4096,HC post,multiply,8192000,comb residual and post input
+4096,HC post,add,6553600,comb sum and residual addition
+4096,HC Sinkhorn,sigmoid,640,"kernel.py:hc_split_sinkhorn, pre/post"
+4096,HC Sinkhorn,exp,1280,initial row softmax
+4096,HC Sinkhorn,divide,51200,20 row/column normalizations
+4096,SwiGLU,silu,645120,one selected/shared expert at a time
+4096,SwiGLU,multiply,645120,silu(gate)*up; silu implementation not decomposed
+4096,SwiGLU,clamp_compare,1935360,"up two sides, gate upper bound"
+4096,routing weights,divide,240,ModelArgs norm_topk_prob=True; six selected weights
+4096,routing,softplus_sqrt,15360,Gate score_func sqrtsoftplus; threshold/backend implementation unknown
+4096,routing,heap_compare_upper,107520,"proposed binary heap top6, upper budget, not torch algorithm"
+4096,index non-dot,relu,851968,candidate-only scan proposal; full reference executes more
+4096,index non-dot,multiply,851968,head weighting
+4096,index non-dot,reduction_add,825344,sum 32 heads
+4096,fine TopK,heap_compare_upper,505856,top512 proposed heap budget; not measured comparisons
+4096,candidate block max,compare,3584,"block8 reduction, proposal"
+4096,fine id sort,sort_compare_upper,36864,512 selected ids mergesort budget; original torch sort algorithm unspecified
+4096,candidate TopK,heap_compare_upper,11776,"top2048 block records at layer20, proposed heap budget"
+4096,RoPE,multiply,694272,complex multiply: four scalar products per pair
+4096,RoPE,add,347136,complex multiply: two adds per pair
+4096,reference online attention,exp,1600000,"probabilities, block rescale, sink; candidate E36 two-pass differs"
+4096,reference online attention,divide,1310720,final normalization
+4096,compress pool,softmax_elements,3072,"three encoder groups, ratio2, even completion"
+4096,Engram gate,weighted_dot_elements,40960,per-HC normalized gate; parameter product and norm costs remain separate
+4096,Engram gate,sigmoid,8,one scalar gate per HC copy
+32768,activation/cache quantization,quantized_values,5689856,named source conversions; fused implementation latency unknown
+32768,activation/cache quantization,scale_groups,177872,per32 except compressed KV per16
+32768,RMSNorm,square,488960,model.py:RMSNorm; BF16 data/FP32 reduction assumption
+32768,RMSNorm,reduction_add,488791,"named norm calls, even decode"
+32768,RMSNorm,rsqrt,169,one per normalized vector
+32768,RMSNorm,multiply,977920,normalize and learned weight
+32768,HC statistics,square,1638400,hc_mixes; matrix MAC already counted
+32768,HC statistics,rsqrt,80,one flattened residual statistic
+32768,HC pre,multiply,1638400,collapse HC streams
+32768,HC pre,reduction_add,1228800,collapse HC streams
+32768,HC post,multiply,8192000,comb residual and post input
+32768,HC post,add,6553600,comb sum and residual addition
+32768,HC Sinkhorn,sigmoid,640,"kernel.py:hc_split_sinkhorn, pre/post"
+32768,HC Sinkhorn,exp,1280,initial row softmax
+32768,HC Sinkhorn,divide,51200,20 row/column normalizations
+32768,SwiGLU,silu,645120,one selected/shared expert at a time
+32768,SwiGLU,multiply,645120,silu(gate)*up; silu implementation not decomposed
+32768,SwiGLU,clamp_compare,1935360,"up two sides, gate upper bound"
+32768,routing weights,divide,240,ModelArgs norm_topk_prob=True; six selected weights
+32768,routing,softplus_sqrt,15360,Gate score_func sqrtsoftplus; threshold/backend implementation unknown
+32768,routing,heap_compare_upper,107520,"proposed binary heap top6, upper budget, not torch algorithm"
+32768,index non-dot,relu,4718592,candidate-only scan proposal; full reference executes more
+32768,index non-dot,multiply,4718592,head weighting
+32768,index non-dot,reduction_add,4571136,sum 32 heads
+32768,fine TopK,heap_compare_upper,2801664,top512 proposed heap budget; not measured comparisons
+32768,candidate block max,compare,28672,"block8 reduction, proposal"
+32768,fine id sort,sort_compare_upper,36864,512 selected ids mergesort budget; original torch sort algorithm unspecified
+32768,candidate TopK,heap_compare_upper,94208,"top2048 block records at layer20, proposed heap budget"
+32768,RoPE,multiply,694272,complex multiply: four scalar products per pair
+32768,RoPE,add,347136,complex multiply: two adds per pair
+32768,reference online attention,exp,1600000,"probabilities, block rescale, sink; candidate E36 two-pass differs"
+32768,reference online attention,divide,1310720,final normalization
+32768,compress pool,softmax_elements,3072,"three encoder groups, ratio2, even completion"
+32768,Engram gate,weighted_dot_elements,40960,per-HC normalized gate; parameter product and norm costs remain separate
+32768,Engram gate,sigmoid,8,one scalar gate per HC copy
+131072,activation/cache quantization,quantized_values,5689856,named source conversions; fused implementation latency unknown
+131072,activation/cache quantization,scale_groups,177872,per32 except compressed KV per16
+131072,RMSNorm,square,488960,model.py:RMSNorm; BF16 data/FP32 reduction assumption
+131072,RMSNorm,reduction_add,488791,"named norm calls, even decode"
+131072,RMSNorm,rsqrt,169,one per normalized vector
+131072,RMSNorm,multiply,977920,normalize and learned weight
+131072,HC statistics,square,1638400,hc_mixes; matrix MAC already counted
+131072,HC statistics,rsqrt,80,one flattened residual statistic
+131072,HC pre,multiply,1638400,collapse HC streams
+131072,HC pre,reduction_add,1228800,collapse HC streams
+131072,HC post,multiply,8192000,comb residual and post input
+131072,HC post,add,6553600,comb sum and residual addition
+131072,HC Sinkhorn,sigmoid,640,"kernel.py:hc_split_sinkhorn, pre/post"
+131072,HC Sinkhorn,exp,1280,initial row softmax
+131072,HC Sinkhorn,divide,51200,20 row/column normalizations
+131072,SwiGLU,silu,645120,one selected/shared expert at a time
+131072,SwiGLU,multiply,645120,silu(gate)*up; silu implementation not decomposed
+131072,SwiGLU,clamp_compare,1935360,"up two sides, gate upper bound"
+131072,routing weights,divide,240,ModelArgs norm_topk_prob=True; six selected weights
+131072,routing,softplus_sqrt,15360,Gate score_func sqrtsoftplus; threshold/backend implementation unknown
+131072,routing,heap_compare_upper,107520,"proposed binary heap top6, upper budget, not torch algorithm"
+131072,index non-dot,relu,12582912,candidate-only scan proposal; full reference executes more
+131072,index non-dot,multiply,12582912,head weighting
+131072,index non-dot,reduction_add,12189696,sum 32 heads
+131072,fine TopK,heap_compare_upper,7471104,top512 proposed heap budget; not measured comparisons
+131072,candidate block max,compare,114688,"block8 reduction, proposal"
+131072,fine id sort,sort_compare_upper,36864,512 selected ids mergesort budget; original torch sort algorithm unspecified
+131072,candidate TopK,heap_compare_upper,376832,"top2048 block records at layer20, proposed heap budget"
+131072,RoPE,multiply,694272,complex multiply: four scalar products per pair
+131072,RoPE,add,347136,complex multiply: two adds per pair
+131072,reference online attention,exp,1600000,"probabilities, block rescale, sink; candidate E36 two-pass differs"
+131072,reference online attention,divide,1310720,final normalization
+131072,compress pool,softmax_elements,3072,"three encoder groups, ratio2, even completion"
+131072,Engram gate,weighted_dot_elements,40960,per-HC normalized gate; parameter product and norm costs remain separate
+131072,Engram gate,sigmoid,8,one scalar gate per HC copy
+1048576,activation/cache quantization,quantized_values,5689856,named source conversions; fused implementation latency unknown
+1048576,activation/cache quantization,scale_groups,177872,per32 except compressed KV per16
+1048576,RMSNorm,square,488960,model.py:RMSNorm; BF16 data/FP32 reduction assumption
+1048576,RMSNorm,reduction_add,488791,"named norm calls, even decode"
+1048576,RMSNorm,rsqrt,169,one per normalized vector
+1048576,RMSNorm,multiply,977920,normalize and learned weight
+1048576,HC statistics,square,1638400,hc_mixes; matrix MAC already counted
+1048576,HC statistics,rsqrt,80,one flattened residual statistic
+1048576,HC pre,multiply,1638400,collapse HC streams
+1048576,HC pre,reduction_add,1228800,collapse HC streams
+1048576,HC post,multiply,8192000,comb residual and post input
+1048576,HC post,add,6553600,comb sum and residual addition
+1048576,HC Sinkhorn,sigmoid,640,"kernel.py:hc_split_sinkhorn, pre/post"
+1048576,HC Sinkhorn,exp,1280,initial row softmax
+1048576,HC Sinkhorn,divide,51200,20 row/column normalizations
+1048576,SwiGLU,silu,645120,one selected/shared expert at a time
+1048576,SwiGLU,multiply,645120,silu(gate)*up; silu implementation not decomposed
+1048576,SwiGLU,clamp_compare,1935360,"up two sides, gate upper bound"
+1048576,routing weights,divide,240,ModelArgs norm_topk_prob=True; six selected weights
+1048576,routing,softplus_sqrt,15360,Gate score_func sqrtsoftplus; threshold/backend implementation unknown
+1048576,routing,heap_compare_upper,107520,"proposed binary heap top6, upper budget, not torch algorithm"
+1048576,index non-dot,relu,85983232,candidate-only scan proposal; full reference executes more
+1048576,index non-dot,multiply,85983232,head weighting
+1048576,index non-dot,reduction_add,83296256,sum 32 heads
+1048576,fine TopK,heap_compare_upper,51052544,top512 proposed heap budget; not measured comparisons
+1048576,candidate block max,compare,917504,"block8 reduction, proposal"
+1048576,fine id sort,sort_compare_upper,36864,512 selected ids mergesort budget; original torch sort algorithm unspecified
+1048576,candidate TopK,heap_compare_upper,3014656,"top2048 block records at layer20, proposed heap budget"
+1048576,RoPE,multiply,694272,complex multiply: four scalar products per pair
+1048576,RoPE,add,347136,complex multiply: two adds per pair
+1048576,reference online attention,exp,1600000,"probabilities, block rescale, sink; candidate E36 two-pass differs"
+1048576,reference online attention,divide,1310720,final normalization
+1048576,compress pool,softmax_elements,3072,"three encoder groups, ratio2, even completion"
+1048576,Engram gate,weighted_dot_elements,40960,per-HC normalized gate; parameter product and norm costs remain separate
+1048576,Engram gate,sigmoid,8,one scalar gate per HC copy

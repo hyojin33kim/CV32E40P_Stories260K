@@ -473,6 +473,17 @@ EXPERIMENTS.append(dict(
  impact='V-DP14부분. CSV3종/생산기/검사기/source·artifact hash/raw/검증표·엑셀·인계보관. GPU연기,신규RTL/P5/V-G6보류·목표미정. sourcecache읽기/hash와자체계산만,새취득/설치/upstream/GPU/RTL/quick없음(E31동일production근거).',
  raw='deepseek_buffers_e43.out'))
 
+EXPERIMENTS.append(dict(
+ id='E44',date='2026-12-08',topic='Profile 자율분석묶음: 요구사항v0.2·후보비교/A선택',
+ purpose='잔여연산/메모리·service/bank/port/DMA·시스템조건민감도를묶어후속가속기요구사항과우선안/대안을완성한다.',
+ setup='기준c15b530, profile/deepseek-requirements-v02. 소유자자율분석go후진행중우선안대로로A선택. 승인cache7 hash/config읽기·자체stdlib계산만. E37/E42/E43과거artifact불변. context4K~1M/per-seq1·10·30tps/batch1·4·16·reuse/cache축은목표미정가정. 기본runtime4/4096의override실행없음.',
+ result='CSV14종: work140/precision18/nonlinearIO3/supplements4/resources18/demands324/ceilings288/DMA36+DMAceiling108/bank27/cache108/vector420/candidates3/requirements12. 소스변이12/12·stale제거확인. A selected g8/M16K512/weight1bank/queryAV1벌/외부QO·full-logits·hostsampling/main_hidden보존/512KiB검토범위. DMA128payload+descriptor·router32KiB·HCpost24KiB·granule16KiB·선택9/8codebit포함A336data/378codedKiB,B400/450,C720/810KiB.',
+ observation='Gate는weight저장BF16이나x.float/weight.float로FP32tensor실행. 원본식전체cast추가629145600B/token은진단이며A는tile변환으로외부임시제거가정. A1Mbatch1/10tps예16.057869136GB/token·peak200.7233642GB/s(효율.8)·logical287.46448896GMAC/s,256B200ns126동시요청필요.32request는40.96GB/s서비스. named matrixlocal50.544837632GB/token은10tps/400MHz32Bport상당40개. hostsampler약1.97MiB·RoPEmaxseq1M512MiB가정.',
+ opinion='A를선택된후속설계기준으로고정하고B(g16)는local450KiB대비외부절감0.8306688GB/s(1M10tps예)가정당화될때대안으로남긴다. C는logits내부810KiB상당에sampling미포함으로후순위. 목표context/tps/batch·외부tier/비용이결정되면DMA깊이/대역폭/최소RTL을구체화한다. 512KiB는설계검토범위로macro/구현승인아님.',
+ caveat='모든R01~R12draft/RTLfalse. mixedMACproxy는native형식처리율검증아님. namedservice min은비선형/host/DAG지연미포함상한. TopKheap상한/streaming/fusion/sourceprecision/원본결과/batch/cache/routing/physicaltraffic/전체capacity/bank/port/ECC/DMA/면적/전력/timing미검증. runtime기본maxbatch4/maxseq4096이며분석축override는미실행. 후처리출력/RNG상세계약남음.',
+ impact='V-DP15부분. v0.2현재요구·상세분석·v0.1보관본·CSV14/코드/hash/raw·검증표/엑셀·인계. 자율분석묶음완료·A소유자선택반영. GPU연기·신규RTL/P5/V-G6보류. 새취득/설치/유료/upstream/GPU/RTL/quick없음(E31동일production근거).',
+ raw='deepseek_v02_e44.out'))
+
 # (date, what was said, what was found, where recorded)
 CORRECTIONS = [
  ('11-23', 'xsim 전체 칩이 DONE에 도달하지 못한 원인은 SRAM 초기화 누락이라는 추정', '철회: 근거였던 trace 차이는 저장 응답의 의미 없는 값(Verilator 0 vs xsim x). 테스트벤치가 0 워드를 적재하지 않은 것은 보드 흐름과 다른 환경이라 고쳤지만 원인이라는 증거는 없음', 'E04'),
