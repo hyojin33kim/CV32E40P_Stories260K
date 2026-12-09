@@ -50,6 +50,22 @@
 - owner 확정(2026-12-09): v1 목표 ctx 32K, KV/GDN은 head 분할로 시작(GDN은 value-head 분할), 8타일 그룹은 ring에서 연속 배치(sequence 분할 전환 여지), MAC 최소 336·설계 목표 약 500 GMAC/s.
 - mutation 4/4 검출(GQA 무시, KV 원소 크기, attention head 수, full-attention 간격).
 
+## 확정 타일 사양 (owner 확정 2026-12-09) 과 이 사양의 이론 속도
+| 항목 | 확정값 | 상태 |
+|---|---|---|
+| 공정 | 삼성 8nm | 사실(owner 확정). PDK/라이브러리/메모리 컴파일러 자료는 미확인 → 1 GHz 타이밍·면적·전력 **미검증** |
+| MAC 배열 | 512 MAC × 1 GHz = 512 GMAC/s (출력 16행 × 32 내적, 스트리밍 GEMV 엔진) | 확정. 최소 요구 336, 이 값은 1.5배 마진 |
+| 활성값 | FP8 | 확정 |
+| 4-bit 가중치 | 블록 32 공유 scale, 블록 내 누적 후 scale 곱, FP32 누적 | 확정. 원소 타입(FP4 E2M1 대 INT4)과 scale 형식은 명시되지 않아 **FP4(E2M1)+블록32 scale로 가정**(repo DeepSeek 소스 감사의 FP4 K32 scale 방식과 같은 계열). 정확도(미해결 4)는 미검증 |
+| prefetch SRAM(L4, 약 5.4 MB) | 제외 | 확정. 필수 온칩 SRAM 약 1 MB(추정) |
+| KV/GDN | v1 ctx 32K, head 분할, 8타일 ring 연속 배치 | 확정(앞 절) |
+- 파생(사실, 산식): 가중치 스트림 168 B/cycle = 4-bit 336개/cycle → MAC 이용률 약 66%(eff 100%) / 46%(eff 70%).
+- 이론 속도(32K, 32T/3p, head 분할 KV 4타일 경계, 병목 타일 연산 10.81 GMAC/token): 연산 21.1 ms, 메모리 36.9 ms(eff100)/52.7 ms(eff70).
+  - 읽기·연산 **겹침**: 25.1(eff100) / 18.0(eff70) tok/s — 메모리 지배.
+  - **완전 직렬**: 16.4(eff100, -35%) / 13.0(eff70, -28%) tok/s.
+  - L4 제외로 통신 2.94 ms는 그대로 직렬 가산(숨기면 +6~9%의 상한을 포기).
+- 미검증: 8nm에서 512 MAC @ 1 GHz 타이밍 수렴·면적·전력, DDR5 지연(FIFO 64 KB 가정), 양자화 정확도, 겹침 구현.
+
 ## 미해결 항목 상태 (지시서 §4)
 1 포트 3 vs ring 충돌: 미해결(headline 3p, fallback 2p 병기). 2 GDN key head 16/KV head 4의 32타일 shard: 미해결(모델은 이상적 shard 가정, KV head 4개라 균등 분할 불가 — 위험). 3 expert 활성 분포: 미확인(균일 가정). 4 expert 4-bit 정확도: 미확인. 5 원본 config/shard 헤더: 미확인(우회 안 함). 6 DDR5 효율: 가정. 7 DeepSeek PR 충돌: 공용 파일 변경은 마지막 커밋에만.
 

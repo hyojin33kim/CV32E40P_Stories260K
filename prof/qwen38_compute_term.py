@@ -104,7 +104,7 @@ def critical_macs(cfg, rows, ctx, tiles, ml, ml_override=None):
     return dict(exp=exp, non=non, att=att, total=exp + non + att)
 
 
-def part_c(ctx=32768, kvb=1, tiles=32, ports=3, rates=(336e9, 500e9), effs=(1.0, 0.7)):
+def part_c(ctx=32768, kvb=1, tiles=32, ports=3, rates=(336e9, 512e9), effs=(1.0, 0.7)):
     """v1 decision: head split, KV on the 4 KV-head tiles (worst-case KV read), MAC rate vs memory time."""
     tm = load(os.path.join(HERE, "qwen38_tile_model.py"), "tm_c")
     cfgp, opp = os.path.join(HERE, "qwen38_config.json"), os.path.join(HERE, "qwen38_opmap.csv")

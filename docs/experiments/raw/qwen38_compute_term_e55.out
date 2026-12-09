@@ -36,9 +36,9 @@ PART C (v1 decision: ctx 32K, head split, KV on 4 tiles, 32T/3p, 4-bit expert, K
 critical-path MACs/token/tile: experts 8.63 G (max-load straggler) + non-expert 1.42 G + attention 0.77 G = 10.81 G
 eff   rate GMAC/s  t_mem ms  t_cmp ms  tok/s mem-only  overlapped  fully-serial
 1.00        336      36.9      32.2           25.1        25.1          13.9
-1.00        500      36.9      21.6           25.1        25.1          16.3
+1.00        512      36.9      21.1           25.1        25.1          16.4
 0.70        336      52.7      32.2           18.0        18.0          11.4
-0.70        500      52.7      21.6           18.0        18.0          12.9
+0.70        512      52.7      21.1           18.0        18.0          13.0
 
 self-check OK: KV bytes and attention MACs pinned; tok/s falls with ctx
   mutation DETECTED  GQA ignored (kv heads 4->64): KV bytes
