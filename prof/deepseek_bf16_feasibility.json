@@ -1,0 +1,142 @@
+{
+  "accounting_and_source_faults_detected": [
+    "BF16_as_one_byte",
+    "omit_KV_buffer",
+    "omit_pipeline_replication",
+    "use_per_SM_limit",
+    "strict_boundary_rejection",
+    "num_stages = 2",
+    "block = 64",
+    "q_shared = T.alloc_shared((h, d), BF16)"
+  ],
+  "bf16_mma_hardware_supported": true,
+  "budgets": [
+    {
+      "conclusion": "conditional arithmetic budget only; compiler padding/buffering/liveness/registers not verified",
+      "declared_bytes": 100352,
+      "declared_fits": true,
+      "dim": 512,
+      "heads": 16,
+      "kv_bytes": 65536,
+      "kv_copies": 1,
+      "limit_bytes": 101376,
+      "optimistic_output_reuse_bytes": 83968,
+      "optimistic_reuse_fits": true,
+      "output_bytes": 16384,
+      "probability_bytes": 2048,
+      "q_bytes": 16384,
+      "threads_fit": true
+    },
+    {
+      "conclusion": "conditional arithmetic budget only; compiler padding/buffering/liveness/registers not verified",
+      "declared_bytes": 165888,
+      "declared_fits": false,
+      "dim": 512,
+      "heads": 16,
+      "kv_bytes": 131072,
+      "kv_copies": 2,
+      "limit_bytes": 101376,
+      "optimistic_output_reuse_bytes": 149504,
+      "optimistic_reuse_fits": false,
+      "output_bytes": 16384,
+      "probability_bytes": 2048,
+      "q_bytes": 16384,
+      "threads_fit": true
+    },
+    {
+      "conclusion": "conditional arithmetic budget only; compiler padding/buffering/liveness/registers not verified",
+      "declared_bytes": 204800,
+      "declared_fits": false,
+      "dim": 512,
+      "heads": 64,
+      "kv_bytes": 65536,
+      "kv_copies": 1,
+      "limit_bytes": 101376,
+      "optimistic_output_reuse_bytes": 139264,
+      "optimistic_reuse_fits": false,
+      "output_bytes": 65536,
+      "probability_bytes": 8192,
+      "q_bytes": 65536,
+      "threads_fit": true
+    },
+    {
+      "conclusion": "conditional arithmetic budget only; compiler padding/buffering/liveness/registers not verified",
+      "declared_bytes": 270336,
+      "declared_fits": false,
+      "dim": 512,
+      "heads": 64,
+      "kv_bytes": 131072,
+      "kv_copies": 2,
+      "limit_bytes": 101376,
+      "optimistic_output_reuse_bytes": 204800,
+      "optimistic_reuse_fits": false,
+      "output_bytes": 65536,
+      "probability_bytes": 8192,
+      "q_bytes": 65536,
+      "threads_fit": true
+    }
+  ],
+  "checker_sha256": "427dc029dcfa0ee64c747c41bb3c051ac91a35f0350da3024f0e6499bc098746",
+  "device": {
+    "compute_major": 8,
+    "compute_minor": 6,
+    "gpu": "NVIDIA GeForce RTX 3060",
+    "max_threads_per_block": 1024,
+    "registers_per_block": 65536,
+    "shared_default_bytes": 49152,
+    "shared_optin_bytes": 101376,
+    "shared_per_sm_bytes": 102400
+  },
+  "device_evidence_sha256": "ad2a40b0815b35f41e6d9e71557c9625ea58edf3d6e7790051ee0ae7fad87bc0",
+  "experiment": "E53",
+  "fp8_mma_sm89_necessary_condition": false,
+  "installation_performed": false,
+  "kernel_compiled": false,
+  "kernel_executed": false,
+  "nvcc_on_path": false,
+  "packages": {
+    "tilelang": false,
+    "torch": false
+  },
+  "register_requirement_not_estimated": true,
+  "script_sha256": "7aa54e759fbe396ea207268262b19594d8552785dff2e0b8f1cd8632c31ee892",
+  "source_allocations": {
+    "buffers": {
+      "acc_s_cast": [
+        "h",
+        "block"
+      ],
+      "kv_shared": [
+        "block",
+        "d"
+      ],
+      "o_shared": [
+        "h",
+        "d"
+      ],
+      "q_shared": [
+        "h",
+        "d"
+      ]
+    },
+    "bytes_per_element": 2,
+    "constants": {
+      "block": 64,
+      "num_stages": 2,
+      "threads": 256
+    },
+    "source_line": 311
+  },
+  "source_hashes": {
+    "inference/README.md": "2834402823199ee24e9a42bdf36a0fc6daf94448f444cb062c042a057a798f1c",
+    "inference/config.json": "2e84f45cf1dac8c7fcbb200e96667d4b913275690668ed496f24c7747207a809",
+    "inference/convert.py": "035028340479145594a81d6084a8424e57363adf83c0d5983914783d95614d76",
+    "inference/engram.py": "11f35ecbead8150c35aa002b3d180ef290b05a25afe883a11884f94d476d3897",
+    "inference/kernel.py": "1236c3507019ed176f5dba5e04bcea58867cf654818c6cf138ed4845398c2455",
+    "inference/model.py": "e5decd76fe70fd56ef2f10124d245c6f64fb6a0003cc9068a1d3182a168b8d2d",
+    "inference/requirements.txt": "be82bcd5775ccf8361ddd22cac53ef7b3b83434697fc3c61c75870450fb9437e"
+  },
+  "source_num_stages_is_not_proof_of_two_kv_buffers": true,
+  "source_revision": "314113f8a7dadb388215396ba5fbee2c610a04d6",
+  "upstream_imported": false
+}

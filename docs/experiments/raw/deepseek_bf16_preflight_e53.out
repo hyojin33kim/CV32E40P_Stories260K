@@ -1,0 +1,17 @@
+DEVICE_MEASURED {"compute_major": 8, "compute_minor": 6, "gpu": "NVIDIA GeForce RTX 3060", "max_threads_per_block": 1024, "registers_per_block": 65536, "shared_default_bytes": 49152, "shared_optin_bytes": 101376, "shared_per_sm_bytes": 102400}
+GPU NVIDIA GeForce RTX 3060 SM 86 optin_shared_bytes 101376
+BUDGET {"conclusion": "conditional arithmetic budget only; compiler padding/buffering/liveness/registers not verified", "declared_bytes": 100352, "declared_fits": true, "dim": 512, "heads": 16, "kv_bytes": 65536, "kv_copies": 1, "limit_bytes": 101376, "optimistic_output_reuse_bytes": 83968, "optimistic_reuse_fits": true, "output_bytes": 16384, "probability_bytes": 2048, "q_bytes": 16384, "threads_fit": true}
+BUDGET {"conclusion": "conditional arithmetic budget only; compiler padding/buffering/liveness/registers not verified", "declared_bytes": 165888, "declared_fits": false, "dim": 512, "heads": 16, "kv_bytes": 131072, "kv_copies": 2, "limit_bytes": 101376, "optimistic_output_reuse_bytes": 149504, "optimistic_reuse_fits": false, "output_bytes": 16384, "probability_bytes": 2048, "q_bytes": 16384, "threads_fit": true}
+BUDGET {"conclusion": "conditional arithmetic budget only; compiler padding/buffering/liveness/registers not verified", "declared_bytes": 204800, "declared_fits": false, "dim": 512, "heads": 64, "kv_bytes": 65536, "kv_copies": 1, "limit_bytes": 101376, "optimistic_output_reuse_bytes": 139264, "optimistic_reuse_fits": false, "output_bytes": 65536, "probability_bytes": 8192, "q_bytes": 65536, "threads_fit": true}
+BUDGET {"conclusion": "conditional arithmetic budget only; compiler padding/buffering/liveness/registers not verified", "declared_bytes": 270336, "declared_fits": false, "dim": 512, "heads": 64, "kv_bytes": 131072, "kv_copies": 2, "limit_bytes": 101376, "optimistic_output_reuse_bytes": 204800, "optimistic_reuse_fits": false, "output_bytes": 65536, "probability_bytes": 8192, "q_bytes": 65536, "threads_fit": true}
+PACKAGES {'torch': False, 'tilelang': False} NVCC_ON_PATH False
+STATIC ASSESSMENT ONLY; BF16 hardware support does not prove unchanged source kernel compile/run
+DETECTED accounting BF16_as_one_byte
+DETECTED accounting omit_KV_buffer
+DETECTED accounting omit_pipeline_replication
+DETECTED accounting use_per_SM_limit
+DETECTED accounting strict_boundary_rejection
+DETECTED source num_stages = 2
+DETECTED source block = 64
+DETECTED source q_shared = T.alloc_shared((h, d), BF16)
+PASS E53 measured attributes + conditional budgets/boundaries, mutations 8 NO compile/kernel/install
