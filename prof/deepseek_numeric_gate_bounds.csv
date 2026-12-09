@@ -1,0 +1,5 @@
+weight_format,k,quantum,max_abs_sum,max_abs_units,signed_bits,scope
+4,32,1/1024,86016,88080384,28,exact finite unscaled mathematical dot only; no scale/outer accumulator/implementation cost
+4,128,1/1024,344064,352321536,30,exact finite unscaled mathematical dot only; no scale/outer accumulator/implementation cost
+8,32,1/262144,6422528,1683627180032,42,exact finite unscaled mathematical dot only; no scale/outer accumulator/implementation cost
+8,128,1/262144,25690112,6734508720128,44,exact finite unscaled mathematical dot only; no scale/outer accumulator/implementation cost

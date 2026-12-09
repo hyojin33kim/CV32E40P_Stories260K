@@ -59,6 +59,7 @@
 | E49 | 2026-12-08 | 실제 AXI 전송부 포트·범위 및 byte/drain 명세 | COPY 계획65536(16×16×256), COPY/ZERO/INDEX byte 조립7936, 경계512, invalid12, drain10/focused9, software source 변이10종 검출. source2/CSV3 hash 보존. ports58/인수25 | deepseek_axi_backend_e49.out |
 | E50 | 2026-12-08 | 독립 AXI 전송부 RTL·frontend 연결 검증 | backend oracle71196+직접21=71217 cases(seed1),subset3154+직접21=3175×3seed,합80742 case-runs PASS. joint179+직접6=185×4seed=740 PASS. strictlint(UNUSEDSIGNAL | deepseek_axi_transport_e50.out; deepseek_axi_transport_race_e50.out; deepseek_axi_transport_quick_e50.out |
 | E51 | 2026-12-09 | ZCU104 실제 PS DDR 연결 준비 steps1–4 | focused414 checks PASS/2626 cycles; pin TAP ID0xdb3·DMI ndmreset·AR/AW/W/B/R STOP drain/거부·CPU DDR/SRAM/DONE. RTL 변이2종 functional FAIL 검출. host9 PASS/ | zcu104_ddr_board_e51.out; zcu104_ddr_board_quick_e51.out |
+| E52 | 2026-12-09 | DeepSeek 수치 계약·raw 누적 폭·민감도 Profile | source AST11·finite product68580쌍/빌드·bound4·반례5 확인. FP8×FP4 K32 raw exact signed28bit, FP8×FP8 K32 exact42bit(K128 30/44). C serial/tree BF16 3a80/000 | deepseek_numeric_gates_e52.out |
 
 ## 2. 실험별 기록
 
@@ -656,6 +657,17 @@
 - **정정 · 한계**: 합성/배치배선/bitstream/120MHz closure/물리 DDR/PYNQ/cache/CMA/GPIO·OpenOCD 미검증. 구 OOC+0.442ns는 DM없는 옛 top. 단일ID 정상AXI 응답 가정; 외부isolation/watchdog·SIGKILL 소유권 보호 없음. Vivado JTAG association/endpoint 수동 설정/EMIO pin override 경고 남음. HP0 USER는1bit0 명시 후 폭 경고 해소.
 - **영향 · 후속**: V-B6부분. 새 DDR board top·lifecycle guard·별도 board BD/XDC·runner/IDCODE helper/시험/문서. 기존 DDR top·firmware 기본동작 유지, DM SRAM params와 read busy export는 opt-in/default 보존. P5/V-G6/DeepSeek 전송 RTL SoC 통합 미착수. 다음은 별도 합성/timing·보드 단계.
 - **원본 데이터 (docs/experiments/raw/)**: zcu104_ddr_board_e51.out; zcu104_ddr_board_quick_e51.out
+
+### E52 DeepSeek 수치 계약·raw 누적 폭·민감도 Profile (2026-12-09)
+
+- **목적**: 사용자 합성 보류/Profile 우선 지시에 따라 연산 HW 전에 고정할 수치 경계와 backend 대조 gate를 명확히 한다.
+- **구성 / 명령**: 기준main89fe4a1(E50), profile/deepseek-numeric-analysis. DDR 준비 PR47과 독립. 승인 source7 cache 정적/hash/AST, 기존 E40 C O0/O2와 독립 Fraction/Python 사용. upstream/GPU/설치/다운로드/합성/신규RTL 없음.
+- **결과 (측정값)**: source AST11·finite product68580쌍/빌드·bound4·반례5 확인. FP8×FP4 K32 raw exact signed28bit, FP8×FP8 K32 exact42bit(K128 30/44). C serial/tree BF16 3a80/0000; scale overflow7f80/44c0; scaled contribution FTZ0002/0000; online64→32 40b8/40b7; rounded denominator40b1/40b0. semantic7/source계약6 총13변이 검출.
+- **관찰**: 유한 raw product는 FP32 exact여도 합산 tree와scale 중간 예외는 BF16 출력을 바꾼다. denominator는 FP32 probability 합이며 AV만BF16cast다. 16heads/dim512/65행 구조 fixture2개는 전체 C와 단일성분 Python 최종출력 일치.
+- **의견 / 해석 (확신도)**: K512 staging과K32 수치 단위 분리,640행은64행10단계 경계보존 검토. arithmetic·메모리 요구를 연결하는 추가근거이며 exact accumulator 채택은 아니다. 다음은C에없는FP8×FP8 block32 계약과 실제backend 대조 범위 보완.
+- **정정 · 한계**: synthetic 반례이며 실제모델 빈도/정확도나GPU동작은 미확인. AST는 generated instruction tree/FTZ/FMA/exp를 증명하지 않는다. exact 폭은scale·cross-block·physical macro/면적/전력 제외. R02미완료·A/512KiB/목표가정 유지. GPU대조/새취득/설치/유료/RTL/합성없음.
+- **영향 · 후속**: V-DP22부분. 분석/검사기2,CSV2/casesJSON/runJSON,수치계약문서·요구사항/후보참조·검증표/엑셀·raw·인계 갱신. 기존C/production/firmware불변;quick재실행없음(E50기준50/50). P5/V-G6미착수. DDR합성은나중에 하기로변경.
+- **원본 데이터 (docs/experiments/raw/)**: deepseek_numeric_gates_e52.out
 
 ## 3. 판단 이력 (제가 드린 의견의 정정)
 

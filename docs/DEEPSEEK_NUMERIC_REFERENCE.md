@@ -60,3 +60,5 @@ production RTL/공용 firmware는 수정하지 않았고 quick은 재실행하�
 ## 다음 gate
 
 현재 C는 형식 처리와 수치 상태 요구를 검토할 기준으로 사용할 수 있다. R02 확정과 RTL bit-exact 판정에는 실제 backend cast/FP4 packing·K32 GEMM reduction·attention exp/reduce를 같은 입력으로 비교해야 한다. GPU 실행환경·원본 실행 의존성과 시험 범위를 정한 뒤 수행한다. 차이가 나오면 후보 정책을 수정하거나 허용 오차/정확도 기준을 소유자가 결정해야 하며, 지금 선택을 원본 동작으로 강제하지 않는다. 전체 모델 지원·prefill·FP8×FP8 GEMM 등 미포함 경로는 별도다. 신규 RTL/P5/V-G6 보류와 시스템 목표 미정 상태를 유지한다.
+
+E52 후속: [수치 계약·민감도 검증](DEEPSEEK_NUMERIC_GATES.md)에서 K32 reduction/scale 중간 예외/online64 타일·denominator cast의 반례5개와 raw exact-sum 폭을 확인했다. 후보 C 자체는 변경하지 않았으며 원본 GPU golden/R02 완료를 주장하지 않는다.
