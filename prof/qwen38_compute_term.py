@@ -89,6 +89,47 @@ def part_b():
     return res
 
 
+def critical_macs(cfg, rows, ctx, tiles, ml, ml_override=None):
+    """MACs on the critical-path tile per token (layers run in sequence, the slowest tile sets each layer):
+    experts = max_tile_load * L * 3*H*I ; non-expert = (opmap MACs except experts and qk_av) / tiles ;
+    attention (head split) = full layers * 2 * (q heads per tile) * head_dim * ctx."""
+    L, H, I = cfg["num_hidden_layers"], cfg["hidden_size"], cfg["moe_intermediate_size"]
+    ml = ml if ml_override is None else ml_override
+    exp = ml * L * 3 * H * I
+    non = sum(float(r["macs_per_tok"]) for r in rows
+              if r["layer"].isdigit() and "experts" not in r["op"] and not r["op"].endswith("qk_av")) / tiles
+    n_full = sum(1 for i in range(L) if (i + 1) % cfg["full_attention_interval"] == 0)
+    qh = cfg["num_attention_heads"] / tiles
+    att = n_full * 2 * qh * cfg["head_dim"] * ctx
+    return dict(exp=exp, non=non, att=att, total=exp + non + att)
+
+
+def part_c(ctx=32768, kvb=1, tiles=32, ports=3, rates=(336e9, 500e9), effs=(1.0, 0.7)):
+    """v1 decision: head split, KV on the 4 KV-head tiles (worst-case KV read), MAC rate vs memory time."""
+    tm = load(os.path.join(HERE, "qwen38_tile_model.py"), "tm_c")
+    cfgp, opp = os.path.join(HERE, "qwen38_config.json"), os.path.join(HERE, "qwen38_opmap.csv")
+    m = tm.load_model(cfgp, opp)
+    cfg = json.load(open(cfgp, encoding="utf-8"))
+    import csv
+    rows = list(csv.DictReader(open(opp, newline="", encoding="utf-8")))
+    ml = tm.mc_max_load(m["E"], m["K"], tiles, 40000, random.Random(1))[0]
+    q = qwen_terms(cfg, rows, ctx, kvb)
+    bw = ports * tm.PORT_BW
+    out = []
+    for eff in effs:
+        _, tw, tc = tm.tok_s(m, tiles, ports, eff, 4, ml)
+        extra = q["kv_bytes"] / (cfg["num_key_value_heads"] * bw) + q["state_bytes"] / (tiles * bw)
+        t_mem = (tw + extra) / eff
+        cm = critical_macs(cfg, rows, ctx, tiles, ml)
+        for rate in rates:
+            t_cmp = cm["total"] / rate
+            out.append(dict(eff=eff, rate=rate / 1e9, macs_g=cm["total"] / 1e9, t_mem_ms=t_mem * 1e3,
+                            t_cmp_ms=t_cmp * 1e3, comm_ms=tc * 1e3,
+                            overlap=1 / (max(t_mem, t_cmp) + tc), serial=1 / (t_mem + t_cmp + tc),
+                            mem_only=1 / (t_mem + tc)))
+    return out, cm
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--repo-root", default=ROOT)
@@ -113,6 +154,14 @@ def main():
         print(f"{r['kv_bytes_per_elem']:3d} {r['ctx']:7d}  {r['tiles']}T/{r['ports']}p   {r['kv_gb']:9.2f}  {r['attn_gmac']:8.1f}  "
               f"{r['total_gmac']:7.1f}  {r['exp_m']:6.1f}  {r['tok_s_70']:6.1f} ({r['base_tok_s_70']:.1f})   {r['tok_s_100']:6.1f}  "
               f"{r['gmac_s_per_tile_at_tok_s_70']:8.1f}   {r['tok_s_70_kv4']:8.1f}")
+    print("\nPART C (v1 decision: ctx 32K, head split, KV on 4 tiles, 32T/3p, 4-bit expert, KV 1 B): MAC rate vs memory")
+    outc, cm = part_c()
+    print(f"critical-path MACs/token/tile: experts {cm['exp']/1e9:.2f} G (max-load straggler) + non-expert {cm['non']/1e9:.2f} G "
+          f"+ attention {cm['att']/1e9:.2f} G = {cm['total']/1e9:.2f} G")
+    print("eff   rate GMAC/s  t_mem ms  t_cmp ms  tok/s mem-only  overlapped  fully-serial")
+    for r in outc:
+        print(f"{r['eff']:.2f}  {r['rate']:9.0f}  {r['t_mem_ms']:8.1f}  {r['t_cmp_ms']:8.1f}  {r['mem_only']:13.1f}  "
+              f"{r['overlap']:10.1f}  {r['serial']:12.1f}")
     if a.check:
         return self_check(summary, res)
     return 0
@@ -149,6 +198,21 @@ def self_check(summary, res):
             ok = False
         except AssertionError as e:
             print(f"  mutation DETECTED  {name}: {e}")
+    # Part C pins: critical-path expert MACs use the straggler (max load), not the mean
+    cm = critical_macs(cfg, rows, 32768, 32, 1.862725)
+    assert abs(cm["exp"] - 1.862725 * 92 * 3 * 8192 * 2048) < 1.0
+    assert abs(cm["att"] - 23 * 2 * 2 * 256 * 32768) < 1.0, "attention MACs/tile"
+    assert cm["exp"] > 4.0e9, "expert straggler MACs"
+    for name, kw in (("expert straggler ignored (mean load K/tiles)", dict(ml_override=10 / 32)),
+                     ("attention heads not split (64 per tile)", dict(cfg=dict(cfg, num_attention_heads=64 * 32)))):
+        try:
+            c2 = kw.pop("cfg", cfg)
+            cm2 = critical_macs(c2, rows, 32768, 32, 1.862725, **kw)
+            assert cm2["exp"] > 4.0e9 and abs(cm2["att"] - 23 * 2 * 2 * 256 * 32768) < 1.0
+            print(f"  mutation MISSED    {name}")
+            ok = False
+        except AssertionError:
+            print(f"  mutation DETECTED  {name}")
     return 0 if ok else 1
 
 

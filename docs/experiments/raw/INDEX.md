@@ -125,7 +125,7 @@ first line is shown instead, do not trust a guess. Files over 200 KB (traces, me
 | `pv2d.txt` | 11-29 23:35 | 1783 | Vivado timing summary of a VFU/SoC variant (11-15) | `/ region / ctx1 cycles (%) / ctx128 cycles (%) / ctx512 cycles (%) / ctx512 reads W/KV/act (words) /` |
 | `pv3_v3a.txt` | 11-29 23:35 | 1781 | Vivado timing summary of a VFU/SoC variant (11-15) | `/ region / ctx1 cycles (%) / ctx128 cycles (%) / ctx512 cycles (%) / ctx512 reads W/KV/act (words) /` |
 | `pv3_v3b.txt` | 11-29 23:35 | 1787 | Vivado timing summary of a VFU/SoC variant (11-15) | `/ region / ctx1 cycles (%) / ctx128 cycles (%) / ctx512 cycles (%) / ctx512 reads W/KV/act (words) /` |
-| `qwen38_compute_term_e55.out` | 12-09 19:35 | 3378 | E55 Qwen3.8 compute/long-context terms and post-hoc Stories260K ctx linearity diagnostic (not blind); theory only | `PART A (post-hoc, not blind): fit a+b*(ctx-1) on ctx1,ctx128 per stage; predict ctx512` |
+| `qwen38_compute_term_e55.out` | 12-09 21:15 | 4117 | E55 Qwen3.8 compute/long-context terms and post-hoc Stories260K ctx linearity diagnostic (not blind); theory only | `PART A (post-hoc, not blind): fit a+b*(ctx-1) on ctx1,ctx128 per stage; predict ctx512` |
 | `qwen38_profile_e54.out` | 12-09 18:41 | 4923 | E54 Qwen3.8 static profile: inventory oracle check (14 mutations), tile model sweep + regression (9), Stories260K pre-registered held-out FAIL and 4 mutations; theory only, no model run | `## check_qwen38_inventory.py` |
 | `r8all.txt` | 11-29 23:35 | 801 | accelerator profile of a single step (JSON, 11-13/14) | `{` |
 | `r8attn.txt` | 11-29 23:35 | 787 | accelerator profile of a single step (JSON, 11-13/14) | `{` |

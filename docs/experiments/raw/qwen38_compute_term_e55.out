@@ -32,8 +32,18 @@ kvB ctx      tiles/ports  KV GB/tok  attnGMAC  totGMAC  exp(M)  tok/s@70 (base) 
   2  262144  32T/3p       24.70     197.6    289.2   385.9    17.0 (19.2)     23.7     153.3        9.5
   2  262144  32T/2p       24.70     197.6    289.2   385.9    11.5 (13.0)     16.2     103.9        6.4
 
+PART C (v1 decision: ctx 32K, head split, KV on 4 tiles, 32T/3p, 4-bit expert, KV 1 B): MAC rate vs memory
+critical-path MACs/token/tile: experts 8.63 G (max-load straggler) + non-expert 1.42 G + attention 0.77 G = 10.81 G
+eff   rate GMAC/s  t_mem ms  t_cmp ms  tok/s mem-only  overlapped  fully-serial
+1.00        336      36.9      32.2           25.1        25.1          13.9
+1.00        500      36.9      21.6           25.1        25.1          16.3
+0.70        336      52.7      32.2           18.0        18.0          11.4
+0.70        500      52.7      21.6           18.0        18.0          12.9
+
 self-check OK: KV bytes and attention MACs pinned; tok/s falls with ctx
   mutation DETECTED  GQA ignored (kv heads 4->64): KV bytes
   mutation DETECTED  KV element size 1->2 B: KV bytes
   mutation DETECTED  attention heads 64->32: attn MACs
   mutation DETECTED  full-attention interval 4->2: KV bytes
+  mutation DETECTED  expert straggler ignored (mean load K/tiles)
+  mutation DETECTED  attention heads not split (64 per tile)
