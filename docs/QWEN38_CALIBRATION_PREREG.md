@@ -1,6 +1,6 @@
 # Qwen3.8 타일 모델 — Stories260K held-out 보정 검증 사전등록
 
-작성 시점: 결과 계산 **전**(이 문서가 `prof/qwen38_calibration.py`보다 먼저 커밋된다). 합격선과 절차는 이후 바꾸지 않는다.
+작성 시점: M0 예측값 계산 **전**(이 문서가 `prof/qwen38_calibration.py`보다 먼저 커밋된다). 정정: 작성자는 이 시점에 `prof/STAGE_PROFILE.md`의 실측 표를 이미 읽었으므로 완전한 블라인드는 아니다. 합격선과 절차는 이후 바꾸지 않는다.
 
 ## 사실 (repo에서 직접 읽음)
 - `stories260K.bin` 헤더(`struct '7i'`): dim 64, hidden_dim 172, n_layers 5, n_heads 8, n_kv_heads 4, vocab 512(양수 = 분류기 공유), seq_len 512. 이전에 쓰이던 "dim 288"은 이 모델 값이 아니다(검증 안 된 값이었음).

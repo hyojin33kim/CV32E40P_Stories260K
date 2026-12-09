@@ -34,6 +34,16 @@
 - 해석(추정): 이 시험은 Qwen 식의 핵심 파라미터(DDR5 유효 효율 70%)를 측정하지 못한다. 합격했더라도 `t_comm`은 보정되지 않는다. 70% 기준은 기존 DDR4 모델 값(13.44/19.2)에서 온 것으로 그대로 가정으로 남는다.
 - mutation 4/4 검출(dim 288, 가중치 dtype, KV dtype, ctx128 보정 유출).
 
+## 후속(E55): 연산·장문맥 항 검토 (`prof/qwen38_compute_term.py`, 승인 후 추가)
+- 정정(사실): 3단 사전등록 문서는 **실측 STAGE 표를 읽은 뒤** 작성됐다. 모델 예측값은 계산 전이었지만 "완전한 블라인드"는 아니다. 아래 A는 처음부터 **사후·비블라인드 진단**으로 표기한다.
+- A (Stories260K 진단, 사후): stage별 `a + b·(ctx-1)`을 ctx1·ctx128로 맞추고 ctx512 예측 — 총합 -0.6%, softmax -0.8%, AV -0.8%, QK +1.0%(진단 합격선 10%). ctx 증가는 위치 수에 선형이고 softmax가 약 2,187 cycles/위치(= 40개 layer·head 쌍 × 약 55). 즉 ctx 항을 **위치당 연산 비용**으로 모델링하는 것이 가능하다. 이 값은 이 CPU/VFU 구현의 것이며 Qwen 타일에 이전되지 않는다.
+- B (Qwen, 이론): full-attention 23층만 KV를 읽는다(GDN 69층은 ctx 무관 상태 약 1.16 GB/token).
+  - KV 읽기 12.35 GB/token @262K(1 B/원소, 2 B면 24.7 GB), attention MAC 198 GMAC/token(총 289 GMAC), exp 3.9억 개/token.
+  - 이상적 shard 가정에서 대역폭 영향은 작다: 32T/3p/70% 19.2 → 18.0 tok/s(262K, KV 1 B). **KV를 head 4개의 4타일에만 둔 최악 경계**에서는 12.7(262K) / 15.3(128K), 2 B 원소면 9.5 / 12.7.
+  - 연산: 70% 속도에서 타일당 필요 MAC률은 58(8K) → 110(128K) → 162 GMAC/s(262K). 타일의 실제 MAC 처리율이 정해져 있지 않아 연산 한계 여부는 **판정 불가(미검증)**. 판정에는 타일 MAC 배열 사양이 필요하다.
+- 결론(추정): 장문맥에서 KV의 shard 방식(미해결 항목 2)이 속도에 가장 크게 영향한다. 연산 항은 타일 MAC 사양 없이는 닫히지 않는다.
+- mutation 4/4 검출(GQA 무시, KV 원소 크기, attention head 수, full-attention 간격).
+
 ## 미해결 항목 상태 (지시서 §4)
 1 포트 3 vs ring 충돌: 미해결(headline 3p, fallback 2p 병기). 2 GDN key head 16/KV head 4의 32타일 shard: 미해결(모델은 이상적 shard 가정, KV head 4개라 균등 분할 불가 — 위험). 3 expert 활성 분포: 미확인(균일 가정). 4 expert 4-bit 정확도: 미확인. 5 원본 config/shard 헤더: 미확인(우회 안 함). 6 DDR5 효율: 가정. 7 DeepSeek PR 충돌: 공용 파일 변경은 마지막 커밋에만.
 

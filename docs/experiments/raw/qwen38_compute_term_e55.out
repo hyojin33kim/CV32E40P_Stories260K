@@ -1,0 +1,39 @@
+PART A (post-hoc, not blind): fit a+b*(ctx-1) on ctx1,ctx128 per stage; predict ctx512
+stage                             ctx1     b/pos     pred512     meas512     err  share
+boot/argmax                     37,784       0.0      37,784      37,784    0.0%   2.6%
+rmsnorm                         17,810       0.0      17,810      17,811   -0.0%   1.2%
+FFN W2                          19,939       0.0      19,939      19,939    0.0%   1.4%
+RoPE                            15,003       0.0      15,003      15,003    0.0%   1.0%
+W_qkv                           17,607       0.0      17,607      17,607    0.0%   1.2%
+FFN W1/W3                       39,185       0.0      39,185      39,185    0.0%   2.7%
+SwiGLU                          35,208       0.0      35,208      35,208    0.0%   2.4%
+attn AV                          2,600     198.4     103,995     104,800   -0.8%   7.1%
+softmax                          3,602    2187.5   1,121,412   1,129,964   -0.8%  76.6%
+attn QK                          5,140     121.3      67,104      66,460    1.0%   4.5%
+TOTAL                                     2507.2   1,465,716   1,474,429   -0.6%
+PART A verdict (diagnostic, 10% per stage >=1% of total): PASS
+
+PART B (Qwen, theory): KV+GDN-state traffic and compute vs context, 4-bit expert
+kvB ctx      tiles/ports  KV GB/tok  attnGMAC  totGMAC  exp(M)  tok/s@70 (base)  tok/s@100  GMAC/s/tile@70  tok/s@70 KV-on-4-tiles
+  1    8192  32T/3p        0.39       6.2     97.8    12.1    19.0 (19.2)     26.6      58.2       18.8
+  1    8192  32T/2p        0.39       6.2     97.8    12.1    12.9 (13.0)     18.2      39.6       12.8
+  1   32768  32T/3p        1.54      24.7    116.3    48.2    18.9 (19.2)     26.4      68.8       18.0
+  1   32768  32T/2p        1.54      24.7    116.3    48.2    12.9 (13.0)     18.1      46.8       12.2
+  1  131072  32T/3p        6.17      98.8    190.4   192.9    18.5 (19.2)     25.8     110.1       15.3
+  1  131072  32T/2p        6.17      98.8    190.4   192.9    12.6 (13.0)     17.7      74.8       10.3
+  1  262144  32T/3p       12.35     197.6    289.2   385.9    18.0 (19.2)     25.1     162.3       12.7
+  1  262144  32T/2p       12.35     197.6    289.2   385.9    12.2 (13.0)     17.1     110.2        8.6
+  2    8192  32T/3p        0.77       6.2     97.8    12.1    19.0 (19.2)     26.5      58.1       18.5
+  2    8192  32T/2p        0.77       6.2     97.8    12.1    12.9 (13.0)     18.2      39.5       12.6
+  2   32768  32T/3p        3.09      24.7    116.3    48.2    18.8 (19.2)     26.2      68.3       17.0
+  2   32768  32T/2p        3.09      24.7    116.3    48.2    12.8 (13.0)     17.9      46.4       11.5
+  2  131072  32T/3p       12.35      98.8    190.4   192.9    18.0 (19.2)     25.1     106.9       12.7
+  2  131072  32T/2p       12.35      98.8    190.4   192.9    12.2 (13.0)     17.1      72.5        8.6
+  2  262144  32T/3p       24.70     197.6    289.2   385.9    17.0 (19.2)     23.7     153.3        9.5
+  2  262144  32T/2p       24.70     197.6    289.2   385.9    11.5 (13.0)     16.2     103.9        6.4
+
+self-check OK: KV bytes and attention MACs pinned; tok/s falls with ctx
+  mutation DETECTED  GQA ignored (kv heads 4->64): KV bytes
+  mutation DETECTED  KV element size 1->2 B: KV bytes
+  mutation DETECTED  attention heads 64->32: attn MACs
+  mutation DETECTED  full-attention interval 4->2: KV bytes

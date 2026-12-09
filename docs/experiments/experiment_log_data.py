@@ -594,6 +594,17 @@ EXPERIMENTS.append(dict(
  impact='V-DP24부분. prof/qwen38_* 9개+check 3개, 사전등록/결과 문서, 검증표/엑셀/실험로그/raw/인계 갱신. 기존 production/RTL/firmware 불변; reproduce quick 결과는 인계 문서 기재.',
  raw='qwen38_profile_e54.out'))
 
+EXPERIMENTS.append(dict(
+ id='E55',date='2026-12-09',topic='Qwen3.8 연산·장문맥 항 검토와 Stories260K ctx 선형성 진단',
+ purpose='E54 held-out 불합격 후 owner 승인으로 Qwen 식의 연산한계없음 가정을 점검한다.',
+ setup='E54와 같은 브랜치·입력. 사후(비블라인드) 진단: stage별 a+b(ctx-1) ctx1·128 맞춤→ctx512 예측. Qwen은 KV/attention MAC/exp/GDN 상태를 ctx 8K~262K, KV 1·2B로 계산. 새 실행/다운로드 없음.',
+ result='Stories260K: ctx 증가는 stage별 선형(총 -0.6%, softmax -0.8%, AV -0.8%, QK +1.0%), softmax 약2,187 cycle/위치. Qwen 32T/3p/70%: 262K에서 이상적 shard 18.0 tok/s, KV를 4타일에만 둔 최악 12.7(2B면 9.5); 필요 MAC률 타일당 58(8K)~162 GMAC/s(262K). mutation 4/4 검출.',
+ observation='연산 항은 위치당 비용으로 모델링 가능하나 이 구현 값은 Qwen 타일에 이전되지 않는다. 장문맥 속도는 KV shard 방식(KV head 4개)에 가장 민감하다.',
+ opinion='연산한계 판정은 타일 MAC 처리율 사양이 필요. 미해결 항목 2(KV/GDN shard)를 먼저 결정하는 것을 권고.',
+ caveat='사후 진단이며 사전등록 시험이 아님(E54 사전등록도 실측 표를 읽은 뒤 작성됨을 정정). KV 원소 크기·shard·타일 MAC 처리율 미검증/가정. 이론 계산이며 측정 아님.',
+ impact='V-DP24 보강. prof/qwen38_compute_term.py, 문서 섹션, 검증표/엑셀/raw. 기존 production 불변; quick 재실행 없음(E54 50/50).',
+ raw='qwen38_compute_term_e55.out'))
+
 # (date, what was said, what was found, where recorded)
 CORRECTIONS = [
  ('11-23', 'xsim 전체 칩이 DONE에 도달하지 못한 원인은 SRAM 초기화 누락이라는 추정', '철회: 근거였던 trace 차이는 저장 응답의 의미 없는 값(Verilator 0 vs xsim x). 테스트벤치가 0 워드를 적재하지 않은 것은 보드 흐름과 다른 환경이라 고쳤지만 원인이라는 증거는 없음', 'E04'),
