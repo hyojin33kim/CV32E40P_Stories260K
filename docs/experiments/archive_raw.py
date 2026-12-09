@@ -27,6 +27,7 @@ MAX = 200_000
 
 # exact file name or prefix (ending with *) -> description. Only what is known for sure; everything else is listed without one.
 DESC = {
+    'deepseek_numeric_gates_e52.out': 'E52 offline source contracts, exact raw dot bounds and CPU numerical sensitivity:5 witnesses/13 mutations; no GPU/RTL/synthesis',
     'deepseek_axi_transport_e50.out': 'E50 actual backend+frontend AXI RTL simulation:80742 backend/740 joint case-runs and9 RTL mutations',
     'deepseek_axi_transport_race_e50.out': 'E50 pre-fix regression failure:coincident response/quiesce ACK race; fixed and tested in E50 final suite',
     'deepseek_axi_transport_quick_e50.out': 'E50 separate existing-production reproduce.sh quick regression; new standalone wrapper not integrated',

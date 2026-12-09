@@ -1,0 +1,60 @@
+{
+  "R02_closed": false,
+  "activation_scale_code_bounds": [
+    105,
+    247
+  ],
+  "actual_model_trace": false,
+  "artifact_hashes": {
+    "deepseek_numeric_gate_bounds.csv": "abc157b591b427cf52e3c417bcbbaa7bc246eca4af3aa9ab75eb833b1a9ef3a8",
+    "deepseek_numeric_gate_cases.json": "75f59031cfacf8c52cdac3b66bdd405a706ce7d8f7f877ba9320f2dd9538622d",
+    "deepseek_numeric_gate_contracts.csv": "43c9ceab5ab04db322b6dfe161d36b271a02862109f3b16a5afe19576173b8e9"
+  },
+  "attention_witnesses": 2,
+  "candidate_builds": [
+    "O0",
+    "O2"
+  ],
+  "dot_witnesses": 3,
+  "exact_width_scope": "finite unscaled mathematical dot only; exact-sum rounding may differ from candidate/GPU reductions",
+  "experiment": "E52",
+  "finite_product_pairs_per_build": 68580,
+  "first_scale_min_nonzero_power": -32,
+  "gpu_executed": false,
+  "mutations_detected": [
+    "insufficient_exact_width",
+    "wrong_product_quantum",
+    "replace_serial_by_tree",
+    "combine_scales_before_multiply",
+    "flush_scaled_contribution",
+    "attention_default32",
+    "rounded_denominator",
+    "model_group64",
+    "source_K64",
+    "source_probability_fp32",
+    "source_accumulator_fp16",
+    "source_activation_floor",
+    "source_sink_omitted"
+  ],
+  "revision": "314113f8a7dadb388215396ba5fbee2c610a04d6",
+  "rtl_changed": false,
+  "source_contracts": 11,
+  "source_hashes": {
+    "inference/README.md": "2834402823199ee24e9a42bdf36a0fc6daf94448f444cb062c042a057a798f1c",
+    "inference/config.json": "2e84f45cf1dac8c7fcbb200e96667d4b913275690668ed496f24c7747207a809",
+    "inference/convert.py": "035028340479145594a81d6084a8424e57363adf83c0d5983914783d95614d76",
+    "inference/engram.py": "11f35ecbead8150c35aa002b3d180ef290b05a25afe883a11884f94d476d3897",
+    "inference/kernel.py": "1236c3507019ed176f5dba5e04bcea58867cf654818c6cf138ed4845398c2455",
+    "inference/model.py": "e5decd76fe70fd56ef2f10124d245c6f64fb6a0003cc9068a1d3182a168b8d2d",
+    "inference/requirements.txt": "be82bcd5775ccf8361ddd22cac53ef7b3b83434697fc3c61c75870450fb9437e"
+  },
+  "source_hashes_unchanged": true,
+  "synthesis_run": false,
+  "tool_hashes": {
+    "prof/check_deepseek_numeric_gates.py": "c30b4bda58cec18c8496bda2ddb4f3cdf9d5bcda57469afbaaa16618733d4e58",
+    "prof/check_deepseek_numeric_ref.py": "49903efe12368466e043f254479fbc37ae6db972c28156c23feb74bd70fd2e3b",
+    "prof/deepseek_numeric_gates.py": "69cdf64a15584377e74c588f2ebff8270c0be11b83e531752428436bc673904a",
+    "prof/deepseek_numeric_ref.c": "1111e91b6bdf0fed6c1c839e50748c709429b605433bb8ef4b488e09075ffd95"
+  },
+  "upstream_executed": false
+}

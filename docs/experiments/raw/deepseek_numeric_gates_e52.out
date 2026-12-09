@@ -1,0 +1,26 @@
+PASS pinned source7 hashes, AST contracts 11 finite product pairs 68580
+PASS C O0/O2 frozen cases and exact bounds
+WITNESS K32_reduction 0x3a80 versus 0x0
+WITNESS scale_intermediate_overflow 0x7f80 versus 0x44c0
+WITNESS scale_contribution_ftz 0x2 versus 0x0
+WITNESS attention_tile32 0x40b8 versus 0x40b7 search_attempt 123
+WITNESS attention_rounded_den 0x40b1 versus 0x40b0 search_attempt 32
+BOUND {'weight_format': 4, 'k': 32, 'quantum': '1/1024', 'max_abs_sum': '86016', 'max_abs_units': 88080384, 'signed_bits': 28, 'scope': 'exact finite unscaled mathematical dot only; no scale/outer accumulator/implementation cost'}
+BOUND {'weight_format': 4, 'k': 128, 'quantum': '1/1024', 'max_abs_sum': '344064', 'max_abs_units': 352321536, 'signed_bits': 30, 'scope': 'exact finite unscaled mathematical dot only; no scale/outer accumulator/implementation cost'}
+BOUND {'weight_format': 8, 'k': 32, 'quantum': '1/262144', 'max_abs_sum': '6422528', 'max_abs_units': 1683627180032, 'signed_bits': 42, 'scope': 'exact finite unscaled mathematical dot only; no scale/outer accumulator/implementation cost'}
+BOUND {'weight_format': 8, 'k': 128, 'quantum': '1/262144', 'max_abs_sum': '25690112', 'max_abs_units': 6734508720128, 'signed_bits': 44, 'scope': 'exact finite unscaled mathematical dot only; no scale/outer accumulator/implementation cost'}
+DETECTED semantic insufficient_exact_width
+DETECTED semantic wrong_product_quantum
+DETECTED semantic replace_serial_by_tree
+DETECTED semantic combine_scales_before_multiply
+DETECTED semantic flush_scaled_contribution
+DETECTED semantic attention_default32
+DETECTED semantic rounded_denominator
+DETECTED source contract model_group64
+DETECTED source contract source_K64
+DETECTED source contract source_probability_fp32
+DETECTED source contract source_accumulator_fp16
+DETECTED source contract source_activation_floor
+DETECTED source contract source_sink_omitted
+PASS finite BF16 activation scale bounds E8M0 codes105..247 / exponents -22..120; first raw K32 scale multiply cannot underflow
+PASS E52 offline sensitivity only; source contracts11, bounds4, witnesses5, mutations 13 R02 remains open

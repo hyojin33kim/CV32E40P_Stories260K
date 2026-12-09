@@ -550,6 +550,17 @@ EXPERIMENTS.append(dict(
  impact='V-DP21부분. RTL7(backend6+wrapper1)+tb4/fixture생산·metadata/인수표/설계·raw3종·검증표/엑셀·인계. A선택/F1·P0권고 상태유지. 기존 frontend/production/firmware/DM·합성script 불변. P5/V-G6·SoC연결·128pipeline·수치backend 미착수, 신규취득/설치/유료 없음. 직접 main push/병합 없음.',
  raw='deepseek_axi_transport_e50.out; deepseek_axi_transport_race_e50.out; deepseek_axi_transport_quick_e50.out'))
 
+EXPERIMENTS.append(dict(
+ id='E52',date='2026-12-09',topic='DeepSeek 수치 계약·raw 누적 폭·민감도 Profile',
+ purpose='사용자 합성 보류/Profile 우선 지시에 따라 연산 HW 전에 고정할 수치 경계와 backend 대조 gate를 명확히 한다.',
+ setup='기준main89fe4a1(E50), profile/deepseek-numeric-analysis. DDR 준비 PR47과 독립. 승인 source7 cache 정적/hash/AST, 기존 E40 C O0/O2와 독립 Fraction/Python 사용. upstream/GPU/설치/다운로드/합성/신규RTL 없음.',
+ result='source AST11·finite product68580쌍/빌드·bound4·반례5 확인. FP8×FP4 K32 raw exact signed28bit, FP8×FP8 K32 exact42bit(K128 30/44). C serial/tree BF16 3a80/0000; scale overflow7f80/44c0; scaled contribution FTZ0002/0000; online64→32 40b8/40b7; rounded denominator40b1/40b0. semantic7/source계약6 총13변이 검출.',
+ observation='유한 raw product는 FP32 exact여도 합산 tree와scale 중간 예외는 BF16 출력을 바꾼다. denominator는 FP32 probability 합이며 AV만BF16cast다. 16heads/dim512/65행 구조 fixture2개는 전체 C와 단일성분 Python 최종출력 일치.',
+ opinion='K512 staging과K32 수치 단위 분리,640행은64행10단계 경계보존 검토. arithmetic·메모리 요구를 연결하는 추가근거이며 exact accumulator 채택은 아니다. 다음은C에없는FP8×FP8 block32 계약과 실제backend 대조 범위 보완.',
+ caveat='synthetic 반례이며 실제모델 빈도/정확도나GPU동작은 미확인. AST는 generated instruction tree/FTZ/FMA/exp를 증명하지 않는다. exact 폭은scale·cross-block·physical macro/면적/전력 제외. R02미완료·A/512KiB/목표가정 유지. GPU대조/새취득/설치/유료/RTL/합성없음.',
+ impact='V-DP22부분. 분석/검사기2,CSV2/casesJSON/runJSON,수치계약문서·요구사항/후보참조·검증표/엑셀·raw·인계 갱신. 기존C/production/firmware불변;quick재실행없음(E50기준50/50). P5/V-G6미착수. DDR합성은나중에 하기로변경.',
+ raw='deepseek_numeric_gates_e52.out'))
+
 # (date, what was said, what was found, where recorded)
 CORRECTIONS = [
  ('11-23', 'xsim 전체 칩이 DONE에 도달하지 못한 원인은 SRAM 초기화 누락이라는 추정', '철회: 근거였던 trace 차이는 저장 응답의 의미 없는 값(Verilator 0 vs xsim x). 테스트벤치가 0 워드를 적재하지 않은 것은 보드 흐름과 다른 환경이라 고쳤지만 원인이라는 증거는 없음', 'E04'),

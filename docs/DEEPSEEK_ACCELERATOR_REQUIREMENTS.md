@@ -59,3 +59,5 @@ E48 후속: [독립 데이터 이동 제어부](DEEPSEEK_TRANSFER_CONTROL.md)를
 E49 후속: [실제 AXI 전송부 범위](DEEPSEEK_AXI_BACKEND_SCOPE.md)를 제안했다. 첫 구현은 256B/단일 service·순차 read/write이며 실제 local SRAM 연결/128 pipeline/SoC는 후속이다. byte·burst/drain software 검사와 실제 bus 검증을 구분하며 A 성능 실현으로 세지 않는다.
 
 E50 후속: [독립 AXI 전송 RTL](DEEPSEEK_AXI_TRANSPORT.md)과 frontend 연결을 simulation으로 검증했다. 단일 service/256B·순차 read/write이며 실제 SoC/isolation 장치·128 성능·120MHz/물리 메모리 실현은 아직 검증하지 않았다.
+
+E52 후속: [수치 계약·누적 폭·민감도](DEEPSEEK_NUMERIC_GATES.md). source AST11·raw dot exact bound4·수치 반례5를 확인했다. K512 staging과 K32 scale/reduction을 분리하고 online64 probability/denominator 경계를 유지하는 방향이다. 28/42bit는 K32 유한 raw exact-sum의 계산 폭이며 HW 채택안/GPU 동등성 근거가 아니다. A·512KiB·기존 성능 계산은 유지하며 R02는 미완료다. 사용자 지시로 합성은 보류하고 Profile을 우선한다.

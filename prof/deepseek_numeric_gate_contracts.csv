@@ -1,0 +1,12 @@
+id,source_file,observed,status
+model_groups32,inference/model.py,FP8 activation group32/E8M0 selected by model,source AST observed; generated backend instruction order/rounding not verified
+activation_floor,inference/kernel.py,activation absmax floor1e-4,source AST observed; generated backend instruction order/rounding not verified
+fp4_K32,inference/kernel.py,FP4 GEMM K step32,source AST observed; generated backend instruction order/rounding not verified
+fp4_via_fp32,inference/kernel.py,FP4 to FP32 to FP8 before GEMM,source AST observed; generated backend instruction order/rounding not verified
+scaled_separate,inference/kernel.py,K32 temporary cleared; scaled contribution added to separate accumulator,source AST observed; generated backend instruction order/rounding not verified
+fp8_scale_block,inference/kernel.py,FP8 GEMM uses selected group size,source AST observed; generated backend instruction order/rounding not verified
+attention64,inference/kernel.py,online attention block64,source AST observed; generated backend instruction order/rounding not verified
+attention_fp32,inference/kernel.py,score and output accumulator declarations FP32,source AST observed; generated backend instruction order/rounding not verified
+probability_bf16,inference/kernel.py,probability BF16 copy before AV GEMM,source AST observed; generated backend instruction order/rounding not verified
+denominator_before_cast,inference/kernel.py,denominator uses FP32 probability before BF16 AV cast,source AST observed; generated backend instruction order/rounding not verified
+sink_denominator,inference/kernel.py,sink contributes only to denominator,source AST observed; generated backend instruction order/rounding not verified
