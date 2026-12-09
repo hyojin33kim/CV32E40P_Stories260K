@@ -583,6 +583,17 @@ EXPERIMENTS.append(dict(
  impact='V-DP23부분. probe/정적분석/검사기2·feasibilityJSON·설명/실행절차문서·기존backend참조·raw·검증표/엑셀·인계. 기존source/C/backendadapter/RTL/firmware불변;quick재실행없음(E51 50/50).',
  raw='deepseek_bf16_preflight_e53.out'))
 
+EXPERIMENTS.append(dict(
+ id='E54',date='2026-12-09',topic='Qwen3.8-2.4T-A95B 정적(이론) 프로파일·Stories260K held-out 보정',
+ purpose='소유자 지시서에 따라 DeepSeek와 별도로 연산 인벤토리, 32/64타일 이론 속도, 보정 가능성(held-out)을 계산한다.',
+ setup='main cba3718 기준 profile/qwen38-static. 전사 config.json·인용 total_size 입력, 새 다운로드/실모델/RTL/합성/GPU 없음. 3단 절차는 결과 계산 전 docs/QWEN38_CALIBRATION_PREREG.md에 커밋(1c6928e).',
+ result='파라미터 합 2,446,182,725,504=total_size/2 차이0, 활성93.25B/token, op43행. 32T/4bit/3p 26.8/20.5/19.2 tok/s(eff100/75/70), 2p 18.3/13.9/13.0; reference_calc와 비트일치, MC는 정확해와1%이내. held-out: ctx128 213,431 vs 502,958(-57.6%), ctx512 300,769 vs 1,474,429(-79.6%) 불합격. mutation 27/27 검출(14+9+4).',
+ observation='불일치 증가분의 87%가 softmax, 8% AV, 5% QK(연산). 가중치 단계는 모든 ctx에서 95,879이고 DDR 없이 78,036 — lane 한계 지배라 DDR 효율을 측정하지 못한다. 이전 dim 288은 오류, 헤더는 dim64/hidden172/5층/8·4head/vocab512.',
+ opinion='Qwen 결과는 미보정 유지. 식의 연산한계없음 가정이 가장 큰 숨은 위험이며 attention/GDN 연산 항 검토와 DDR 배율만 보는 새 사전등록 시험을 owner가 결정할 것. 합격선은 변경하지 않음.',
+ caveat='config는 HF 원본이 아닌 전사본, total_size는 인용값이라 오라클 일치는 원본 검증이 아님. MTP fc/norm은 총량 정수일치(2H^2+3H)로만 뒷받침, 텐서명 미검증. 균일라우팅·t_rs=1us·직렬합산·이상적 shard·DDR5 70% 효율·MTP 배수는 가정. 가중치 포트3 vs ring 충돌·GDN/KV head shard 미해결.',
+ impact='V-DP24부분. prof/qwen38_* 9개+check 3개, 사전등록/결과 문서, 검증표/엑셀/실험로그/raw/인계 갱신. 기존 production/RTL/firmware 불변; reproduce quick 결과는 인계 문서 기재.',
+ raw='qwen38_profile_e54.out'))
+
 # (date, what was said, what was found, where recorded)
 CORRECTIONS = [
  ('11-23', 'xsim 전체 칩이 DONE에 도달하지 못한 원인은 SRAM 초기화 누락이라는 추정', '철회: 근거였던 trace 차이는 저장 응답의 의미 없는 값(Verilator 0 vs xsim x). 테스트벤치가 0 워드를 적재하지 않은 것은 보드 흐름과 다른 환경이라 고쳤지만 원인이라는 증거는 없음', 'E04'),

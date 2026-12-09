@@ -61,6 +61,7 @@
 | E51 | 2026-12-09 | ZCU104 실제 PS DDR 연결 준비 steps1–4 | focused414 checks PASS/2626 cycles; pin TAP ID0xdb3·DMI ndmreset·AR/AW/W/B/R STOP drain/거부·CPU DDR/SRAM/DONE. RTL 변이2종 functional FAIL 검출. host9 PASS/ | zcu104_ddr_board_e51.out; zcu104_ddr_board_quick_e51.out |
 | E52 | 2026-12-09 | DeepSeek 수치 계약·raw 누적 폭·민감도 Profile | source AST11·finite product68580쌍/빌드·bound4·반례5 확인. FP8×FP4 K32 raw exact signed28bit, FP8×FP8 K32 exact42bit(K128 30/44). C serial/tree BF16 3a80/000 | deepseek_numeric_gates_e52.out |
 | E53 | 2026-12-09 | RTX3060 BF16 attention 설치 전 적합성·원격 GPU 대조 절차 | RTX3060 SM86·shared기본49152/optin101376/SM전체102400B·threads1024·register/block65536실측. sourceblock64/dim512/h16·64/KV1·2사본 조건별 선언98/162/200/264KiB,출력re | deepseek_bf16_preflight_e53.out |
+| E54 | 2026-12-09 | Qwen3.8-2.4T-A95B 정적(이론) 프로파일·Stories260K held-out 보정 | 파라미터 합 2,446,182,725,504=total_size/2 차이0, 활성93.25B/token, op43행. 32T/4bit/3p 26.8/20.5/19.2 tok/s(eff100/75/70), 2p 18.3/13.9/13.0; reference_calc와 비 | qwen38_profile_e54.out |
 
 ## 2. 실험별 기록
 
@@ -680,6 +681,17 @@
 - **정정 · 한계**: 공유메모리는선언량/가정계산이며compiled resource가아님. padding/barrier/register pressure/spill·liveness·실제KV복제·dynamicsharedoptin미검증. GPUcontext생성/메모리할당/커널실행없음. 원격endpoint/환경미제공,사용료승인없음. R02미완료·합성보류유지.
 - **영향 · 후속**: V-DP23부분. probe/정적분석/검사기2·feasibilityJSON·설명/실행절차문서·기존backend참조·raw·검증표/엑셀·인계. 기존source/C/backendadapter/RTL/firmware불변;quick재실행없음(E51 50/50).
 - **원본 데이터 (docs/experiments/raw/)**: deepseek_bf16_preflight_e53.out
+
+### E54 Qwen3.8-2.4T-A95B 정적(이론) 프로파일·Stories260K held-out 보정 (2026-12-09)
+
+- **목적**: 소유자 지시서에 따라 DeepSeek와 별도로 연산 인벤토리, 32/64타일 이론 속도, 보정 가능성(held-out)을 계산한다.
+- **구성 / 명령**: main cba3718 기준 profile/qwen38-static. 전사 config.json·인용 total_size 입력, 새 다운로드/실모델/RTL/합성/GPU 없음. 3단 절차는 결과 계산 전 docs/QWEN38_CALIBRATION_PREREG.md에 커밋(1c6928e).
+- **결과 (측정값)**: 파라미터 합 2,446,182,725,504=total_size/2 차이0, 활성93.25B/token, op43행. 32T/4bit/3p 26.8/20.5/19.2 tok/s(eff100/75/70), 2p 18.3/13.9/13.0; reference_calc와 비트일치, MC는 정확해와1%이내. held-out: ctx128 213,431 vs 502,958(-57.6%), ctx512 300,769 vs 1,474,429(-79.6%) 불합격. mutation 27/27 검출(14+9+4).
+- **관찰**: 불일치 증가분의 87%가 softmax, 8% AV, 5% QK(연산). 가중치 단계는 모든 ctx에서 95,879이고 DDR 없이 78,036 — lane 한계 지배라 DDR 효율을 측정하지 못한다. 이전 dim 288은 오류, 헤더는 dim64/hidden172/5층/8·4head/vocab512.
+- **의견 / 해석 (확신도)**: Qwen 결과는 미보정 유지. 식의 연산한계없음 가정이 가장 큰 숨은 위험이며 attention/GDN 연산 항 검토와 DDR 배율만 보는 새 사전등록 시험을 owner가 결정할 것. 합격선은 변경하지 않음.
+- **정정 · 한계**: config는 HF 원본이 아닌 전사본, total_size는 인용값이라 오라클 일치는 원본 검증이 아님. MTP fc/norm은 총량 정수일치(2H^2+3H)로만 뒷받침, 텐서명 미검증. 균일라우팅·t_rs=1us·직렬합산·이상적 shard·DDR5 70% 효율·MTP 배수는 가정. 가중치 포트3 vs ring 충돌·GDN/KV head shard 미해결.
+- **영향 · 후속**: V-DP24부분. prof/qwen38_* 9개+check 3개, 사전등록/결과 문서, 검증표/엑셀/실험로그/raw/인계 갱신. 기존 production/RTL/firmware 불변; reproduce quick 결과는 인계 문서 기재.
+- **원본 데이터 (docs/experiments/raw/)**: qwen38_profile_e54.out
 
 ## 3. 판단 이력 (제가 드린 의견의 정정)
 
