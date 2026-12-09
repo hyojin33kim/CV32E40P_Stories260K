@@ -41,7 +41,7 @@ ROWS = [
  ('V-I6', 'L2 통합', 'RTL', 'DDR top vs 온칩 top', '같은 이미지를 두 top에서 실행', '덤프 바이트 동일', 'sim_axi_ddr.cpp (chip_axi_ddr_top)', '통과', '8/64 토큰 동일', '지연 모델과 row/bank 모델 포함'),
  ('V-I7', 'L2 통합', '보드 흐름', 'PS 역할 시뮬레이션', 'AXI4-Lite 레지스터 + AXI4 메모리 모델로 보드 흐름 재현', '결과와 CYCLES 일치', 'sim_axi.cpp, sim_axi_ddr.cpp', '통과', '시뮬레이션 일치', '실제 PS/PYNQ는 아님'),
  ('V-I8', 'L2 통합', 'RTL', 'xsim 전체 칩 vs Verilator', 'XPM URAM과 UNISIM 모델로 전체 칩을 xsim에서 실행', '2 MiB 덤프 일치, DONE 도달', 'fpga/xsim/run_xsim.sh', '통과', 'run_cycles 157,433 (sim.cpp 157,437), 덤프 일치', '작업 복사본 우회 패치 2건 필요(docs/XSIM_VS_VERILATOR.md)'),
- ('V-I9', 'L2 통합', '전체', '빠른 회귀 reproduce.sh quick', '50개 비교 항목과 선행 HOLD/host 기준 검사', '50/50 OK', 'reproduce.sh quick', '통과', '2026-12-08 E50: 기존 production quick50/50 OK, 종료0, 기준 cycle delta0. 새 AXI wrapper 미통합. E48/E31/c08b219 기존 근거도 유지', '11-26: acc/chip_axi_top.sv에 DBG_PROBE(기본 0) 추가 후 42/42 OK(약 36분, raw/repro_dbgprobe.out); 이어서 soc_top, soc_chip, chip_axi_top에 디버그 모듈 연결(DM_EN 기본 0, DM_BUILD 없음) 후 42/42 OK(약 28분, 실패 0건, raw/repro_dm.out). 11-25 병합 상태에서도 42/42'),
+ ('V-I9', 'L2 통합', '전체', '빠른 회귀 reproduce.sh quick', '50개 비교 항목과 선행 HOLD/host 기준 검사', '50/50 OK', 'reproduce.sh quick', '통과', '2026-12-09 E51: CCACHE_DISABLE=1 기존 production quick50/50 OK, 종료0, 보고된 cycle delta0. 새 DM board top은 별도 P2 시험에서 logits/KV bit-exact. E50/E48/E31 기존 근거 유지', '11-26: acc/chip_axi_top.sv에 DBG_PROBE(기본 0) 추가 후 42/42 OK(약 36분, raw/repro_dbgprobe.out); 이어서 soc_top, soc_chip, chip_axi_top에 디버그 모듈 연결(DM_EN 기본 0, DM_BUILD 없음) 후 42/42 OK(약 28분, 실패 0건, raw/repro_dm.out). 11-25 병합 상태에서도 42/42'),
  # ---- numerics
  ('V-N1', 'L2 통합', '수치', 'int8 정확도', 'fp32 대비 nll과 argmax 일치율 측정', '제안: nll_delta ≤0.01, argmax ≥0.97', 'w8/eval_w8.py, quant/', '미정', '측정 nll_delta +0.0023, argmax 0.987', '합격 기준은 사용자 결정 대기'),
  # ---- performance
@@ -77,6 +77,7 @@ ROWS = [
  ('V-M4', 'L3 타이밍', '타이밍', '150 MHz', 'OOC 반복 합성', 'WNS ≥ 0', 'fpga/run_chip.sh', '제외', '최선 −0.001 ns, 미달', '사용자가 150 MHz 불필요로 결정'),
  # ---- post-synthesis
  ('V-S1', 'L4 합성 후', 'RTL', '합성 후 전체 칩 네트리스트 기능 시뮬레이션', 'soc_chip 합성(fpga/synth.tcl의 NETLIST 토큰)으로 기능 네트리스트를 만들어 같은 이미지에 실행하고 덤프 비교', '덤프 일치, DONE 도달', 'fpga/xsim/run_xsim_net.sh, fpga/xsim/net_verilator/', '미실행', '합성은 완료(5분 45초, 네트리스트 45 MB, LUT 60,189, URAM 64, DSP 93). xsim은 시작 못 함: BASIC 라이선스의 인스턴스 한도 50,000개 < 네트리스트 107,091개. Verilator도 막힘: 변환만으로 6.5 GB 이상(호스트 7.9 GB)이고 10분 넘게 끝나지 않아 중단. FPU 단위만 네트리스트로 확인(3,896/3,896)', '막힌 이유와 선택지는 결정 D4. 11-26: 회사 Linux 서버에서 Verilator로 실행하기로 함. 준비 완료(fpga/xsim/net_verilator/: net_sim.cpp 포트 드라이버를 RTL soc_chip에서 시험해 run_cycles=157,433, 덤프 일치 확인, pack_handoff.sh로 묶음 5 MB, run_net_vl.sh). 네트리스트 변환 자체는 이 PC에서 돌리지 못해 미확인(README.md 참조). 하드웨어가 Verilator와 같다는 근거를 보강하는 가장 큰 빈칸으로 남음. 실험 E11'),
+ ('V-B6', 'L5 보드', '실제 DDR 연결 준비', 'ZCU104 DM 포함 DDR top·HPM0/HP0 BD·buffer 소유권', 'acc/tb_ddr_board/run.sh/run_model.sh; host unittest·변이; Vivado validate_bd_design', 'CPU/DM/STOP drain functional·P2 logits/KV bit-exact·BD 검증', 'docs/ZCU104_DDR_BOARD_PREP.md; acc/tb_ddr_board; fpga/bd/*ddr*; pynq/*ddr*', '부분', 'E51 focused414 checks·P2 ctx1/128/512 logits/KV 동일·RTL 변이2/host9+변이5·실제 Vivado BD 검증(reset low/120MHz/HP0 128bit)', '합성/timing/bitstream/실제 DDR/PYNQ·OpenOCD 미검증. 구 OOC +0.442ns를 새 top의 증거로 사용하지 않음. 외부 isolation 없음'),
  ('V-B0', 'L5 보드', '보드', '보드 준비', 'bit와 hwh 이름 정리, 기준 덤프 생성, SHA256 기록', '파일과 체크섬 목록', 'docs/BOARD_BRINGUP.md 3절 step 0', '부분', '', '11-26: 묶음 폴더 준비(pynq/pack_board_kit.sh -> /mnt/e/fpga_work/board_kit: bit, hwh, run_chip.py, image_1/128/512, Verilator 기준 덤프, SHA256SUMS; 기준 DONE 157,437 / 214,257 / 382,970 cycle, 저장된 덤프와 일치). 확인 필요: (1) bit는 커밋 d3b41bf에서 빌드, 이후 acc/gemv_acc.sv와 soc_top.sv가 바뀜(CTRL bit2 tiled, 버퍼 파라미터; 기본값에서 동작 동일하다고 읽었으나 해당 bit로 증명하지 않음), (2) .hwh가 .bit와 같은 블록 디자인에서 나왔는지, (3) docs/BOARD_BRINGUP.md 0, 3, 4절은 11-26에 정정함(image_N은 문맥 길이 N에서 한 단계이며 image_512는 382,970 cycle, 이전 문서의 512토큰 약 4.5M cycle은 다른 실행)'),
  ('V-B1', 'L5 보드', '보드', 'PYNQ 부팅과 오버레이', 'Overlay("board.bit"), ip_dict 확인, base 0xA000_0000, PL 125 MHz', '오류 없이 로드', 'docs/BOARD_BRINGUP.md step 1', '미실행', '', '보드와 PYNQ 이미지 확보 필요'),
  ('V-B2', 'L5 보드', '보드', 'AXI 경로만(CTRL=0)', 'SRAM과 imem에 패턴을 쓰고 읽기', '읽은 값이 쓴 값과 동일', 'docs/BOARD_BRINGUP.md step 2', '미실행', '', ''),
@@ -123,6 +124,7 @@ ROWS = [
 # Status and result text are taken from ROWS (single source). Update the ROWS entry (status, evidence) when a result comes in and the date in NEW_META, then rerun this script.
 NEW_META = {
  'V-DP22': (1, '수치 경계·폭·반례 분석; R02 미완료', '소유자 합성 보류·Profile 우선', '2026-12-09'),
+ 'V-B6': (1, 'RTL/P2/BD 준비 검증; 실제 보드 미실행', '소유자 go1~4; 합성/보드 후속 범위', '2026-12-09'),
  'V-DP21': (1, 'AXI backend+연결 RTL simulation; SoC 미통합', '소유자 go: E49 standalone7파일+시험기 구현 승인', '2026-12-08'),
  'V-DP20': (1, 'backend 포트/명세 검사; RTL 미구현', '소유자 go: 전송부 범위 명세', '2026-12-08'),
  'V-DP19': (1, '독립 제어 RTL 검증; DMA/SoC 미통합', '소유자 go: E47 R0-F 구현 승인', '2026-12-08'),
@@ -199,7 +201,7 @@ DECISIONS = [
  ('D4', '합성 후 전체 칩 시뮬레이션: 막힌 경로를 어떻게 풀지', '승인되어 진행했으나 막힘: xsim BASIC 라이선스 한도(인스턴스 50,000개, 네트리스트 107,091개), Verilator 메모리(변환만 6.5 GB 이상, 호스트 7.9 GB). 선택지: (a) xsim 라이선스 상향(사용자 작업), (b) WSL 메모리 상향(.wslconfig, 사용자 작업), (c) 소자를 assign/always로 바꾸는 변환기를 직접 작성(수 시간, 변환 오류 위험은 FPU 네트리스트 교차 검증으로 관리). 권고: (a) 또는 (b)를 먼저 확인', 'V-S1'),
  ('D5', '보드 확보와 PYNQ 이미지', '미정(보드 없음)', 'V-B0..V-B5'),
  ('D6', '커버리지, 어서션, 형식 검증 도입 여부', '미정', 'V-G3'),
- ('D8', 'DM의 JTAG 핀을 보드에서 구동하는 방식', '결정함(11-28): 실제 TAP의 5핀을 Zynq PS의 EMIO GPIO에 연결하고 PYNQ(Linux)의 OpenOCD가 GPIO를 구동. 외부 어댑터와 PL 핀 제약이 필요 없음. 속도가 느리고 구현(블록 디자인에 EMIO 추가)은 GUI 작업. 보드 없음(D5)이라 미검증. 어댑터와 PMOD 핀 사용(2안)은 속도가 부족하면 재검토', 'V-D1, V-D2'),
+ ('D8', 'DM의 JTAG 핀을 보드에서 구동하는 방식', '결정함(11-28): 실제 TAP의 5핀을 Zynq PS의 EMIO GPIO에 연결하고 PYNQ(Linux)의 OpenOCD가 GPIO를 구동. 외부 어댑터와 PL 핀 제약이 필요 없음. E51에서 별도 DDR BD의 EMIO/TAP Tcl 연결과 IDCODE helper를 구현·simulation/BD 검증. OpenOCD 접속·실제 GPIO/보드는 미검증. 보드 없음(D5). 어댑터와 PMOD 핀 사용(2안)은 속도가 부족하면 재검토', 'V-D1, V-D2'),
  ('D9', 'DDR 중심 구조: 가중치와 KV를 DDR에, 칩 안 RAM은 CPU용 최소로, 260K와 15M을 같은 구조에서 실행', '결정함(11-28): 사용자 목표. 단계별 계획과 통과 기준은 docs/DDR_ARCH_PLAN.md. 15M 모델 파일은 아직 없음', 'V-G4, V-G5'),
  ('D7', 'AXI 외부 읽기 오류 응답 정책, 버퍼 한계와 가속기 겹침 보호', '결정함(11-27): 오류 정책은 현재 동작(sticky err_o, 실행 계속) 유지. 파라미터 제약은 시뮬레이션 전용 어서션, 버퍼 한계 초과와 GEMV 실행 중 VFU 시작은 하드웨어가 시작을 거부하고 STATUS bit1 오류를 켬(E16). 펌웨어가 오류 비트를 확인하는 코드는 아직 없음', 'V-A1, V-A2, V-A3'),
 ]

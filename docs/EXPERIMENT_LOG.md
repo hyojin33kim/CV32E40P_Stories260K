@@ -58,6 +58,7 @@
 | E48 | 2026-12-08 | 독립 데이터 이동 제어부 RTL 구현 | ABI fixture185+직접 protocol6=191개×8 seeds(1528 case-runs) PASS. 요청 trace/64B CQ/mock memory digest 대조. strict lint(UNUSEDSIGNAL 제외), 별도 최대 epoch build의 | deepseek_transfer_e48.out; deepseek_transfer_quick_e48.out |
 | E49 | 2026-12-08 | 실제 AXI 전송부 포트·범위 및 byte/drain 명세 | COPY 계획65536(16×16×256), COPY/ZERO/INDEX byte 조립7936, 경계512, invalid12, drain10/focused9, software source 변이10종 검출. source2/CSV3 hash 보존. ports58/인수25 | deepseek_axi_backend_e49.out |
 | E50 | 2026-12-08 | 독립 AXI 전송부 RTL·frontend 연결 검증 | backend oracle71196+직접21=71217 cases(seed1),subset3154+직접21=3175×3seed,합80742 case-runs PASS. joint179+직접6=185×4seed=740 PASS. strictlint(UNUSEDSIGNAL | deepseek_axi_transport_e50.out; deepseek_axi_transport_race_e50.out; deepseek_axi_transport_quick_e50.out |
+| E51 | 2026-12-09 | ZCU104 실제 PS DDR 연결 준비 steps1–4 | focused414 checks PASS/2626 cycles; pin TAP ID0xdb3·DMI ndmreset·AR/AW/W/B/R STOP drain/거부·CPU DDR/SRAM/DONE. RTL 변이2종 functional FAIL 검출. host9 PASS/ | zcu104_ddr_board_e51.out; zcu104_ddr_board_quick_e51.out |
 | E52 | 2026-12-09 | DeepSeek 수치 계약·raw 누적 폭·민감도 Profile | source AST11·finite product68580쌍/빌드·bound4·반례5 확인. FP8×FP4 K32 raw exact signed28bit, FP8×FP8 K32 exact42bit(K128 30/44). C serial/tree BF16 3a80/000 | deepseek_numeric_gates_e52.out |
 
 ## 2. 실험별 기록
@@ -645,6 +646,17 @@
 - **정정 · 한계**: 기존 production SoC/DDRC/SRAM/CPU/MMIO·보드·합성/120MHz/면적/전력·128outstanding·수치 연산은 미검증. bus_isolated는 외부 장치의 보증을 시험 agent로 가정한 입력이며 실제 격리 장치가 아니다. watchdog는 미구현, timeout은 drain으로 세지 않음. joint는 E48 185개 중 abstract response tag/epoch/bytes 직접 변조6개를 제외한179개, 실제 AXI ID/framing은 별도시험. pre-fix ACK regression은 실패를 보존했고 현재 RTL은 통과한다.
 - **영향 · 후속**: V-DP21부분. RTL7(backend6+wrapper1)+tb4/fixture생산·metadata/인수표/설계·raw3종·검증표/엑셀·인계. A선택/F1·P0권고 상태유지. 기존 frontend/production/firmware/DM·합성script 불변. P5/V-G6·SoC연결·128pipeline·수치backend 미착수, 신규취득/설치/유료 없음. 직접 main push/병합 없음.
 - **원본 데이터 (docs/experiments/raw/)**: deepseek_axi_transport_e50.out; deepseek_axi_transport_race_e50.out; deepseek_axi_transport_quick_e50.out
+
+### E51 ZCU104 실제 PS DDR 연결 준비 steps1–4 (2026-12-09)
+
+- **목적**: 기존 DDR master를 실제 PS HP0에 연결할 보드 wrapper/BD와 DM reset·buffer 수명·PYNQ runner를 준비한다.
+- **구성 / 명령**: 기준98b504c, feature/zcu104-ddr-board-prep. 소유자 go1~4+계속go. acc/tb_ddr_board/run.sh/run_model.sh, host unittest/mutations, Vivado2026.1 validate_bd_design. 신규 취득/설치 없음.
+- **결과 (측정값)**: focused414 checks PASS/2626 cycles; pin TAP ID0xdb3·DMI ndmreset·AR/AW/W/B/R STOP drain/거부·CPU DDR/SRAM/DONE. RTL 변이2종 functional FAIL 검출. host9 PASS/semantic 변이5 검출·fake API runner SIGTERM cleanup 및 handler 제거 변이 검출. DM board P2 ctx1/128/512 logits equal/KV0/10 bad, run213721/273621/450174, AXI writes80각각/bad0. 실제 Vivado BD validation/wrapper 생성 PASS·reset_high0/clock120000000/HP0width128.
+- **관찰**: PS PL0 requested120MHz가 실제115.384613MHz여서 PS100MHz+board Clock Wizard120MHz로 수정. reset read-only property 직접 쓰기 제거 후 전파된 active-low 검사. 최초 quick은 ccache read-only로 DDR build exit2; CCACHE_DISABLE=1로 전체 재시도하여50/50 OK·exit0·보고된cycle delta0.
+- **의견 / 해석 (확신도)**: 실제 PS DDR에 필요한 설계/호스트 연결 준비의 simulation·BD 근거다. 기존 DDR sim/OOC가 실제 보드 연결을 뜻하지 않는 구분을 유지한다.
+- **정정 · 한계**: 합성/배치배선/bitstream/120MHz closure/물리 DDR/PYNQ/cache/CMA/GPIO·OpenOCD 미검증. 구 OOC+0.442ns는 DM없는 옛 top. 단일ID 정상AXI 응답 가정; 외부isolation/watchdog·SIGKILL 소유권 보호 없음. Vivado JTAG association/endpoint 수동 설정/EMIO pin override 경고 남음. HP0 USER는1bit0 명시 후 폭 경고 해소.
+- **영향 · 후속**: V-B6부분. 새 DDR board top·lifecycle guard·별도 board BD/XDC·runner/IDCODE helper/시험/문서. 기존 DDR top·firmware 기본동작 유지, DM SRAM params와 read busy export는 opt-in/default 보존. P5/V-G6/DeepSeek 전송 RTL SoC 통합 미착수. 다음은 별도 합성/timing·보드 단계.
+- **원본 데이터 (docs/experiments/raw/)**: zcu104_ddr_board_e51.out; zcu104_ddr_board_quick_e51.out
 
 ### E52 DeepSeek 수치 계약·raw 누적 폭·민감도 Profile (2026-12-09)
 

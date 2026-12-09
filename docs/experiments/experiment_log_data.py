@@ -551,6 +551,17 @@ EXPERIMENTS.append(dict(
  raw='deepseek_axi_transport_e50.out; deepseek_axi_transport_race_e50.out; deepseek_axi_transport_quick_e50.out'))
 
 EXPERIMENTS.append(dict(
+ id='E51',date='2026-12-09',topic='ZCU104 실제 PS DDR 연결 준비 steps1–4',
+ purpose='기존 DDR master를 실제 PS HP0에 연결할 보드 wrapper/BD와 DM reset·buffer 수명·PYNQ runner를 준비한다.',
+ setup='기준98b504c, feature/zcu104-ddr-board-prep. 소유자 go1~4+계속go. acc/tb_ddr_board/run.sh/run_model.sh, host unittest/mutations, Vivado2026.1 validate_bd_design. 신규 취득/설치 없음.',
+ result='focused414 checks PASS/2626 cycles; pin TAP ID0xdb3·DMI ndmreset·AR/AW/W/B/R STOP drain/거부·CPU DDR/SRAM/DONE. RTL 변이2종 functional FAIL 검출. host9 PASS/semantic 변이5 검출·fake API runner SIGTERM cleanup 및 handler 제거 변이 검출. DM board P2 ctx1/128/512 logits equal/KV0/10 bad, run213721/273621/450174, AXI writes80각각/bad0. 실제 Vivado BD validation/wrapper 생성 PASS·reset_high0/clock120000000/HP0width128.',
+ observation='PS PL0 requested120MHz가 실제115.384613MHz여서 PS100MHz+board Clock Wizard120MHz로 수정. reset read-only property 직접 쓰기 제거 후 전파된 active-low 검사. 최초 quick은 ccache read-only로 DDR build exit2; CCACHE_DISABLE=1로 전체 재시도하여50/50 OK·exit0·보고된cycle delta0.',
+ opinion='실제 PS DDR에 필요한 설계/호스트 연결 준비의 simulation·BD 근거다. 기존 DDR sim/OOC가 실제 보드 연결을 뜻하지 않는 구분을 유지한다.',
+ caveat='합성/배치배선/bitstream/120MHz closure/물리 DDR/PYNQ/cache/CMA/GPIO·OpenOCD 미검증. 구 OOC+0.442ns는 DM없는 옛 top. 단일ID 정상AXI 응답 가정; 외부isolation/watchdog·SIGKILL 소유권 보호 없음. Vivado JTAG association/endpoint 수동 설정/EMIO pin override 경고 남음. HP0 USER는1bit0 명시 후 폭 경고 해소.',
+ impact='V-B6부분. 새 DDR board top·lifecycle guard·별도 board BD/XDC·runner/IDCODE helper/시험/문서. 기존 DDR top·firmware 기본동작 유지, DM SRAM params와 read busy export는 opt-in/default 보존. P5/V-G6/DeepSeek 전송 RTL SoC 통합 미착수. 다음은 별도 합성/timing·보드 단계.',
+ raw='zcu104_ddr_board_e51.out; zcu104_ddr_board_quick_e51.out'))
+
+EXPERIMENTS.append(dict(
  id='E52',date='2026-12-09',topic='DeepSeek 수치 계약·raw 누적 폭·민감도 Profile',
  purpose='사용자 합성 보류/Profile 우선 지시에 따라 연산 HW 전에 고정할 수치 경계와 backend 대조 gate를 명확히 한다.',
  setup='기준main89fe4a1(E50), profile/deepseek-numeric-analysis. DDR 준비 PR47과 독립. 승인 source7 cache 정적/hash/AST, 기존 E40 C O0/O2와 독립 Fraction/Python 사용. upstream/GPU/설치/다운로드/합성/신규RTL 없음.',

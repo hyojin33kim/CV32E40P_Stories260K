@@ -1,6 +1,6 @@
 # DeepSeek 수치 계약·누적 폭·변환 민감도 — E52
 
-2026-12-09. 사용자 지시: **합성은 나중에 하고 Profile 우선**. 합성/신규 RTL/GPU/다운로드/설치 없이 기존 승인 source7개와 독립 C 후보를 이용했다. 기준 main89fe4a1(E50), branch `profile/deepseek-numeric-analysis`. DDR 준비 PR47과 독립인 분석 변경이다.
+2026-12-09. 사용자 지시: **합성은 나중에 하고 Profile 우선**. 합성/신규 RTL/GPU/다운로드/설치 없이 기존 승인 source7개와 독립 C 후보를 이용했다. 기준 main89fe4a1(E50), branch `profile/deepseek-numeric-analysis`. DDR 준비 PR47과 독립인 분석 변경이다. 진행 중 소유자가 PR47을 main737cf8a에 병합하여 그 결과를 분석 브랜치에도 반영하고 E51/E52 검증표·실험 기록을 함께 재생성했다. 합성 보류 지시는 유지한다.
 
 **결론:** 연산량을 레인 수로 바꾸기 전에 K32 scale·누적 순서와 online64 attention의 수치 계약을 고정해야 한다. 저장 형식만 같다고 출력이 같지는 않다. source AST에서 관측한11개 조건과 CPU 후보 반례5개를 추가했고, **R02 원본 backend 동등성은 여전히 미완료**다. E40/E41의 후보나 비교 준비를 GPU golden으로 승격하지 않는다.
 

@@ -1,5 +1,7 @@
 # DDR 중심 구조 계획 (결정 D9, 2026-11-28)
 
+2026-12-09 실제 보드 연결 준비: [ZCU104_DDR_BOARD_PREP.md](ZCU104_DDR_BOARD_PREP.md). 새 DM 포함 board top·HPM0/HP0 BD·안전한 RUN/DM reset·PYNQ runner를 구현하고 RTL/P2 bit-exact simulation과 Vivado BD 검증을 통과했다. 합성/bitstream/보드 DDR는 미확인이다. 아래 초기 설계의 읽기 전용/쓰기 미구현 서술은 11-28 당시 기록이며, P1/P2 및 E51 결과를 현재 상태로 읽어야 한다.
+
 목표(사용자): **DDR 구조를 먼저 만들고, 그 위에서 Stories260K와 Stories15M을 같은 구조로 실행한다.** 칩 안 RAM은 RISC-V(CPU)가 쓰는 최소한만 둔다.
 표기: **측정** = 이 저장소에서 명령으로 얻은 값, **계산** = 숫자 계산, **추정**, **미확인**. 15M 모델 파일 `stories15M.bin`은 11-28 14:36에 사용자가 저장소 루트에 받아 두었다(추적되지 않음, 60,816,028 바이트). 헤더를 읽어 구성값을 확인했다: dim 288, hidden 768, 층 6, 헤드 6, KV 헤드 6, vocab 32,000, seq 256. 공개된 해시와의 대조와 토크나이저는 아직 없다.
 

@@ -186,3 +186,5 @@ first line is shown instead, do not trust a guess. Files over 200 KB (traces, me
 | `xsim_probe.out` | 11-29 23:35 | 185 | run that produced the XSPROBE lines (x_req terms) (11-23) | `FIXCLK: 15 always blocks reclocked to forever_cpuclk` |
 | `xsim_trace.out` | 11-29 23:35 | 185 | xsim trace run of the first 200k cycles (11-23) | `FIXCLK: 15 always blocks reclocked to forever_cpuclk` |
 | `xsim_vfu.out` | 11-29 23:35 | 185 | run that produced the VFU state trace (11-23) | `FIXCLK: 15 always blocks reclocked to forever_cpuclk` |
+| `zcu104_ddr_board_e51.out` | 12-09 14:42 | 6780 | E51 DDR board CPU/DM/STOP-drain RTL, P2 bit-exact, host ownership/mutations, selected real Vivado BD validation and source hashes; no hardware/synthesis | `E51 ZCU104 DDR board preparation: steps1-4 only; no synthesis/bitstream/hardware run.` |
+| `zcu104_ddr_board_quick_e51.out` | 12-09 14:42 | 7874 | E51 final existing-production reproduce.sh quick regression with CCACHE_DISABLE=1; new DM board top checked separately | `E51 final existing-production quick regression: CCACHE_DISABLE=1 ./reproduce.sh quick` |
