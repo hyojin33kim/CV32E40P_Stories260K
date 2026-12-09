@@ -1,0 +1,23 @@
+non-expert active/layer 488.2 MB, lm_head 2.034 GB, GDN state+KV read/write (ctx in opmap) 1.544 GB/token (not in base)
+tiles=32: MC mean max load 1.863 (exact 1.8601), P(collision) MC 0.775 (exact 0.7728)
+tiles=64: MC mean max load 1.499 (exact 1.4978), P(collision) MC 0.481 (exact 0.4792)
+
+label UNCALIBRATED theory. tok/s @ eff 100/75/70 | MTP 1.5-1.8x (assumed) @70%
+4-bit 32T 3p (decision)      26.8 /  20.5 /  19.2 |  28.8- 34.6   comm 2.94 ms
+4-bit 32T 2p (fallback)      18.3 /  13.9 /  13.0 |  19.6- 23.5   comm 2.94 ms
+4-bit 64T 3p                 32.3 /  25.5 /  24.0 |  36.0- 43.2   comm 5.89 ms
+4-bit 64T 2p                 23.0 /  17.9 /  16.8 |  25.2- 30.2   comm 5.89 ms
+FP8 64T 2p                   13.4 /  10.3 /   9.6 |  14.5- 17.3   comm 5.89 ms
+FP8 32T 3p                   15.9 /  12.0 /  11.3 |  16.9- 20.3   comm 2.94 ms
+FP8 32T 2p                   10.7 /   8.1 /   7.6 |  11.4- 13.7   comm 2.94 ms
+
++GDN state/KV traffic (ideal sharding) @70%:
+  4-bit 32T 3p (decision)      19.0 tok/s
+  4-bit 32T 2p (fallback)      12.9 tok/s
+
+t_rs sweep, 4-bit 32T 3p @70% / @100%:
+  t_rs 0.5 us:  19.8 /  27.9 tok/s  (comm 1.47 ms)
+  t_rs 1.0 us:  19.2 /  26.8 tok/s  (comm 2.94 ms)
+  t_rs 2.0 us:  18.2 /  24.8 tok/s  (comm 5.89 ms)
+
+wrote 84 rows -> qwen38_tile_sweep.csv
