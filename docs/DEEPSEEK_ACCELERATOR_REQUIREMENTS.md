@@ -61,3 +61,5 @@ E49 후속: [실제 AXI 전송부 범위](DEEPSEEK_AXI_BACKEND_SCOPE.md)를 제�
 E50 후속: [독립 AXI 전송 RTL](DEEPSEEK_AXI_TRANSPORT.md)과 frontend 연결을 simulation으로 검증했다. 단일 service/256B·순차 read/write이며 실제 SoC/isolation 장치·128 성능·120MHz/물리 메모리 실현은 아직 검증하지 않았다.
 
 E52 후속: [수치 계약·누적 폭·민감도](DEEPSEEK_NUMERIC_GATES.md). source AST11·raw dot exact bound4·수치 반례5를 확인했다. K512 staging과 K32 scale/reduction을 분리하고 online64 probability/denominator 경계를 유지하는 방향이다. 28/42bit는 K32 유한 raw exact-sum의 계산 폭이며 HW 채택안/GPU 동등성 근거가 아니다. A·512KiB·기존 성능 계산은 유지하며 R02는 미완료다. 사용자 지시로 합성은 보류하고 Profile을 우선한다.
+
+E54 후속: 소유자go로 **P0=4K context/batch1/1token/s를 첫 mapping 검토 기준으로 선택**했다. 최종제품목표/F1계층·비용 선택과구분한다. [대표행렬mapping](DEEPSEEK_P0_MATRIX_MAPPING.md)은FP8×FP8 C후보와output16/K512·4×32bit bank·32KiB software arena를검토했고weightpacking추가traffic을명시한다. A전체512KiB물리배치/목표속도실현·GPU동등성근거는아니며기존v0.2traffic CSV는변경하지않았다. 합성·GPU는보류한다.

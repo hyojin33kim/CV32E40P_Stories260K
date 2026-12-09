@@ -60,6 +60,7 @@
 | E50 | 2026-12-08 | 독립 AXI 전송부 RTL·frontend 연결 검증 | backend oracle71196+직접21=71217 cases(seed1),subset3154+직접21=3175×3seed,합80742 case-runs PASS. joint179+직접6=185×4seed=740 PASS. strictlint(UNUSEDSIGNAL | deepseek_axi_transport_e50.out; deepseek_axi_transport_race_e50.out; deepseek_axi_transport_quick_e50.out |
 | E51 | 2026-12-09 | ZCU104 실제 PS DDR 연결 준비 steps1–4 | focused414 checks PASS/2626 cycles; pin TAP ID0xdb3·DMI ndmreset·AR/AW/W/B/R STOP drain/거부·CPU DDR/SRAM/DONE. RTL 변이2종 functional FAIL 검출. host9 PASS/ | zcu104_ddr_board_e51.out; zcu104_ddr_board_quick_e51.out |
 | E52 | 2026-12-09 | DeepSeek 수치 계약·raw 누적 폭·민감도 Profile | source AST11·finite product68580쌍/빌드·bound4·반례5 확인. FP8×FP4 K32 raw exact signed28bit, FP8×FP8 K32 exact42bit(K128 30/44). C serial/tree BF16 3a80/000 | deepseek_numeric_gates_e52.out |
+| E54 | 2026-12-09 | FP8×FP8 C 후보·P0 대표 행렬 타일 mapping·범위표 이미지 | dot12사례 K32별FP32state와최종BF16·O0/O2 일치(Inf부호/NaN분류,NaNpayload미지정). invalid8/canary. matrix16×512/8×640/3×1280 세경우전체K독립기준일치. C변이3/mapping변이5 총8검출. 대표819 | deepseek_p0_mapping_e54.out |
 
 ## 2. 실험별 기록
 
@@ -668,6 +669,17 @@
 - **정정 · 한계**: synthetic 반례이며 실제모델 빈도/정확도나GPU동작은 미확인. AST는 generated instruction tree/FTZ/FMA/exp를 증명하지 않는다. exact 폭은scale·cross-block·physical macro/면적/전력 제외. R02미완료·A/512KiB/목표가정 유지. GPU대조/새취득/설치/유료/RTL/합성없음.
 - **영향 · 후속**: V-DP22부분. 분석/검사기2,CSV2/casesJSON/runJSON,수치계약문서·요구사항/후보참조·검증표/엑셀·raw·인계 갱신. 기존C/production/firmware불변;quick재실행없음(E50기준50/50). P5/V-G6미착수. DDR합성은나중에 하기로변경.
 - **원본 데이터 (docs/experiments/raw/)**: deepseek_numeric_gates_e52.out
+
+### E54 FP8×FP8 C 후보·P0 대표 행렬 타일 mapping·범위표 이미지 (2026-12-09)
+
+- **목적**: 소유자go로 FP8×FP8기준을보완하고 P0첫workload4K/B1/1tps를선택해 A안output16/K512의구체load/compute/store·bank/port를검토한다. 작업중Profile전체범위표이미지요청과go도반영.
+- **구성 / 명령**: main9f0da71 기준 profile/deepseek-p0-matrix-mapping. 기존source7 audit/AST, E40본문불변의별도C확장·Fraction binary32 RNE·C O0/O2·byte software memory. GPU/RTL/합성/설치/취득/유료없음. 범위표는built-in image_gen.
+- **결과 (측정값)**: dot12사례 K32별FP32state와최종BF16·O0/O2 일치(Inf부호/NaN분류,NaNpayload미지정). invalid8/canary. matrix16×512/8×640/3×1280 세경우전체K독립기준일치. C변이3/mapping변이5 총8검출. 대표8192MAC/load8736/store32/pack추가16384B;32KiB arena payload17024/span20480B. 가정직렬schedule8018/9743/16596 logicalcycles.
+- **관찰**: row-major weight16개는512B간격이라단일128bitread로16lane공급불가. 4×32bit bank의K-major 배치를제안하고 raw8KiB+banked8KiB 동시보관/pack read+write 비용을명시. K512 checkpoint는FP32, job끝만BF16. fullK scale stride와M32그룹·Ktail 경계검증.
+- **의견 / 해석 (확신도)**: Profile에서구현가능한dataflow검토로한단계전진. P0는첫mapping검토기준이며최종제품목표/달성속도아님. A전체phase/lifetime에pack staging과port비용을대입하고FP4/BF16/FP32대표shape로확장하는것을다음권고.
+- **정정 · 한계**: CPU순차K32후보이며GPU tree/FMA/FTZ·원본runtime/모델정확도미검증. 32KiB micro-arena는A전체512KiB물리mapping아님. 실제macro/ECC/port/timing/bridge/CQ/SoC·rate미검증. cycles는16lane/MACII4/FPlat4/DMA16B/startup24 가정이며RTL timing측정아님.
+- **영향 · 후속**: V-DP24부분. C/분석/검사기3·numeric/slotsCSV·matrixcases/runJSON, mapping문서/요구사항·P0선택·검증표/엑셀·raw·인계·전체범위PNG/prompt. 기존E40/C/GPUadapter/RTL/firmware불변·quick재실행없음(E51 50/50). GPU/합성/P5/V-G6/신규연산RTL보류유지.
+- **원본 데이터 (docs/experiments/raw/)**: deepseek_p0_mapping_e54.out
 
 ## 3. 판단 이력 (제가 드린 의견의 정정)
 

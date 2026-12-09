@@ -1,0 +1,52 @@
+{
+  "P0_rate_achieved": false,
+  "artifact_hashes": {
+    "deepseek_fp8_numeric_cases.csv": "e3b71e12709e036733e27c661a07df0551565de0881497129e25111a470b3488",
+    "deepseek_p0_matrix_cases.json": "c2111565d3dc4357aaf0d3a176d5e1fc24e2b1b9d49ac2a7e2cc908400fa6a0a",
+    "deepseek_p0_matrix_slots.csv": "5759395f507939ba26acf5f6d5c1896331c43e2dce05096f5a3583bf0c2e857b"
+  },
+  "cycle_model": "parameterized serial estimate; 16 lanes/MACII4/FPlat4/DMA16B/startup24; not hardware timing or whole-model tps",
+  "experiment": "E54",
+  "faults_detected": [
+    "NO_CLEAR",
+    "NO_WEIGHT_SCALE",
+    "EARLY_BF16",
+    "bank_lane_swap",
+    "drop_weight_scale_stride",
+    "round_checkpoint_bf16",
+    "drop_partial_beats",
+    "omit_pack_traffic"
+  ],
+  "first_mapping_workload": {
+    "batch": 1,
+    "context": 4096,
+    "final_product_target": false,
+    "owner_selected": true,
+    "token_s": 1
+  },
+  "gpu_executed": false,
+  "mapping_cases": 3,
+  "mapping_scope": "one FP8xFP8 matrix vector tile and tails in a dedicated32KiB arena; not whole A512KiB mapping",
+  "new_rtl": false,
+  "numeric_cases": 12,
+  "numeric_policy": "serial K32 FP32 with activation then weight scale; FP32 partial across K512, BF16 at job end; NaN payload/sign unspecified",
+  "physical_sram_verified": false,
+  "source_hashes": {
+    "inference/README.md": "2834402823199ee24e9a42bdf36a0fc6daf94448f444cb062c042a057a798f1c",
+    "inference/config.json": "2e84f45cf1dac8c7fcbb200e96667d4b913275690668ed496f24c7747207a809",
+    "inference/convert.py": "035028340479145594a81d6084a8424e57363adf83c0d5983914783d95614d76",
+    "inference/engram.py": "11f35ecbead8150c35aa002b3d180ef290b05a25afe883a11884f94d476d3897",
+    "inference/kernel.py": "1236c3507019ed176f5dba5e04bcea58867cf654818c6cf138ed4845398c2455",
+    "inference/model.py": "e5decd76fe70fd56ef2f10124d245c6f64fb6a0003cc9068a1d3182a168b8d2d",
+    "inference/requirements.txt": "be82bcd5775ccf8361ddd22cac53ef7b3b83434697fc3c61c75870450fb9437e"
+  },
+  "source_revision": "314113f8a7dadb388215396ba5fbee2c610a04d6",
+  "synthesis_run": false,
+  "tool_hashes": {
+    "prof/check_deepseek_fp8_mapping.py": "51541c750887b75b6f38ac578d24ec469921ee30ce65e47ee437bd897c891791",
+    "prof/deepseek_fp8_mapping.py": "fc1033a48b11a5c0685acc67296deca7864ce7fee2068c353954990f80dca1c3",
+    "prof/deepseek_fp8_ref.c": "56ffe65ed5807a5c79173476b6cc0ea9bd1f692adfd1877968c8cc56119cb564",
+    "prof/deepseek_numeric_ref.c": "1111e91b6bdf0fed6c1c839e50748c709429b605433bb8ef4b488e09075ffd95"
+  },
+  "upstream_executed": false
+}
