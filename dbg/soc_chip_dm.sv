@@ -16,6 +16,8 @@ module soc_chip_dm #(
     parameter bit    SRAM_BREG = 1'b1,
     parameter bit    SRAM_AREG = 1'b0,
     parameter bit    WEIGHTS_ONCHIP = 1'b1,
+    parameter logic [31:0] SRAM_BASE_X = 32'h0010_0000,
+    parameter int    SRAM_LINES_X = 65536,
     parameter string IMEM_INIT   = "",
     parameter logic [31:0] DM_BASE = 32'h1A11_0000,
     parameter logic [31:0] JTAG_IDCODE = 32'h0000_0DB3
@@ -77,7 +79,7 @@ module soc_chip_dm #(
   soc_chip #(.ACC_LANES(ACC_LANES), .VFU_LANES(VFU_LANES), .ACC_RUN(ACC_RUN), .ACC_FDEPTH(ACC_FDEPTH),
              .CPU_FPU_LAT(CPU_FPU_LAT), .ACC_FPU_LAT(ACC_FPU_LAT), .VFU_FPU_LAT(VFU_FPU_LAT),
              .SRAM_RLAT(SRAM_RLAT), .SRAM_RLAT_B(SRAM_RLAT_B), .SRAM_CASCADE(SRAM_CASCADE), .SRAM_BREG(SRAM_BREG), .SRAM_AREG(SRAM_AREG),
-             .WEIGHTS_ONCHIP(WEIGHTS_ONCHIP), .IMEM_INIT(IMEM_INIT), .DM_EN(1'b1), .DM_BASE(DM_BASE)) chip_i (
+             .WEIGHTS_ONCHIP(WEIGHTS_ONCHIP), .SRAM_BASE_X(SRAM_BASE_X), .SRAM_LINES_X(SRAM_LINES_X), .IMEM_INIT(IMEM_INIT), .DM_EN(1'b1), .DM_BASE(DM_BASE)) chip_i (
       .clk_i, .rst_ni, .fetch_enable_i,
       .ld_req_i, .ld_we_i, .ld_addr_i, .ld_wdata_i, .ld_rdata_o, .ld_rvalid_o,
       .data_req_o, .data_gnt_i, .data_rvalid_i, .data_we_o, .data_be_o, .data_addr_o, .data_wdata_o, .data_rdata_i,

@@ -1,0 +1,88 @@
+E51 ZCU104 DDR board preparation: steps1-4 only; no synthesis/bitstream/hardware run.
+
+=== rtl.out
+PASS DDR board CPU/DM/AR-AW-W-B-R STOP/drain/ownership checks=414 cycles=2626
+
+=== mut_reset.out
+FAIL STOP drains without core execution at cycle 960
+
+=== mut_start.out
+FAIL AXIL BRESP at cycle 41
+
+=== host.out
+test_bad_addresses_never_truncate (test_ddr_board.Tests.test_bad_addresses_never_truncate) ... ok
+test_bad_allocation_freed_unpublished (test_ddr_board.Tests.test_bad_allocation_freed_unpublished) ... ok
+test_bad_image_and_abi (test_ddr_board.Tests.test_bad_image_and_abi) ... ok
+test_busy_timeout_keeps_buffer (test_ddr_board.Tests.test_busy_timeout_keeps_buffer) ... ok
+test_double_prepare_rejected (test_ddr_board.Tests.test_double_prepare_rejected) ... ok
+test_exception_after_publish_keeps_ownership (test_ddr_board.Tests.test_exception_after_publish_keeps_ownership) ... ok
+test_layout_cache_and_cleanup_order (test_ddr_board.Tests.test_layout_cache_and_cleanup_order) ... ok
+test_run_rejection_and_axi_error (test_ddr_board.Tests.test_run_rejection_and_axi_error) ... ok
+test_unknown_owner_untouched (test_ddr_board.Tests.test_unknown_owner_untouched) ... ok
+
+----------------------------------------------------------------------
+Ran 9 tests in 0.090s
+
+OK
+
+=== host_mutations.out
+DETECTED early_free FAIL: test_busy_timeout_keeps_buffer (test_ddr_board.Tests.test_busy_timeout_keeps_buffer)
+DETECTED no_flush FAIL: test_layout_cache_and_cleanup_order (test_ddr_board.Tests.test_layout_cache_and_cleanup_order)
+DETECTED omit_busy FAIL: test_busy_timeout_keeps_buffer (test_ddr_board.Tests.test_busy_timeout_keeps_buffer)
+DETECTED address_truncation FAIL: test_bad_addresses_never_truncate (test_ddr_board.Tests.test_bad_addresses_never_truncate) (a=4294967296)
+DETECTED wrong_sram_layout FAIL: test_layout_cache_and_cleanup_order (test_ddr_board.Tests.test_layout_cache_and_cleanup_order)
+PASS host semantic mutations=5
+
+=== signal_final.out
+PASS actual runner main SIGTERM unwinds to cleanup (fake board only)
+DETECTED removed SIGTERM handler: process killed without cleanup
+
+=== model_final.out
+ctx   1: logits equal, KV blocks differing 0/10, firmware step cycles 175,235, run cycles 213721, AXI writes 80 (bad 0), AXI read bursts 8769 lines 64992 -> PASS
+ctx 128: logits equal, KV blocks differing 0/10, firmware step cycles 235,135, run cycles 273621, AXI writes 80 (bad 0), AXI read bursts 9969 lines 85312 -> PASS
+ctx 512: logits equal, KV blocks differing 0/10, firmware step cycles 411,688, run cycles 450174, AXI writes 80 (bad 0), AXI read bursts 13809 lines 146752 -> PASS
+
+=== prepare.out
+89 files, include dirs ['rtl/include', 'rtl/vendor/pulp_platform_common_cells/include', 'dbg/common_cells/include'] -> .scratch/zcu104_ddr_e51/prepare_smoke
+
+=== prepare_reuse.out
+work directory must be empty
+
+=== Vivado2026.1 selected raw lines (full tool logs remain in separate build directories)
+DDR_BOARD_PL0_ACTUAL_MHZ=100.000000
+WARNING: [IP_Flow 19-5661] Bus Interface 'jtag_tck' does not have any bus interfaces associated with it.
+WARNING: [BD 41-1306] The connection to interface pin </zynq/emio_gpio_o> is being overridden by the user with net <zynq_emio_gpio_o>. This pin will not be connected as a part of interface connection <GPIO_0>, and might not recreate the connectivity as expected using the writ_bd_tcl command.
+WARNING: [BD 41-1306] The connection to interface pin </zynq/emio_gpio_i> is being overridden by the user with net <gpio_inputs_dout>. This pin will not be connected as a part of interface connection <GPIO_0>, and might not recreate the connectivity as expected using the writ_bd_tcl command.
+WARNING: [BD 41-3281] Instance '/zynq' is connected on both sides by SmartConnects and cannot automatically configure itself to match the endpoints. Please manually configure its AXI interfaces as required for the design.
+WARNING: [BD 41-3281] Instance '/chip_ddr' is connected on both sides by SmartConnects and cannot automatically configure itself to match the endpoints. Please manually configure its AXI interfaces as required for the design.
+DDR_BOARD_RESET_HIGH=0 CLOCK_HZ=120000000 HP0_DATA_WIDTH=128
+DDR_BOARD_BD_VALIDATED_ONLY; no synthesis/implementation/bitstream
+Final wrapper explicitly ties ARUSER/AWUSER one-bit0; final BD USER width mismatch warnings cleared.
+Clock Wizard generated XCI C_CLKOUT0_ACTUAL_FREQ=[{'value': '120.00000', 'resolve_type': 'generated', 'usage': 'all'}]
+
+Initial attempts: PS120 request produced ACT_FREQMHZ=115.384613; changed to PS100 + Clock Wizard120. Missing module-reference header registration corrected; read-only reset write removed. Initial quick exit2: ccache read-only at DDR simulator build, rerun with CCACHE_DISABLE=1.
+
+=== validated BD source copies / SHA256
+BD_COPY_MATCH acc/axi_ext_rd.sv 1788d724f3cd37735698215de821b16acc0bcc4f5be5e8ba352ede0ff3f2a678
+BD_COPY_MATCH acc/axi_ext_wr.sv f4d8958da84d351846b18f7d7cc3099a6d5aa27581579b4db845b70d7fae77d8
+BD_COPY_MATCH acc/chip_axi_ddr_board_top.sv 813ba3fe295dc19537f51f1b9b86cec8d16e604178409f21e5a140854d122afa
+BD_COPY_MATCH acc/ddr_board_guard.sv f14a30eeab0dc2e29d01d68a19bc07434d6d616b69908c5b79a968b9e0c70829
+BD_COPY_MATCH dbg/soc_chip_dm.sv 82434dc02659012e6d7aed01664e54416e3da73846ab6890dddfe6c24d97d305
+BD_COPY_MATCH fpga/bd/chip_axi_ddr_board_wrap.v b9187253a1f0b710948a436d79a3d9d6501b113942ce5010782418c53fc6d6a4
+BD_COPY_MATCH fpga/bd/build_board_ddr.tcl 5f3c138e42df15f2e0ec0a2795f9030ddf0a2dcf69a30a05a979c66e889ac160
+BD_COPY_MATCH fpga/bd/board_ddr.xdc f1149e4ae7dc556893b96b02a3c126d72b81b26d02a082f87c5f9a1bbc345c38
+
+=== additional source SHA256
+acc/tb_ddr_board/probe.S 3781167c2718042d454bb043a14a3987bd3751f7f50afc0b9aced9af5655f192
+acc/tb_ddr_board/probe.ld 8c6ad865e81fcb397df4f061d96f4bb875770128fcd3a7dfd1decdf72e040443
+acc/tb_ddr_board/run.sh d301757d58927051444b6e712b1e6dfe04c8c41b73ce33bdbae6c8b1de50869d
+acc/tb_ddr_board/run_model.sh b0fc05e96f3dffec60888324cc19a5f08f43cd127645be16727014a28fdfb37d
+acc/tb_ddr_board/tb.cpp db334b40abe1b373152ba45482ea8ab8c63958c628b6ab93c9df90f9db9fb844
+fpga/bd/prepare_ddr_board.sh 4d97a0a5f00ae79ac0b921d54f639a80bc7b35eeef9638ef336e5091b14affba
+fpga/prepare.py dbbd287d5fdcc9e795ba6bce23e549a189f4836f4c0165d74fa0c5c6f7a9f30f
+pynq/check_ddr_board_mutations.py ff5b565e2a3fc0fa6f0fbffbae15772f90a8509cafbd94006cdde00efee1669f
+pynq/check_ddr_board_signal.py daa3f410908282c237d9a619325d3078e595e2fb7f823eaaee86652e5ebe9f1a
+pynq/ddr_board.py 9a2c2fc8deb04004eb9374656b01f639de4866e25641a83f7cbdf97c7750c38e
+pynq/ddr_jtag.py 202f513dede25e8090e3c9a968cd53d07d06958bb90d77ac0804ebdbd29ac172
+pynq/run_chip_ddr.py c96bd9d7cd4bf1a48adcdd935e95655bc458b567d8b1cd6623ee152c2528ee5f
+pynq/test_ddr_board.py 9d813af338cb7811524ff04b656dc82e4f2eaf078bd1219e86f227a44090daeb

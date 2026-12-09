@@ -42,12 +42,16 @@ if os.environ.get('NO_TRIGGERS', '0') == '1':   # debug triggers are unused here
 ACC_FILES = ['gemv_acc.sv', 'vfu_exp2.sv', 'vfu_lane.sv', 'vfu.sv', 'soc_top.sv', 'sram_dp.sv', 'soc_chip.sv', 'chip_axi_top.sv']
 if os.environ.get('WITH_DDR', '0') == '1':   # S5b: weights in DDR top (kept out of the board build by default)
     ACC_FILES += ['axi_ext_rd.sv', 'axi_ext_wr.sv', 'chip_axi_ddr_top.sv']
+if os.environ.get('DDR_BOARD', '0') == '1':
+    if os.environ.get('WITH_DDR') != '1' or os.environ.get('DM') != '1':
+        raise SystemExit('DDR_BOARD requires WITH_DDR=1 DM=1')
+    ACC_FILES += ['ddr_board_guard.sv', 'chip_axi_ddr_board_top.sv']
 for f in ACC_FILES:
     shutil.copy(W / 'acc' / f, D / 'acc' / f)
 shutil.copy(W / 'fpga' / 'cv32e40p_clock_gate_fpga.sv', D / 'fpga')
 shutil.copy(W / 'fpga' / 'synth.tcl', D)
 files += ['fpga/cv32e40p_clock_gate_fpga.sv', 'acc/gemv_acc.sv', 'acc/vfu_exp2.sv', 'acc/vfu_lane.sv', 'acc/vfu.sv', 'acc/soc_top.sv', 'acc/sram_dp.sv', 'acc/soc_chip.sv', 'acc/chip_axi_top.sv']
-files += ['acc/' + f for f in ACC_FILES if f in ('axi_ext_rd.sv', 'axi_ext_wr.sv', 'chip_axi_ddr_top.sv')]
+files += ['acc/' + f for f in ACC_FILES if f in ('axi_ext_rd.sv', 'axi_ext_wr.sv', 'chip_axi_ddr_top.sv', 'ddr_board_guard.sv', 'chip_axi_ddr_board_top.sv')]
 if os.environ.get('DM', '0') == '1':   # RISC-V Debug Module + JTAG TAP on pins (dbg/, docs/DEBUG_MODULE.md); synth.tcl needs the token DM_BUILD
     if (D / 'dbg').exists(): shutil.rmtree(D / 'dbg')
     shutil.copytree(W / 'dbg', D / 'dbg')

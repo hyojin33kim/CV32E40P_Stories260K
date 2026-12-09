@@ -12,7 +12,8 @@ module axi_ext_rd #(
     parameter int MAXB = 16,      // lines per burst (16 B each)
     parameter int WT   = 3,       // idle cycles before an open burst is issued
     parameter int CRED = 48,      // max lines in flight (requested, not yet returned)
-    parameter int TD   = 8        // max outstanding AXI reads
+    parameter int TD   = 8,       // max outstanding AXI reads
+    parameter bit EXPORT_BUSY = 1'b0 // legacy synthesis unchanged; board lifecycle monitor opt-in
 ) (
     input  logic         clk_i,
     input  logic         rst_ni,
@@ -43,7 +44,8 @@ module axi_ext_rd #(
     output logic         err_o,
     // counters for the performance study
     output logic [31:0]  n_bursts_o,
-    output logic [31:0]  n_lines_o
+    output logic [31:0]  n_lines_o,
+    output logic busy_o
 );
   localparam int LW = 28;                          // line index bits (32-bit byte address / 16)
   localparam int CW = $clog2(MAXB + 1);
@@ -103,6 +105,10 @@ module axi_ext_rd #(
   assign cpu_rvalid_o = m_rvalid_i && head_src;
   assign cpu_rdata_o  = m_rdata_i[32*cpu_off_q +: 32];
   assign cpu_gnt_o    = !cpu_pend_q && !cpu_out_q;
+
+  // Includes queued/presented/accepted requests and the current R signal, not only AXI ARVALID.
+  assign busy_o = EXPORT_BUSY && (rq_n_q != 0 || open_q || ar_busy_q || tg_n_q != 0 || infl_q != 0 ||
+                                  cpu_pend_q || cpu_out_q || m_rvalid_i);
 
   always_ff @(posedge clk_i or negedge rst_ni) begin
     if (!rst_ni) begin
