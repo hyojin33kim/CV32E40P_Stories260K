@@ -572,6 +572,17 @@ EXPERIMENTS.append(dict(
  impact='V-DP22부분. 분석/검사기2,CSV2/casesJSON/runJSON,수치계약문서·요구사항/후보참조·검증표/엑셀·raw·인계 갱신. 기존C/production/firmware불변;quick재실행없음(E50기준50/50). P5/V-G6미착수. DDR합성은나중에 하기로변경.',
  raw='deepseek_numeric_gates_e52.out'))
 
+EXPERIMENTS.append(dict(
+ id='E53',date='2026-12-09',topic='RTX3060 BF16 attention 설치 전 적합성·원격 GPU 대조 절차',
+ purpose='사용자가 승인한 설치 전 점검으로 BF16 명령 지원과 원본 kernel 자원 적합성을 구분하고 FP8 원본대조의 실행 조건을 설명한다.',
+ setup='main9f0da71(PR48 소유자병합) 기준 profile/deepseek-gpu-feasibility. 승인 source7 읽기/hash/AST, 기존libcuda.so.1 driver attributes조회. torch/TileLang/nvcc설치·원본import·GPUcompile/run·원격전송·유료없음.',
+ result='RTX3060 SM86·shared기본49152/optin101376/SM전체102400B·threads1024·register/block65536실측. sourceblock64/dim512/h16·64/KV1·2사본 조건별 선언98/162/200/264KiB,출력reuse가정82/146/136/200KiB. 경계검사·계산fault5/source계약3 총8변이 검출. torch/TileLang없음·PATHnvcc없음.',
+ observation='h16 singleKV선언은99KiB안에1KiB여유지만doubleKV는초과, h64는낙관outputreuse도초과. num_stages2는실제buffer복제2의compile증거가아니다. SM86 BF16 MMA지원이원본attention 실행을보증하지않음.',
+ opinion='RTX3060 원본BF16attention 성공을전제로큰의존성을설치하는것은보류권고. 호환GPU에서는장치/툴체인고정→각cast/GEMM/attention최소compile/runtime→동일byte입력비교→차이분류. 현37-case corpus에는FP8×FP8/E52반례가없어추가필요.',
+ caveat='공유메모리는선언량/가정계산이며compiled resource가아님. padding/barrier/register pressure/spill·liveness·실제KV복제·dynamicsharedoptin미검증. GPUcontext생성/메모리할당/커널실행없음. 원격endpoint/환경미제공,사용료승인없음. R02미완료·합성보류유지.',
+ impact='V-DP23부분. probe/정적분석/검사기2·feasibilityJSON·설명/실행절차문서·기존backend참조·raw·검증표/엑셀·인계. 기존source/C/backendadapter/RTL/firmware불변;quick재실행없음(E51 50/50).',
+ raw='deepseek_bf16_preflight_e53.out'))
+
 # (date, what was said, what was found, where recorded)
 CORRECTIONS = [
  ('11-23', 'xsim 전체 칩이 DONE에 도달하지 못한 원인은 SRAM 초기화 누락이라는 추정', '철회: 근거였던 trace 차이는 저장 응답의 의미 없는 값(Verilator 0 vs xsim x). 테스트벤치가 0 워드를 적재하지 않은 것은 보드 흐름과 다른 환경이라 고쳤지만 원인이라는 증거는 없음', 'E04'),

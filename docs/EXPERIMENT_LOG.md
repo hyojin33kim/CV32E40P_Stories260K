@@ -60,6 +60,7 @@
 | E50 | 2026-12-08 | 독립 AXI 전송부 RTL·frontend 연결 검증 | backend oracle71196+직접21=71217 cases(seed1),subset3154+직접21=3175×3seed,합80742 case-runs PASS. joint179+직접6=185×4seed=740 PASS. strictlint(UNUSEDSIGNAL | deepseek_axi_transport_e50.out; deepseek_axi_transport_race_e50.out; deepseek_axi_transport_quick_e50.out |
 | E51 | 2026-12-09 | ZCU104 실제 PS DDR 연결 준비 steps1–4 | focused414 checks PASS/2626 cycles; pin TAP ID0xdb3·DMI ndmreset·AR/AW/W/B/R STOP drain/거부·CPU DDR/SRAM/DONE. RTL 변이2종 functional FAIL 검출. host9 PASS/ | zcu104_ddr_board_e51.out; zcu104_ddr_board_quick_e51.out |
 | E52 | 2026-12-09 | DeepSeek 수치 계약·raw 누적 폭·민감도 Profile | source AST11·finite product68580쌍/빌드·bound4·반례5 확인. FP8×FP4 K32 raw exact signed28bit, FP8×FP8 K32 exact42bit(K128 30/44). C serial/tree BF16 3a80/000 | deepseek_numeric_gates_e52.out |
+| E53 | 2026-12-09 | RTX3060 BF16 attention 설치 전 적합성·원격 GPU 대조 절차 | RTX3060 SM86·shared기본49152/optin101376/SM전체102400B·threads1024·register/block65536실측. sourceblock64/dim512/h16·64/KV1·2사본 조건별 선언98/162/200/264KiB,출력re | deepseek_bf16_preflight_e53.out |
 
 ## 2. 실험별 기록
 
@@ -668,6 +669,17 @@
 - **정정 · 한계**: synthetic 반례이며 실제모델 빈도/정확도나GPU동작은 미확인. AST는 generated instruction tree/FTZ/FMA/exp를 증명하지 않는다. exact 폭은scale·cross-block·physical macro/면적/전력 제외. R02미완료·A/512KiB/목표가정 유지. GPU대조/새취득/설치/유료/RTL/합성없음.
 - **영향 · 후속**: V-DP22부분. 분석/검사기2,CSV2/casesJSON/runJSON,수치계약문서·요구사항/후보참조·검증표/엑셀·raw·인계 갱신. 기존C/production/firmware불변;quick재실행없음(E50기준50/50). P5/V-G6미착수. DDR합성은나중에 하기로변경.
 - **원본 데이터 (docs/experiments/raw/)**: deepseek_numeric_gates_e52.out
+
+### E53 RTX3060 BF16 attention 설치 전 적합성·원격 GPU 대조 절차 (2026-12-09)
+
+- **목적**: 사용자가 승인한 설치 전 점검으로 BF16 명령 지원과 원본 kernel 자원 적합성을 구분하고 FP8 원본대조의 실행 조건을 설명한다.
+- **구성 / 명령**: main9f0da71(PR48 소유자병합) 기준 profile/deepseek-gpu-feasibility. 승인 source7 읽기/hash/AST, 기존libcuda.so.1 driver attributes조회. torch/TileLang/nvcc설치·원본import·GPUcompile/run·원격전송·유료없음.
+- **결과 (측정값)**: RTX3060 SM86·shared기본49152/optin101376/SM전체102400B·threads1024·register/block65536실측. sourceblock64/dim512/h16·64/KV1·2사본 조건별 선언98/162/200/264KiB,출력reuse가정82/146/136/200KiB. 경계검사·계산fault5/source계약3 총8변이 검출. torch/TileLang없음·PATHnvcc없음.
+- **관찰**: h16 singleKV선언은99KiB안에1KiB여유지만doubleKV는초과, h64는낙관outputreuse도초과. num_stages2는실제buffer복제2의compile증거가아니다. SM86 BF16 MMA지원이원본attention 실행을보증하지않음.
+- **의견 / 해석 (확신도)**: RTX3060 원본BF16attention 성공을전제로큰의존성을설치하는것은보류권고. 호환GPU에서는장치/툴체인고정→각cast/GEMM/attention최소compile/runtime→동일byte입력비교→차이분류. 현37-case corpus에는FP8×FP8/E52반례가없어추가필요.
+- **정정 · 한계**: 공유메모리는선언량/가정계산이며compiled resource가아님. padding/barrier/register pressure/spill·liveness·실제KV복제·dynamicsharedoptin미검증. GPUcontext생성/메모리할당/커널실행없음. 원격endpoint/환경미제공,사용료승인없음. R02미완료·합성보류유지.
+- **영향 · 후속**: V-DP23부분. probe/정적분석/검사기2·feasibilityJSON·설명/실행절차문서·기존backend참조·raw·검증표/엑셀·인계. 기존source/C/backendadapter/RTL/firmware불변;quick재실행없음(E51 50/50).
+- **원본 데이터 (docs/experiments/raw/)**: deepseek_bf16_preflight_e53.out
 
 ## 3. 판단 이력 (제가 드린 의견의 정정)
 
