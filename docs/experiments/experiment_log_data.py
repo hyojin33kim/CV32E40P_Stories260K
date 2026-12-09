@@ -572,6 +572,17 @@ EXPERIMENTS.append(dict(
  impact='V-DP22부분. 분석/검사기2,CSV2/casesJSON/runJSON,수치계약문서·요구사항/후보참조·검증표/엑셀·raw·인계 갱신. 기존C/production/firmware불변;quick재실행없음(E50기준50/50). P5/V-G6미착수. DDR합성은나중에 하기로변경.',
  raw='deepseek_numeric_gates_e52.out'))
 
+EXPERIMENTS.append(dict(
+ id='E55',date='2026-12-09',topic='260K DDR board 합성 실행 준비·host 자원 점검',
+ purpose='소유자의 새 DDR 보드 top 합성 지시에 따라 실제 합성 실행 절차와 host 자원을 준비한다.',
+ setup='main9f0da71, feature/zcu104-ddr-board-synthesis. 새 단일세션 synth/route 스크립트, scratch prepare-only, Windows read-only process/memory/power query.',
+ result='shell syntax PASS, manifest89개 생성·복사 hash 확인. Vivado process0, AC/DC sleep0. Windows free physical1960940KiB/free virtual1516124KiB로 부족하여 실제 Vivado는 실행하지 않음.',
+ observation='새 script는 synth checkpoint/util/timing/clock/check_timing/DRC 및 선택 route 지원. debug/120MHz/TAP 존재 검사 제안. bitstream/program 없음.',
+ opinion='과거 최대약13GB 사용한 작업에 비해 메모리 여유가 부족하여 실행 보류가 타당하다. 사용자의 메모리 확보 응답 후 재점검한다.',
+ caveat='실제 Vivado Tcl·합성·배치배선·timing은 미검증. source hash/shell syntax를 합성 PASS로 해석하지 않음. 타 프로세스 종료·전원/메모리 설정 변경 없음.',
+ impact='V-B6부분 유지. generic RTL 불변·quick 재실행 없음(E51 50/50). Profile/15M/정수lane 범위 변경 없음.',
+ raw='zcu104_ddr_synth_preflight_e55.out'))
+
 # (date, what was said, what was found, where recorded)
 CORRECTIONS = [
  ('11-23', 'xsim 전체 칩이 DONE에 도달하지 못한 원인은 SRAM 초기화 누락이라는 추정', '철회: 근거였던 trace 차이는 저장 응답의 의미 없는 값(Verilator 0 vs xsim x). 테스트벤치가 0 워드를 적재하지 않은 것은 보드 흐름과 다른 환경이라 고쳤지만 원인이라는 증거는 없음', 'E04'),

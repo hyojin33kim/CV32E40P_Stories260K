@@ -27,6 +27,7 @@ MAX = 200_000
 
 # exact file name or prefix (ending with *) -> description. Only what is known for sure; everything else is listed without one.
 DESC = {
+    'zcu104_ddr_synth_preflight_e55.out': 'E55 synthesis preparation only: syntax/source hashes and host resource preflight; Vivado not started due to memory shortage',
     'deepseek_numeric_gates_e52.out': 'E52 offline source contracts, exact raw dot bounds and CPU numerical sensitivity:5 witnesses/13 mutations; no GPU/RTL/synthesis',
     'zcu104_ddr_board_e51.out': 'E51 DDR board CPU/DM/STOP-drain RTL, P2 bit-exact, host ownership/mutations, selected real Vivado BD validation and source hashes; no hardware/synthesis',
     'zcu104_ddr_board_quick_e51.out': 'E51 final existing-production reproduce.sh quick regression with CCACHE_DISABLE=1; new DM board top checked separately',

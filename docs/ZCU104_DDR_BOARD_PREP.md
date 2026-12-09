@@ -100,3 +100,20 @@ runner는 `Overlay(..., download=False)`와 `is_loaded()`를 사용하며 자동
 Vivado BD 검증에는 JTAG clock bus association 없음, EMIO GPIO interface를 개별 pin net으로 덮어쓴 경고, PS/RTL 양쪽 SmartConnect 수동 endpoint 설정 권고 경고가 남는다. HP0 USER width 경고는 wrapper에서 1bit 0을 명시하여 최종 BD 검증에서 해소했다. 후속 합성/보드 검토에서 함께 확인하며 물리 연결 성공으로 해석하지 않는다. 초기 시도의 read-only reset property 설정은 제거했고 최종 active-low 자동 전파값을 assert했다.
 
 근거: `docs/experiments/raw/zcu104_ddr_board_e51.out`와 `zcu104_ddr_board_quick_e51.out`.
+
+## 합성 착수 준비 — 2026-12-09, E55
+
+소유자가 260K 새 DDR 보드 top 합성을 지시했다. `feature/zcu104-ddr-board-synthesis`는 main9f0da71에서 분리했다. Profile branch의 후속 수치 분석과 독립이며 generic RTL 변경은 없다.
+
+`run_ddr_synth.sh`/`synth_board_ddr.tcl`은 새 작업 폴더에 소스를 복사·hash 기록하고 기존 BD 생성 후 단일 Vivado 세션에서 합성한다. 기본 `synth`는 checkpoint·자원·timing·clock·check_timing·DRC 보고서까지만 만든다. 선택 `route`는 opt/place/phys_opt/route와 보고서를 추가한다. bitstream 생성·보드 프로그래밍은 포함하지 않는다. debug clock·120MHz clock·pin TAP 누락은 실패 처리한다. 합성 timing은 배치배선 timing closure가 아니다.
+
+```bash
+# 새 work directory만 허용. Windows Vivado는 Windows에서 보이는 경로가 필요하다.
+bash fpga/bd/run_ddr_synth.sh NEW_WINDOWS_VISIBLE_DIR synth
+# 배치배선까지 검토할 때는 또 다른 새 디렉터리에서 route 선택
+bash fpga/bd/run_ddr_synth.sh ANOTHER_NEW_WINDOWS_VISIBLE_DIR route
+```
+
+**현재는 미착수:** host 확인상 Vivado 중복 실행0, AC/DC sleep timeout0이다. 그러나 Windows RAM 여유1,960,940KiB/가상 메모리 여유1,516,124KiB로 과거 최대약13GB 작업 대비 부족하여 Vivado를 실행하지 않았다. 다른 프로세스를 종료하거나 시스템 전원/메모리 설정을 바꾸지 않았다. 사용자의 메모리 확보 응답을 기다린다. 시작 직전 다시 자원·절전·중복 프로세스를 확인하고 timestamp log/PID와 시간 상한을 두어 실행해야 한다.
+
+완료한 준비 검사는 shell syntax, scratch 새 폴더의 source manifest89개 생성, 복사본 SHA256 일치 확인이다. 이는 **Vivado Tcl 실행·합성·타이밍 검증이 아니다**. 실제 합성 시 XDC hierarchy와 TAP cell 조회가 유효한지도 확인한다. quick은 RTL 변경이 없어 재실행하지 않았다(E51 50/50 근거 유지).

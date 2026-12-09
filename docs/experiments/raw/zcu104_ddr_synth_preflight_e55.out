@@ -1,0 +1,8 @@
+E55 PREPARATION ONLY; Vivado synthesis not started (host memory shortage).
+base=9f0da71; branch=feature/zcu104-ddr-board-synthesis
+bash syntax PASS; prepare-only generated files.tcl with 89 RTL files; copied source SHA256 verification passed.
+Windows read-only resource query: FreePhysicalKiB=1960940 FreeVirtualKiB=1516124 TotalPhysicalKiB=16699104 VivadoCount=0 LogicalCPUs=12
+powercfg current scheme SUB_SLEEP STANDBYIDLE AC=0x00000000 DC=0x00000000
+No other process stopped, no power/memory setting modified. Awaiting owner memory availability.
+2d8851c769cbc40a92a32721394d3cbb5c582a2e8555c91c692aedee966e13fc fpga/bd/run_ddr_synth.sh
+bad16c1a0f8a40054d3b3b2449cb02dc6b9b7b4d73f055836e7cadd853f6c4ea fpga/bd/synth_board_ddr.tcl
