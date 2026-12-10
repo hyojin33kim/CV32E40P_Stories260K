@@ -627,6 +627,17 @@ EXPERIMENTS.append(dict(
  impact='V-DP26. prof/check_qwen38_original.py, prof/qwen38_config.json 출처 표기, 검증표/엑셀/raw. 기존 production·모델·속도 계산 불변; quick 재실행 없음(E51 50/50).',
  raw='qwen38_original_e57.out'))
 
+EXPERIMENTS.append(dict(
+ id='E58',date='2026-12-10',topic='DeepSeek 행렬 형식·bank port·phase mapping 확장',
+ purpose='PR50 소유자 병합 후 go에 따라 FP8×FP4/BF16/FP32와 주요shape packing·port비용을 A의 phase/lifetime에 반영한다.',
+ setup='mainec26bd0, profile/deepseek-matrix-format-mapping. 기존 E29 18행·E43 923event·E56 후보 재사용. 새 standalone C/byte model·Fraction binary32 RNE·C O0/O2. 원본source cache없어 hash/AST 재감사없음. 설치/다운로드/GPU/합성/신규RTL 없음.',
+ result='formats5·matrix15/row30 O0/O2·독립기준 일치,invalid/canary10. byte좌표/DMA256B·양쪽4KiB/18shape·3692event 검사, C변이3+모델변이8 총11검출. FP4/FP8/BF16/FP32/router span13216/17120/33888/67712/34944B; 4×32bit bank 공급1/1/2/4/2issue.',
+ observation='18행 matrix부분 load17007353856/store10046464B,packing local35269902336B/token 계산. FP4 scale행별K32와FP8 scale32행공유 구분; router BF16저장/FP32입력·연산. FP4 exact FP8 decode bank, FP32 partial K512보존. A g8append324864/repack322944B,g16append407104/repack372224B; 기존offset추가34880B.',
+ opinion='선택버퍼는512KiB내지만32KiB 공통arena·전형식16lane동일처리율은 불가. runtime row-major pack비용이커서 다음은외부K-major 사전배치/scaleownership/R0 COPY순서를검토한다. 외부load는기존coldweight포함,localpack을DDR에더하지않음.',
+ caveat='finite synthetic·scalar CPU 후보로GPU tree/FMA/FTZ·원본runtime/모델품질·실제bank/port/timing/SoC/전체tps·전력 미검증. phase overlay는 coarse/직렬·논리pool,전체chip peak아님. zero-fill/checkpoint/compute read·quantization·attention/KV/lookup은pack열과분리/미포함. 사전배치구현미착수.',
+ impact='V-DP27부분. C/모델/검사기3,CSV5/JSON1·형식mapping문서·raw·인계·검증표/엑셀. 기존production/firmware/RTL불변,E56 quick50/50 OK·exit0·delta0근거유지/이번재실행없음. 신규RTL/GPU/P5/V-G6보류.',
+ raw='deepseek_matrix_formats_e58.out'))
+
 # (date, what was said, what was found, where recorded)
 CORRECTIONS = [
  ('11-23', 'xsim 전체 칩이 DONE에 도달하지 못한 원인은 SRAM 초기화 누락이라는 추정', '철회: 근거였던 trace 차이는 저장 응답의 의미 없는 값(Verilator 0 vs xsim x). 테스트벤치가 0 워드를 적재하지 않은 것은 보드 흐름과 다른 환경이라 고쳤지만 원인이라는 증거는 없음', 'E04'),

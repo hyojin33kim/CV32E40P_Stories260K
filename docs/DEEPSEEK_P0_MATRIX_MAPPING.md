@@ -89,3 +89,5 @@ C의K32 clear누락/weight scale누락/조기BF16 변이3종, mapping의lane per
 main의 E53 및 Qwen E54/E55·V-DP24를 보존하고 DeepSeek 항목을 E56/V-DP25로 변경했다. C O0/O2 수치12·행렬3·변이8을 재실행해 같은 결과를 확인했다. 기존 원본 소스 임시 캐시가 없어 source hash/AST 재대조는 이번에 실행하지 않았다. run JSON의 source hash는 종전 감사 결과이며 `reconciliation_verification`에 재검증 범위를 구분했다. 원본 GPU 동등성과 실제 HW 성능은 여전히 미검증이다.
 
 별도 worktree에서 `CCACHE_DISABLE=1 ./reproduce.sh quick`을 실행해 **50/50 OK, exit0, 보고된 cycle delta0**를 확인했다. raw: `deepseek_p0_quick_e56.out`. 이 회귀는 기존 production top 검증이며 새 FP8 연산 RTL이나 GPU 원본 대조의 증거는 아니다.
+
+후속 E58: [형식·port·A phase mapping 확장](DEEPSEEK_MATRIX_FORMAT_MAPPING.md). FP4/BF16/FP32/router와18shape의 packing·bank 공급·coarse lifetime을 비교했다.
