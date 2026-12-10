@@ -22,6 +22,7 @@ ROWS = [
  ('V-T3', 'L0 도구 점검', '도구', '시험이 틀림을 잡는지(변이 시험)', '기대값 또는 RTL을 일부러 훼손한 뒤 단위 시험 실행', '불일치가 검출됨', 'w8/test_w8_gemv.c, w8/run_test_w8.py', '통과',
   '불일치 1,019건 검출', '새 단위 시험을 추가할 때마다 반복'),
  # ---- profiling accounting (not model/RTL validation)
+ ('V-DP27', 'L0 도구 점검', 'Profile 형식/phase mapping', 'FP4/FP8/BF16/FP32/router packing·bank port 및 A phase overlay', 'check_deepseek_matrix_formats.py; C O0/O2·Fraction·byte layout·18shape·923event·소스변이', 'matrix15/row30·invalid10·변이11 검출; bank/DMA/shape/lifetime 검사', 'prof/deepseek_matrix_formats.c/deepseek_matrix_formats.py/check_deepseek_matrix_formats.py; docs/DEEPSEEK_MATRIX_FORMAT_MAPPING.md', '부분', 'E58 formats5·shape18·phase3692. g8 보수추가324864B/g16 407104B; pack35.2699GB/token 계산, BF16/FP32 port2/4issue', '선택역할 capacity만512KiB내; 실제bank/port·GPU수치·성능/wholechip 미검증. 원본cache hash/AST 재검사없음; E56 quick50/50 근거 유지'),
  ('V-DP25', 'L0 도구 점검', 'Profile P0 대표 mapping', 'FP8×FP8 K32 C 후보와 output16/K512 SRAM·bank·DMA mapping', 'check_deepseek_fp8_mapping.py; Fraction binary32 RNE·C O0/O2·byte software memory·변이', 'dot12/K32 state·invalid8/canary·matrix3·변이8 검출', 'prof/deepseek_fp8_ref.c/deepseek_fp8_mapping.py/check_deepseek_fp8_mapping.py; docs/DEEPSEEK_P0_MATRIX_MAPPING.md', '부분', 'E56 P0첫기준4K/B1/1tps선택. 대표8192MAC/load8736B/store32B/pack추가16384B;32KiB arena payload17024B/span20KiB;4×32bit Wbank 제안', 'GPU/원본수치동등성·실제SRAM/AXI·RTL/timing·P0속도는미검증. 8018cycles는가정직렬모델. A전체512KiB물리배치아님·합성보류;12-10 기존production quick50/50 OK·exit0·delta0/source cache없어hash·AST 재검사미실행'),
  ('V-DP1', 'L0 도구 점검', 'Profile 계산', 'DeepSeek 정적 비용표와 reference/최적화 분리', 'python3 prof/check_deepseek_budget.py; 행렬 그룹 독립 합계, grouped output, expert calls/copies, scale padding, context 경계, 계산값 오류 주입 3종', '산술·경계 검사 통과 및 변이 검출; 모델 실행 shape·수치와 실제 trace는 후속 검증', 'prof/deepseek_budget.py, prof/check_deepseek_budget.py, docs/DEEPSEEK_PROFILE_ANALYSIS.md', '부분', '행렬 소계 16,129,982,464 MAC/token, cold 가중치 15,729,942,528 B/token(계산). 산술 검사 통과, scale/expert/grouped output 변이 3종 검출(E29)', '정적 계산만 검증. upstream 모델 실행·실제 trace·RTL 측정·prefill은 미실행. 기존 quick 회귀를 재실행하지 않음'),
  # ---- L1 unit
@@ -127,6 +128,7 @@ ROWS = [
 # registry of the NEW tests (rows V-F1.. in ROWS): priority, work estimate (ESTIMATE, not measured), prerequisite decision, last update.
 # Status and result text are taken from ROWS (single source). Update the ROWS entry (status, evidence) when a result comes in and the date in NEW_META, then rerun this script.
 NEW_META = {
+ 'V-DP27': (1, 'offline 형식/port/phase 모델; 물리 구현 미착수', '소유자 go: PR50 후속 형식/packing/phase 확장', '2026-12-10'),
  'V-DP26': (1, '원본 config/index/헤더 대조 완료(shard 6/213); 모델링코드·가중치 미대조', '소유자 원본 파일 취득 승인', '2026-12-10'),
  'V-DP25': (1, 'C 후보·대표tile software mapping; RTL 미착수', '소유자 go: FP8×FP8보완/P0첫기준/대표mapping', '2026-12-10'),
  'V-DP23': (1, '실측속성+조건부자원계산; 원본커널 미실행', '소유자 RTX3060 설치 전 BF16점검 승인', '2026-12-09'),

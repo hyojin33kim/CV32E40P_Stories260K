@@ -6,11 +6,11 @@
 
 ## 1. 요약
 
-전체 93개: 통과 55, 부분 28, 미실행 8, 미정 1, 제외 1
+전체 94개: 통과 55, 부분 29, 미실행 8, 미정 1, 제외 1
 
 | 단계 | 통과 | 부분 | 미실행 | 미정 | 제외 |
 |---|---|---|---|---|---|
-| L0 도구 점검 | 3 | 23 | 0 | 0 | 0 |
+| L0 도구 점검 | 3 | 24 | 0 | 0 | 0 |
 | L1 단위 | 6 | 0 | 0 | 0 | 0 |
 | L2 통합 | 23 | 0 | 0 | 1 | 0 |
 | L3 타이밍 | 6 | 1 | 0 | 0 | 1 |
@@ -35,6 +35,7 @@
 | V-T1 | 도구 | xsim 신뢰도 점검(FPU) | 3,896 벡터(정상 범위 + SUB/F2I/비교 + 경계값, numpy IEEE와 RISC-V 규칙 기준)를 FPU RTL과 합성 네트리스트에 입력 | 3,896/3,896 일치 | fpga/xsim/run_fpu_test.sh, run_fpu_verilator.sh | 통과 | 우회 패치 후 xsim RTL 3896/3896, 네트리스트 3896/3896, Verilator RTL 3896/3896 (11-22의 1,402개 벡터는 패치 전 671/1402) | xsim 결과를 믿기 전에 매번 먼저 실행(LESSONS_LEARNED C단계) |
 | V-T2 | 도구 | 시뮬레이션 환경 빌드 | CPU, CPU 프로파일러, SoC 시뮬레이터 빌드 | 빌드 성공 | reproduce.sh 첫 단계 | 통과 | reproduce.sh quick 42/42 | Ubuntu 24.04, verilator 5.038, riscv64 gcc + picolibc |
 | V-T3 | 도구 | 시험이 틀림을 잡는지(변이 시험) | 기대값 또는 RTL을 일부러 훼손한 뒤 단위 시험 실행 | 불일치가 검출됨 | w8/test_w8_gemv.c, w8/run_test_w8.py | 통과 | 불일치 1,019건 검출 | 새 단위 시험을 추가할 때마다 반복 |
+| V-DP27 | Profile 형식/phase mapping | FP4/FP8/BF16/FP32/router packing·bank port 및 A phase overlay | check_deepseek_matrix_formats.py; C O0/O2·Fraction·byte layout·18shape·923event·소스변이 | matrix15/row30·invalid10·변이11 검출; bank/DMA/shape/lifetime 검사 | prof/deepseek_matrix_formats.c/deepseek_matrix_formats.py/check_deepseek_matrix_formats.py; docs/DEEPSEEK_MATRIX_FORMAT_MAPPING.md | 부분 | E58 formats5·shape18·phase3692. g8 보수추가324864B/g16 407104B; pack35.2699GB/token 계산, BF16/FP32 port2/4issue | 선택역할 capacity만512KiB내; 실제bank/port·GPU수치·성능/wholechip 미검증. 원본cache hash/AST 재검사없음; E56 quick50/50 근거 유지 |
 | V-DP25 | Profile P0 대표 mapping | FP8×FP8 K32 C 후보와 output16/K512 SRAM·bank·DMA mapping | check_deepseek_fp8_mapping.py; Fraction binary32 RNE·C O0/O2·byte software memory·변이 | dot12/K32 state·invalid8/canary·matrix3·변이8 검출 | prof/deepseek_fp8_ref.c/deepseek_fp8_mapping.py/check_deepseek_fp8_mapping.py; docs/DEEPSEEK_P0_MATRIX_MAPPING.md | 부분 | E56 P0첫기준4K/B1/1tps선택. 대표8192MAC/load8736B/store32B/pack추가16384B;32KiB arena payload17024B/span20KiB;4×32bit Wbank 제안 | GPU/원본수치동등성·실제SRAM/AXI·RTL/timing·P0속도는미검증. 8018cycles는가정직렬모델. A전체512KiB물리배치아님·합성보류;12-10 기존production quick50/50 OK·exit0·delta0/source cache없어hash·AST 재검사미실행 |
 | V-DP1 | Profile 계산 | DeepSeek 정적 비용표와 reference/최적화 분리 | python3 prof/check_deepseek_budget.py; 행렬 그룹 독립 합계, grouped output, expert calls/copies, scale padding, context 경계, 계산값 오류 주입 3종 | 산술·경계 검사 통과 및 변이 검출; 모델 실행 shape·수치와 실제 trace는 후속 검증 | prof/deepseek_budget.py, prof/check_deepseek_budget.py, docs/DEEPSEEK_PROFILE_ANALYSIS.md | 부분 | 행렬 소계 16,129,982,464 MAC/token, cold 가중치 15,729,942,528 B/token(계산). 산술 검사 통과, scale/expert/grouped output 변이 3종 검출(E29) | 정적 계산만 검증. upstream 모델 실행·실제 trace·RTL 측정·prefill은 미실행. 기존 quick 회귀를 재실행하지 않음 |
 | V-DP23 | Profile GPU 적합성 | RTX3060 BF16 attention 설치 전 shared-memory·환경 점검 | CUDA driver attribute 읽기 + source AST allocation·조건부 budget/boundary·변이 | 실측48/99KiB·heads16/64×KV사본1/2 계산·변이8 검출 | prof/deepseek_bf16_preflight.py/check_deepseek_bf16_preflight.py; docs/DEEPSEEK_GPU_FEASIBILITY.md | 부분 | E53 RTX3060 SM86·blockoptin101376B,선언98/162/200/264KiB·낙관reuse82/146/136/200KiB;torch/TileLang/nvcc없음 | AST의stage2를실제KV복제2로확정하지 않음. compiler/padding/liveness/register 요구·GPU compile/run 미검증. BF16명령지원은커널실행증거 아님;설치/원격사용없음 |
@@ -181,6 +182,7 @@
 | V-DP24 | Qwen3.8-2.4T-A95B 연산 인벤토리·32/64타일 이론 속도·Stories260K held-out 보정 | Profile 정적 모델 | 1 | 이론 모델·사전등록 보정 불합격; 연산항/DDR5 미검증 | 소유자 Qwen 정적 profile 지시서 go | 부분 | E54 미보정 이론. held-out ctx128 213,431 vs 502,958·ctx512 300,769 vs 1,474,429(불합격, 증가분87% softmax 연산) | prof/check_qwen38_inventory.py/check_qwen38_tile_model.py/qwen38_calibration.py; docs/QWEN38_PROFILE.md | 2026-12-09 |
 | V-DP25 | FP8×FP8 K32 C 후보와 output16/K512 SRAM·bank·DMA mapping | Profile P0 대표 mapping | 1 | C 후보·대표tile software mapping; RTL 미착수 | 소유자 go: FP8×FP8보완/P0첫기준/대표mapping | 부분 | E56 P0첫기준4K/B1/1tps선택. 대표8192MAC/load8736B/store32B/pack추가16384B;32KiB arena payload17024B/span20KiB;4×32bit Wbank 제안 | prof/deepseek_fp8_ref.c/deepseek_fp8_mapping.py/check_deepseek_fp8_mapping.py; docs/DEEPSEEK_P0_MATRIX_MAPPING.md | 2026-12-10 |
 | V-DP26 | Qwen3.8 전사 config·연산표·텐서 shape를 원본 config/index/shard 헤더와 대조 | Profile 정적 모델 | 1 | 원본 config/index/헤더 대조 완료(shard 6/213); 모델링코드·가중치 미대조 | 소유자 원본 파일 취득 승인 | 부분 | E57 owner 승인 후 원본 파일 3종류(config 3,951 B, index 137,777 B, shard 헤더 6개 약 23 KB)만 취득. 원본은 repo에 저장 안 함(sha256 앞16자리 기록) | prof/check_qwen38_original.py; docs/experiments/raw/qwen38_original_e57.out | 2026-12-10 |
+| V-DP27 | FP4/FP8/BF16/FP32/router packing·bank port 및 A phase overlay | Profile 형식/phase mapping | 1 | offline 형식/port/phase 모델; 물리 구현 미착수 | 소유자 go: PR50 후속 형식/packing/phase 확장 | 부분 | E58 formats5·shape18·phase3692. g8 보수추가324864B/g16 407104B; pack35.2699GB/token 계산, BF16/FP32 port2/4issue | prof/deepseek_matrix_formats.c/deepseek_matrix_formats.py/check_deepseek_matrix_formats.py; docs/DEEPSEEK_MATRIX_FORMAT_MAPPING.md | 2026-12-10 |
 | V-DP3 | P2 128 KiB 분할 staging과 마지막 나머지 행 | Profile RTL 측정 | 1 | — (측정 완료) | P2 기존 파라미터; 신규 RTL 없음 | 통과 | 24/24, 변이 4/4, legacy 3/3(E32). 64행 chunk16/32의 기본 firmware cycles=1617559/1616099, staging=32/64 KiB. 65행 나머지 출력과 guard 일치 | prof/deepseek_tiles.py, deepseek_tiles.c, deepseek_tiles_p2.ld, check_deepseek_tiles.py | 2026-12-06 |
 | V-DP4 | head 재사용·score spill 및 기존 GEMV AV | Profile RTL 측정 | 1 | — (측정 완료) | Profile 우선; 기존 RTL만 사용 | 통과 | E33: 정상 13/13, 변이 7/7. 4-head 전체 cycle: 행별 CPU AV 8612684, SRAM pack CPU AV 5705232, DDR cache GEMV AV 2596028 | prof/deepseek_heads*, docs/DEEPSEEK_HEAD_REUSE_RESULTS.md | 2026-12-06 |
 | V-DP5 | 512/640행·64-head SRAM 및 공급/분할 비용 산정 | Profile 계산 | 1 | 계산 완료; 수치/RTL 미검증 | Profile 우선; 신규 RTL 보류 | 부분 | E34 계산 검증 완료. 640행 group8 단일112.69 KiB, group16 이중196.88 KiB. 512+128 AV 부분합 재결합의 FP32 반례7 vs0 | prof/deepseek_attention_sizing.py, check_deepseek_attention_sizing.py | 2026-12-07 |

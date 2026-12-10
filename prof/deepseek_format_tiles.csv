@@ -1,0 +1,6 @@
+format,rows,k,external_x,external_xscale,external_weight,external_wscale,external_load,weight_scale_preload_128bit_reads,activation_scale_preload_128bit_reads,scale_staging_register_code_bytes,external_store,raw_capacity,bank_capacity,payload,address_span,fits_32k,pack_read,pack_write,pack_local_bytes,zero_fill_bytes,fp32_checkpoint_read_write_bytes,pack_raw_read_beats,pack_bank_write_issues,weight_read_issues_per_k,weight_read_issues,banks_for_16_weights_per_issue,decode_fp4_elements,router_cast_elements
+fp4,16,512,512,16,4096,256,4880,16,1,272,32,4352,8192,13168,13216,True,4096,8192,12288,13056,128,256,2048,1,512,4,8192,0
+fp8,16,512,512,16,8192,16,8736,1,1,32,32,8208,8192,17024,17120,True,8192,8192,16384,16912,128,512,2048,1,512,4,0,0
+bf16,16,512,1024,0,16384,0,17408,0,0,0,32,16384,16384,33888,33888,False,16384,16384,32768,33792,128,1024,4096,2,1024,8,0,0
+fp32,16,512,2048,0,32768,0,34816,0,0,0,64,32768,32768,67712,67712,False,32768,32768,65536,67584,128,2048,8192,4,2048,16,0,0
+router,16,512,2048,0,16384,0,18432,0,0,0,64,16384,16384,34944,34944,False,16384,16384,32768,34816,128,1024,4096,2,1024,8,0,8192
