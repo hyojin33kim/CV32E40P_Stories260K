@@ -628,15 +628,26 @@ EXPERIMENTS.append(dict(
  raw='qwen38_original_e57.out'))
 
 EXPERIMENTS.append(dict(
- id='E58',date='2026-12-10',topic='Qwen3.8 타일 모델의 세 가정 민감도: 라우팅 편향, 가중치 포트 대 ring 링크, MTP 실효 배수',
+ id='E58',date='2026-12-10',topic='DeepSeek 행렬 형식·bank port·phase mapping 확장',
+ purpose='PR50 소유자 병합 후 go에 따라 FP8×FP4/BF16/FP32와 주요shape packing·port비용을 A의 phase/lifetime에 반영한다.',
+ setup='mainec26bd0, profile/deepseek-matrix-format-mapping. 기존 E29 18행·E43 923event·E56 후보 재사용. 새 standalone C/byte model·Fraction binary32 RNE·C O0/O2. 원본source cache없어 hash/AST 재감사없음. 설치/다운로드/GPU/합성/신규RTL 없음.',
+ result='formats5·matrix15/row30 O0/O2·독립기준 일치,invalid/canary10. byte좌표/DMA256B·양쪽4KiB/18shape·3692event 검사, C변이3+모델변이8 총11검출. FP4/FP8/BF16/FP32/router span13216/17120/33888/67712/34944B; 4×32bit bank 공급1/1/2/4/2issue.',
+ observation='18행 matrix부분 load17007353856/store10046464B,packing local35269902336B/token 계산. FP4 scale행별K32와FP8 scale32행공유 구분; router BF16저장/FP32입력·연산. FP4 exact FP8 decode bank, FP32 partial K512보존. A g8append324864/repack322944B,g16append407104/repack372224B; 기존offset추가34880B.',
+ opinion='선택버퍼는512KiB내지만32KiB 공통arena·전형식16lane동일처리율은 불가. runtime row-major pack비용이커서 다음은외부K-major 사전배치/scaleownership/R0 COPY순서를검토한다. 외부load는기존coldweight포함,localpack을DDR에더하지않음.',
+ caveat='finite synthetic·scalar CPU 후보로GPU tree/FMA/FTZ·원본runtime/모델품질·실제bank/port/timing/SoC/전체tps·전력 미검증. phase overlay는 coarse/직렬·논리pool,전체chip peak아님. zero-fill/checkpoint/compute read·quantization·attention/KV/lookup은pack열과분리/미포함. 사전배치구현미착수.',
+ impact='V-DP27부분. C/모델/검사기3,CSV5/JSON1·형식mapping문서·raw·인계·검증표/엑셀. 기존production/firmware/RTL불변,E56 quick50/50 OK·exit0·delta0근거유지/이번재실행없음. 신규RTL/GPU/P5/V-G6보류.',
+ raw='deepseek_matrix_formats_e58.out'))
+
+EXPERIMENTS.append(dict(
+ id='E59',date='2026-12-10',topic='Qwen3.8 타일 모델의 세 가정 민감도: 라우팅 편향, 가중치 포트 대 ring 링크, MTP 실효 배수',
  purpose='owner 승인(2026-12-10)으로, 균일 라우팅·포트 3 대 ring 충돌·MTP 1.5~1.8배 가정이 속도 숫자를 얼마나 흔드는지 계산한다(새 다운로드 없음).',
  setup='prof/qwen38_sensitivity.py(기존 tile_model·compute_term 재사용). A: Zipf s=0/0.5/1/1.5, 32T·4-bit·3포트, 배치 3종(clustered/random 16순열 평균·최악/balanced). B: 4포트 안의 5개 구성, t_rs 0.5~4us, 손익분기 닫힌식. C: 512 GMAC/s·ctx 32K, n토큰 검증(메모리=expert 합집합, 연산=토큰x expert 쌍), 연쇄 수락 p. mutation 6.',
  result='A: s=1.0에서 clustered 4.28(10.0/14.1 tok/s), random 평균 1.85(19.3/26.9)·16순열 최악 2.01(18.2/25.4), balanced 1.69(20.5/28.6); s=1.5 최악 2.14, balanced 1.44. B(t_rs 1us, eff70/100): 2+2링크 13.0/18.3, 3+2링크 19.2/26.8, 3+1링크 단방향 최악(62hop) 16.5/21.8·최선(32hop) 18.2/24.8, 2포트 1.5배속+2링크=3+2링크; 3+1링크가 2+2링크를 이기는 조건 t_rs<2.90/2.03us. C: tau=2.3(n=3 p=0.74, n=4 p=0.64)에서 독립 라우팅 x1.52/x1.34(eff100), 완전 상관 x1.35/x1.02; eff70은 x1.51/x1.33와 x1.89/x1.42; p=0.8에서 독립 n=3 x1.62·n=4 x1.72. n=2는 tau<=2라 2.3 불가. mutation 6/6 검출.',
  observation='라우팅 편향의 위험은 expert id와 인기도의 배치 상관에 있다: 임의 배치 평균은 둔감하나(1.82~1.85) 한 번의 불운한 배치는 최악 2.14까지 나빠지고, 인기도를 알면 balanced 배치가 균일 가정보다 낫다. MTP는 512 GMAC/s에서 n>=3부터 연산 한계가 되어(cmp 43~85 ms) 배수가 tau보다 크게 낮다. 4포트 한도에서는 가중치 포트 3 + 링크 1(단방향 ring)이 2+2보다 빠르나 단방향 ring 지연이 손익분기(2~2.9us) 안이어야 한다.',
  opinion='MTP 1.5~1.8배 가정은 하한 쪽(독립 라우팅 tau=2.3에서 1.3~1.5)이 더 현실적이다. 구성 선택은 hop 지연 측정 전에는 3+1링크(단방향)를 후보로 올리되 2+2링크를 fallback으로 둔다. expert 인기도를 측정해 balanced 배치를 만드는 profiler는 별도 과제로 제안한다.',
  caveat='이론 모델이며 측정 아님. Zipf 형태·층별 동일 인기도·배치 가능성, n토큰의 상관 정도(독립/완전 상관 두 극단), 1 MTP 층의 연쇄 재사용, GDN 상태 rollback 비용 미반영, t_rs 단일값, 단방향 ring 62hop 최악 규약은 가정. 완전 상관이 배수의 상한이 아니다(연산 한계로 오히려 낮음).',
- impact='V-DP27. prof/qwen38_sensitivity.py, 문서 섹션, 검증표/엑셀/raw. 기존 production·모델 불변; quick 재실행 없음(E51 50/50).',
- raw='qwen38_sensitivity_e58.out'))
+ impact='V-DP28. prof/qwen38_sensitivity.py, 문서 섹션, 검증표/엑셀/raw. 기존 production·모델 불변; quick 재실행 없음(E51 50/50).',
+ raw='qwen38_sensitivity_e59.out'))
 
 # (date, what was said, what was found, where recorded)
 CORRECTIONS = [

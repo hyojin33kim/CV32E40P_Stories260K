@@ -1,0 +1,14 @@
+PASS C O0/O2 and rational oracle:15 matrix cases,30 row outputs; invalid/canary10
+PASS bytes/ports/nibbles/DMA/18 shapes and group8/16 phase overlays
+DETECTED C NIBBLE
+DETECTED C SCALE
+DETECTED C CHECKPOINT
+DETECTED model bank_alias
+DETECTED model fp4_nibble
+DETECTED model fp4_row_scale
+DETECTED model port_width
+DETECTED model drop_pack_read
+DETECTED model drop_raw_reservation
+DETECTED model drop_phase
+DETECTED model scale_stride
+PASS E58 formats5/shape18/matrix15/mutations 11 GPU/physical SRAM/tps not verified

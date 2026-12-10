@@ -27,9 +27,10 @@ MAX = 200_000
 
 # exact file name or prefix (ending with *) -> description. Only what is known for sure; everything else is listed without one.
 DESC = {
+    'deepseek_matrix_formats_e58.out': 'E58 offline matrix formats5,scalar C O0/O2/Fraction matrix15,port/DMA/shape18/phase3692,mutations11; no GPU or physical SRAM/tps validation',
     'deepseek_p0_quick_e56.out': 'E56 PR50 reconciliation existing-production quick regression:50/50 OK,exit0,reported cycle delta0; no new FP8 RTL/GPU validation',
     'deepseek_p0_mapping_e56.out': 'E56 FP8xFP8 CPU candidate and P0 representative software matrix mapping:12 numeric/3 matrix cases,8 faults; no GPU/RTL/timing',
-    'qwen38_sensitivity_e58.out': 'E58 Qwen3.8 sensitivity of the tile model: routing skew (Zipf, 3 placements), weight ports vs ring links, MTP effective multiplier at 512 GMAC/s; 6 mutations; theory only',
+    'qwen38_sensitivity_e59.out': 'E59 Qwen3.8 sensitivity of the tile model: routing skew (Zipf, 3 placements), weight ports vs ring links, MTP effective multiplier at 512 GMAC/s; 6 mutations; theory only',
     'qwen38_original_e57.out':'E57 Qwen3.8 transcribed config, operator map and tensor shapes vs the ORIGINAL config.json / index.json / 6 shard headers (O1-O6, 9 mutations); theory inputs only, no weights',
     'qwen38_compute_term_e55.out':'E55 Qwen3.8 compute/long-context terms and post-hoc Stories260K ctx linearity diagnostic (not blind); theory only',
     'qwen38_profile_e54.out': 'E54 Qwen3.8 static profile: inventory oracle check (14 mutations), tile model sweep + regression (9), Stories260K pre-registered held-out FAIL and 4 mutations; theory only, no model run',

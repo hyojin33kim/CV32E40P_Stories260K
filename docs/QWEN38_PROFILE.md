@@ -80,14 +80,14 @@ owner 승인으로 transformers `main` 브랜치의 `modeling_qwen3_5_moe.py`(10
 - full attention: q_proj는 head마다 [query|gate]가 붙은 형태(gate는 sigmoid로 출력에 곱함), k_norm/q_norm은 head_dim 단위. MoE: router는 softmax 후 top-10을 다시 정규화, shared expert 출력에 sigmoid gate를 곱한다. expert `down_proj`는 [512, 8192, 2048]로 코드에서 직접 확인했다(헤더 미관측분 보강). 이상은 연산표와 일치한다.
 - 미확인: 이 소스에는 MTP 구현이 없어(`mtp.*`는 로드 시 무시) MTP 내부 연산 의미는 텐서 이름만 확정이다. 파일은 현재 main 브랜치 것이라 config의 `transformers_version`(4.57.3)과 다를 수 있다. GDN 상태 rollback(`get_recurrent_states_to_keep`)이 있어 투기적 디코딩의 상태 비용은 별도 항목이다.
 
-## 민감도 분석 (E58, 2026-12-10)
-`prof/qwen38_sensitivity.py`(`--check`: 기준 일치와 mutation 6/6 검출). 전부 이론이며 측정이 아니다. 원본 출력: `docs/experiments/raw/qwen38_sensitivity_e58.out`.
+## 민감도 분석 (E59, 2026-12-10)
+`prof/qwen38_sensitivity.py`(`--check`: 기준 일치와 mutation 6/6 검출). 전부 이론이며 측정이 아니다. 원본 출력: `docs/experiments/raw/qwen38_sensitivity_e59.out`.
 - **A 라우팅 편향**(32T·4-bit·3포트; 값은 eff70/eff100 tok/s): 균일 최대 부하 1.86(19.2/26.8). Zipf s=1.0에서 인기 expert가 id상 인접해 한 타일에 몰리는 배치(clustered)는 4.28(10.0/14.1)로 무너진다. 임의 배치의 16순열 평균은 1.85(19.3/26.9)로 둔감하지만 **한 번의 불운한 배치(16순열 최악)는 2.01(18.2/25.4), s=1.5에서 2.14(17.4/24.3)**까지 나빠진다. 인기도를 알고 balanced 배치를 하면 균일 가정보다 낫다(s=1.0에서 1.69, 20.5/28.6). 따라서 위험은 편향의 크기보다 "배치가 편향과 우연히 겹치는지"이며, 실제 활성 분포 측정과 층별 balanced 배치 profiler가 효과적이다. 가정: 층마다 같은 Zipf 형태, 실제 분포 미측정.
 - **B 가중치 포트 대 ring**(t_rs 1 µs, eff70/eff100 tok/s): 2 가중치+2 링크(4포트) 13.0/18.3; 3+2(5포트) 19.2/26.8; **3+1 단방향 ring(4포트)은 최악(62 hop) 16.5/21.8, 최선(왕복 32 hop) 18.2/24.8**; 2포트를 1.5배속으로 올리면 3+2와 같다(19.2/26.8, 링크 2개 유지). 3+1이 2+2보다 빠른 조건은 t_rs < 2.90 µs(eff70) / 2.03 µs(eff100)이다. 단, DDR PHY 링크가 반이중이면 한 포트로 송수신을 겸하므로 유효 t_rs가 커질 수 있다(미검증). 권고(조건부): 포트 속도 상향(2포트 1.5배속)이 가능하면 가장 안전하고, 아니면 3+1을 후보·2+2를 fallback으로 두며 hop 지연 측정이 먼저다.
 - **C MTP 실효 배수**(512 GMAC/s, ctx 32K, tau=2.3 = n=3·p=0.74 또는 n=4·p=0.64): 독립 라우팅이면 n=3 x1.52, n=4 x1.34(eff100; eff70 x1.51/x1.33). 완전 상관(검증 토큰이 같은 expert)이면 memory는 늘지 않으나 연산이 n배로 늘어 **연산 한계**가 되어 x1.35/x1.02(eff100; eff70 x1.89/x1.42). p=0.8이면 독립 n=3 x1.62, n=4 x1.72. n=2는 tau<=2라 2.3에 못 미친다. 따라서 기존 가정 1.5~1.8배는 **하한 쪽(1.3~1.5)**이 현실적이고 상한은 수락률이 높을 때만 도달한다. 완전 상관이 상한이 아니다. 미반영: GDN 상태 rollback, 1개 MTP 층의 연쇄 재사용 정확도, t_rs 단일값.
 
 ## 미해결 항목 상태 (지시서 §4)
-1 포트 3 vs ring 충돌: 구성별 비교를 E58에 추가(미해결: hop 지연·반이중 여부 측정 필요). 2 GDN key head 16/KV head 4의 32타일 shard: GDN은 연속 value head 분할로 해소(모델링 코드 확인), KV head 4개 분할은 v1 head 분할로 확정. 3 expert 활성 분포: 미측정(E58에서 편향 민감도만 계산: 임의 배치 최악 2.14까지). 4 expert 4-bit 정확도: 미확인. 5 원본 config/shard 헤더: E57에서 config·index 전체와 shard 6/213 헤더를 대조(불일치 0). 나머지 shard 헤더와 transformers 모델링 코드 대조는 미수행. 6 DDR5 효율: 가정. 7 DeepSeek PR 충돌: 공용 파일 변경은 마지막 커밋에만.
+1 포트 3 vs ring 충돌: 구성별 비교를 E59에 추가(미해결: hop 지연·반이중 여부 측정 필요). 2 GDN key head 16/KV head 4의 32타일 shard: GDN은 연속 value head 분할로 해소(모델링 코드 확인), KV head 4개 분할은 v1 head 분할로 확정. 3 expert 활성 분포: 미측정(E59에서 편향 민감도만 계산: 임의 배치 최악 2.14까지). 4 expert 4-bit 정확도: 미확인. 5 원본 config/shard 헤더: E57에서 config·index 전체와 shard 6/213 헤더를 대조(불일치 0). 나머지 shard 헤더와 transformers 모델링 코드 대조는 미수행. 6 DDR5 효율: 가정. 7 DeepSeek PR 충돌: 공용 파일 변경은 마지막 커밋에만.
 
 ## owner 결정 요청
 - 3단 합격선은 그대로 불합격으로 기록했다. 다음 중 새 사전등록 시험을 열지 결정 필요: (a) 보정 목적을 "DDR 대역폭 배율"로 한정하고 가중치 단계(95,879)만 비교, (b) 연산 항(softmax/QK/AV per-position cycle)을 포함한 확장 모델. 어느 쪽도 이번 불합격의 합격 기준을 바꾸지 않는다.
