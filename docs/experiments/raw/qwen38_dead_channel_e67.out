@@ -1,0 +1,32 @@
+## fetch_qwen38_rowmax.py run: 80 experts (20 layers x 4), 8 runs x 8 channels x gate/up, 167,772,160 bytes downloaded and discarded (log: 80/80 experts, 365 s, exit 0)
+## qwen38_dead_channel_stats.py qwen38_dead_channel_rowmax_e67.json
+input: qwen38_dead_channel_rowmax_e67.json; repo commit recorded: None; bytes downloaded: 167,772,160
+== dead channel statistics (threshold 1e-06; 80 experts, 5120 sampled channels)
+   per layer (mean of the sampled experts): L0:70%, L5:20%, L10:30%, L14:4%, L19:28%, L24:26%, L29:32%, L34:43%, L38:4%, L43:11%, L48:8%, L53:60%, L57:18%, L62:9%, L67:0%, L72:24%, L77:42%, L81:46%, L86:50%, L91:35%
+   over experts: mean 27.9%, sd 32.8%, standard error 3.7% (experts treated as independent), min 0.0%, max 100.0%
+   distribution of the per-expert fraction: exactly 0: 22, [0.00,0.05): 12, [0.05,0.25): 14, [0.25,0.50): 11, [0.50,0.75): 12, [0.75,1.00): 9
+   experts with ALL sampled channels dead (2): [(81, 506), (91, 71)]
+   experts with 50% to <100% dead (19): [(0, 64, 0.56), (0, 120, 0.89), (0, 137, 0.61), (0, 261, 0.72), (10, 232, 0.66), (19, 149, 0.73), (24, 504, 0.58), (29, 116, 0.62), (29, 348, 0.52), (34, 165, 0.62), (34, 192, 0.86), (53, 163, 0.95), (53, 319, 0.72), (57, 333, 0.72), (72, 168, 0.52), (77, 169, 0.98), (81, 460, 0.83), (86, 81, 0.98), (86, 133, 0.98)]
+   gate/up disagreement: 3 of 5120 sampled channels have exactly one of the two rows below the threshold
+   UPPER BOUND on skipped expert bytes if dead channels are skipped in gate, up AND down_proj: 27.9% (mean over sampled experts, uniform weight; down_proj not sampled)
+== threshold sensitivity (overall mean of the per-expert fractions)
+   threshold 1e-08: 26.5%
+   threshold 1e-07: 27.3%
+   threshold 1e-06: 27.9%
+   threshold 1e-05: 28.2%
+   threshold 0.0001: 28.7%
+   threshold 0.001: 29.0%
+== by depth: layers 0-29: 29.8%, layers 34-62: 21.8%, layers 67-91: 32.7%
+rc=0
+
+## qwen38_dead_channel_stats.py qwen38_dead_channel_rowmax_verify_e67.json --verify-full-dir <layer 45 expert 256, fully downloaded in E66>
+   layer 45 expert 256: compared against the full tensor
+== fetch verification: 128 sampled rows compared, 0 mismatches
+rc=0
+
+## qwen38_dead_channel_stats.py --check
+regression checks S1-S5 OK
+  mutation DETECTED  dead if EITHER row is small (OR rule): S1 per-expert fractions [0.5, 0.5, 0.125, 1.0]
+  mutation DETECTED  only the gate row is used: S1 per-expert fractions [0.375, 0.5, 0.0625, 1.0]
+mutations detected all (2)
+rc=0

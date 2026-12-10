@@ -650,6 +650,17 @@ EXPERIMENTS.append(dict(
  raw='qwen38_sensitivity_e59.out'))
 
 EXPERIMENTS.append(dict(
+ id='E67',date='2026-12-10',topic='Qwen3.8 거의 0인(dead) gate/up 중간 채널의 모델 전체 표집: 층 20 x expert 4',
+ purpose='E66에서 gate/up/down이 같은 중간 채널에서 함께 비는 구조가 보였다. 모델 전체에서 얼마나 흔한지, 그리고 DDR에서 읽는 expert 가중치 바이트를 줄일 여지가 있는지 규모를 잰다.',
+ setup='owner 승인 표집 다운로드(승인 약 160 MB, 실제 167,772,160 B): 층 20개(0..91 균등) x 무작위(seed 1) expert 4개의 gate_up_proj에서 연속 8채널 묶음 8개를 gate 절반과 up 절반(행 j, 2048+j)에서 HTTP Range로 읽고 행 최댓값만 남기고 바이트는 버림(prof/fetch_qwen38_rowmax.py). prof/qwen38_dead_channel_stats.py: 채널은 gate행·up행 최댓값이 모두 1e-6 미만이면 dead. 표집 오프셋은 완전 다운로드한 layer 45 expert 256과 128행 비교(불일치 0, 변조 시 검출). mutation 2.',
+ result='80 expert, 채널 5120개: dead 비율 평균 27.9%(expert 기준 표준오차 3.7%, sd 32.8%), expert별 분포는 양극화: 정확히 0%가 22개, 5% 미만 12, 5~25% 14, 25~50% 11, 50~75% 12, 75% 이상 9. 표본 채널이 전부 dead인 expert 2개(layer 81 expert 506, layer 91 expert 71), 50~100% 19개. 층별 평균 0~70%(layer 0 70%, layer 67 0%), 깊이 3등분 29.8/21.8/32.7%. gate와 up이 어긋난 채널은 5120개 중 3개. 임계값 1e-8~1e-3에서 평균 26.5~29.0%. mutation 2/2 검출.',
+ observation='거의 0인 중간 채널은 특정 층의 현상이 아니라 모델 전반의 현상이며 expert 단위로 매우 다르다(어떤 expert는 거의 전부, 어떤 expert는 전혀 없음). gate와 up은 거의 항상 같은 채널에서 함께 비어 있다(0.06% 불일치). 전부 비어 있는 expert도 있다.',
+ opinion='dead 채널을 건너뛰도록 DDR에 채널 압축 배치(인덱스 메타데이터 포함)를 하면 expert 가중치 읽기가 최대 약 28% 줄 수 있다(상한: down_proj 열도 같이 건너뛸 수 있다는 가정, 라우터 선택 확률 가중 없음). 디코드가 대역폭 지배라 설계에 큰 변수이지만 상한일 뿐이며 근거가 부족하므로 가정으로 취급하고 후속 확인을 제안한다: (1) 표집한 채널의 down_proj 열 확인, (2) 라우터가 dead expert를 얼마나 선택하는지(실제 활성 분포 필요), (3) 출력 영향(값이 정확히 0이 아님).',
+ caveat='expert 80개의 층화 무작위 표집이며 expert당 채널 64개(8x8 묶음)뿐이라 expert별 비율의 표집 오차가 있다(약 +-6%p). 평균의 표준오차는 expert를 독립으로 본 값. 연속 8채널 묶음은 E66의 3개 expert에서 채널이 흩어져 있음(자기상관 약 0)을 근거로 근사 독립으로 봄. down_proj는 표집하지 않음. 임계값 1e-6은 임의 선택(민감도 26.5~29.0%). dead 채널의 원인(pruning, 학습 결과, 저장 방식) 미확인. 가중치 접근 revision을 응답 헤더에서 얻지 못함(HF main 2026-12-10). 라우팅 확률 가중이 없어 실제 토큰당 절감과 다르다. 실제 다운로드는 승인 약 160 MB보다 5% 큰 167.8 MB.',
+ impact='V-DP35. prof/fetch_qwen38_rowmax.py, prof/qwen38_dead_channel_stats.py, 행 최댓값 JSON 2개(숫자만), 문서, 검증표/엑셀/raw. production 불변; quick 재실행 없음(E60 PR55에서 50/50).',
+ raw='qwen38_dead_channel_e67.out'))
+
+EXPERIMENTS.append(dict(
  id='E66',date='2026-12-10',topic='Qwen3.8 4-bit 가중치 형식 비교를 깊은 층(layer 45, 91)에서 반복, 거의 0인 gate/up 채널의 구조 확인',
  purpose='E64가 layer 0(expert 3개)뿐이고 gate_up 행의 59~73%가 거의 0이라 대표성이 의심되었다. 깊은 층에서 E4M3 scale 결정이 유지되는지, 거의 0인 행이 층 특이적인지 확인한다.',
  setup='owner 승인 다운로드 301,989,888 B(저장소 밖): layer 45 expert 0·256, layer 91 expert 0의 gate_up_proj·down_proj BF16(Range). prof/qwen38_weight_format_real.py에 --spec 추가, 같은 형식 6종 비교와 channel_check(gate 절반/up 절반의 거의 0인 행 인덱스 일치, 해당 down_proj 열 크기). layer 0 재실행으로 E64 수치 재현 확인. mutation 4(기존).',
