@@ -1,0 +1,52 @@
+## qwen38_sensitivity.py (report; zipf trials 10000, MTP trials 20000, seed 1)
+== Part A routing skew (32T, 4-bit, 3 ports, DDR eff 70% / 100%; uniform MC max load 1.863)
+  zipf s=0.0 clustered max_load=1.860  tok/s eff70=19.22 eff100=26.80
+  zipf s=0.0 balanced  max_load=1.861  tok/s eff70=19.21 eff100=26.79
+  zipf s=0.0 random    max_load=1.862  tok/s eff70=19.20 eff100=26.78
+  zipf s=0.0 random_worst max_load=1.872  tok/s eff70=19.13 eff100=26.69
+  zipf s=0.5 clustered max_load=2.196  tok/s eff70=17.05 eff100=23.84
+  zipf s=0.5 balanced  max_load=1.832  tok/s eff70=19.42 eff100=27.08
+  zipf s=0.5 random    max_load=1.861  tok/s eff70=19.21 eff100=26.79
+  zipf s=0.5 random_worst max_load=1.881  tok/s eff70=19.06 eff100=26.60
+  zipf s=1.0 clustered max_load=4.283  tok/s eff70=10.03 eff100=14.14
+  zipf s=1.0 balanced  max_load=1.694  tok/s eff70=20.51 eff100=28.56
+  zipf s=1.0 random    max_load=1.850  tok/s eff70=19.29 eff100=26.90
+  zipf s=1.0 random_worst max_load=2.008  tok/s eff70=18.20 eff100=25.41
+  zipf s=1.5 clustered max_load=6.603  tok/s eff70= 6.88 eff100= 9.74
+  zipf s=1.5 balanced  max_load=1.436  tok/s eff70=22.89 eff100=31.78
+  zipf s=1.5 random    max_load=1.822  tok/s eff70=19.50 eff100=27.19
+  zipf s=1.5 random_worst max_load=2.142  tok/s eff70=17.37 eff100=24.28
+== Part B ports vs ring (t_rs sweep, tok/s at eff 70% / 100%)
+  t_rs=0.5us eff=0.70 A 2w+2L ring=13.30 | B 3w+2L ring=19.75 | C 3w+1L unidirectional worst=18.23 | C' 3w+1L round-trip best=19.20 | D 2w@1.5x+2L ring=19.75   break-even t_rs(C worst vs A)=2.90us
+  t_rs=0.5us eff=1.00 A 2w+2L ring=18.84 | B 3w+2L ring=27.87 | C 3w+1L unidirectional worst=24.93 | C' 3w+1L round-trip best=26.78 | D 2w@1.5x+2L ring=27.87   break-even t_rs(C worst vs A)=2.03us
+  t_rs=1.0us eff=0.70 A 2w+2L ring=13.04 | B 3w+2L ring=19.20 | C 3w+1L unidirectional worst=16.51 | C' 3w+1L round-trip best=18.17 | D 2w@1.5x+2L ring=19.20   break-even t_rs(C worst vs A)=2.90us
+  t_rs=1.0us eff=1.00 A 2w+2L ring=18.33 | B 3w+2L ring=26.78 | C 3w+1L unidirectional worst=21.83 | C' 3w+1L round-trip best=24.82 | D 2w@1.5x+2L ring=26.78   break-even t_rs(C worst vs A)=2.03us
+  t_rs=2.0us eff=0.70 A 2w+2L ring=12.56 | B 3w+2L ring=18.17 | C 3w+1L unidirectional worst=13.90 | C' 3w+1L round-trip best=16.41 | D 2w@1.5x+2L ring=18.17   break-even t_rs(C worst vs A)=2.90us
+  t_rs=2.0us eff=1.00 A 2w+2L ring=17.39 | B 3w+2L ring=24.82 | C 3w+1L unidirectional worst=17.48 | C' 3w+1L round-trip best=21.65 | D 2w@1.5x+2L ring=24.82   break-even t_rs(C worst vs A)=2.03us
+  t_rs=4.0us eff=0.70 A 2w+2L ring=11.70 | B 3w+2L ring=16.41 | C 3w+1L unidirectional worst=10.55 | C' 3w+1L round-trip best=13.76 | D 2w@1.5x+2L ring=16.41   break-even t_rs(C worst vs A)=2.90us
+  t_rs=4.0us eff=1.00 A 2w+2L ring=15.78 | B 3w+2L ring=21.65 | C 3w+1L unidirectional worst=12.49 | C' 3w+1L round-trip best=17.25 | D 2w@1.5x+2L ring=21.65   break-even t_rs(C worst vs A)=2.03us
+== Part C MTP multiplier at 512 GMAC/s, ctx 32K (tau=2.3 per n via chain acceptance p; also p=0.8)
+  independent eff=1.0 n=2: base 25.1 tok/s, step 50.5 ms (mem 47.0, cmp 32.5), union/tile 2.59 pairs/tile 2.65, tau=2.3 not reachable (tau<=2); p=0.8 -> x1.42
+  independent eff=1.0 n=3: base 25.1 tok/s, step 60.2 ms (mem 56.0, cmp 43.3), union/tile 3.25 pairs/tile 3.37, p(tau=2.3)=0.74 -> x1.52; p=0.8 -> x1.62
+  independent eff=1.0 n=4: base 25.1 tok/s, step 68.5 ms (mem 63.4, cmp 53.2), union/tile 3.78 pairs/tile 3.99, p(tau=2.3)=0.64 -> x1.34; p=0.8 -> x1.72
+  independent eff=0.7 n=2: base 18.0 tok/s, step 70.8 ms (mem 67.1, cmp 32.5), union/tile 2.59 pairs/tile 2.65, tau=2.3 not reachable (tau<=2); p=0.8 -> x1.42
+  independent eff=0.7 n=3: base 18.0 tok/s, step 84.7 ms (mem 80.0, cmp 43.3), union/tile 3.25 pairs/tile 3.37, p(tau=2.3)=0.74 -> x1.51; p=0.8 -> x1.60
+  independent eff=0.7 n=4: base 18.0 tok/s, step 96.6 ms (mem 90.6, cmp 53.2), union/tile 3.78 pairs/tile 3.99, p(tau=2.3)=0.64 -> x1.33; p=0.8 -> x1.70
+  correlated  eff=1.0 n=2: base 25.1 tok/s, step 45.7 ms (mem 36.9, cmp 42.3), union/tile 1.86 pairs/tile 3.73, tau=2.3 not reachable (tau<=2); p=0.8 -> x1.57
+  correlated  eff=1.0 n=3: base 25.1 tok/s, step 67.8 ms (mem 36.9, cmp 63.4), union/tile 1.86 pairs/tile 5.59, p(tau=2.3)=0.74 -> x1.35; p=0.8 -> x1.44
+  correlated  eff=1.0 n=4: base 25.1 tok/s, step 90.3 ms (mem 36.9, cmp 84.5), union/tile 1.86 pairs/tile 7.45, p(tau=2.3)=0.64 -> x1.02; p=0.8 -> x1.30
+  correlated  eff=0.7 n=2: base 18.0 tok/s, step 56.3 ms (mem 52.7, cmp 42.3), union/tile 1.86 pairs/tile 3.73, tau=2.3 not reachable (tau<=2); p=0.8 -> x1.78
+  correlated  eff=0.7 n=3: base 18.0 tok/s, step 67.8 ms (mem 52.7, cmp 63.4), union/tile 1.86 pairs/tile 5.59, p(tau=2.3)=0.74 -> x1.89; p=0.8 -> x2.01
+  correlated  eff=0.7 n=4: base 18.0 tok/s, step 90.3 ms (mem 52.7, cmp 84.5), union/tile 1.86 pairs/tile 7.45, p(tau=2.3)=0.64 -> x1.42; p=0.8 -> x1.82
+rc=0
+
+## qwen38_sensitivity.py --check
+regression checks A1-A6, B1-B5, C1-C6 OK
+  mutation DETECTED  A popularity ignored (uniform): A3 monotone in s
+  mutation DETECTED  A clustered/balanced swapped: A2 order at s=1: {'clustered': 1.6936, 'balanced': 4.2829, 'random': 1.8497875, 
+  mutation DETECTED  B unidirectional hops 62->32: B5 C worst at eff1.0: 24.82 vs 21.83
+  mutation DETECTED  C memory counts pairs not union: C4 independent routing reads more experts than correlated
+  mutation DETECTED  C compute not scaled by n: C6 (True, 1.0, 3): x1.553 vs 1.353
+  mutation DETECTED  C draft layers free: C6 (False, 1.0, 3): x1.556 vs 1.523
+mutations detected all (6)
+rc=0

@@ -60,7 +60,14 @@
 | E50 | 2026-12-08 | 독립 AXI 전송부 RTL·frontend 연결 검증 | backend oracle71196+직접21=71217 cases(seed1),subset3154+직접21=3175×3seed,합80742 case-runs PASS. joint179+직접6=185×4seed=740 PASS. strictlint(UNUSEDSIGNAL | deepseek_axi_transport_e50.out; deepseek_axi_transport_race_e50.out; deepseek_axi_transport_quick_e50.out |
 | E51 | 2026-12-09 | ZCU104 실제 PS DDR 연결 준비 steps1–4 | focused414 checks PASS/2626 cycles; pin TAP ID0xdb3·DMI ndmreset·AR/AW/W/B/R STOP drain/거부·CPU DDR/SRAM/DONE. RTL 변이2종 functional FAIL 검출. host9 PASS/ | zcu104_ddr_board_e51.out; zcu104_ddr_board_quick_e51.out |
 | E52 | 2026-12-09 | DeepSeek 수치 계약·raw 누적 폭·민감도 Profile | source AST11·finite product68580쌍/빌드·bound4·반례5 확인. FP8×FP4 K32 raw exact signed28bit, FP8×FP8 K32 exact42bit(K128 30/44). C serial/tree BF16 3a80/000 | deepseek_numeric_gates_e52.out |
-| E55 | 2026-12-09 | 260K DDR board 합성 실행 준비·host 자원 점검 | shell syntax PASS, manifest89개 생성·복사 hash 확인. Vivado process0, AC/DC sleep0. Windows free physical1960940KiB/free virtual1516124KiB로 부족하여 실제 Vivado는 실 | zcu104_ddr_synth_preflight_e55.out |
+| E53 | 2026-12-09 | RTX3060 BF16 attention 설치 전 적합성·원격 GPU 대조 절차 | RTX3060 SM86·shared기본49152/optin101376/SM전체102400B·threads1024·register/block65536실측. sourceblock64/dim512/h16·64/KV1·2사본 조건별 선언98/162/200/264KiB,출력re | deepseek_bf16_preflight_e53.out |
+| E54 | 2026-12-09 | Qwen3.8-2.4T-A95B 정적(이론) 프로파일·Stories260K held-out 보정 | 파라미터 합 2,446,182,725,504=total_size/2 차이0, 활성93.25B/token, op43행. 32T/4bit/3p 26.8/20.5/19.2 tok/s(eff100/75/70), 2p 18.3/13.9/13.0; reference_calc와 비 | qwen38_profile_e54.out |
+| E55 | 2026-12-09 | Qwen3.8 연산·장문맥 항 검토와 Stories260K ctx 선형성 진단 | Stories260K: ctx 증가는 stage별 선형(총 -0.6%, softmax -0.8%, AV -0.8%, QK +1.0%), softmax 약2,187 cycle/위치. Qwen 32T/3p/70%: 262K에서 이상적 shard 18.0 tok/s, KV를 | qwen38_compute_term_e55.out |
+| E56 | 2026-12-09 | FP8×FP8 C 후보·P0 대표 행렬 타일 mapping·범위표 이미지 | dot12사례 K32별FP32state와최종BF16·O0/O2 일치(Inf부호/NaN분류,NaNpayload미지정). invalid8/canary. matrix16×512/8×640/3×1280 세경우전체K독립기준일치. C변이3/mapping변이5 총8검출. 대표819 | deepseek_p0_mapping_e56.out; deepseek_p0_quick_e56.out |
+| E57 | 2026-12-10 | Qwen3.8 전사 config·연산표를 원본 config/index/shard 헤더와 대조 | config 21개 키 불일치 0. layer_types=4층마다 full(23)/linear(69), 92층 모두 텐서 계열 일치. index 텐서 1,609개·shard 213개가 config에서 독립 유도한 이름집합과 같고 total_size 4,892,365,4 | qwen38_original_e57.out |
+| E58 | 2026-12-10 | DeepSeek 행렬 형식·bank port·phase mapping 확장 | formats5·matrix15/row30 O0/O2·독립기준 일치,invalid/canary10. byte좌표/DMA256B·양쪽4KiB/18shape·3692event 검사, C변이3+모델변이8 총11검출. FP4/FP8/BF16/FP32/router span132 | deepseek_matrix_formats_e58.out |
+| E59 | 2026-12-10 | Qwen3.8 타일 모델의 세 가정 민감도: 라우팅 편향, 가중치 포트 대 ring 링크, MTP 실효 배수 | A: s=1.0에서 clustered 4.28(10.0/14.1 tok/s), random 평균 1.85(19.3/26.9)·16순열 최악 2.01(18.2/25.4), balanced 1.69(20.5/28.6); s=1.5 최악 2.14, balanced 1.44. | qwen38_sensitivity_e59.out |
+| E60 | 2026-12-09 | 260K DDR board 합성 실행 준비·host 자원 점검 | shell syntax PASS, manifest89개 생성·복사 hash 확인. Vivado process0, AC/DC sleep0. Windows free physical1960940KiB/free virtual1516124KiB로 부족하여 실제 Vivado는 실 | zcu104_ddr_synth_preflight_e60.out |
 
 ## 2. 실험별 기록
 
@@ -670,7 +677,84 @@
 - **영향 · 후속**: V-DP22부분. 분석/검사기2,CSV2/casesJSON/runJSON,수치계약문서·요구사항/후보참조·검증표/엑셀·raw·인계 갱신. 기존C/production/firmware불변;quick재실행없음(E50기준50/50). P5/V-G6미착수. DDR합성은나중에 하기로변경.
 - **원본 데이터 (docs/experiments/raw/)**: deepseek_numeric_gates_e52.out
 
-### E55 260K DDR board 합성 실행 준비·host 자원 점검 (2026-12-09)
+### E53 RTX3060 BF16 attention 설치 전 적합성·원격 GPU 대조 절차 (2026-12-09)
+
+- **목적**: 사용자가 승인한 설치 전 점검으로 BF16 명령 지원과 원본 kernel 자원 적합성을 구분하고 FP8 원본대조의 실행 조건을 설명한다.
+- **구성 / 명령**: main9f0da71(PR48 소유자병합) 기준 profile/deepseek-gpu-feasibility. 승인 source7 읽기/hash/AST, 기존libcuda.so.1 driver attributes조회. torch/TileLang/nvcc설치·원본import·GPUcompile/run·원격전송·유료없음.
+- **결과 (측정값)**: RTX3060 SM86·shared기본49152/optin101376/SM전체102400B·threads1024·register/block65536실측. sourceblock64/dim512/h16·64/KV1·2사본 조건별 선언98/162/200/264KiB,출력reuse가정82/146/136/200KiB. 경계검사·계산fault5/source계약3 총8변이 검출. torch/TileLang없음·PATHnvcc없음.
+- **관찰**: h16 singleKV선언은99KiB안에1KiB여유지만doubleKV는초과, h64는낙관outputreuse도초과. num_stages2는실제buffer복제2의compile증거가아니다. SM86 BF16 MMA지원이원본attention 실행을보증하지않음.
+- **의견 / 해석 (확신도)**: RTX3060 원본BF16attention 성공을전제로큰의존성을설치하는것은보류권고. 호환GPU에서는장치/툴체인고정→각cast/GEMM/attention최소compile/runtime→동일byte입력비교→차이분류. 현37-case corpus에는FP8×FP8/E52반례가없어추가필요.
+- **정정 · 한계**: 공유메모리는선언량/가정계산이며compiled resource가아님. padding/barrier/register pressure/spill·liveness·실제KV복제·dynamicsharedoptin미검증. GPUcontext생성/메모리할당/커널실행없음. 원격endpoint/환경미제공,사용료승인없음. R02미완료·합성보류유지.
+- **영향 · 후속**: V-DP23부분. probe/정적분석/검사기2·feasibilityJSON·설명/실행절차문서·기존backend참조·raw·검증표/엑셀·인계. 기존source/C/backendadapter/RTL/firmware불변;quick재실행없음(E51 50/50).
+- **원본 데이터 (docs/experiments/raw/)**: deepseek_bf16_preflight_e53.out
+
+### E54 Qwen3.8-2.4T-A95B 정적(이론) 프로파일·Stories260K held-out 보정 (2026-12-09)
+
+- **목적**: 소유자 지시서에 따라 DeepSeek와 별도로 연산 인벤토리, 32/64타일 이론 속도, 보정 가능성(held-out)을 계산한다.
+- **구성 / 명령**: main cba3718 기준 profile/qwen38-static. 전사 config.json·인용 total_size 입력, 새 다운로드/실모델/RTL/합성/GPU 없음. 3단 절차는 결과 계산 전 docs/QWEN38_CALIBRATION_PREREG.md에 커밋(1c6928e).
+- **결과 (측정값)**: 파라미터 합 2,446,182,725,504=total_size/2 차이0, 활성93.25B/token, op43행. 32T/4bit/3p 26.8/20.5/19.2 tok/s(eff100/75/70), 2p 18.3/13.9/13.0; reference_calc와 비트일치, MC는 정확해와1%이내. held-out: ctx128 213,431 vs 502,958(-57.6%), ctx512 300,769 vs 1,474,429(-79.6%) 불합격. mutation 27/27 검출(14+9+4).
+- **관찰**: 불일치 증가분의 87%가 softmax, 8% AV, 5% QK(연산). 가중치 단계는 모든 ctx에서 95,879이고 DDR 없이 78,036 — lane 한계 지배라 DDR 효율을 측정하지 못한다. 이전 dim 288은 오류, 헤더는 dim64/hidden172/5층/8·4head/vocab512.
+- **의견 / 해석 (확신도)**: Qwen 결과는 미보정 유지. 식의 연산한계없음 가정이 가장 큰 숨은 위험이며 attention/GDN 연산 항 검토와 DDR 배율만 보는 새 사전등록 시험을 owner가 결정할 것. 합격선은 변경하지 않음.
+- **정정 · 한계**: config는 HF 원본이 아닌 전사본, total_size는 인용값이라 오라클 일치는 원본 검증이 아님. MTP fc/norm은 총량 정수일치(2H^2+3H)로만 뒷받침, 텐서명 미검증. 균일라우팅·t_rs=1us·직렬합산·이상적 shard·DDR5 70% 효율·MTP 배수는 가정. 가중치 포트3 vs ring 충돌·GDN/KV head shard 미해결.
+- **영향 · 후속**: V-DP24부분. prof/qwen38_* 9개+check 3개, 사전등록/결과 문서, 검증표/엑셀/실험로그/raw/인계 갱신. 기존 production/RTL/firmware 불변; reproduce quick 결과는 인계 문서 기재.
+- **원본 데이터 (docs/experiments/raw/)**: qwen38_profile_e54.out
+
+### E55 Qwen3.8 연산·장문맥 항 검토와 Stories260K ctx 선형성 진단 (2026-12-09)
+
+- **목적**: E54 held-out 불합격 후 owner 승인으로 Qwen 식의 연산한계없음 가정을 점검한다.
+- **구성 / 명령**: E54와 같은 브랜치·입력. 사후(비블라인드) 진단: stage별 a+b(ctx-1) ctx1·128 맞춤→ctx512 예측. Qwen은 KV/attention MAC/exp/GDN 상태를 ctx 8K~262K, KV 1·2B로 계산. 새 실행/다운로드 없음.
+- **결과 (측정값)**: Stories260K: ctx 증가는 stage별 선형(총 -0.6%, softmax -0.8%, AV -0.8%, QK +1.0%), softmax 약2,187 cycle/위치. Qwen 32T/3p/70%: 262K에서 이상적 shard 18.0 tok/s, KV를 4타일에만 둔 최악 12.7(2B면 9.5); 필요 MAC률 타일당 58(8K)~162 GMAC/s(262K). mutation 4/4 검출. [후속 Part C, v1 확정 구성 ctx32K·head분할] 병목타일 연산 10.81 GMAC/token/tile(expert 8.63+non-expert 1.42+attn 0.77): 겹치면 25.1(eff100)/18.0(eff70) tok/s, 완전직렬 336→13.9·500→16.3(eff100). mutation 6/6. 확정 사양 512 MAC×1GHz(삼성8nm): 연산21.1ms, 겹침 25.1/18.0, 직렬 16.4/13.0 tok/s(eff100/70).
+- **관찰**: 연산 항은 위치당 비용으로 모델링 가능하나 이 구현 값은 Qwen 타일에 이전되지 않는다. 장문맥 속도는 KV shard 방식(KV head 4개)에 가장 민감하다.
+- **의견 / 해석 (확신도)**: owner 확정: v1 32K·head 분할·8타일 ring 연속 배치·MAC 최소336/목표약500 GMAC/s. 가중치 스트림과 연산의 겹침이 필수 설계 요건. 대화 중 낸 평균부하 기준 직렬 손실(-15%/-10%)은 병목타일 기준(-45%/-35%)으로 정정.
+- **정정 · 한계**: 사후 진단이며 사전등록 시험이 아님(E54 사전등록도 실측 표를 읽은 뒤 작성됨을 정정). KV 원소 크기·shard·타일 MAC 처리율 미검증/가정. 이론 계산이며 측정 아님.
+- **영향 · 후속**: V-DP24 보강. prof/qwen38_compute_term.py, 문서 섹션, 검증표/엑셀/raw. 기존 production 불변; quick 재실행 없음(E54 50/50).
+- **원본 데이터 (docs/experiments/raw/)**: qwen38_compute_term_e55.out
+
+### E56 FP8×FP8 C 후보·P0 대표 행렬 타일 mapping·범위표 이미지 (2026-12-09)
+
+- **목적**: 소유자go로 FP8×FP8기준을보완하고 P0첫workload4K/B1/1tps를선택해 A안output16/K512의구체load/compute/store·bank/port를검토한다. 작업중Profile전체범위표이미지요청과go도반영.
+- **구성 / 명령**: main9f0da71 기준 profile/deepseek-p0-matrix-mapping. 기존source7 audit/AST, E40본문불변의별도C확장·Fraction binary32 RNE·C O0/O2·byte software memory. GPU/RTL/합성/설치/취득/유료없음. 범위표는built-in image_gen.
+- **결과 (측정값)**: dot12사례 K32별FP32state와최종BF16·O0/O2 일치(Inf부호/NaN분류,NaNpayload미지정). invalid8/canary. matrix16×512/8×640/3×1280 세경우전체K독립기준일치. C변이3/mapping변이5 총8검출. 대표8192MAC/load8736/store32/pack추가16384B;32KiB arena payload17024/span20480B. 가정직렬schedule8018/9743/16596 logicalcycles.
+- **관찰**: row-major weight16개는512B간격이라단일128bitread로16lane공급불가. 4×32bit bank의K-major 배치를제안하고 raw8KiB+banked8KiB 동시보관/pack read+write 비용을명시. K512 checkpoint는FP32, job끝만BF16. fullK scale stride와M32그룹·Ktail 경계검증.
+- **의견 / 해석 (확신도)**: 12-10 PR50 충돌 정리: 종전 E54/V-DP24를 E56/V-DP25로 변경, main 기록 보존. C O0/O2 수치12·행렬3·변이8 재실행 통과. 기존 production quick50/50 OK·exit0·reported cycle delta0도 재확인. source 임시 cache 소실로 hash/AST 재대조 미실행(재다운로드 승인 대기); 기존 감사 hash 보존. Profile에서구현가능한dataflow검토로한단계전진. P0는첫mapping검토기준이며최종제품목표/달성속도아님. A전체phase/lifetime에pack staging과port비용을대입하고FP4/BF16/FP32대표shape로확장하는것을다음권고.
+- **정정 · 한계**: CPU순차K32후보이며GPU tree/FMA/FTZ·원본runtime/모델정확도미검증. 32KiB micro-arena는A전체512KiB물리mapping아님. 실제macro/ECC/port/timing/bridge/CQ/SoC·rate미검증. cycles는16lane/MACII4/FPlat4/DMA16B/startup24 가정이며RTL timing측정아님.
+- **영향 · 후속**: V-DP25부분. C/분석/검사기3·numeric/slotsCSV·matrixcases/runJSON, mapping문서/요구사항·P0선택·검증표/엑셀·raw·인계·전체범위PNG/prompt. 기존E40/C/GPUadapter/RTL/firmware불변·quick재실행없음(E51 50/50). GPU/합성/P5/V-G6/신규연산RTL보류유지.
+- **원본 데이터 (docs/experiments/raw/)**: deepseek_p0_mapping_e56.out; deepseek_p0_quick_e56.out
+
+### E57 Qwen3.8 전사 config·연산표를 원본 config/index/shard 헤더와 대조 (2026-12-10)
+
+- **목적**: E54의 오라클 일치가 전사본과 인용값끼리의 일치였으므로(원본 미대조) 원본 파일로 닫는다.
+- **구성 / 명령**: owner 승인(2026-12-10)으로 HF 원본 config.json(3,951 B)과 model.safetensors.index.json(137,777 B)을 repo 밖 빈 폴더에 받고, shard 6개의 헤더만 HTTP Range로 읽음(8바이트 길이+JSON, 합계 약 23 KB). 가중치 본체 없음. prof/check_qwen38_original.py O1-O6 + mutation 9.
+- **결과 (측정값)**: config 21개 키 불일치 0. layer_types=4층마다 full(23)/linear(69), 92층 모두 텐서 계열 일치. index 텐서 1,609개·shard 213개가 config에서 독립 유도한 이름집합과 같고 total_size 4,892,365,451,008이 인용값과 같음. 유도 shape 합 2,446,182,725,504 param x2 B = total_size 정확히 일치. 헤더 194개 텐서가 전부 BF16이고 유도 shape와 일치, 연산표와 106건 대조 일치. MTP 텐서명 확정(mtp.fc [8192,16384]=2H->H, norm 3개, full attention+MoE 1층). mutation 9/9 검출.
+- **관찰**: expert 가중치는 층마다 융합 텐서 2개(gate_up_proj [512,4096,8192], down_proj)로 저장되며 expert 단위 배치는 expert 축 분할이 필요하다. 체크포인트 dtype은 BF16(4-bit/FP8은 변환 가정). 연산표 구조(gate 포함 q_proj, in_proj_a/b, shared_expert_gate)가 원본 이름과 일치한다.
+- **의견 / 해석 (확신도)**: E54 인벤토리를 "전사본 기준"에서 "원본 config/index/헤더 일치"로 올린다. 헤더를 읽은 shard 6개 밖의 텐서 shape는 총합 일치로만 뒷받침된다(전수 아님). 속도 숫자의 미보정 상태는 이 결과로 바뀌지 않는다.
+- **정정 · 한계**: shard 213개 중 6개 헤더만 읽음(down_proj 개별 shape 직접 미관측). 원본 파일은 repo에 저장하지 않고 sha256 앞 16자리만 raw에 기록. HF 응답이 원본과 같다는 것은 HTTP 응답에 의존. 모델링 코드(transformers) 대조는 미수행.
+- **영향 · 후속**: V-DP26. prof/check_qwen38_original.py, prof/qwen38_config.json 출처 표기, 검증표/엑셀/raw. 기존 production·모델·속도 계산 불변; quick 재실행 없음(E51 50/50).
+- **원본 데이터 (docs/experiments/raw/)**: qwen38_original_e57.out
+
+### E58 DeepSeek 행렬 형식·bank port·phase mapping 확장 (2026-12-10)
+
+- **목적**: PR50 소유자 병합 후 go에 따라 FP8×FP4/BF16/FP32와 주요shape packing·port비용을 A의 phase/lifetime에 반영한다.
+- **구성 / 명령**: mainec26bd0, profile/deepseek-matrix-format-mapping. 기존 E29 18행·E43 923event·E56 후보 재사용. 새 standalone C/byte model·Fraction binary32 RNE·C O0/O2. 원본source cache없어 hash/AST 재감사없음. 설치/다운로드/GPU/합성/신규RTL 없음.
+- **결과 (측정값)**: formats5·matrix15/row30 O0/O2·독립기준 일치,invalid/canary10. byte좌표/DMA256B·양쪽4KiB/18shape·3692event 검사, C변이3+모델변이8 총11검출. FP4/FP8/BF16/FP32/router span13216/17120/33888/67712/34944B; 4×32bit bank 공급1/1/2/4/2issue.
+- **관찰**: 18행 matrix부분 load17007353856/store10046464B,packing local35269902336B/token 계산. FP4 scale행별K32와FP8 scale32행공유 구분; router BF16저장/FP32입력·연산. FP4 exact FP8 decode bank, FP32 partial K512보존. A g8append324864/repack322944B,g16append407104/repack372224B; 기존offset추가34880B.
+- **의견 / 해석 (확신도)**: 선택버퍼는512KiB내지만32KiB 공통arena·전형식16lane동일처리율은 불가. runtime row-major pack비용이커서 다음은외부K-major 사전배치/scaleownership/R0 COPY순서를검토한다. 외부load는기존coldweight포함,localpack을DDR에더하지않음.
+- **정정 · 한계**: finite synthetic·scalar CPU 후보로GPU tree/FMA/FTZ·원본runtime/모델품질·실제bank/port/timing/SoC/전체tps·전력 미검증. phase overlay는 coarse/직렬·논리pool,전체chip peak아님. zero-fill/checkpoint/compute read·quantization·attention/KV/lookup은pack열과분리/미포함. 사전배치구현미착수.
+- **영향 · 후속**: V-DP27부분. C/모델/검사기3,CSV5/JSON1·형식mapping문서·raw·인계·검증표/엑셀. 기존production/firmware/RTL불변,E56 quick50/50 OK·exit0·delta0근거유지/이번재실행없음. 신규RTL/GPU/P5/V-G6보류.
+- **원본 데이터 (docs/experiments/raw/)**: deepseek_matrix_formats_e58.out
+
+### E59 Qwen3.8 타일 모델의 세 가정 민감도: 라우팅 편향, 가중치 포트 대 ring 링크, MTP 실효 배수 (2026-12-10)
+
+- **목적**: owner 승인(2026-12-10)으로, 균일 라우팅·포트 3 대 ring 충돌·MTP 1.5~1.8배 가정이 속도 숫자를 얼마나 흔드는지 계산한다(새 다운로드 없음).
+- **구성 / 명령**: prof/qwen38_sensitivity.py(기존 tile_model·compute_term 재사용). A: Zipf s=0/0.5/1/1.5, 32T·4-bit·3포트, 배치 3종(clustered/random 16순열 평균·최악/balanced). B: 4포트 안의 5개 구성, t_rs 0.5~4us, 손익분기 닫힌식. C: 512 GMAC/s·ctx 32K, n토큰 검증(메모리=expert 합집합, 연산=토큰x expert 쌍), 연쇄 수락 p. mutation 6.
+- **결과 (측정값)**: A: s=1.0에서 clustered 4.28(10.0/14.1 tok/s), random 평균 1.85(19.3/26.9)·16순열 최악 2.01(18.2/25.4), balanced 1.69(20.5/28.6); s=1.5 최악 2.14, balanced 1.44. B(t_rs 1us, eff70/100): 2+2링크 13.0/18.3, 3+2링크 19.2/26.8, 3+1링크 단방향 최악(62hop) 16.5/21.8·최선(32hop) 18.2/24.8, 2포트 1.5배속+2링크=3+2링크; 3+1링크가 2+2링크를 이기는 조건 t_rs<2.90/2.03us. C: tau=2.3(n=3 p=0.74, n=4 p=0.64)에서 독립 라우팅 x1.52/x1.34(eff100), 완전 상관 x1.35/x1.02; eff70은 x1.51/x1.33와 x1.89/x1.42; p=0.8에서 독립 n=3 x1.62·n=4 x1.72. n=2는 tau<=2라 2.3 불가. mutation 6/6 검출.
+- **관찰**: 라우팅 편향의 위험은 expert id와 인기도의 배치 상관에 있다: 임의 배치 평균은 둔감하나(1.82~1.85) 한 번의 불운한 배치는 최악 2.14까지 나빠지고, 인기도를 알면 balanced 배치가 균일 가정보다 낫다. MTP는 512 GMAC/s에서 n>=3부터 연산 한계가 되어(cmp 43~85 ms) 배수가 tau보다 크게 낮다. 4포트 한도에서는 가중치 포트 3 + 링크 1(단방향 ring)이 2+2보다 빠르나 단방향 ring 지연이 손익분기(2~2.9us) 안이어야 한다.
+- **의견 / 해석 (확신도)**: MTP 1.5~1.8배 가정은 하한 쪽(독립 라우팅 tau=2.3에서 1.3~1.5)이 더 현실적이다. 구성 선택은 hop 지연 측정 전에는 3+1링크(단방향)를 후보로 올리되 2+2링크를 fallback으로 둔다. expert 인기도를 측정해 balanced 배치를 만드는 profiler는 별도 과제로 제안한다.
+- **정정 · 한계**: 이론 모델이며 측정 아님. Zipf 형태·층별 동일 인기도·배치 가능성, n토큰의 상관 정도(독립/완전 상관 두 극단), 1 MTP 층의 연쇄 재사용, GDN 상태 rollback 비용 미반영, t_rs 단일값, 단방향 ring 62hop 최악 규약은 가정. 완전 상관이 배수의 상한이 아니다(연산 한계로 오히려 낮음).
+- **영향 · 후속**: V-DP28. prof/qwen38_sensitivity.py, 문서 섹션, 검증표/엑셀/raw. 기존 production·모델 불변; quick 재실행 없음(E51 50/50).
+- **원본 데이터 (docs/experiments/raw/)**: qwen38_sensitivity_e59.out
+
+### E60 260K DDR board 합성 실행 준비·host 자원 점검 (2026-12-09)
 
 - **목적**: 소유자의 새 DDR 보드 top 합성 지시에 따라 실제 합성 실행 절차와 host 자원을 준비한다.
 - **구성 / 명령**: main9f0da71, feature/zcu104-ddr-board-synthesis. 새 단일세션 synth/route 스크립트, scratch prepare-only, Windows read-only process/memory/power query.
@@ -679,7 +763,7 @@
 - **의견 / 해석 (확신도)**: 과거 최대약13GB 사용한 작업에 비해 메모리 여유가 부족하여 실행 보류가 타당하다. 사용자의 메모리 확보 응답 후 재점검한다.
 - **정정 · 한계**: 실제 Vivado Tcl·합성·배치배선·timing은 미검증. source hash/shell syntax를 합성 PASS로 해석하지 않음. 타 프로세스 종료·전원/메모리 설정 변경 없음.
 - **영향 · 후속**: V-B6부분 유지. generic RTL 불변·quick 재실행 없음(E51 50/50). Profile/15M/정수lane 범위 변경 없음.
-- **원본 데이터 (docs/experiments/raw/)**: zcu104_ddr_synth_preflight_e55.out
+- **원본 데이터 (docs/experiments/raw/)**: zcu104_ddr_synth_preflight_e60.out
 
 ## 3. 판단 이력 (제가 드린 의견의 정정)
 

@@ -57,3 +57,5 @@ python3 prof/deepseek_backend_contract.py compare --bundle .scratch/deepseek_bac
 - E41 / V-DP12 **부분(준비 완료·실제 GPU 미실행)**. 원시 `deepseek_backend_e41.out`, 실행 metadata `prof/deepseek_backend_preparation_run.json`.
 
 다음 행동은 사용 가능한 GPU 서버 확인과 compile/runtime smoke다. 현재 PC에 큰 의존성을 설치하는 작업은 진행하지 않았다. production RTL/공용 firmware는 그대로이며 quick 재실행 없음(E31 동일 production 근거). 신규 RTL/P5/V-G6 보류, 목표 context/token-s/batch·시스템 경계 미정 상태를 유지한다.
+
+E53 설치 전 점검: [GPU 적합성·실행 절차](DEEPSEEK_GPU_FEASIBILITY.md). RTX3060 block shared opt-in99KiB 실측, 원본attention은h16 singleKV선언98KiB/h64선언200KiB이며pipeline복제·재사용·padding은미컴파일이다. BF16명령지원과원본커널실행을구분하며대규모설치를보류권고한다. 기존adapter37개에는FP8×FP8/E52반례가없고SM89필요조건만으로전체호환이보증되지않는다. 설치/원격/GPU실행은수행하지않았다.

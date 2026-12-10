@@ -1,0 +1,78 @@
+## check_qwen38_inventory.py
+OK  C1-C6: total 2,446,182,725,504 params (main 2,419,804,697,984 + mtp 26,378,027,520) == oracle 4,892,365,451,008 B / 2; diff 0
+    active/token (main) 93,253,629,312 params; layers full_attn 23 + gdn 69
+  mutation DETECTED  num_experts 512->256 (pin off): C2 closed form 1247691814784 != oracle 2446182725504
+  mutation DETECTED  num_experts 512->256 (pin on): C1 pinned constant num_experts: config 256 != 512
+  mutation DETECTED  moe_intermediate_size 2048->2047 (pin off): C2 closed form 2445012514688 != oracle 2446182725504
+  mutation DETECTED  moe_intermediate_size 2048->2047 (pin on): C1 pinned constant moe_intermediate_size: config 2047 != 2048
+  mutation DETECTED  linear_num_value_heads 128->64 (pin off): C2 closed form 2432216569088 != oracle 2446182725504
+  mutation DETECTED  linear_num_value_heads 128->64 (pin on): C1 pinned constant linear_num_value_heads: config 64 != 128
+  mutation DETECTED  num_hidden_layers 92->88 (pin off): C2 closed form 2341150716160 != oracle 2446182725504
+  mutation DETECTED  num_hidden_layers 92->88 (pin on): C1 pinned constant num_hidden_layers: config 88 != 92
+  mutation DETECTED  oracle dtype bytes 2->1: C2 closed form 2446182725504 != oracle 4892365451008
+  mutation DETECTED  expert bits 4->8: C4 expert bytes
+  mutation DETECTED  non-expert bits 8->16: C4 non-expert bytes
+  mutation DETECTED  MTP fc removed: C3 mtp params
+  mutation DETECTED  opmap tampered: C3 main params
+  mutation DETECTED  inventory tampered: C5 macs
+mutations detected 14/14
+rc=0
+
+## qwen38_tile_model.py (seed 1, 40000 trials)
+non-expert active/layer 488.2 MB, lm_head 2.034 GB, GDN state+KV read/write (ctx in opmap) 1.544 GB/token (not in base)
+tiles=32: MC mean max load 1.863 (exact 1.8601), P(collision) MC 0.775 (exact 0.7728)
+tiles=64: MC mean max load 1.499 (exact 1.4978), P(collision) MC 0.481 (exact 0.4792)
+
+label UNCALIBRATED theory. tok/s @ eff 100/75/70 | MTP 1.5-1.8x (assumed) @70%
+4-bit 32T 3p (decision)      26.8 /  20.5 /  19.2 |  28.8- 34.6   comm 2.94 ms
+4-bit 32T 2p (fallback)      18.3 /  13.9 /  13.0 |  19.6- 23.5   comm 2.94 ms
+4-bit 64T 3p                 32.3 /  25.5 /  24.0 |  36.0- 43.2   comm 5.89 ms
+4-bit 64T 2p                 23.0 /  17.9 /  16.8 |  25.2- 30.2   comm 5.89 ms
+FP8 64T 2p                   13.4 /  10.3 /   9.6 |  14.5- 17.3   comm 5.89 ms
+FP8 32T 3p                   15.9 /  12.0 /  11.3 |  16.9- 20.3   comm 2.94 ms
+FP8 32T 2p                   10.7 /   8.1 /   7.6 |  11.4- 13.7   comm 2.94 ms
+
++GDN state/KV traffic (ideal sharding) @70%:
+  4-bit 32T 3p (decision)      19.0 tok/s
+  4-bit 32T 2p (fallback)      12.9 tok/s
+
+t_rs sweep, 4-bit 32T 3p @70% / @100%:
+  t_rs 0.5 us:  19.8 /  27.9 tok/s  (comm 1.47 ms)
+  t_rs 1.0 us:  19.2 /  26.8 tok/s  (comm 2.94 ms)
+  t_rs 2.0 us:  18.2 /  24.8 tok/s  (comm 5.89 ms)
+rc=0
+
+## check_qwen38_tile_model.py
+OK  R1-R4 on 21 sweep rows (regression vs handoff +-1%, vs reference_calc, MC vs exact)
+  mutation DETECTED  ports 3->2: R2 missing row (32, 3, 4, 1.0)
+  mutation DETECTED  PORT_BW 56->50 GB/s: R2 (32, 3, 4, 1.0): 24.1102 vs 26.8
+  mutation DETECTED  t_rs 1->2 us: R2 (32, 3, 4, 1.0): 24.819 vs 26.8
+  mutation DETECTED  efficiency also scales comm: R2 (32, 3, 4, 0.75): 20.0815 vs 20.5
+  mutation DETECTED  efficiency ignored: R2 (32, 3, 4, 0.75): 26.7754 vs 20.5
+  mutation DETECTED  collision load ignored (max load = 1): R1 mean max load tiles=32: 1.0000 vs 1.863
+  mutation DETECTED  collision load ignored (mean load K/tiles): R1 mean max load tiles=32: 0.3125 vs 1.863
+  mutation DETECTED  lm_head term dropped: R2 (32, 3, 4, 0.7): 19.398 vs 19.2
+  mutation DETECTED  expert bits ignored (always 4): R2 (64, 2, 8, 1.0): 23.026 vs 13.4
+mutations detected all (9)
+rc=0
+
+## qwen38_calibration.py --check
+header: {'dim': 64, 'hidden': 172, 'layers': 5, 'heads': 8, 'kv_heads': 4, 'vocab': 512, 'seq': 512, 'shared_cls': True}
+W_bytes (fp32 matmul weights) = 1,037,312 B; KV_bytes(c) = 1,280 B x c
+k = 0.177689 cycles/byte (fitted on ctx1 only)
+ctx1    measured    184,546  M0      184,546
+ctx128  measured    502,958  M0      213,431  err -57.6%
+ctx512  measured  1,474,429  M0      300,769  err -79.6%
+PRE-REGISTERED VERDICT: FAIL (|err| > 10% on at least one held-out point)
+
+unexplained cycles vs M0 and stage split (measured, ddr_full_d2):
+ctx128: unexplained 289,527; growth vs ctx1 by region: softmax +277,812 (87%), attn AV +25,200 (8%), attn QK +15,400 (5%), boot/argmax +0 (0%)
+ctx512: unexplained 1,173,660; growth vs ctx1 by region: softmax +1,126,362 (87%), attn AV +102,200 (8%), attn QK +61,320 (5%), rmsnorm +1 (0%)
+
+self-check OK: header, W, KV, predictions pinned; verdict FAIL as pinned
+  mutation DETECTED  dim 64 -> 288 (the old unverified value)
+  mutation DETECTED  weight dtype fp32 -> int8
+  mutation DETECTED  KV dtype fp32 -> fp16
+  mutation DETECTED  fit on ctx128 instead of ctx1 (leak)
+mutations detected 4/4
+rc=0

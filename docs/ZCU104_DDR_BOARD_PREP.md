@@ -101,7 +101,7 @@ Vivado BD 검증에는 JTAG clock bus association 없음, EMIO GPIO interface를
 
 근거: `docs/experiments/raw/zcu104_ddr_board_e51.out`와 `zcu104_ddr_board_quick_e51.out`.
 
-## 합성 착수 준비 — 2026-12-09, E55
+## 합성 착수 준비 — 2026-12-09, E60 (main 병합 전 번호 E55)
 
 소유자가 260K 새 DDR 보드 top 합성을 지시했다. `feature/zcu104-ddr-board-synthesis`는 main9f0da71에서 분리했다. Profile branch의 후속 수치 분석과 독립이며 generic RTL 변경은 없다.
 

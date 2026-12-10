@@ -1,0 +1,5 @@
+group,placement,baseline_bytes,combined_bytes,delta_bytes,live_peak_bytes,fits_selected_512k,physical_ports_verified
+8,append,289984,324864,34880,228384,True,False
+8,repack,289984,322944,32960,228384,True,False
+16,append,372224,407104,34880,331232,True,False
+16,repack,372224,372224,0,331232,True,False
