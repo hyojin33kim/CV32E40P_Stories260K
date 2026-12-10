@@ -8,8 +8,12 @@ Part A  routing skew: popularity of experts ~ Zipf(s) instead of uniform. Mean m
         Same popularity profile in every layer is assumed (the max load of one layer is what is averaged).
 Part B  weight ports vs ring links: the owner's 4-port tile cannot have 3 weight ports and 2 ring links. Cases:
           A 2 weight + 2 ring links (4 ports), B 3 weight + 2 links (5 ports), C 3 weight + 1 link unidirectional
-          (4 ports, 62 hops/layer worst case or 32 round trip best case), D 2 weight ports at 1.5x speed + 2 links.
+          (4 ports; worst case 31 hops per phase = 62 per layer, against 16 per phase = 32 per layer on the
+          bidirectional ring), D 2 weight ports at 1.5x speed + 2 links. `hops` below always means hops PER PHASE
+          (dispatch and combine are two phases, the formula is 2 * L * hops * t_rs).
         t_rs sweep and the closed-form break-even t_rs between cases.
+        (Corrected 2026-12-10: the first version passed 62 (a per-layer count) as hops per phase for case C and had a
+        bogus "round-trip best" case, which doubled the comm cost of C; see docs/QWEN38_PROFILE.md.)
 Part C  MTP effective multiplier at the confirmed 512 GMAC/s, v1 ctx 32K: verifying n tokens per step reads the UNION
         of experts (memory) but computes every (token, expert) pair (compute); draft layers are sequential.
         tau = 1 + p + ... + p^(n-1) tokens per step for a chain acceptance p. Experts of the n tokens are drawn
@@ -111,15 +115,16 @@ def comm(m, hops, t_rs):
     return 2 * m["L"] * hops * t_rs
 
 
-def part_b(tm, m, ml, eff, t_rs=None, hop_c=62):
+def part_b(tm, m, ml, eff, t_rs=None, hop_c=TILES - 1):
     t_rs = tm.T_RS if t_rs is None else t_rs
     tw = {p: tm.tok_s(m, TILES, p, eff, BITS, ml)[1] for p in (2, 3)}
     cases = [("A 2w+2L ring (4 ports)", 2, TILES // 2), ("B 3w+2L ring (5 ports)", 3, TILES // 2),
-             ("C 3w+1L unidirectional worst (4 ports)", 3, hop_c), ("C' 3w+1L round-trip best (4 ports)", 3, TILES),
+             ("C 3w+1L unidirectional worst (4 ports)", 3, hop_c),
              ("D 2w@1.5x+2L ring (4 ports)", 3, TILES // 2)]
     out = [(lab, 1.0 / (tw[p] / eff + comm(m, h, t_rs))) for lab, p, h in cases]
     # C beats A while t_rs < (tw2 - tw3) / (eff * (hops_C - hops_A) * 2L)
-    be = (tw[2] - tw[3]) / (eff * (hop_c - TILES // 2) * 2 * m["L"])
+    dh = hop_c - TILES // 2
+    be = (tw[2] - tw[3]) / (eff * dh * 2 * m["L"]) if dh else float("inf")   # equal hops: C is never slower than A
     return out, be
 
 
@@ -234,8 +239,8 @@ def run_checks(tm, ct, m, cfg, rows, ra=None, rc=None, tag="", **kw):
     assert abs(ra[1.0]["clustered"] - 4.28) <= 0.15, f"A5 clustered at s=1: {ra[1.0]['clustered']:.3f} vs 4.28"
     assert ra[1.5]["random_worst"] > ra[1.5]["random"] + 0.2, "A6 one unlucky random permutation must be visibly worse"
     ml1 = 1.863
-    for eff, exp2, exp3, expc in ((1.0, 18.3, 26.8, 21.83), (0.7, 13.0, 19.2, 16.51)):   # B1 equals the handoff table
-        res, be = part_b(tm, m, ml1, eff, hop_c=kw.get("hop_c", 62))
+    for eff, exp2, exp3, expc in ((1.0, 18.3, 26.8, 24.93), (0.7, 13.0, 19.2, 18.23)):   # B1 equals the handoff table
+        res, be = part_b(tm, m, ml1, eff, hop_c=kw.get("hop_c", TILES - 1))
         d = {lab.split(" (")[0]: v for lab, v in res}
         assert abs(d["C 3w+1L unidirectional worst"] - expc) <= 0.2, \
             f"B5 C worst at eff{eff}: {d['C 3w+1L unidirectional worst']:.2f} vs {expc}"
@@ -246,7 +251,7 @@ def run_checks(tm, ct, m, cfg, rows, ra=None, rc=None, tag="", **kw):
         t_a = 1.0 / d["A 2w+2L ring"]
         tw2 = tm.tok_s(m, TILES, 2, eff, BITS, ml1)[1]
         tw3 = tm.tok_s(m, TILES, 3, eff, BITS, ml1)[1]
-        t_c = tw3 / eff + comm(m, kw.get("hop_c", 62), be)                 # B4 at the break-even t_rs C == A
+        t_c = tw3 / eff + comm(m, kw.get("hop_c", TILES - 1), be)          # B4 at the break-even t_rs C == A
         t_a2 = tw2 / eff + comm(m, TILES // 2, be)
         assert abs(t_c - t_a2) / t_a2 < 1e-9, "B4 break-even identity"
         assert t_a > 0
@@ -272,7 +277,7 @@ def self_check(tm, ct, m, cfg, rows):
     ra, rc = run_checks(tm, ct, m, cfg, rows)
     print("regression checks A1-A6, B1-B5, C1-C6 OK")
     muts = [("A popularity ignored (uniform)", dict(ignore_pop=True)), ("A clustered/balanced swapped", dict(swap=True)),
-            ("B unidirectional hops 62->32", dict(hop_c=32)), ("C memory counts pairs not union", dict(mem_pairs=True)),
+            ("B unidirectional hops 31->16 per phase", dict(hop_c=16)), ("C memory counts pairs not union", dict(mem_pairs=True)),
             ("C compute not scaled by n", dict(no_cmp_scale=True)), ("C draft layers free", dict(no_draft=True))]
     bad = 0
     for label, kw in muts:

@@ -1,0 +1,52 @@
+## qwen38_link_repl.py (report; trials 6000, 8 random permutations, seed 1)
+== Part D link payload (P=16 KB, serialisation 0.293 us/hop at 56 GB/s; hops per phase: ring 16, 3+1 unidirectional 31)
+  P=16 KB                      t_hop=0.1us eff=0.7 | lump: A=13.51 B=20.22 C=20.11 D=20.22 | cut: A=13.50 B=20.20 C=20.09 D=20.20 | saf: A=13.35 B=19.88 C=19.46 D=19.88
+  P=16 KB                      t_hop=0.1us eff=1.0 | lump: A=19.27 B=28.82 C=28.59 D=28.82 | cut: A=19.25 B=28.77 C=28.55 D=28.77 | saf: A=18.95 B=28.12 C=27.29 D=28.12
+  P=16 KB                      t_hop=0.5us eff=0.7 | lump: A=13.30 B=19.75 C=19.23 D=19.75 | cut: A=13.29 B=19.73 C=19.21 D=19.73 | saf: A=13.15 B=19.42 C=18.63 D=19.42
+  P=16 KB                      t_hop=0.5us eff=1.0 | lump: A=18.84 B=27.87 C=26.84 D=27.87 | cut: A=18.82 B=27.83 C=26.80 D=27.83 | saf: A=18.54 B=27.22 C=25.69 D=27.22
+  P=16 KB                      t_hop=1.0us eff=0.7 | lump: A=13.04 B=19.19 C=18.23 D=19.19 | cut: A=13.03 B=19.17 C=18.21 D=19.17 | saf: A=12.90 B=18.88 C=17.69 D=18.88
+  P=16 KB                      t_hop=1.0us eff=1.0 | lump: A=18.33 B=26.77 C=24.93 D=26.77 | cut: A=18.31 B=26.73 C=24.90 D=26.73 | saf: A=18.05 B=26.17 C=23.93 D=26.17
+  P=64 KB (4-token MTP verify) t_hop=0.1us eff=0.7 | lump: A=13.51 B=20.22 C=20.11 D=20.22 | cut: A=13.47 B=20.14 C=20.02 D=20.14 | saf: A=12.91 B=18.91 C=17.73 D=18.91
+  P=64 KB (4-token MTP verify) t_hop=0.1us eff=1.0 | lump: A=19.27 B=28.82 C=28.59 D=28.82 | cut: A=19.19 B=28.64 C=28.41 D=28.64 | saf: A=18.07 B=26.21 C=24.01 D=26.21
+  P=64 KB (4-token MTP verify) t_hop=0.5us eff=0.7 | lump: A=13.30 B=19.75 C=19.23 D=19.75 | cut: A=13.26 B=19.67 C=19.15 D=19.67 | saf: A=12.71 B=18.49 C=17.04 D=18.49
+  P=64 KB (4-token MTP verify) t_hop=0.5us eff=1.0 | lump: A=18.84 B=27.87 C=26.84 D=27.87 | cut: A=18.76 B=27.70 C=26.68 D=27.70 | saf: A=17.69 B=25.43 C=22.76 D=25.43
+  P=64 KB (4-token MTP verify) t_hop=1.0us eff=0.7 | lump: A=13.04 B=19.19 C=18.23 D=19.19 | cut: A=13.01 B=19.12 C=18.16 D=19.12 | saf: A=12.48 B=18.00 C=16.25 D=18.00
+  P=64 KB (4-token MTP verify) t_hop=1.0us eff=1.0 | lump: A=18.33 B=26.77 C=24.93 D=26.77 | cut: A=18.26 B=26.62 C=24.80 D=26.62 | saf: A=17.24 B=24.51 C=21.37 D=24.51
+  break-even t_hop (3+1 uni <= 2+2), eff=0.7, P=16 KB: lump=8.90us, cut=8.90us, saf=8.61us
+  break-even t_hop (3+1 uni <= 2+2), eff=1.0, P=16 KB: lump=6.23us, cut=6.23us, saf=5.94us
+== Part E replication (DDR 64 GB, reserve 4 GB: tile weights 39.00 GB, spare 21.00 GB, expert 25.17 MB x 93 expert layers -> r_max=8 copies/layer/tile)
+  zipf s=0.5 clustered    max load (tok/s eff70) r=0: 2.20 (17.0)  r=2: 2.04 (18.0)  r=4: 1.96 (18.5)  r=8: 1.87 (19.2)
+  zipf s=0.5 random       max load (tok/s eff70) r=0: 1.86 (19.2)  r=2: 1.82 (19.5)  r=4: 1.80 (19.7)  r=8: 1.76 (20.0)
+  zipf s=0.5 random_worst max load (tok/s eff70) r=0: 1.87 (19.1)  r=2: 1.83 (19.4)  r=4: 1.81 (19.6)  r=8: 1.77 (19.9)
+  zipf s=0.5 balanced     max load (tok/s eff70) r=0: 1.83 (19.4)  r=2: 1.79 (19.7)  r=4: 1.77 (19.9)  r=8: 1.73 (20.2)
+  zipf s=1.0 clustered    max load (tok/s eff70) r=0: 4.27 (10.0)  r=2: 3.06 (13.2)  r=4: 2.49 (15.5)  r=8: 1.98 (18.4)
+  zipf s=1.0 random       max load (tok/s eff70) r=0: 1.84 (19.4)  r=2: 1.68 (20.6)  r=4: 1.60 (21.3)  r=8: 1.50 (22.2)
+  zipf s=1.0 random_worst max load (tok/s eff70) r=0: 1.89 (19.0)  r=2: 1.74 (20.1)  r=4: 1.67 (20.7)  r=8: 1.53 (22.0)
+  zipf s=1.0 balanced     max load (tok/s eff70) r=0: 1.70 (20.5)  r=2: 1.60 (21.3)  r=4: 1.54 (21.9)  r=8: 1.46 (22.6)
+  zipf s=1.5 clustered    max load (tok/s eff70) r=0: 6.59 ( 6.9)  r=2: 4.67 ( 9.3)  r=4: 3.32 (12.4)  r=8: 2.07 (17.8)
+  zipf s=1.5 random       max load (tok/s eff70) r=0: 1.79 (19.7)  r=2: 1.58 (21.5)  r=4: 1.42 (23.1)  r=8: 1.28 (24.7)
+  zipf s=1.5 random_worst max load (tok/s eff70) r=0: 1.88 (19.0)  r=2: 1.76 (20.0)  r=4: 1.62 (21.2)  r=8: 1.32 (24.2)
+  zipf s=1.5 balanced     max load (tok/s eff70) r=0: 1.43 (22.9)  r=2: 1.35 (23.8)  r=4: 1.28 (24.6)  r=8: 1.20 (25.6)
+rc=0
+
+## qwen38_link_repl.py --check
+regression checks D1-D6, E1-E4 OK
+  mutation DETECTED  D payload serialisation ignored (bw huge): D4 cut-through adds exactly one serialisation per phase
+  mutation DETECTED  D store-and-forward treated as cut-through: D4 store-and-forward adds one per hop
+  mutation DETECTED  D 3+1 hops per phase 31->62 (the earlier bug): D1 C 3w+1L unidirectional eff0.7: 16.51 vs 18.23
+  mutation DETECTED  E replication does not balance: E4 full capacity must at least halve the clustered load
+  mutation DETECTED  E popularity ignored: E1 clustered s=1 r=0: 1.87
+  mutation DETECTED  E reserve halved (capacity wrong): E3 capacity 39.00 GB r_max 9 vs 39.0 / 8
+mutations detected all (6)
+rc=0
+
+## qwen38_sensitivity.py --check (after the Part B hop correction)
+regression checks A1-A6, B1-B5, C1-C6 OK
+  mutation DETECTED  A popularity ignored (uniform): A3 monotone in s
+  mutation DETECTED  A clustered/balanced swapped: A2 order at s=1: {'clustered': 1.6936, 'balanced': 4.2829, 'random': 1.8497875, 
+  mutation DETECTED  B unidirectional hops 31->16 per phase: B5 C worst at eff1.0: 26.77 vs 24.93
+  mutation DETECTED  C memory counts pairs not union: C4 independent routing reads more experts than correlated
+  mutation DETECTED  C compute not scaled by n: C6 (True, 1.0, 3): x1.553 vs 1.353
+  mutation DETECTED  C draft layers free: C6 (False, 1.0, 3): x1.556 vs 1.523
+mutations detected all (6)
+rc=0
