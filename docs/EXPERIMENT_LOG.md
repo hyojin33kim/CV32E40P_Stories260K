@@ -67,6 +67,7 @@
 | E57 | 2026-12-10 | Qwen3.8 전사 config·연산표를 원본 config/index/shard 헤더와 대조 | config 21개 키 불일치 0. layer_types=4층마다 full(23)/linear(69), 92층 모두 텐서 계열 일치. index 텐서 1,609개·shard 213개가 config에서 독립 유도한 이름집합과 같고 total_size 4,892,365,4 | qwen38_original_e57.out |
 | E58 | 2026-12-10 | DeepSeek 행렬 형식·bank port·phase mapping 확장 | formats5·matrix15/row30 O0/O2·독립기준 일치,invalid/canary10. byte좌표/DMA256B·양쪽4KiB/18shape·3692event 검사, C변이3+모델변이8 총11검출. FP4/FP8/BF16/FP32/router span132 | deepseek_matrix_formats_e58.out |
 | E59 | 2026-12-10 | Qwen3.8 타일 모델의 세 가정 민감도: 라우팅 편향, 가중치 포트 대 ring 링크, MTP 실효 배수 | A: s=1.0에서 clustered 4.28(10.0/14.1 tok/s), random 평균 1.85(19.3/26.9)·16순열 최악 2.01(18.2/25.4), balanced 1.69(20.5/28.6); s=1.5 최악 2.14, balanced 1.44. | qwen38_sensitivity_e59.out |
+| E62 | 2026-12-10 | Qwen3.8 링크 payload 직렬화와 hot expert 복제 분석, E59 Part B hop 오류 정정 | D: 직렬화 0.293us/hop. cut-through는 phase당 +0.29us뿐이라 tok/s -0.1~-0.3%; store-and-forward는 hop마다 부과되어 B(3+2) 26.8->26.2(t_hop 1us, eff100), 3+1 단방향 24.9- | qwen38_link_repl_e62.out |
 | E60 | 2026-12-09 | 260K DDR board 합성 실행 준비·host 자원 점검 | shell syntax PASS, manifest89개 생성·복사 hash 확인. Vivado process0, AC/DC sleep0. Windows free physical1960940KiB/free virtual1516124KiB로 부족하여 실제 Vivado는 실 | zcu104_ddr_synth_preflight_e60.out |
 | E61 | 2026-12-10 | DeepSeek 사전배치 weight image·scale 소유권·COPY 계약 | 6경로×4shape image24 lossless왕복·COPY773·C O2/Fraction 수치18행 일치. header/scale/소유권·초중마지막CQ오류·4GiB초과주소 검사,변이12검출. K-tail초과COPY변이가수치검사에서탈출해정확byte예산검사보강후검출.  | deepseek_weight_image_e61.out |
 
@@ -751,9 +752,20 @@
 - **결과 (측정값)**: A: s=1.0에서 clustered 4.28(10.0/14.1 tok/s), random 평균 1.85(19.3/26.9)·16순열 최악 2.01(18.2/25.4), balanced 1.69(20.5/28.6); s=1.5 최악 2.14, balanced 1.44. B(t_rs 1us, eff70/100): 2+2링크 13.0/18.3, 3+2링크 19.2/26.8, 3+1링크 단방향 최악(62hop) 16.5/21.8·최선(32hop) 18.2/24.8, 2포트 1.5배속+2링크=3+2링크; 3+1링크가 2+2링크를 이기는 조건 t_rs<2.90/2.03us. C: tau=2.3(n=3 p=0.74, n=4 p=0.64)에서 독립 라우팅 x1.52/x1.34(eff100), 완전 상관 x1.35/x1.02; eff70은 x1.51/x1.33와 x1.89/x1.42; p=0.8에서 독립 n=3 x1.62·n=4 x1.72. n=2는 tau<=2라 2.3 불가. mutation 6/6 검출.
 - **관찰**: 라우팅 편향의 위험은 expert id와 인기도의 배치 상관에 있다: 임의 배치 평균은 둔감하나(1.82~1.85) 한 번의 불운한 배치는 최악 2.14까지 나빠지고, 인기도를 알면 balanced 배치가 균일 가정보다 낫다. MTP는 512 GMAC/s에서 n>=3부터 연산 한계가 되어(cmp 43~85 ms) 배수가 tau보다 크게 낮다. 4포트 한도에서는 가중치 포트 3 + 링크 1(단방향 ring)이 2+2보다 빠르나 단방향 ring 지연이 손익분기(2~2.9us) 안이어야 한다.
 - **의견 / 해석 (확신도)**: MTP 1.5~1.8배 가정은 하한 쪽(독립 라우팅 tau=2.3에서 1.3~1.5)이 더 현실적이다. 구성 선택은 hop 지연 측정 전에는 3+1링크(단방향)를 후보로 올리되 2+2링크를 fallback으로 둔다. expert 인기도를 측정해 balanced 배치를 만드는 profiler는 별도 과제로 제안한다.
-- **정정 · 한계**: 이론 모델이며 측정 아님. Zipf 형태·층별 동일 인기도·배치 가능성, n토큰의 상관 정도(독립/완전 상관 두 극단), 1 MTP 층의 연쇄 재사용, GDN 상태 rollback 비용 미반영, t_rs 단일값, 단방향 ring 62hop 최악 규약은 가정. 완전 상관이 배수의 상한이 아니다(연산 한계로 오히려 낮음).
+- **정정 · 한계**: 이론 모델이며 측정 아님. Zipf 형태·층별 동일 인기도·배치 가능성, n토큰의 상관 정도(독립/완전 상관 두 극단), 1 MTP 층의 연쇄 재사용, GDN 상태 rollback 비용 미반영, t_rs 단일값, 단방향 ring 62hop 최악 규약은 가정. 완전 상관이 배수의 상한이 아니다(연산 한계로 오히려 낮음). [정정 2026-12-10, E62] B의 3+1링크 단방향 hop 수가 phase당 62로 입력되었다(62는 층당 값, phase당은 31). 정정 후 3+1링크 단방향 최악은 18.2/24.9 tok/s(eff70/100), 3+1이 2+2를 이기는 조건은 t_rs<8.9/6.2us이며 위 2.0~2.9us와 최선 32hop 사례는 폐기. A·C 결과는 영향 없음.
 - **영향 · 후속**: V-DP28. prof/qwen38_sensitivity.py, 문서 섹션, 검증표/엑셀/raw. 기존 production·모델 불변; quick 재실행 없음(E51 50/50).
 - **원본 데이터 (docs/experiments/raw/)**: qwen38_sensitivity_e59.out
+
+### E62 Qwen3.8 링크 payload 직렬화와 hot expert 복제 분석, E59 Part B hop 오류 정정 (2026-12-10)
+
+- **목적**: GPU 없이 가능한 두 분석(owner 승인): 링크 payload 16KB 직렬화가 3+1 대 2+2 결정을 바꾸는지, 타일 DDR 여유로 인기 expert를 복제하면 라우팅 편향이 얼마나 회복되는지.
+- **구성 / 명령**: prof/qwen38_link_repl.py(sensitivity 재사용). D: 전달 모델 lump/cut-through/store-and-forward, payload 16KB와 64KB(4토큰), 링크 56GB/s(포트와 동일 가정), t_hop 0.1~1us, 닫힌식 손익분기. E: DDR 64GB, 예약 4GB, 4-bit expert 25.17MB x 93층, 복제 r=0/2/4/8, Zipf 0.5/1/1.5, 배치 3종, 6000 trial. mutation 6 + sensitivity 재검증 6.
+- **결과 (측정값)**: D: 직렬화 0.293us/hop. cut-through는 phase당 +0.29us뿐이라 tok/s -0.1~-0.3%; store-and-forward는 hop마다 부과되어 B(3+2) 26.8->26.2(t_hop 1us, eff100), 3+1 단방향 24.9->23.9. 손익분기 t_hop(3+1<=2+2): lump/cut 8.90/6.23us, saf 8.61/5.94us(eff70/100). E: 타일 가중치 39.00GB, 여유 21.00GB, r_max=8 복제/층. s=1.0 clustered 4.27->1.98(r=8), random 1.84->1.50, balanced 1.70->1.46; s=1.5 clustered 6.59->2.07, random 1.79->1.28, 불운한 순열 1.88->1.32 (tok/s eff70 19.7 -> 24.7 at random s=1.5).
+- **관찰**: 링크 payload는 결정을 바꾸지 않는다: 직렬화는 store-and-forward에서도 3~4% 이내다. E59의 3+1 대 2+2 손익분기 2.0~2.9us는 단방향 hop을 2배로 입력한 오류였고 정정값은 6.2~8.9us라 3+1(단방향 링크 1개)이 훨씬 넓은 조건에서 유리하다. 복제 8개/층(여유의 전부)이면 편향이 심해도(s=1.5 clustered 포함) 최대 부하가 2.1 이하로 내려가 균일 가정(1.86)에 근접한다.
+- **의견 / 해석 (확신도)**: 3+1링크(단방향)를 1순위 구성으로 올린다(hop 지연이 수 us 이내이면 2+2보다 빠름). 복제는 인기도를 알아야 고를 수 있으므로 expert 인기도 profiler와 한 세트로 제안한다.
+- **정정 · 한계**: 이론 모델. 링크 대역=포트 대역(56GB/s)은 가정이며 단방향 링크 대역·half-duplex는 미확인. 복제 expert 선택은 이상적(인기 순위를 정확히 안다)이고 라우터가 복제본 중 최소 부하 타일을 고른다고 가정(토큰 간 일관성·KV 근접성·실제 라우터 제약 미반영). 복제 시 동기화 비용 없음(가중치 정적). 예약 4GB는 가정. 인기도 Zipf 형태·층별 동일 가정은 E59와 같다. random_worst는 8순열 중 최악.
+- **영향 · 후속**: V-DP30, V-DP28 정정. prof/qwen38_link_repl.py, prof/qwen38_sensitivity.py(Part B 정정), 문서, 검증표/엑셀/raw. 기존 production 불변; quick 재실행 없음(E60 PR55에서 50/50).
+- **원본 데이터 (docs/experiments/raw/)**: qwen38_link_repl_e62.out
 
 ### E60 260K DDR board 합성 실행 준비·host 자원 점검 (2026-12-09)
 
