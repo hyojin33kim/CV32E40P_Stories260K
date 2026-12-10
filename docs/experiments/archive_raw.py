@@ -29,7 +29,8 @@ MAX = 200_000
 DESC = {
     'deepseek_p0_quick_e56.out': 'E56 PR50 reconciliation existing-production quick regression:50/50 OK,exit0,reported cycle delta0; no new FP8 RTL/GPU validation',
     'deepseek_p0_mapping_e56.out': 'E56 FP8xFP8 CPU candidate and P0 representative software matrix mapping:12 numeric/3 matrix cases,8 faults; no GPU/RTL/timing',
-    'qwen38_compute_term_e55.out': 'E55 Qwen3.8 compute/long-context terms and post-hoc Stories260K ctx linearity diagnostic (not blind); theory only',
+    'qwen38_original_e57.out': 'E57 Qwen3.8 transcribed config, operator map and tensor shapes vs the ORIGINAL config.json / index.json / 6 shard headers (O1-O6, 9 mutations); theory inputs only, no weights',
+    'qwen38_compute_term_e55.out':'E55 Qwen3.8 compute/long-context terms and post-hoc Stories260K ctx linearity diagnostic (not blind); theory only',
     'qwen38_profile_e54.out': 'E54 Qwen3.8 static profile: inventory oracle check (14 mutations), tile model sweep + regression (9), Stories260K pre-registered held-out FAIL and 4 mutations; theory only, no model run',
     'deepseek_bf16_preflight_e53.out': 'E53 measured RTX3060 CUDA attributes and conditional BF16 shared-memory budgets/8 mutations; no package install or GPU kernel compile/run',
     'deepseek_numeric_gates_e52.out': 'E52 offline source contracts, exact raw dot bounds and CPU numerical sensitivity:5 witnesses/13 mutations; no GPU/RTL/synthesis',

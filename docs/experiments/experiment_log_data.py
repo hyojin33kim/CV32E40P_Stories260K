@@ -616,6 +616,17 @@ EXPERIMENTS.append(dict(
  impact='V-DP25부분. C/분석/검사기3·numeric/slotsCSV·matrixcases/runJSON, mapping문서/요구사항·P0선택·검증표/엑셀·raw·인계·전체범위PNG/prompt. 기존E40/C/GPUadapter/RTL/firmware불변·quick재실행없음(E51 50/50). GPU/합성/P5/V-G6/신규연산RTL보류유지.',
  raw='deepseek_p0_mapping_e56.out; deepseek_p0_quick_e56.out'))
 
+EXPERIMENTS.append(dict(
+ id='E57',date='2026-12-10',topic='Qwen3.8 전사 config·연산표를 원본 config/index/shard 헤더와 대조',
+ purpose='E54의 오라클 일치가 전사본과 인용값끼리의 일치였으므로(원본 미대조) 원본 파일로 닫는다.',
+ setup='owner 승인(2026-12-10)으로 HF 원본 config.json(3,951 B)과 model.safetensors.index.json(137,777 B)을 repo 밖 빈 폴더에 받고, shard 6개의 헤더만 HTTP Range로 읽음(8바이트 길이+JSON, 합계 약 23 KB). 가중치 본체 없음. prof/check_qwen38_original.py O1-O6 + mutation 9.',
+ result='config 21개 키 불일치 0. layer_types=4층마다 full(23)/linear(69), 92층 모두 텐서 계열 일치. index 텐서 1,609개·shard 213개가 config에서 독립 유도한 이름집합과 같고 total_size 4,892,365,451,008이 인용값과 같음. 유도 shape 합 2,446,182,725,504 param x2 B = total_size 정확히 일치. 헤더 194개 텐서가 전부 BF16이고 유도 shape와 일치, 연산표와 106건 대조 일치. MTP 텐서명 확정(mtp.fc [8192,16384]=2H->H, norm 3개, full attention+MoE 1층). mutation 9/9 검출.',
+ observation='expert 가중치는 층마다 융합 텐서 2개(gate_up_proj [512,4096,8192], down_proj)로 저장되며 expert 단위 배치는 expert 축 분할이 필요하다. 체크포인트 dtype은 BF16(4-bit/FP8은 변환 가정). 연산표 구조(gate 포함 q_proj, in_proj_a/b, shared_expert_gate)가 원본 이름과 일치한다.',
+ opinion='E54 인벤토리를 "전사본 기준"에서 "원본 config/index/헤더 일치"로 올린다. 헤더를 읽은 shard 6개 밖의 텐서 shape는 총합 일치로만 뒷받침된다(전수 아님). 속도 숫자의 미보정 상태는 이 결과로 바뀌지 않는다.',
+ caveat='shard 213개 중 6개 헤더만 읽음(down_proj 개별 shape 직접 미관측). 원본 파일은 repo에 저장하지 않고 sha256 앞 16자리만 raw에 기록. HF 응답이 원본과 같다는 것은 HTTP 응답에 의존. 모델링 코드(transformers) 대조는 미수행.',
+ impact='V-DP26. prof/check_qwen38_original.py, prof/qwen38_config.json 출처 표기, 검증표/엑셀/raw. 기존 production·모델·속도 계산 불변; quick 재실행 없음(E51 50/50).',
+ raw='qwen38_original_e57.out'))
+
 # (date, what was said, what was found, where recorded)
 CORRECTIONS = [
  ('11-23', 'xsim 전체 칩이 DONE에 도달하지 못한 원인은 SRAM 초기화 누락이라는 추정', '철회: 근거였던 trace 차이는 저장 응답의 의미 없는 값(Verilator 0 vs xsim x). 테스트벤치가 0 워드를 적재하지 않은 것은 보드 흐름과 다른 환경이라 고쳤지만 원인이라는 증거는 없음', 'E04'),

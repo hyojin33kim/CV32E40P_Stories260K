@@ -9,8 +9,8 @@
 
 ## 1단 — 연산 인벤토리 (`prof/qwen38_matrix_inventory.csv`, 43 operator)
 - 사실: 닫힌식 파라미터 합 2,446,182,725,504 = `total_size`(4,892,365,451,008 B, 2 B/param)/2, 차이 0(main 2,419.80B + MTP 26.38B). 활성 파라미터 main 93.25B/token. 층 구성 full_attn 23 + GDN 69.
-- 사실: MTP fc(2H→H)+norm 3H를 빼면 차이가 정확히 134,242,304 = 2H²+3H. 정수 일치라 우연일 가능성은 낮지만 **텐서명은 미검증**.
-- 한계(미검증): `config.json`은 HF 원본이 아니라 전사본(헤더 `_source`), `total_size`도 지시서 인용값이다. 일치는 "전사 config와 인용 total_size의 합치"이지 원본 대조가 아니다. 닫힌식은 생성기와 같은 shape 이해를 쓰므로 shape 해석 오류는 독립적으로 잡지 못한다(총량 오류만 잡음). norm류는 fp8 바이트로 계수(~1.6M 파라미터, 무시 수준). 라우터/shared gate의 fp8 저장은 가정.
+- 사실: MTP fc(2H→H)+norm 3H를 빼면 차이가 정확히 134,242,304 = 2H²+3H. 정수 일치였고, 텐서명은 E57에서 원본 index로 확정됐다(`mtp.fc.weight` [8192,16384], `mtp.norm`, `mtp.pre_fc_norm_embedding`, `mtp.pre_fc_norm_hidden`; 아래 "원본 대조").
+- 한계: 이 절의 오라클 일치는 작성 시점에는 "전사 config와 인용 total_size의 합치"였다. 2026-12-10에 원본 config/index/shard 헤더 6개와 대조해 닫았다(아래 "원본 대조", E57). 단, 닫힌식은 생성기와 같은 shape 이해를 쓰므로 shape 해석 오류는 독립적으로 잡지 못한다(총량 오류만 잡음). norm류는 fp8 바이트로 계수(~1.6M 파라미터, 무시 수준). 라우터/shared gate의 fp8 저장은 가정.
 - mutation 14/14 검출: num_experts, moe_intermediate_size, linear_num_value_heads, num_hidden_layers(핀 on/off 각각), oracle dtype bytes, expert/non-expert bits, MTP fc 제거, opmap/inventory 변조.
 
 ## 2단 — 타일 모델 (`prof/qwen38_tile_model.py`, 스윕 `prof/qwen38_tile_sweep.csv`)
@@ -66,8 +66,16 @@
   - L4 제외로 통신 2.94 ms는 그대로 직렬 가산(숨기면 +6~9%의 상한을 포기).
 - 미검증: 8nm에서 512 MAC @ 1 GHz 타이밍 수렴·면적·전력, DDR5 지연(FIFO 64 KB 가정), 양자화 정확도, 겹침 구현.
 
+## 원본 대조 (E57, 2026-12-10)
+owner 승인으로 HF 원본 `config.json`(3,951 B)과 `model.safetensors.index.json`(137,777 B)을 repo 밖 빈 폴더에 받고, shard 6개의 헤더만 HTTP Range로 읽었다(8바이트 길이+JSON, 합계 약 23 KB; 가중치 본체 없음). `prof/check_qwen38_original.py`(O1–O6, mutation 9/9 검출).
+- 사실(실행 확인): config 21개 키 불일치 0. `layer_types`는 4층마다 full attention(23)/linear(69)이고 92층 모두 텐서 계열과 일치. index 텐서 1,609개·shard 213개가 config에서 독립 유도한 이름집합과 같고, 유도 shape 합 2,446,182,725,504 param × 2 B = `total_size` 4,892,365,451,008(이제 원본 값). 읽은 헤더 194개 텐서는 전부 BF16이고 유도 shape와 일치, 연산표(`qwen38_opmap.csv`)와 106건 일치.
+- 확정된 것: MTP 텐서명(`mtp.fc.weight` [8192,16384]=2H→H, norm 3개, full attention+MoE 1층). 연산표에서 MTP 층에 붙은 "assumed" 표기는 이제 근거가 있으며 CSV 문구는 그대로 둠(생성기·핀 회귀를 건드리지 않기 위함).
+- 새로 안 것: expert 가중치는 층마다 융합 텐서 2개(`experts.gate_up_proj` [512,4096,8192], `experts.down_proj`)다. expert 단위 배치는 expert 축 분할이 필요하다. 체크포인트 dtype은 BF16이라 4-bit/FP8은 변환을 전제한다. `mamba_ssm_dtype`=float32(GDN 상태 fp32 가정을 뒷받침), `attn_output_gate`=true(q_proj가 gate 포함 32768).
+- 미검증: shard 213개 중 6개 헤더만 읽음(`down_proj`의 개별 shape는 직접 관측하지 못했고 총합 일치로 뒷받침). transformers 모델링 코드와의 연산 의미 대조(GDN head 묶음 포함) 미수행. HF 응답이 원본이라는 점은 HTTP 응답에 의존. 속도 숫자의 미보정 상태는 바뀌지 않는다.
+- 원본 파일은 repo에 저장하지 않았다(sha256 앞 16자리만 raw에 기록). 재현: 같은 파일을 받아 `python3 -I prof/check_qwen38_original.py --orig <config·index 폴더> --hdr <헤더 폴더> --selftest`. 원본 출력: `docs/experiments/raw/qwen38_original_e57.out`.
+
 ## 미해결 항목 상태 (지시서 §4)
-1 포트 3 vs ring 충돌: 미해결(headline 3p, fallback 2p 병기). 2 GDN key head 16/KV head 4의 32타일 shard: 미해결(모델은 이상적 shard 가정, KV head 4개라 균등 분할 불가 — 위험). 3 expert 활성 분포: 미확인(균일 가정). 4 expert 4-bit 정확도: 미확인. 5 원본 config/shard 헤더: 미확인(우회 안 함). 6 DDR5 효율: 가정. 7 DeepSeek PR 충돌: 공용 파일 변경은 마지막 커밋에만.
+1 포트 3 vs ring 충돌: 미해결(headline 3p, fallback 2p 병기). 2 GDN key head 16/KV head 4의 32타일 shard: 미해결(모델은 이상적 shard 가정, KV head 4개라 균등 분할 불가 — 위험). 3 expert 활성 분포: 미확인(균일 가정). 4 expert 4-bit 정확도: 미확인. 5 원본 config/shard 헤더: E57에서 config·index 전체와 shard 6/213 헤더를 대조(불일치 0). 나머지 shard 헤더와 transformers 모델링 코드 대조는 미수행. 6 DDR5 효율: 가정. 7 DeepSeek PR 충돌: 공용 파일 변경은 마지막 커밋에만.
 
 ## owner 결정 요청
 - 3단 합격선은 그대로 불합격으로 기록했다. 다음 중 새 사전등록 시험을 열지 결정 필요: (a) 보정 목적을 "DDR 대역폭 배율"로 한정하고 가중치 단계(95,879)만 비교, (b) 연산 항(softmax/QK/AV per-position cycle)을 포함한 확장 모델. 어느 쪽도 이번 불합격의 합격 기준을 바꾸지 않는다.
