@@ -35,6 +35,7 @@ DESC = {
     'qwen38_compute_term_e55.out':'E55 Qwen3.8 compute/long-context terms and post-hoc Stories260K ctx linearity diagnostic (not blind); theory only',
     'qwen38_profile_e54.out': 'E54 Qwen3.8 static profile: inventory oracle check (14 mutations), tile model sweep + regression (9), Stories260K pre-registered held-out FAIL and 4 mutations; theory only, no model run',
     'deepseek_bf16_preflight_e53.out': 'E53 measured RTX3060 CUDA attributes and conditional BF16 shared-memory budgets/8 mutations; no package install or GPU kernel compile/run',
+    'zcu104_ddr_synth_preflight_e60.out': 'E60 (labelled E55 inside the file, renumbered after merging main) synthesis preparation only: syntax/source hashes and host resource preflight; Vivado not started due to memory shortage',
     'deepseek_numeric_gates_e52.out': 'E52 offline source contracts, exact raw dot bounds and CPU numerical sensitivity:5 witnesses/13 mutations; no GPU/RTL/synthesis',
     'zcu104_ddr_board_e51.out': 'E51 DDR board CPU/DM/STOP-drain RTL, P2 bit-exact, host ownership/mutations, selected real Vivado BD validation and source hashes; no hardware/synthesis',
     'zcu104_ddr_board_quick_e51.out': 'E51 final existing-production reproduce.sh quick regression with CCACHE_DISABLE=1; new DM board top checked separately',

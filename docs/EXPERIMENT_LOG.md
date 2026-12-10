@@ -67,6 +67,7 @@
 | E57 | 2026-12-10 | Qwen3.8 전사 config·연산표를 원본 config/index/shard 헤더와 대조 | config 21개 키 불일치 0. layer_types=4층마다 full(23)/linear(69), 92층 모두 텐서 계열 일치. index 텐서 1,609개·shard 213개가 config에서 독립 유도한 이름집합과 같고 total_size 4,892,365,4 | qwen38_original_e57.out |
 | E58 | 2026-12-10 | DeepSeek 행렬 형식·bank port·phase mapping 확장 | formats5·matrix15/row30 O0/O2·독립기준 일치,invalid/canary10. byte좌표/DMA256B·양쪽4KiB/18shape·3692event 검사, C변이3+모델변이8 총11검출. FP4/FP8/BF16/FP32/router span132 | deepseek_matrix_formats_e58.out |
 | E59 | 2026-12-10 | Qwen3.8 타일 모델의 세 가정 민감도: 라우팅 편향, 가중치 포트 대 ring 링크, MTP 실효 배수 | A: s=1.0에서 clustered 4.28(10.0/14.1 tok/s), random 평균 1.85(19.3/26.9)·16순열 최악 2.01(18.2/25.4), balanced 1.69(20.5/28.6); s=1.5 최악 2.14, balanced 1.44. | qwen38_sensitivity_e59.out |
+| E60 | 2026-12-09 | 260K DDR board 합성 실행 준비·host 자원 점검 | shell syntax PASS, manifest89개 생성·복사 hash 확인. Vivado process0, AC/DC sleep0. Windows free physical1960940KiB/free virtual1516124KiB로 부족하여 실제 Vivado는 실 | zcu104_ddr_synth_preflight_e60.out |
 
 ## 2. 실험별 기록
 
@@ -752,6 +753,17 @@
 - **정정 · 한계**: 이론 모델이며 측정 아님. Zipf 형태·층별 동일 인기도·배치 가능성, n토큰의 상관 정도(독립/완전 상관 두 극단), 1 MTP 층의 연쇄 재사용, GDN 상태 rollback 비용 미반영, t_rs 단일값, 단방향 ring 62hop 최악 규약은 가정. 완전 상관이 배수의 상한이 아니다(연산 한계로 오히려 낮음).
 - **영향 · 후속**: V-DP28. prof/qwen38_sensitivity.py, 문서 섹션, 검증표/엑셀/raw. 기존 production·모델 불변; quick 재실행 없음(E51 50/50).
 - **원본 데이터 (docs/experiments/raw/)**: qwen38_sensitivity_e59.out
+
+### E60 260K DDR board 합성 실행 준비·host 자원 점검 (2026-12-09)
+
+- **목적**: 소유자의 새 DDR 보드 top 합성 지시에 따라 실제 합성 실행 절차와 host 자원을 준비한다.
+- **구성 / 명령**: main9f0da71, feature/zcu104-ddr-board-synthesis. 새 단일세션 synth/route 스크립트, scratch prepare-only, Windows read-only process/memory/power query.
+- **결과 (측정값)**: shell syntax PASS, manifest89개 생성·복사 hash 확인. Vivado process0, AC/DC sleep0. Windows free physical1960940KiB/free virtual1516124KiB로 부족하여 실제 Vivado는 실행하지 않음.
+- **관찰**: 새 script는 synth checkpoint/util/timing/clock/check_timing/DRC 및 선택 route 지원. debug/120MHz/TAP 존재 검사 제안. bitstream/program 없음.
+- **의견 / 해석 (확신도)**: 과거 최대약13GB 사용한 작업에 비해 메모리 여유가 부족하여 실행 보류가 타당하다. 사용자의 메모리 확보 응답 후 재점검한다.
+- **정정 · 한계**: 실제 Vivado Tcl·합성·배치배선·timing은 미검증. source hash/shell syntax를 합성 PASS로 해석하지 않음. 타 프로세스 종료·전원/메모리 설정 변경 없음.
+- **영향 · 후속**: V-B6부분 유지. generic RTL 불변·quick 재실행 없음(E51 50/50). Profile/15M/정수lane 범위 변경 없음.
+- **원본 데이터 (docs/experiments/raw/)**: zcu104_ddr_synth_preflight_e60.out
 
 ## 3. 판단 이력 (제가 드린 의견의 정정)
 
