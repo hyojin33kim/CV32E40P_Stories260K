@@ -1,0 +1,3 @@
+group,append_bytes,e58_append_bytes,saved_raw_sram_bytes,fits_selected_512k,physical_verified
+8,292352,324864,32512,True,False
+16,374592,407104,32512,True,False
