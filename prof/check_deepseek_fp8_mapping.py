@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""E54 FP8xFP8 candidate and P0 representative mapping: offline only."""
+"""E56 FP8xFP8 candidate and P0 representative mapping: offline only."""
 import ast
 import csv
 import hashlib
@@ -15,7 +15,7 @@ import deepseek_fp8_mapping as mp
 from deepseek_source_audit import ROOT,audit,load_manifest
 from deepseek_numeric_gates import source_contracts
 
-WORK=ROOT/'.scratch/deepseek_p0_mapping_e54'
+WORK=ROOT/'.scratch/deepseek_p0_mapping_e56'
 
 
 def build(opt='O2',mutation=None):
@@ -154,7 +154,7 @@ def main():
     write_csv(names[3],[dict(name=n,offset=a,size=b,end=a+b) for n,(a,b) in mp.SLOTS.items()])
     (ROOT/'prof'/names[2]).write_text(json.dumps(mapping,sort_keys=True,indent=2)+'\n')
     files=['prof/deepseek_fp8_ref.c','prof/deepseek_fp8_mapping.py','prof/check_deepseek_fp8_mapping.py','prof/deepseek_numeric_ref.c']
-    report=dict(experiment='E54',first_mapping_workload=dict(context=4096,batch=1,token_s=1,owner_selected=True,final_product_target=False),
+    report=dict(experiment='E56',first_mapping_workload=dict(context=4096,batch=1,token_s=1,owner_selected=True,final_product_target=False),
       source_revision=audit_result['revision'],source_hashes={f['path']:f['sha256'] for f in audit_result['files']},numeric_cases=len(numbers),mapping_cases=len(mapping),faults_detected=faults,
       tool_hashes={n:hashlib.sha256((ROOT/n).read_bytes()).hexdigest() for n in files},artifact_hashes={n:hashlib.sha256((ROOT/'prof'/n).read_bytes()).hexdigest() for n in names[1:]},
       gpu_executed=False,upstream_executed=False,new_rtl=False,synthesis_run=False,physical_sram_verified=False,P0_rate_achieved=False,
@@ -162,6 +162,6 @@ def main():
       cycle_model='parameterized serial estimate; 16 lanes/MACII4/FPlat4/DMA16B/startup24; not hardware timing or whole-model tps',
       mapping_scope='one FP8xFP8 matrix vector tile and tails in a dedicated32KiB arena; not whole A512KiB mapping')
     (ROOT/'prof'/names[0]).write_text(json.dumps(report,sort_keys=True,indent=2)+'\n')
-    print('PASS E54 candidate and representative mapping; faults',len(faults),'GPU/RTL/rate not verified')
+    print('PASS E56 candidate and representative mapping; faults',len(faults),'GPU/RTL/rate not verified')
 
 if __name__=='__main__':main()

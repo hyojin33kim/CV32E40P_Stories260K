@@ -87,4 +87,4 @@ python3 prof/check_deepseek_system_envelope.py --source-dir <이미_취득한_�
 
 새취득·설치·제품추천/가격주장·유료자원·upstream/GPU/RTL/quick실행없음. production소스동일/E31근거유지. E44까지의계산artifact는변경하지않았다.
 
-E54 결정 갱신: 소유자가P0 **4K/batch1/1tps를 첫 mapping 검토 기준**으로선택했다. 위P0→P3표는필요조건계산이며P1이상·최종제품목표·F1계층/비용은미선택이다. [대표 타일 mapping](DEEPSEEK_P0_MATRIX_MAPPING.md)의software schedule은P0 달성 증거이아니다.
+E56 결정 갱신: 소유자가P0 **4K/batch1/1tps를 첫 mapping 검토 기준**으로선택했다. 위P0→P3표는필요조건계산이며P1이상·최종제품목표·F1계층/비용은미선택이다. [대표 타일 mapping](DEEPSEEK_P0_MATRIX_MAPPING.md)의software schedule은P0 달성 증거이아니다.

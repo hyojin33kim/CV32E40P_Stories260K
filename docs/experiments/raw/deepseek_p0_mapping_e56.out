@@ -8,4 +8,10 @@ DETECTED mapping drop_weight_scale_stride
 DETECTED mapping round_checkpoint_bf16
 DETECTED mapping drop_partial_beats
 DETECTED mapping omit_pack_traffic
-PASS E54 candidate and representative mapping; faults 8 GPU/RTL/rate not verified
+PASS offline numeric/mapping and 8 mutations; upstream source hash/AST re-audit NOT RUN (cache missing)
+PASS E56 reconciliation: original E54/V-DP24 renamed E56/V-DP25; upstream source re-audit NOT RUN (cache missing)
+PASS main experiment/verification rows preserved; E56/V-DP25 unique
+PASS source/artifact hashes; FP8 implementation identical to original PR
+wrote /tmp/deepseek-pr50-reconcile/docs/VERIFICATION_PLAN.md
+wrote /tmp/deepseek-pr50-reconcile/docs/EXPERIMENT_LOG.md
+PASS regenerated Markdown deterministic

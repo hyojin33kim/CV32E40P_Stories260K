@@ -1,6 +1,8 @@
-# P0 대표 행렬 타일 mapping과 FP8×FP8 C 후보 — E54
+# P0 대표 행렬 타일 mapping과 FP8×FP8 C 후보 — E56
 
-2026-12-09. 소유자가 다음 순서에 `go`: FP8×FP8 block32 C 기준 보완 → 첫 workload 선택 → A안 대표 tile의 상세 mapping. **P0=4K context/batch1/1 token/s를 첫 mapping 검토 기준으로 선택**했고, 최종 제품 목표·달성 성능과 구분한다. A/group8/M16K512/512KiB 검토 범위는 유지한다. GPU·합성은 계속 보류하며 신규 RTL은 작성하지 않았다.
+2026-12-09 작성, 2026-12-10 기록 ID 정리. PR #51의 Qwen 기록과 번호가 겹쳐 종전 E54/V-DP24를 E56/V-DP25로 변경했다.
+
+소유자가 다음 순서에 `go`: FP8×FP8 block32 C 기준 보완 → 첫 workload 선택 → A안 대표 tile의 상세 mapping. **P0=4K context/batch1/1 token/s를 첫 mapping 검토 기준으로 선택**했고, 최종 제품 목표·달성 성능과 구분한다. A/group8/M16K512/512KiB 검토 범위는 유지한다. GPU·합성은 계속 보류하며 신규 RTL은 작성하지 않았다.
 
 기준 main9f0da71(PR48까지), branch `profile/deepseek-p0-matrix-mapping`. E53의 GPU 사전점검과 독립인 변경이다.
 
@@ -8,7 +10,7 @@
 
 ![Profile 전체 범위](figures/deepseek_profile_scope_v1.png)
 
-사용자 요청으로 built-in image_gen에서 만든 범위표다. 원본 프롬프트는 [prompt](figures/deepseek_profile_scope_v1.prompt.txt). 첫 작업 시점의 상태를 나타내며, 이번 E54는 표의③ 수치 기준과⑥ 상세 HW mapping 진입을 보완한다. GPU 동등성·실제 HW 성능은 아직 미확인이다. 이미지의 ‘분석 완료’는 해당 정적 분석의 완료이며 Profile 전체 완료를 뜻하지 않는다.
+사용자 요청으로 built-in image_gen에서 만든 범위표다. 원본 프롬프트는 [prompt](figures/deepseek_profile_scope_v1.prompt.txt). 첫 작업 시점의 상태를 나타내며, 이번 E56은 표의③ 수치 기준과⑥ 상세 HW mapping 진입을 보완한다. GPU 동등성·실제 HW 성능은 아직 미확인이다. 이미지의 ‘분석 완료’는 해당 정적 분석의 완료이며 Profile 전체 완료를 뜻하지 않는다.
 
 ## 2. FP8×FP8 수치 기준 후보
 
@@ -73,11 +75,17 @@ DMA는row-major raw W를 수신하고, pack 단계가4개row×16K block의64B를
 ## 6. 검증과 다음 단계
 
 ```bash
-python3 prof/check_deepseek_fp8_mapping.py > .scratch/deepseek_p0_mapping_e54.out 2>&1
+python3 prof/check_deepseek_fp8_mapping.py > .scratch/deepseek_p0_mapping_e56.out 2>&1
 ```
 
 C의K32 clear누락/weight scale누락/조기BF16 변이3종, mapping의lane permutation/scale stride오류/partial BF16화/partial beat비용누락/packing traffic누락5종을검출했다. 수정본은scratch에서빌드하며source cache와기존C/RTL은건드리지않았다. GPU·합성·보드·설치·다운로드·유료 사용은없다. 기존E51 quick50/50 근거는유지하고새quick은실행하지않았다.
 
-산출물: `prof/deepseek_fp8_ref.c/deepseek_fp8_mapping.py/check_deepseek_fp8_mapping.py`, numericCSV·slotsCSV·matrixcasesJSON·runJSON, raw `deepseek_p0_mapping_e54.out`, 전체범위표PNG/프롬프트. V-DP24부분.
+산출물: `prof/deepseek_fp8_ref.c/deepseek_fp8_mapping.py/check_deepseek_fp8_mapping.py`, numericCSV·slotsCSV·matrixcasesJSON·runJSON, raw `deepseek_p0_mapping_e56.out`, 전체범위표PNG/프롬프트. V-DP25부분.
 
 **다음 권고:** 이타일에서확인한packing/port 비용을 FP8×FP4·BF16/FP32·주요matrix shape로확장하고, A 전체버퍼 phase/lifetime에대입해충돌·대역폭을검사한다. 이후연산기/bridge RTL의구체범위를정한다. 이번go는C와software mapping 승인이며R1 신규RTL착수로확대하지않는다. GPU동등성/전체모델품질/P0실현은별도gate다.
+
+### 2026-12-10 PR #50 충돌 정리 재검증
+
+main의 E53 및 Qwen E54/E55·V-DP24를 보존하고 DeepSeek 항목을 E56/V-DP25로 변경했다. C O0/O2 수치12·행렬3·변이8을 재실행해 같은 결과를 확인했다. 기존 원본 소스 임시 캐시가 없어 source hash/AST 재대조는 이번에 실행하지 않았다. run JSON의 source hash는 종전 감사 결과이며 `reconciliation_verification`에 재검증 범위를 구분했다. 원본 GPU 동등성과 실제 HW 성능은 여전히 미검증이다.
+
+별도 worktree에서 `CCACHE_DISABLE=1 ./reproduce.sh quick`을 실행해 **50/50 OK, exit0, 보고된 cycle delta0**를 확인했다. raw: `deepseek_p0_quick_e56.out`. 이 회귀는 기존 production top 검증이며 새 FP8 연산 RTL이나 GPU 원본 대조의 증거는 아니다.

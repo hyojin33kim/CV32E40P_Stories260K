@@ -6,7 +6,7 @@
     "deepseek_p0_matrix_slots.csv": "5759395f507939ba26acf5f6d5c1896331c43e2dce05096f5a3583bf0c2e857b"
   },
   "cycle_model": "parameterized serial estimate; 16 lanes/MACII4/FPlat4/DMA16B/startup24; not hardware timing or whole-model tps",
-  "experiment": "E54",
+  "experiment": "E56",
   "faults_detected": [
     "NO_CLEAR",
     "NO_WEIGHT_SCALE",
@@ -31,6 +31,28 @@
   "numeric_cases": 12,
   "numeric_policy": "serial K32 FP32 with activation then weight scale; FP32 partial across K512, BF16 at job end; NaN payload/sign unspecified",
   "physical_sram_verified": false,
+  "reconciliation_verification": {
+    "compiler_optimizations": [
+      "O0",
+      "O2"
+    ],
+    "date": "2026-12-10",
+    "existing_production_quick": {
+      "exit_code": 0,
+      "raw": "deepseek_p0_quick_e56.out",
+      "reported_cycle_delta": 0,
+      "result": "50/50 OK"
+    },
+    "faults_detected_rerun": 8,
+    "matrix_cases_rerun": 3,
+    "numeric_cases_rerun": 12,
+    "original_experiment_id": "E54",
+    "original_verification_id": "V-DP24",
+    "renumbered_experiment_id": "E56",
+    "renumbered_verification_id": "V-DP25",
+    "upstream_source_audit_note": "Original audited source hashes retained; temporary source cache missing, re-download approval pending.",
+    "upstream_source_audit_rerun": false
+  },
   "source_hashes": {
     "inference/README.md": "2834402823199ee24e9a42bdf36a0fc6daf94448f444cb062c042a057a798f1c",
     "inference/config.json": "2e84f45cf1dac8c7fcbb200e96667d4b913275690668ed496f24c7747207a809",
@@ -43,7 +65,7 @@
   "source_revision": "314113f8a7dadb388215396ba5fbee2c610a04d6",
   "synthesis_run": false,
   "tool_hashes": {
-    "prof/check_deepseek_fp8_mapping.py": "51541c750887b75b6f38ac578d24ec469921ee30ce65e47ee437bd897c891791",
+    "prof/check_deepseek_fp8_mapping.py": "3de6ddab03273f988978685ea41828ccdc2122b5264d8de4fbf483d1fcb02530",
     "prof/deepseek_fp8_mapping.py": "fc1033a48b11a5c0685acc67296deca7864ce7fee2068c353954990f80dca1c3",
     "prof/deepseek_fp8_ref.c": "56ffe65ed5807a5c79173476b6cc0ea9bd1f692adfd1877968c8cc56119cb564",
     "prof/deepseek_numeric_ref.c": "1111e91b6bdf0fed6c1c839e50748c709429b605433bb8ef4b488e09075ffd95"
