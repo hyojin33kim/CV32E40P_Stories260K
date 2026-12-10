@@ -64,6 +64,7 @@
 | E54 | 2026-12-09 | Qwen3.8-2.4T-A95B 정적(이론) 프로파일·Stories260K held-out 보정 | 파라미터 합 2,446,182,725,504=total_size/2 차이0, 활성93.25B/token, op43행. 32T/4bit/3p 26.8/20.5/19.2 tok/s(eff100/75/70), 2p 18.3/13.9/13.0; reference_calc와 비 | qwen38_profile_e54.out |
 | E55 | 2026-12-09 | Qwen3.8 연산·장문맥 항 검토와 Stories260K ctx 선형성 진단 | Stories260K: ctx 증가는 stage별 선형(총 -0.6%, softmax -0.8%, AV -0.8%, QK +1.0%), softmax 약2,187 cycle/위치. Qwen 32T/3p/70%: 262K에서 이상적 shard 18.0 tok/s, KV를 | qwen38_compute_term_e55.out |
 | E56 | 2026-12-09 | FP8×FP8 C 후보·P0 대표 행렬 타일 mapping·범위표 이미지 | dot12사례 K32별FP32state와최종BF16·O0/O2 일치(Inf부호/NaN분류,NaNpayload미지정). invalid8/canary. matrix16×512/8×640/3×1280 세경우전체K독립기준일치. C변이3/mapping변이5 총8검출. 대표819 | deepseek_p0_mapping_e56.out; deepseek_p0_quick_e56.out |
+| E57 | 2026-12-10 | Qwen3.8 전사 config·연산표를 원본 config/index/shard 헤더와 대조 | config 21개 키 불일치 0. layer_types=4층마다 full(23)/linear(69), 92층 모두 텐서 계열 일치. index 텐서 1,609개·shard 213개가 config에서 독립 유도한 이름집합과 같고 total_size 4,892,365,4 | qwen38_original_e57.out |
 
 ## 2. 실험별 기록
 
@@ -716,6 +717,17 @@
 - **정정 · 한계**: CPU순차K32후보이며GPU tree/FMA/FTZ·원본runtime/모델정확도미검증. 32KiB micro-arena는A전체512KiB물리mapping아님. 실제macro/ECC/port/timing/bridge/CQ/SoC·rate미검증. cycles는16lane/MACII4/FPlat4/DMA16B/startup24 가정이며RTL timing측정아님.
 - **영향 · 후속**: V-DP25부분. C/분석/검사기3·numeric/slotsCSV·matrixcases/runJSON, mapping문서/요구사항·P0선택·검증표/엑셀·raw·인계·전체범위PNG/prompt. 기존E40/C/GPUadapter/RTL/firmware불변·quick재실행없음(E51 50/50). GPU/합성/P5/V-G6/신규연산RTL보류유지.
 - **원본 데이터 (docs/experiments/raw/)**: deepseek_p0_mapping_e56.out; deepseek_p0_quick_e56.out
+
+### E57 Qwen3.8 전사 config·연산표를 원본 config/index/shard 헤더와 대조 (2026-12-10)
+
+- **목적**: E54의 오라클 일치가 전사본과 인용값끼리의 일치였으므로(원본 미대조) 원본 파일로 닫는다.
+- **구성 / 명령**: owner 승인(2026-12-10)으로 HF 원본 config.json(3,951 B)과 model.safetensors.index.json(137,777 B)을 repo 밖 빈 폴더에 받고, shard 6개의 헤더만 HTTP Range로 읽음(8바이트 길이+JSON, 합계 약 23 KB). 가중치 본체 없음. prof/check_qwen38_original.py O1-O6 + mutation 9.
+- **결과 (측정값)**: config 21개 키 불일치 0. layer_types=4층마다 full(23)/linear(69), 92층 모두 텐서 계열 일치. index 텐서 1,609개·shard 213개가 config에서 독립 유도한 이름집합과 같고 total_size 4,892,365,451,008이 인용값과 같음. 유도 shape 합 2,446,182,725,504 param x2 B = total_size 정확히 일치. 헤더 194개 텐서가 전부 BF16이고 유도 shape와 일치, 연산표와 106건 대조 일치. MTP 텐서명 확정(mtp.fc [8192,16384]=2H->H, norm 3개, full attention+MoE 1층). mutation 9/9 검출.
+- **관찰**: expert 가중치는 층마다 융합 텐서 2개(gate_up_proj [512,4096,8192], down_proj)로 저장되며 expert 단위 배치는 expert 축 분할이 필요하다. 체크포인트 dtype은 BF16(4-bit/FP8은 변환 가정). 연산표 구조(gate 포함 q_proj, in_proj_a/b, shared_expert_gate)가 원본 이름과 일치한다.
+- **의견 / 해석 (확신도)**: E54 인벤토리를 "전사본 기준"에서 "원본 config/index/헤더 일치"로 올린다. 헤더를 읽은 shard 6개 밖의 텐서 shape는 총합 일치로만 뒷받침된다(전수 아님). 속도 숫자의 미보정 상태는 이 결과로 바뀌지 않는다.
+- **정정 · 한계**: shard 213개 중 6개 헤더만 읽음(down_proj 개별 shape 직접 미관측). 원본 파일은 repo에 저장하지 않고 sha256 앞 16자리만 raw에 기록. HF 응답이 원본과 같다는 것은 HTTP 응답에 의존. 모델링 코드(transformers) 대조는 미수행.
+- **영향 · 후속**: V-DP26. prof/check_qwen38_original.py, prof/qwen38_config.json 출처 표기, 검증표/엑셀/raw. 기존 production·모델·속도 계산 불변; quick 재실행 없음(E51 50/50).
+- **원본 데이터 (docs/experiments/raw/)**: qwen38_original_e57.out
 
 ## 3. 판단 이력 (제가 드린 의견의 정정)
 

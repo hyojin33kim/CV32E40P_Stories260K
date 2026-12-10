@@ -1,5 +1,5 @@
 {
-  "_source": "Transcribed from HF Qwen/Qwen3.8-2.4T-A95B config.json (WebFetch stored copy 2026-11-28). Replace with the original file when reachable.",
+  "_source": "Transcribed from HF Qwen/Qwen3.8-2.4T-A95B config.json (WebFetch stored copy 2026-11-28). Checked against the original config.json on 2026-12-10: all 21 keys below equal (prof/check_qwen38_original.py, E56). The original file itself is not stored in this repository.",
   "model_type": "qwen3_5_moe_text",
   "num_hidden_layers": 92,
   "hidden_size": 8192,
