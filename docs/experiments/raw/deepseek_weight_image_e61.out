@@ -1,0 +1,14 @@
+PASS image roundtrip/load 24 COPY descriptors 773 numeric rows 18 header/ownership/fault/phase checks
+DETECTED forward_expand
+DETECTED nibble_order
+DETECTED tile_order
+DETECTED scale_owner
+DETECTED scale_stride
+DETECTED tail_copy
+DETECTED padded_k_image
+DETECTED truncate_address
+DETECTED early_ready
+DETECTED drop_failed_completion
+DETECTED reuse
+DETECTED header_scale_extent
+PASS E61 prepack layouts6 images24 shapes20 mutations 12 R0/SoC/physical drain/arithmetic ABI not verified

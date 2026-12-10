@@ -645,20 +645,20 @@ EXPERIMENTS.append(dict(
  result='A: s=1.0에서 clustered 4.28(10.0/14.1 tok/s), random 평균 1.85(19.3/26.9)·16순열 최악 2.01(18.2/25.4), balanced 1.69(20.5/28.6); s=1.5 최악 2.14, balanced 1.44. B(t_rs 1us, eff70/100): 2+2링크 13.0/18.3, 3+2링크 19.2/26.8, 3+1링크 단방향 최악(62hop) 16.5/21.8·최선(32hop) 18.2/24.8, 2포트 1.5배속+2링크=3+2링크; 3+1링크가 2+2링크를 이기는 조건 t_rs<2.90/2.03us. C: tau=2.3(n=3 p=0.74, n=4 p=0.64)에서 독립 라우팅 x1.52/x1.34(eff100), 완전 상관 x1.35/x1.02; eff70은 x1.51/x1.33와 x1.89/x1.42; p=0.8에서 독립 n=3 x1.62·n=4 x1.72. n=2는 tau<=2라 2.3 불가. mutation 6/6 검출.',
  observation='라우팅 편향의 위험은 expert id와 인기도의 배치 상관에 있다: 임의 배치 평균은 둔감하나(1.82~1.85) 한 번의 불운한 배치는 최악 2.14까지 나빠지고, 인기도를 알면 balanced 배치가 균일 가정보다 낫다. MTP는 512 GMAC/s에서 n>=3부터 연산 한계가 되어(cmp 43~85 ms) 배수가 tau보다 크게 낮다. 4포트 한도에서는 가중치 포트 3 + 링크 1(단방향 ring)이 2+2보다 빠르나 단방향 ring 지연이 손익분기(2~2.9us) 안이어야 한다.',
  opinion='MTP 1.5~1.8배 가정은 하한 쪽(독립 라우팅 tau=2.3에서 1.3~1.5)이 더 현실적이다. 구성 선택은 hop 지연 측정 전에는 3+1링크(단방향)를 후보로 올리되 2+2링크를 fallback으로 둔다. expert 인기도를 측정해 balanced 배치를 만드는 profiler는 별도 과제로 제안한다.',
- caveat='이론 모델이며 측정 아님. Zipf 형태·층별 동일 인기도·배치 가능성, n토큰의 상관 정도(독립/완전 상관 두 극단), 1 MTP 층의 연쇄 재사용, GDN 상태 rollback 비용 미반영, t_rs 단일값, 단방향 ring 62hop 최악 규약은 가정. 완전 상관이 배수의 상한이 아니다(연산 한계로 오히려 낮음). [정정 2026-12-10, E61] B의 3+1링크 단방향 hop 수가 phase당 62로 입력되었다(62는 층당 값, phase당은 31). 정정 후 3+1링크 단방향 최악은 18.2/24.9 tok/s(eff70/100), 3+1이 2+2를 이기는 조건은 t_rs<8.9/6.2us이며 위 2.0~2.9us와 최선 32hop 사례는 폐기. A·C 결과는 영향 없음.',
+ caveat='이론 모델이며 측정 아님. Zipf 형태·층별 동일 인기도·배치 가능성, n토큰의 상관 정도(독립/완전 상관 두 극단), 1 MTP 층의 연쇄 재사용, GDN 상태 rollback 비용 미반영, t_rs 단일값, 단방향 ring 62hop 최악 규약은 가정. 완전 상관이 배수의 상한이 아니다(연산 한계로 오히려 낮음). [정정 2026-12-10, E62] B의 3+1링크 단방향 hop 수가 phase당 62로 입력되었다(62는 층당 값, phase당은 31). 정정 후 3+1링크 단방향 최악은 18.2/24.9 tok/s(eff70/100), 3+1이 2+2를 이기는 조건은 t_rs<8.9/6.2us이며 위 2.0~2.9us와 최선 32hop 사례는 폐기. A·C 결과는 영향 없음.',
  impact='V-DP28. prof/qwen38_sensitivity.py, 문서 섹션, 검증표/엑셀/raw. 기존 production·모델 불변; quick 재실행 없음(E51 50/50).',
  raw='qwen38_sensitivity_e59.out'))
 
 EXPERIMENTS.append(dict(
- id='E61',date='2026-12-10',topic='Qwen3.8 링크 payload 직렬화와 hot expert 복제 분석, E59 Part B hop 오류 정정',
+ id='E62',date='2026-12-10',topic='Qwen3.8 링크 payload 직렬화와 hot expert 복제 분석, E59 Part B hop 오류 정정',
  purpose='GPU 없이 가능한 두 분석(owner 승인): 링크 payload 16KB 직렬화가 3+1 대 2+2 결정을 바꾸는지, 타일 DDR 여유로 인기 expert를 복제하면 라우팅 편향이 얼마나 회복되는지.',
  setup='prof/qwen38_link_repl.py(sensitivity 재사용). D: 전달 모델 lump/cut-through/store-and-forward, payload 16KB와 64KB(4토큰), 링크 56GB/s(포트와 동일 가정), t_hop 0.1~1us, 닫힌식 손익분기. E: DDR 64GB, 예약 4GB, 4-bit expert 25.17MB x 93층, 복제 r=0/2/4/8, Zipf 0.5/1/1.5, 배치 3종, 6000 trial. mutation 6 + sensitivity 재검증 6.',
  result='D: 직렬화 0.293us/hop. cut-through는 phase당 +0.29us뿐이라 tok/s -0.1~-0.3%; store-and-forward는 hop마다 부과되어 B(3+2) 26.8->26.2(t_hop 1us, eff100), 3+1 단방향 24.9->23.9. 손익분기 t_hop(3+1<=2+2): lump/cut 8.90/6.23us, saf 8.61/5.94us(eff70/100). E: 타일 가중치 39.00GB, 여유 21.00GB, r_max=8 복제/층. s=1.0 clustered 4.27->1.98(r=8), random 1.84->1.50, balanced 1.70->1.46; s=1.5 clustered 6.59->2.07, random 1.79->1.28, 불운한 순열 1.88->1.32 (tok/s eff70 19.7 -> 24.7 at random s=1.5).',
  observation='링크 payload는 결정을 바꾸지 않는다: 직렬화는 store-and-forward에서도 3~4% 이내다. E59의 3+1 대 2+2 손익분기 2.0~2.9us는 단방향 hop을 2배로 입력한 오류였고 정정값은 6.2~8.9us라 3+1(단방향 링크 1개)이 훨씬 넓은 조건에서 유리하다. 복제 8개/층(여유의 전부)이면 편향이 심해도(s=1.5 clustered 포함) 최대 부하가 2.1 이하로 내려가 균일 가정(1.86)에 근접한다.',
  opinion='3+1링크(단방향)를 1순위 구성으로 올린다(hop 지연이 수 us 이내이면 2+2보다 빠름). 복제는 인기도를 알아야 고를 수 있으므로 expert 인기도 profiler와 한 세트로 제안한다.',
  caveat='이론 모델. 링크 대역=포트 대역(56GB/s)은 가정이며 단방향 링크 대역·half-duplex는 미확인. 복제 expert 선택은 이상적(인기 순위를 정확히 안다)이고 라우터가 복제본 중 최소 부하 타일을 고른다고 가정(토큰 간 일관성·KV 근접성·실제 라우터 제약 미반영). 복제 시 동기화 비용 없음(가중치 정적). 예약 4GB는 가정. 인기도 Zipf 형태·층별 동일 가정은 E59와 같다. random_worst는 8순열 중 최악.',
- impact='V-DP29, V-DP28 정정. prof/qwen38_link_repl.py, prof/qwen38_sensitivity.py(Part B 정정), 문서, 검증표/엑셀/raw. 기존 production 불변; quick 재실행 없음(E60 PR55에서 50/50).',
- raw='qwen38_link_repl_e61.out'))
+ impact='V-DP30, V-DP28 정정. prof/qwen38_link_repl.py, prof/qwen38_sensitivity.py(Part B 정정), 문서, 검증표/엑셀/raw. 기존 production 불변; quick 재실행 없음(E60 PR55에서 50/50).',
+ raw='qwen38_link_repl_e62.out'))
 
 EXPERIMENTS.append(dict(
  id='E60',date='2026-12-09',topic='260K DDR board 합성 실행 준비·host 자원 점검',
@@ -670,6 +670,17 @@ EXPERIMENTS.append(dict(
  caveat='실제 Vivado Tcl·합성·배치배선·timing은 미검증. source hash/shell syntax를 합성 PASS로 해석하지 않음. 타 프로세스 종료·전원/메모리 설정 변경 없음.',
  impact='V-B6부분 유지. generic RTL 불변·quick 재실행 없음(E51 50/50). Profile/15M/정수lane 범위 변경 없음.',
  raw='zcu104_ddr_synth_preflight_e60.out'))
+
+EXPERIMENTS.append(dict(
+ id='E61',date='2026-12-10',topic='DeepSeek 사전배치 weight image·scale 소유권·COPY 계약',
+ purpose='PR53 소유자병합 후 go로 runtime pack을 줄이는 외부weight layout,scaleownership,R0 COPY순서를검토한다.',
+ setup='main86fd7d8(PR53~55), profile/deepseek-prepacked-weight-contract. 기존E58형식/phase·192B ABI CPU모델 사용, synthetic8MiB이하image만materialize. 원본weight/source 취득·재감사/설치/GPU/RTL/합성없음.',
+ result='6경로×4shape image24 lossless왕복·COPY773·C O2/Fraction 수치18행 일치. header/scale/소유권·초중마지막CQ오류·4GiB초과주소 검사,변이12검출. K-tail초과COPY변이가수치검사에서탈출해정확byte예산검사보강후검출. 대표COPY108개와schema·shape20·phase2 기록.',
+ observation='혼합안 matrix W+scale load15787737088/localtransform12740198400B/token,resident300054042368B 계산. E58 localpack35269902336B/token 대비감소,HC M24pad로Wload52428800B/token 증가. Ktail은유효K만파일에저장. expandedFP4대안 load20034469888/resident571844941568B. g8/g16선택배치292352/374592B로E58보다32512B감소.',
+ opinion='native FP8/BF16/FP32/router 직접COPY와compact FP4의in-place역순확장을우선비교안으로권고. FP4→FP8뒤에도행별scale여서일반FP8 MATRIX_JOB으로속이면안됨. COPY만기존ABI,연산layout/scale계약은미구현. 다음은native bank bridge포트/주소/중재/오류/stop·consumer반납범위검토.',
+ caveat='합성image·CPU model만검증. decoder실행주체·R0 RTL/nativeSRAM bridge/physicaldrain/cache/실모델품질/GPU/wholechip/tps미검증. localtransform0은DMAwrite/compute read0아님,행렬W부분표는X/KV/lookup/output/전체tier용량아님. sourceimage immutable/pinned·bank단독소유 가정.',
+ impact='V-DP29부분. 모델/검사기2,CSV3/JSON2·사전배치문서·raw·인계·검증표/엑셀. E58와production/firmware/RTL불변,E56 quick50/50 OK·exit0·delta0근거유지/이번재실행없음. 신규RTL/SoC연결·연산ABI·실모델변환미착수.',
+ raw='deepseek_weight_image_e61.out'))
 
 # (date, what was said, what was found, where recorded)
 CORRECTIONS = [

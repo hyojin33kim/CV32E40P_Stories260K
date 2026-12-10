@@ -135,3 +135,5 @@ E58/V-DP27은 부분이다. CSV5/JSON1, C/모델/검사기3, raw를 같은commit
 runtime pack을 줄이는 대신 모델image변환·ABI정합이 필요하다. 원본layout을 변경할 수 없거나
 실측에서pack비용이 무시할 만하면row-major 비교 기준을 유지하고 용량·port안을 재검토한다.
 이 권고는 신규RTL·모델취득·GPU실행·SoC통합 승인을 뜻하지 않는다.
+
+후속 E61: [사전배치 weight image·scale 소유권·COPY 계약](DEEPSEEK_PREPACKED_WEIGHT_CONTRACT.md).
