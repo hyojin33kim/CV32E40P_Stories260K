@@ -67,6 +67,7 @@
 | E57 | 2026-12-10 | Qwen3.8 전사 config·연산표를 원본 config/index/shard 헤더와 대조 | config 21개 키 불일치 0. layer_types=4층마다 full(23)/linear(69), 92층 모두 텐서 계열 일치. index 텐서 1,609개·shard 213개가 config에서 독립 유도한 이름집합과 같고 total_size 4,892,365,4 | qwen38_original_e57.out |
 | E58 | 2026-12-10 | DeepSeek 행렬 형식·bank port·phase mapping 확장 | formats5·matrix15/row30 O0/O2·독립기준 일치,invalid/canary10. byte좌표/DMA256B·양쪽4KiB/18shape·3692event 검사, C변이3+모델변이8 총11검출. FP4/FP8/BF16/FP32/router span132 | deepseek_matrix_formats_e58.out |
 | E59 | 2026-12-10 | Qwen3.8 타일 모델의 세 가정 민감도: 라우팅 편향, 가중치 포트 대 ring 링크, MTP 실효 배수 | A: s=1.0에서 clustered 4.28(10.0/14.1 tok/s), random 평균 1.85(19.3/26.9)·16순열 최악 2.01(18.2/25.4), balanced 1.69(20.5/28.6); s=1.5 최악 2.14, balanced 1.44. | qwen38_sensitivity_e59.out |
+| E66 | 2026-12-10 | Qwen3.8 4-bit 가중치 형식 비교를 깊은 층(layer 45, 91)에서 반복, 거의 0인 gate/up 채널의 구조 확인 | 깊은 층 6텐서 평균 출력 상대 RMSE: FP4+E8M0 올림 0.1172(BF16 scale 대비 x1.18), E8M0 최근접 0.1228(x1.24), FP4+BF16 scale 0.0991, INT4+BF16 0.0956(x0.965), E8M0 16블록 0. | qwen38_weight_format_deep_e66.out |
 | E65 | 2026-12-10 | Qwen3.8 수치 기준 v0.2: E4M3 가중치 block scale + 텐서 FP32 scale 구현과 정수 상한 재검증, 실제 텐서 동적 범위 | 정수 상한 32 x 229376 x 12 x 15 = 1,321,205,760 < 2^31 (산술 확인). R=X 일치(합성 6행, 실제 gate_up K=8192 3행·down K=2048 3행), 실제 행의 최대 블록 정수항 1.13e8/3.2e7, seq32와 정 | qwen38_numeric_ref_v02_e65.out |
 | E64 | 2026-12-10 | Qwen3.8 4-bit 가중치 형식 비교: 실제 expert 가중치 6개 텐서(layer 0)에서 FP4/INT4, E8M0/BF16/E4M3 scale | 6개 텐서 평균 출력 상대 RMSE(bit/weight): FP4+E8M0 올림 32블록 0.1143(4.25), E8M0 최근접 0.1318(4.25), FP4+BF16 scale 0.0817(4.5), INT4+BF16 scale 0.0803(4.5), FP4+E8 | qwen38_weight_format_real_e64.out |
 | E63 | 2026-12-10 | Qwen3.8 수치 기준 v0.1: FP8xFP4 block32 GEMV, GDN delta rule 상태 형식, 라우터 동점 규칙, exp LUT (합성 데이터) | N1: R=X 일치(인코딩 996점, GEMV 4~6행), 블록 dot은 int32 안의 정수(최대 8.8e7). K=8192 24행에서 seq32와 정확합의 BF16 출력 동일, 반올림 전 최대 상대차 1.28e-7. N2 상태 형식별 최대 상대 출력 오차: FP32 | qwen38_numeric_ref_e63.out |
@@ -758,6 +759,17 @@
 - **정정 · 한계**: 이론 모델이며 측정 아님. Zipf 형태·층별 동일 인기도·배치 가능성, n토큰의 상관 정도(독립/완전 상관 두 극단), 1 MTP 층의 연쇄 재사용, GDN 상태 rollback 비용 미반영, t_rs 단일값, 단방향 ring 62hop 최악 규약은 가정. 완전 상관이 배수의 상한이 아니다(연산 한계로 오히려 낮음). [정정 2026-12-10, E62] B의 3+1링크 단방향 hop 수가 phase당 62로 입력되었다(62는 층당 값, phase당은 31). 정정 후 3+1링크 단방향 최악은 18.2/24.9 tok/s(eff70/100), 3+1이 2+2를 이기는 조건은 t_rs<8.9/6.2us이며 위 2.0~2.9us와 최선 32hop 사례는 폐기. A·C 결과는 영향 없음.
 - **영향 · 후속**: V-DP28. prof/qwen38_sensitivity.py, 문서 섹션, 검증표/엑셀/raw. 기존 production·모델 불변; quick 재실행 없음(E51 50/50).
 - **원본 데이터 (docs/experiments/raw/)**: qwen38_sensitivity_e59.out
+
+### E66 Qwen3.8 4-bit 가중치 형식 비교를 깊은 층(layer 45, 91)에서 반복, 거의 0인 gate/up 채널의 구조 확인 (2026-12-10)
+
+- **목적**: E64가 layer 0(expert 3개)뿐이고 gate_up 행의 59~73%가 거의 0이라 대표성이 의심되었다. 깊은 층에서 E4M3 scale 결정이 유지되는지, 거의 0인 행이 층 특이적인지 확인한다.
+- **구성 / 명령**: owner 승인 다운로드 301,989,888 B(저장소 밖): layer 45 expert 0·256, layer 91 expert 0의 gate_up_proj·down_proj BF16(Range). prof/qwen38_weight_format_real.py에 --spec 추가, 같은 형식 6종 비교와 channel_check(gate 절반/up 절반의 거의 0인 행 인덱스 일치, 해당 down_proj 열 크기). layer 0 재실행으로 E64 수치 재현 확인. mutation 4(기존).
+- **결과 (측정값)**: 깊은 층 6텐서 평균 출력 상대 RMSE: FP4+E8M0 올림 0.1172(BF16 scale 대비 x1.18), E8M0 최근접 0.1228(x1.24), FP4+BF16 scale 0.0991, INT4+BF16 0.0956(x0.965), E8M0 16블록 0.1131(x1.14), FP4+E4M3 scale 0.0997(x1.007). layer 0(E64)은 x1.40/x1.03. 가중치 첨도 3.5~13.7(layer 0은 22~118). 거의 0인 gate_up 행(최댓값<1e-6): layer 45 e0 2310/4096, e256 526, layer 91 e0 340 (down은 0). gate 절반과 up 절반의 수가 같고(1155/1155, 263/263, 170/170) 인덱스 집합이 일치하며, 그 채널의 down_proj 열 최대값은 L45에서 1e-7 이하(살아 있는 채널 열 최소 1.7e-2 이상). layer 0 재실행은 E64와 동일(0.0840, x1.028). mutation 4/4 검출.
+- **관찰**: E4M3 block scale 결정은 깊은 층에서도 유지된다(BF16 scale과 0.7% 차이, E8M0는 +18%). E8M0의 불리함은 가중치가 얼마나 두꺼운 꼬리인지에 따라 달라 layer 0(+40%)보다 작다. 거의 0인 행은 layer 0만의 현상이 아니며 gate/up/down이 같은 중간 채널에서 함께 비어 있는 구조적 패턴이다(비율은 expert마다 8~73%).
+- **의견 / 해석 (확신도)**: E4M3 scale 채택 근거가 더 단단해졌다. 중간 채널이 구조적으로 비어 있다면 DDR에서 읽는 가중치 바이트를 줄일 여지가 있으나, 표본이 expert 6개뿐이고 값이 정확히 0이 아니라(최댓값 1e-9~1e-6) 이득을 말할 단계가 아니다. 층·expert를 넓게 표집(행 단위 Range 소량)해 비율 분포를 재는 후속 조사를 제안한다.
+- **정정 · 한계**: 표본: layer 45(2개), layer 91(1개) expert 3개로 총 6텐서; layer 0 3개와 합쳐도 12텐서. 같은 expert 인덱스 0이 여러 층에 있으나 대표성은 미확인. 오차는 백색 가우시안 활성 기준 대용치이며 task 정확도 아님, RTN만 비교. 거의 0인 채널의 원인(pruning/학습 결과/저장 방식)은 미확인이며 정확히 0이 아니다(zero_frac 0.0000). 임계값 1e-6은 임의 선택이다. layer 0의 gate 절반 수와 up 절반 수가 일부 expert에서 1~2 차이났고, layer 0과 layer 91 expert 0은 살아 있는 채널의 down 열 최솟값(1e-6 안팎)이 죽은 채널과 구분되지 않아 경계가 모호하다(layer 45만 구분이 뚜렷).
+- **영향 · 후속**: V-DP34. prof/qwen38_weight_format_real.py(--spec, channel_check 추가, 기존 결과 불변), 문서, 검증표/엑셀/raw. production 불변; quick 재실행 없음(E60 PR55에서 50/50).
+- **원본 데이터 (docs/experiments/raw/)**: qwen38_weight_format_deep_e66.out
 
 ### E65 Qwen3.8 수치 기준 v0.2: E4M3 가중치 block scale + 텐서 FP32 scale 구현과 정수 상한 재검증, 실제 텐서 동적 범위 (2026-12-10)
 
