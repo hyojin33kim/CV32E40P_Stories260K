@@ -131,6 +131,7 @@ first line is shown instead, do not trust a guess. Files over 200 KB (traces, me
 | `qwen38_compute_term_e55.out` | 12-09 21:32 | 4117 | E55 Qwen3.8 compute/long-context terms and post-hoc Stories260K ctx linearity diagnostic (not blind); theory only | `PART A (post-hoc, not blind): fit a+b*(ctx-1) on ctx1,ctx128 per stage; predict ctx512` |
 | `qwen38_original_e57.out` | 12-10 11:24 | 1576 | E57 Qwen3.8 transcribed config, operator map and tensor shapes vs the ORIGINAL config.json / index.json / 6 shard headers (O1-O6, 9 mutations); theory inputs only, no weights | `selftest OK: 9/9 mutations detected` |
 | `qwen38_profile_e54.out` | 12-09 18:41 | 4923 | E54 Qwen3.8 static profile: inventory oracle check (14 mutations), tile model sweep + regression (9), Stories260K pre-registered held-out FAIL and 4 mutations; theory only, no model run | `## check_qwen38_inventory.py` |
+| `qwen38_sensitivity_e59.out` | 12-10 11:40 | 5575 | E59 Qwen3.8 sensitivity of the tile model: routing skew (Zipf, 3 placements), weight ports vs ring links, MTP effective multiplier at 512 GMAC/s; 6 mutations; theory only | `mutations detected all (6)` |
 | `r8all.txt` | 11-29 23:35 | 801 | accelerator profile of a single step (JSON, 11-13/14) | `{` |
 | `r8attn.txt` | 11-29 23:35 | 787 | accelerator profile of a single step (JSON, 11-13/14) | `{` |
 | `r8attn2.txt` | 11-29 23:35 | 787 | accelerator profile of a single step (JSON, 11-13/14) | `{` |

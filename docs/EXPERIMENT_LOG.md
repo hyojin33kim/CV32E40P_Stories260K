@@ -66,6 +66,7 @@
 | E56 | 2026-12-09 | FP8×FP8 C 후보·P0 대표 행렬 타일 mapping·범위표 이미지 | dot12사례 K32별FP32state와최종BF16·O0/O2 일치(Inf부호/NaN분류,NaNpayload미지정). invalid8/canary. matrix16×512/8×640/3×1280 세경우전체K독립기준일치. C변이3/mapping변이5 총8검출. 대표819 | deepseek_p0_mapping_e56.out; deepseek_p0_quick_e56.out |
 | E57 | 2026-12-10 | Qwen3.8 전사 config·연산표를 원본 config/index/shard 헤더와 대조 | config 21개 키 불일치 0. layer_types=4층마다 full(23)/linear(69), 92층 모두 텐서 계열 일치. index 텐서 1,609개·shard 213개가 config에서 독립 유도한 이름집합과 같고 total_size 4,892,365,4 | qwen38_original_e57.out |
 | E58 | 2026-12-10 | DeepSeek 행렬 형식·bank port·phase mapping 확장 | formats5·matrix15/row30 O0/O2·독립기준 일치,invalid/canary10. byte좌표/DMA256B·양쪽4KiB/18shape·3692event 검사, C변이3+모델변이8 총11검출. FP4/FP8/BF16/FP32/router span132 | deepseek_matrix_formats_e58.out |
+| E59 | 2026-12-10 | Qwen3.8 타일 모델의 세 가정 민감도: 라우팅 편향, 가중치 포트 대 ring 링크, MTP 실효 배수 | A: s=1.0에서 clustered 4.28(10.0/14.1 tok/s), random 평균 1.85(19.3/26.9)·16순열 최악 2.01(18.2/25.4), balanced 1.69(20.5/28.6); s=1.5 최악 2.14, balanced 1.44. | qwen38_sensitivity_e59.out |
 
 ## 2. 실험별 기록
 
@@ -740,6 +741,17 @@
 - **정정 · 한계**: finite synthetic·scalar CPU 후보로GPU tree/FMA/FTZ·원본runtime/모델품질·실제bank/port/timing/SoC/전체tps·전력 미검증. phase overlay는 coarse/직렬·논리pool,전체chip peak아님. zero-fill/checkpoint/compute read·quantization·attention/KV/lookup은pack열과분리/미포함. 사전배치구현미착수.
 - **영향 · 후속**: V-DP27부분. C/모델/검사기3,CSV5/JSON1·형식mapping문서·raw·인계·검증표/엑셀. 기존production/firmware/RTL불변,E56 quick50/50 OK·exit0·delta0근거유지/이번재실행없음. 신규RTL/GPU/P5/V-G6보류.
 - **원본 데이터 (docs/experiments/raw/)**: deepseek_matrix_formats_e58.out
+
+### E59 Qwen3.8 타일 모델의 세 가정 민감도: 라우팅 편향, 가중치 포트 대 ring 링크, MTP 실효 배수 (2026-12-10)
+
+- **목적**: owner 승인(2026-12-10)으로, 균일 라우팅·포트 3 대 ring 충돌·MTP 1.5~1.8배 가정이 속도 숫자를 얼마나 흔드는지 계산한다(새 다운로드 없음).
+- **구성 / 명령**: prof/qwen38_sensitivity.py(기존 tile_model·compute_term 재사용). A: Zipf s=0/0.5/1/1.5, 32T·4-bit·3포트, 배치 3종(clustered/random 16순열 평균·최악/balanced). B: 4포트 안의 5개 구성, t_rs 0.5~4us, 손익분기 닫힌식. C: 512 GMAC/s·ctx 32K, n토큰 검증(메모리=expert 합집합, 연산=토큰x expert 쌍), 연쇄 수락 p. mutation 6.
+- **결과 (측정값)**: A: s=1.0에서 clustered 4.28(10.0/14.1 tok/s), random 평균 1.85(19.3/26.9)·16순열 최악 2.01(18.2/25.4), balanced 1.69(20.5/28.6); s=1.5 최악 2.14, balanced 1.44. B(t_rs 1us, eff70/100): 2+2링크 13.0/18.3, 3+2링크 19.2/26.8, 3+1링크 단방향 최악(62hop) 16.5/21.8·최선(32hop) 18.2/24.8, 2포트 1.5배속+2링크=3+2링크; 3+1링크가 2+2링크를 이기는 조건 t_rs<2.90/2.03us. C: tau=2.3(n=3 p=0.74, n=4 p=0.64)에서 독립 라우팅 x1.52/x1.34(eff100), 완전 상관 x1.35/x1.02; eff70은 x1.51/x1.33와 x1.89/x1.42; p=0.8에서 독립 n=3 x1.62·n=4 x1.72. n=2는 tau<=2라 2.3 불가. mutation 6/6 검출.
+- **관찰**: 라우팅 편향의 위험은 expert id와 인기도의 배치 상관에 있다: 임의 배치 평균은 둔감하나(1.82~1.85) 한 번의 불운한 배치는 최악 2.14까지 나빠지고, 인기도를 알면 balanced 배치가 균일 가정보다 낫다. MTP는 512 GMAC/s에서 n>=3부터 연산 한계가 되어(cmp 43~85 ms) 배수가 tau보다 크게 낮다. 4포트 한도에서는 가중치 포트 3 + 링크 1(단방향 ring)이 2+2보다 빠르나 단방향 ring 지연이 손익분기(2~2.9us) 안이어야 한다.
+- **의견 / 해석 (확신도)**: MTP 1.5~1.8배 가정은 하한 쪽(독립 라우팅 tau=2.3에서 1.3~1.5)이 더 현실적이다. 구성 선택은 hop 지연 측정 전에는 3+1링크(단방향)를 후보로 올리되 2+2링크를 fallback으로 둔다. expert 인기도를 측정해 balanced 배치를 만드는 profiler는 별도 과제로 제안한다.
+- **정정 · 한계**: 이론 모델이며 측정 아님. Zipf 형태·층별 동일 인기도·배치 가능성, n토큰의 상관 정도(독립/완전 상관 두 극단), 1 MTP 층의 연쇄 재사용, GDN 상태 rollback 비용 미반영, t_rs 단일값, 단방향 ring 62hop 최악 규약은 가정. 완전 상관이 배수의 상한이 아니다(연산 한계로 오히려 낮음).
+- **영향 · 후속**: V-DP28. prof/qwen38_sensitivity.py, 문서 섹션, 검증표/엑셀/raw. 기존 production·모델 불변; quick 재실행 없음(E51 50/50).
+- **원본 데이터 (docs/experiments/raw/)**: qwen38_sensitivity_e59.out
 
 ## 3. 판단 이력 (제가 드린 의견의 정정)
 
