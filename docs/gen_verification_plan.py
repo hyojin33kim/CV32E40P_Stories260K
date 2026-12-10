@@ -22,6 +22,7 @@ ROWS = [
  ('V-T3', 'L0 도구 점검', '도구', '시험이 틀림을 잡는지(변이 시험)', '기대값 또는 RTL을 일부러 훼손한 뒤 단위 시험 실행', '불일치가 검출됨', 'w8/test_w8_gemv.c, w8/run_test_w8.py', '통과',
   '불일치 1,019건 검출', '새 단위 시험을 추가할 때마다 반복'),
  # ---- profiling accounting (not model/RTL validation)
+ ('V-DP25', 'L0 도구 점검', 'Profile P0 대표 mapping', 'FP8×FP8 K32 C 후보와 output16/K512 SRAM·bank·DMA mapping', 'check_deepseek_fp8_mapping.py; Fraction binary32 RNE·C O0/O2·byte software memory·변이', 'dot12/K32 state·invalid8/canary·matrix3·변이8 검출', 'prof/deepseek_fp8_ref.c/deepseek_fp8_mapping.py/check_deepseek_fp8_mapping.py; docs/DEEPSEEK_P0_MATRIX_MAPPING.md', '부분', 'E56 P0첫기준4K/B1/1tps선택. 대표8192MAC/load8736B/store32B/pack추가16384B;32KiB arena payload17024B/span20KiB;4×32bit Wbank 제안', 'GPU/원본수치동등성·실제SRAM/AXI·RTL/timing·P0속도는미검증. 8018cycles는가정직렬모델. A전체512KiB물리배치아님·합성보류;12-10 기존production quick50/50 OK·exit0·delta0/source cache없어hash·AST 재검사미실행'),
  ('V-DP1', 'L0 도구 점검', 'Profile 계산', 'DeepSeek 정적 비용표와 reference/최적화 분리', 'python3 prof/check_deepseek_budget.py; 행렬 그룹 독립 합계, grouped output, expert calls/copies, scale padding, context 경계, 계산값 오류 주입 3종', '산술·경계 검사 통과 및 변이 검출; 모델 실행 shape·수치와 실제 trace는 후속 검증', 'prof/deepseek_budget.py, prof/check_deepseek_budget.py, docs/DEEPSEEK_PROFILE_ANALYSIS.md', '부분', '행렬 소계 16,129,982,464 MAC/token, cold 가중치 15,729,942,528 B/token(계산). 산술 검사 통과, scale/expert/grouped output 변이 3종 검출(E29)', '정적 계산만 검증. upstream 모델 실행·실제 trace·RTL 측정·prefill은 미실행. 기존 quick 회귀를 재실행하지 않음'),
  # ---- L1 unit
  ('V-U1', 'L1 단위', 'RTL', 'VFU(expf, softmax, SiLU, 나눗셈, 나눗셈+softmax)', 'RISC-V 소프트웨어 결과와 비교. 7개 명령 전부, softmax 계열 벡터 길이 1, 2, 8, 512와 무작위 1~512 포함. 규모는 quick/standard/full로 선택', '비트 단위 일치', 'vfu/run_test.py (reproduce.sh)', '통과',
@@ -125,6 +126,7 @@ ROWS = [
 # registry of the NEW tests (rows V-F1.. in ROWS): priority, work estimate (ESTIMATE, not measured), prerequisite decision, last update.
 # Status and result text are taken from ROWS (single source). Update the ROWS entry (status, evidence) when a result comes in and the date in NEW_META, then rerun this script.
 NEW_META = {
+ 'V-DP25': (1, 'C 후보·대표tile software mapping; RTL 미착수', '소유자 go: FP8×FP8보완/P0첫기준/대표mapping', '2026-12-10'),
  'V-DP23': (1, '실측속성+조건부자원계산; 원본커널 미실행', '소유자 RTX3060 설치 전 BF16점검 승인', '2026-12-09'),
  'V-DP24': (1, '이론 모델·사전등록 보정 불합격; 연산항/DDR5 미검증', '소유자 Qwen 정적 profile 지시서 go', '2026-12-09'),
  'V-DP22': (1, '수치 경계·폭·반례 분석; R02 미완료', '소유자 합성 보류·Profile 우선', '2026-12-09'),

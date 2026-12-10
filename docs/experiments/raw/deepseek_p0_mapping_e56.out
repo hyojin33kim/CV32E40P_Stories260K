@@ -1,0 +1,17 @@
+PASS rational binary32 RNE / C O0 O2 dot cases 12 all K32 states; invalid8/canaries
+PASS mapped matrix cases [{"conditional_cycles": 8018, "event_sha256": "9543f91247bd441564134eda5a927ae51a8ab71a04667b8604e5bc82d7d3169f", "id": "m16_k512_offset0", "k": 512, "load_bytes": 8736, "m_start": 0, "macs": 8192, "output_sha256": "82ce14426b25c611f9639cacd6814a00de0200d1e5e71cf1af5710cc6dbc7a9d", "pack_extra_bytes": 16384, "rows": 16, "schedules": [{"assumptions": "16 lanes; MAC II4; FP latency4; serial DMA16B/cycle startup24/service; no overlap; no timing proof", "checkpoint": 8, "compute": 2256, "load_store": 2080, "pack": 2560, "total": 7960, "zero_fill": 1056}], "services": 43, "store_bytes": 32, "tiles": 1}, {"conditional_cycles": 9743, "event_sha256": "87889890f066f4c36b8d6a147037ce44f17974fab278c1e7dd898a8554fbe511", "id": "m8_k640_offset16", "k": 640, "load_bytes": 5800, "m_start": 16, "macs": 5120, "output_sha256": "b1d1990a6650a3cf54657e2131dae71774844c253a9b4d1d9ff061f88e5a31b8", "pack_extra_bytes": 20480, "rows": 8, "schedules": [{"assumptions": "16 lanes; MAC II4; FP latency4; serial DMA16B/cycle startup24/service; no overlap; no timing proof", "checkpoint": 4, "compute": 2256, "load_store": 1160, "pack": 2560, "total": 7036, "zero_fill": 1056}, {"assumptions": "16 lanes; MAC II4; FP latency4; serial DMA16B/cycle startup24/service; no overlap; no timing proof", "checkpoint": 4, "compute": 564, "load_store": 412, "pack": 640, "total": 2676, "zero_fill": 1056}], "services": 36, "store_bytes": 16, "tiles": 2}, {"conditional_cycles": 16596, "event_sha256": "af53865e681a1ba1550a655f405904e6b04bf115f3c9fe142f4c3a81a8c4d0ff", "id": "m3_k1280_offset32", "k": 1280, "load_bytes": 5200, "m_start": 32, "macs": 3840, "output_sha256": "908e1c5a70a44c58ec60ba7ee27370795b8c5ebfc40c803ddca44c8baa07654c", "pack_extra_bytes": 40960, "rows": 3, "schedules": [{"assumptions": "16 lanes; MAC II4; FP latency4; serial DMA16B/cycle startup24/service; no overlap; no timing proof", "checkpoint": 2, "compute": 2256, "load_store": 574, "pack": 2560, "total": 6448, "zero_fill": 1056}, {"assumptions": "16 lanes; MAC II4; FP latency4; serial DMA16B/cycle startup24/service; no overlap; no timing proof", "checkpoint": 2, "compute": 2256, "load_store": 501, "pack": 2560, "total": 6375, "zero_fill": 1056}, {"assumptions": "16 lanes; MAC II4; FP latency4; serial DMA16B/cycle startup24/service; no overlap; no timing proof", "checkpoint": 2, "compute": 1128, "load_store": 276, "pack": 1280, "total": 3742, "zero_fill": 1056}], "services": 30, "store_bytes": 6, "tiles": 3}]
+DETECTED C NO_CLEAR
+DETECTED C NO_WEIGHT_SCALE
+DETECTED C EARLY_BF16
+DETECTED mapping bank_lane_swap
+DETECTED mapping drop_weight_scale_stride
+DETECTED mapping round_checkpoint_bf16
+DETECTED mapping drop_partial_beats
+DETECTED mapping omit_pack_traffic
+PASS offline numeric/mapping and 8 mutations; upstream source hash/AST re-audit NOT RUN (cache missing)
+PASS E56 reconciliation: original E54/V-DP24 renamed E56/V-DP25; upstream source re-audit NOT RUN (cache missing)
+PASS main experiment/verification rows preserved; E56/V-DP25 unique
+PASS source/artifact hashes; FP8 implementation identical to original PR
+wrote /tmp/deepseek-pr50-reconcile/docs/VERIFICATION_PLAN.md
+wrote /tmp/deepseek-pr50-reconcile/docs/EXPERIMENT_LOG.md
+PASS regenerated Markdown deterministic
