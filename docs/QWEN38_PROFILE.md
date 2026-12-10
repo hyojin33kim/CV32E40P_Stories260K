@@ -100,5 +100,8 @@ owner 승인으로 transformers `main` 브랜치의 `modeling_qwen3_5_moe.py`(10
 - 3단 합격선은 그대로 불합격으로 기록했다. 다음 중 새 사전등록 시험을 열지 결정 필요: (a) 보정 목적을 "DDR 대역폭 배율"로 한정하고 가중치 단계(95,879)만 비교, (b) 연산 항(softmax/QK/AV per-position cycle)을 포함한 확장 모델. 어느 쪽도 이번 불합격의 합격 기준을 바꾸지 않는다.
 - Qwen attention/GDN 연산 한계 검토(연산 항 추가) 착수 여부.
 
+## 수치 기준 (E63)
+합성 데이터 수치 기준 v0.1(FP8×FP4 GEMV, GDN 상태 형식, 라우터, exp LUT)은 [QWEN38_NUMERIC_REFERENCE.md](QWEN38_NUMERIC_REFERENCE.md)에 둔다. 실제 가중치·GPU 일치는 미검증이다.
+
 ## 재현
 `python3 -I prof/check_qwen38_inventory.py`, `python3 -I prof/qwen38_tile_model.py --opmap prof/qwen38_opmap.csv --config prof/qwen38_config.json`, `python3 -I prof/check_qwen38_tile_model.py`, `python3 -I prof/qwen38_calibration.py --check`. 원본 출력: `docs/experiments/raw/qwen38_profile_e54.out`.

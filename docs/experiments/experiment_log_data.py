@@ -650,6 +650,17 @@ EXPERIMENTS.append(dict(
  raw='qwen38_sensitivity_e59.out'))
 
 EXPERIMENTS.append(dict(
+ id='E63',date='2026-12-10',topic='Qwen3.8 수치 기준 v0.1: FP8xFP4 block32 GEMV, GDN delta rule 상태 형식, 라우터 동점 규칙, exp LUT (합성 데이터)',
+ purpose='owner 승인(2026-12-10)으로 GPU·다운로드 없이 bit-exact 소프트웨어 수치 기준의 첫 판을 만들고, 정책(블록 누적 순서, GDN 상태 형식, 동점 규칙)이 오차에 미치는 영향을 잰다.',
+ setup='prof/qwen38_numeric_ref.py(numpy, 합성 입력 seed 1). N1 E4M3 활성 x E2M1 가중치 block32 E8M0 scale 산술 구현 R과 표/Fraction 구현 X. N2 transformers torch_recurrent_gated_delta_rule 소스 읽기 기반 FP32 순차 기준 R과 float64 행렬형 X, T=256 dk=dv=128. N3 softmax·top-10·재정규화. N4 256항 exp LUT. N5 합성 가중치 형식 비교. mutation 11.',
+ result='N1: R=X 일치(인코딩 996점, GEMV 4~6행), 블록 dot은 int32 안의 정수(최대 8.8e7). K=8192 24행에서 seq32와 정확합의 BF16 출력 동일, 반올림 전 최대 상대차 1.28e-7. N2 상태 형식별 최대 상대 출력 오차: FP32 3.7e-7, FP16 3.1e-4, BF16 3.4e-3. N3 동점은 낮은 인덱스 우선, 재정규화 합 1. N4 LUT 최대 상대 오차 1.0~3.3e-6, GDN decay 적용 시 1.9e-6, softmax top-10 동일. N5 합성 상대 RMSE 가우시안 FP4+E8M0 0.116/FP4+BF16 0.101/INT4 0.096, 두꺼운 꼬리 0.139/0.104/0.131. mutation 11/11 검출.',
+ observation='GDN 상태를 BF16으로 저장하면 FP32보다 약 9000배 나쁘다(합성 입력): 579MB/seq 상태 축소는 FP16까지가 후보이며 정확도 비용이 있다. 블록 dot이 정수 정확이라 bit-exact 쟁점은 블록 누적 순서뿐이고, 하드웨어 트리 합이면 seq32와 비트 일치가 깨질 수 있다. E8M0 scale은 합성 입력에서 BF16 scale보다 오차를 15~34% 키웠다.',
+ opinion='가중치 4-bit 형식·scale은 실제 expert 조각(별도 승인)으로 비교하기 전까지 확정하지 않는다. 블록 누적 순서와 GDN 상태 FP32를 v1 기준 정책으로 제안한다.',
+ caveat='합성 데이터, 실제 모델 값·정확도 아님. GDN 헤드 1개·시드 1개. 정책 서술은 transformers main 소스 읽기이며 체크포인트와 다를 수 있다. MTP·RMSNorm·conv1d·chunk 형식·softplus/sigmoid/SiLU 하드웨어 후보 미포함. GPU/fla 커널과의 일치 미검증. 정확합 정책은 Fraction->fp64->fp32 이중 반올림.',
+ impact='V-DP31. prof/qwen38_numeric_ref.py, docs/QWEN38_NUMERIC_REFERENCE.md, 검증표/엑셀/raw. production 불변; quick 재실행 없음(E60 PR55에서 50/50).',
+ raw='qwen38_numeric_ref_e63.out'))
+
+EXPERIMENTS.append(dict(
  id='E62',date='2026-12-10',topic='Qwen3.8 링크 payload 직렬화와 hot expert 복제 분석, E59 Part B hop 오류 정정',
  purpose='GPU 없이 가능한 두 분석(owner 승인): 링크 payload 16KB 직렬화가 3+1 대 2+2 결정을 바꾸는지, 타일 DDR 여유로 인기 expert를 복제하면 라우팅 편향이 얼마나 회복되는지.',
  setup='prof/qwen38_link_repl.py(sensitivity 재사용). D: 전달 모델 lump/cut-through/store-and-forward, payload 16KB와 64KB(4토큰), 링크 56GB/s(포트와 동일 가정), t_hop 0.1~1us, 닫힌식 손익분기. E: DDR 64GB, 예약 4GB, 4-bit expert 25.17MB x 93층, 복제 r=0/2/4/8, Zipf 0.5/1/1.5, 배치 3종, 6000 trial. mutation 6 + sensitivity 재검증 6.',

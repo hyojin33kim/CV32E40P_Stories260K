@@ -67,6 +67,7 @@
 | E57 | 2026-12-10 | Qwen3.8 전사 config·연산표를 원본 config/index/shard 헤더와 대조 | config 21개 키 불일치 0. layer_types=4층마다 full(23)/linear(69), 92층 모두 텐서 계열 일치. index 텐서 1,609개·shard 213개가 config에서 독립 유도한 이름집합과 같고 total_size 4,892,365,4 | qwen38_original_e57.out |
 | E58 | 2026-12-10 | DeepSeek 행렬 형식·bank port·phase mapping 확장 | formats5·matrix15/row30 O0/O2·독립기준 일치,invalid/canary10. byte좌표/DMA256B·양쪽4KiB/18shape·3692event 검사, C변이3+모델변이8 총11검출. FP4/FP8/BF16/FP32/router span132 | deepseek_matrix_formats_e58.out |
 | E59 | 2026-12-10 | Qwen3.8 타일 모델의 세 가정 민감도: 라우팅 편향, 가중치 포트 대 ring 링크, MTP 실효 배수 | A: s=1.0에서 clustered 4.28(10.0/14.1 tok/s), random 평균 1.85(19.3/26.9)·16순열 최악 2.01(18.2/25.4), balanced 1.69(20.5/28.6); s=1.5 최악 2.14, balanced 1.44. | qwen38_sensitivity_e59.out |
+| E63 | 2026-12-10 | Qwen3.8 수치 기준 v0.1: FP8xFP4 block32 GEMV, GDN delta rule 상태 형식, 라우터 동점 규칙, exp LUT (합성 데이터) | N1: R=X 일치(인코딩 996점, GEMV 4~6행), 블록 dot은 int32 안의 정수(최대 8.8e7). K=8192 24행에서 seq32와 정확합의 BF16 출력 동일, 반올림 전 최대 상대차 1.28e-7. N2 상태 형식별 최대 상대 출력 오차: FP32 | qwen38_numeric_ref_e63.out |
 | E62 | 2026-12-10 | Qwen3.8 링크 payload 직렬화와 hot expert 복제 분석, E59 Part B hop 오류 정정 | D: 직렬화 0.293us/hop. cut-through는 phase당 +0.29us뿐이라 tok/s -0.1~-0.3%; store-and-forward는 hop마다 부과되어 B(3+2) 26.8->26.2(t_hop 1us, eff100), 3+1 단방향 24.9- | qwen38_link_repl_e62.out |
 | E60 | 2026-12-09 | 260K DDR board 합성 실행 준비·host 자원 점검 | shell syntax PASS, manifest89개 생성·복사 hash 확인. Vivado process0, AC/DC sleep0. Windows free physical1960940KiB/free virtual1516124KiB로 부족하여 실제 Vivado는 실 | zcu104_ddr_synth_preflight_e60.out |
 | E61 | 2026-12-10 | DeepSeek 사전배치 weight image·scale 소유권·COPY 계약 | 6경로×4shape image24 lossless왕복·COPY773·C O2/Fraction 수치18행 일치. header/scale/소유권·초중마지막CQ오류·4GiB초과주소 검사,변이12검출. K-tail초과COPY변이가수치검사에서탈출해정확byte예산검사보강후검출.  | deepseek_weight_image_e61.out |
@@ -755,6 +756,17 @@
 - **정정 · 한계**: 이론 모델이며 측정 아님. Zipf 형태·층별 동일 인기도·배치 가능성, n토큰의 상관 정도(독립/완전 상관 두 극단), 1 MTP 층의 연쇄 재사용, GDN 상태 rollback 비용 미반영, t_rs 단일값, 단방향 ring 62hop 최악 규약은 가정. 완전 상관이 배수의 상한이 아니다(연산 한계로 오히려 낮음). [정정 2026-12-10, E62] B의 3+1링크 단방향 hop 수가 phase당 62로 입력되었다(62는 층당 값, phase당은 31). 정정 후 3+1링크 단방향 최악은 18.2/24.9 tok/s(eff70/100), 3+1이 2+2를 이기는 조건은 t_rs<8.9/6.2us이며 위 2.0~2.9us와 최선 32hop 사례는 폐기. A·C 결과는 영향 없음.
 - **영향 · 후속**: V-DP28. prof/qwen38_sensitivity.py, 문서 섹션, 검증표/엑셀/raw. 기존 production·모델 불변; quick 재실행 없음(E51 50/50).
 - **원본 데이터 (docs/experiments/raw/)**: qwen38_sensitivity_e59.out
+
+### E63 Qwen3.8 수치 기준 v0.1: FP8xFP4 block32 GEMV, GDN delta rule 상태 형식, 라우터 동점 규칙, exp LUT (합성 데이터) (2026-12-10)
+
+- **목적**: owner 승인(2026-12-10)으로 GPU·다운로드 없이 bit-exact 소프트웨어 수치 기준의 첫 판을 만들고, 정책(블록 누적 순서, GDN 상태 형식, 동점 규칙)이 오차에 미치는 영향을 잰다.
+- **구성 / 명령**: prof/qwen38_numeric_ref.py(numpy, 합성 입력 seed 1). N1 E4M3 활성 x E2M1 가중치 block32 E8M0 scale 산술 구현 R과 표/Fraction 구현 X. N2 transformers torch_recurrent_gated_delta_rule 소스 읽기 기반 FP32 순차 기준 R과 float64 행렬형 X, T=256 dk=dv=128. N3 softmax·top-10·재정규화. N4 256항 exp LUT. N5 합성 가중치 형식 비교. mutation 11.
+- **결과 (측정값)**: N1: R=X 일치(인코딩 996점, GEMV 4~6행), 블록 dot은 int32 안의 정수(최대 8.8e7). K=8192 24행에서 seq32와 정확합의 BF16 출력 동일, 반올림 전 최대 상대차 1.28e-7. N2 상태 형식별 최대 상대 출력 오차: FP32 3.7e-7, FP16 3.1e-4, BF16 3.4e-3. N3 동점은 낮은 인덱스 우선, 재정규화 합 1. N4 LUT 최대 상대 오차 1.0~3.3e-6, GDN decay 적용 시 1.9e-6, softmax top-10 동일. N5 합성 상대 RMSE 가우시안 FP4+E8M0 0.116/FP4+BF16 0.101/INT4 0.096, 두꺼운 꼬리 0.139/0.104/0.131. mutation 11/11 검출.
+- **관찰**: GDN 상태를 BF16으로 저장하면 FP32보다 약 9000배 나쁘다(합성 입력): 579MB/seq 상태 축소는 FP16까지가 후보이며 정확도 비용이 있다. 블록 dot이 정수 정확이라 bit-exact 쟁점은 블록 누적 순서뿐이고, 하드웨어 트리 합이면 seq32와 비트 일치가 깨질 수 있다. E8M0 scale은 합성 입력에서 BF16 scale보다 오차를 15~34% 키웠다.
+- **의견 / 해석 (확신도)**: 가중치 4-bit 형식·scale은 실제 expert 조각(별도 승인)으로 비교하기 전까지 확정하지 않는다. 블록 누적 순서와 GDN 상태 FP32를 v1 기준 정책으로 제안한다.
+- **정정 · 한계**: 합성 데이터, 실제 모델 값·정확도 아님. GDN 헤드 1개·시드 1개. 정책 서술은 transformers main 소스 읽기이며 체크포인트와 다를 수 있다. MTP·RMSNorm·conv1d·chunk 형식·softplus/sigmoid/SiLU 하드웨어 후보 미포함. GPU/fla 커널과의 일치 미검증. 정확합 정책은 Fraction->fp64->fp32 이중 반올림.
+- **영향 · 후속**: V-DP31. prof/qwen38_numeric_ref.py, docs/QWEN38_NUMERIC_REFERENCE.md, 검증표/엑셀/raw. production 불변; quick 재실행 없음(E60 PR55에서 50/50).
+- **원본 데이터 (docs/experiments/raw/)**: qwen38_numeric_ref_e63.out
 
 ### E62 Qwen3.8 링크 payload 직렬화와 hot expert 복제 분석, E59 Part B hop 오류 정정 (2026-12-10)
 

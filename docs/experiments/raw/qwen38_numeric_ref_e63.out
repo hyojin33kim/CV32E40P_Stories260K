@@ -1,0 +1,37 @@
+## qwen38_numeric_ref.py (report; synthetic data, seed 1)
+== N1 format cross-check and GEMV (K=512, 6 rows; independent R vs X)
+  R(exact) vs X: mismatches 0/6
+  K=8192, 24 rows: seq32 vs exact differ in BF16 for 0 rows (worst rel diff 0.00e+00); before the BF16 rounding the worst rel diff is 1.28e-07 (256 blocks, 2^-24 = 6.0e-08)
+== N2 gated delta rule, T=256, dk=dv=128 (synthetic q,k,v; A from the init range, dt_bias=1)
+  A=0.201
+  state fp32: max rel output error vs float64 3.705e-07, state 1.274e-07
+  state fp16: max rel output error vs float64 3.055e-04, state 5.144e-04
+  state bf16: max rel output error vs float64 3.355e-03, state 3.560e-03
+  fp32 state with the LUT exp for the decay: max rel output error vs float64 1.895e-06
+== N3 router
+  top10 [434, 159, 17, 288, 175, 439, 232, 170, 40, 351], weights sum 1.0000000
+  top10 with the LUT exp in the softmax is identical: True
+== N4 exp LUT (256 entries, linear interpolation)
+  x in [-30,0]: max rel error 3.295e-06
+  x in [-1,1]: max rel error 1.031e-06
+  x in [0,10]: max rel error 1.458e-06
+== N5 synthetic weight formats (block 32, relative RMSE; NOT model accuracy)
+  gaussian: fp4_e8m0=0.1163, fp4_bf16=0.1009, int4_bf16=0.0959
+  heavy tail (student-t df=4): fp4_e8m0=0.1387, fp4_bf16=0.1035, int4_bf16=0.1307
+rc=0
+
+## qwen38_numeric_ref.py --check
+regression checks N1-N4 OK (state drift fp32/fp16/bf16 = 3.70e-07/3.05e-04/3.35e-03, LUT 3.52e-06)
+  mutation DETECTED  N1 E2M1 ties rounded up instead of to even: N1 e2m1 R!=X at 0.25
+  mutation DETECTED  N1 E4M3 saturation removed: N1 e4m3 R!=X at -487.36849587091814: 255 vs 254
+  mutation DETECTED  N1 weight scale omitted: N1 gemv R != X
+  mutation DETECTED  N1 activation scale exponent one too small (clipping): N1 scale covers the range without clipping
+  mutation DETECTED  N2 decay applied after kv read: N2 fp32 reference vs float64 matrix form: 2.72e-02
+  mutation DETECTED  N2 beta ignored: N2 fp32 reference vs float64 matrix form: 1.26e+00
+  mutation DETECTED  N2 q scale 1/sqrt(dk) missing: N2 fp32 reference vs float64 matrix form: 1.03e+01
+  mutation DETECTED  N2 l2 norm missing: N2 fp32 reference vs float64 matrix form: 3.15e+13
+  mutation DETECTED  N3 ties go to the highest index: N3 tie order [300, 7, 3, 26, 25, 24, 23, 22, 21, 20]
+  mutation DETECTED  N3 renormalisation skipped: N3 renormalised sum 0.6224016025662422
+  mutation DETECTED  N4 LUT without interpolation: N4 LUT error 2.70e-03
+mutations detected all (11)
+rc=0

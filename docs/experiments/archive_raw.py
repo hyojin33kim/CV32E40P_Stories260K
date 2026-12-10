@@ -31,6 +31,7 @@ DESC = {
     'deepseek_matrix_formats_e58.out': 'E58 offline matrix formats5,scalar C O0/O2/Fraction matrix15,port/DMA/shape18/phase3692,mutations11; no GPU or physical SRAM/tps validation',
     'deepseek_p0_quick_e56.out': 'E56 PR50 reconciliation existing-production quick regression:50/50 OK,exit0,reported cycle delta0; no new FP8 RTL/GPU validation',
     'deepseek_p0_mapping_e56.out': 'E56 FP8xFP8 CPU candidate and P0 representative software matrix mapping:12 numeric/3 matrix cases,8 faults; no GPU/RTL/timing',
+    'qwen38_numeric_ref_e63.out': 'E63 Qwen3.8 numeric reference v0.1 on SYNTHETIC data: FP8xFP4 block-32 GEMV (R vs independent X), gated delta rule state format FP32/FP16/BF16, router tie rule, exp LUT, weight format comparison; 11 mutations; no checkpoint weights',
     'qwen38_link_repl_e62.out': 'E62 Qwen3.8 link payload serialisation (lump/cut-through/store-and-forward, 3+1 vs 2+2 break-even) and hot-expert replication (Zipf, 3 placements, r up to DDR spare); 6 mutations; also E59 Part B re-run after the hop correction; theory only',
     'qwen38_sensitivity_e59.out': 'E59 (Part B superseded by E62: 3+1 unidirectional hops were doubled) Qwen3.8 sensitivity of the tile model: routing skew (Zipf, 3 placements), weight ports vs ring links, MTP effective multiplier at 512 GMAC/s; 6 mutations; theory only',
     'qwen38_original_e57.out':'E57 Qwen3.8 transcribed config, operator map and tensor shapes vs the ORIGINAL config.json / index.json / 6 shard headers (O1-O6, 9 mutations); theory inputs only, no weights',
