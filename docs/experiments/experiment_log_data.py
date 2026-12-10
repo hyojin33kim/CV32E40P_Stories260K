@@ -650,6 +650,17 @@ EXPERIMENTS.append(dict(
  raw='qwen38_sensitivity_e59.out'))
 
 EXPERIMENTS.append(dict(
+ id='E66',date='2026-12-10',topic='Qwen3.8 4-bit 가중치 형식 비교를 깊은 층(layer 45, 91)에서 반복, 거의 0인 gate/up 채널의 구조 확인',
+ purpose='E64가 layer 0(expert 3개)뿐이고 gate_up 행의 59~73%가 거의 0이라 대표성이 의심되었다. 깊은 층에서 E4M3 scale 결정이 유지되는지, 거의 0인 행이 층 특이적인지 확인한다.',
+ setup='owner 승인 다운로드 301,989,888 B(저장소 밖): layer 45 expert 0·256, layer 91 expert 0의 gate_up_proj·down_proj BF16(Range). prof/qwen38_weight_format_real.py에 --spec 추가, 같은 형식 6종 비교와 channel_check(gate 절반/up 절반의 거의 0인 행 인덱스 일치, 해당 down_proj 열 크기). layer 0 재실행으로 E64 수치 재현 확인. mutation 4(기존).',
+ result='깊은 층 6텐서 평균 출력 상대 RMSE: FP4+E8M0 올림 0.1172(BF16 scale 대비 x1.18), E8M0 최근접 0.1228(x1.24), FP4+BF16 scale 0.0991, INT4+BF16 0.0956(x0.965), E8M0 16블록 0.1131(x1.14), FP4+E4M3 scale 0.0997(x1.007). layer 0(E64)은 x1.40/x1.03. 가중치 첨도 3.5~13.7(layer 0은 22~118). 거의 0인 gate_up 행(최댓값<1e-6): layer 45 e0 2310/4096, e256 526, layer 91 e0 340 (down은 0). gate 절반과 up 절반의 수가 같고(1155/1155, 263/263, 170/170) 인덱스 집합이 일치하며, 그 채널의 down_proj 열 최대값은 L45에서 1e-7 이하(살아 있는 채널 열 최소 1.7e-2 이상). layer 0 재실행은 E64와 동일(0.0840, x1.028). mutation 4/4 검출.',
+ observation='E4M3 block scale 결정은 깊은 층에서도 유지된다(BF16 scale과 0.7% 차이, E8M0는 +18%). E8M0의 불리함은 가중치가 얼마나 두꺼운 꼬리인지에 따라 달라 layer 0(+40%)보다 작다. 거의 0인 행은 layer 0만의 현상이 아니며 gate/up/down이 같은 중간 채널에서 함께 비어 있는 구조적 패턴이다(비율은 expert마다 8~73%).',
+ opinion='E4M3 scale 채택 근거가 더 단단해졌다. 중간 채널이 구조적으로 비어 있다면 DDR에서 읽는 가중치 바이트를 줄일 여지가 있으나, 표본이 expert 6개뿐이고 값이 정확히 0이 아니라(최댓값 1e-9~1e-6) 이득을 말할 단계가 아니다. 층·expert를 넓게 표집(행 단위 Range 소량)해 비율 분포를 재는 후속 조사를 제안한다.',
+ caveat='표본: layer 45(2개), layer 91(1개) expert 3개로 총 6텐서; layer 0 3개와 합쳐도 12텐서. 같은 expert 인덱스 0이 여러 층에 있으나 대표성은 미확인. 오차는 백색 가우시안 활성 기준 대용치이며 task 정확도 아님, RTN만 비교. 거의 0인 채널의 원인(pruning/학습 결과/저장 방식)은 미확인이며 정확히 0이 아니다(zero_frac 0.0000). 임계값 1e-6은 임의 선택이다. layer 0의 gate 절반 수와 up 절반 수가 일부 expert에서 1~2 차이났고, layer 0과 layer 91 expert 0은 살아 있는 채널의 down 열 최솟값(1e-6 안팎)이 죽은 채널과 구분되지 않아 경계가 모호하다(layer 45만 구분이 뚜렷).',
+ impact='V-DP34. prof/qwen38_weight_format_real.py(--spec, channel_check 추가, 기존 결과 불변), 문서, 검증표/엑셀/raw. production 불변; quick 재실행 없음(E60 PR55에서 50/50).',
+ raw='qwen38_weight_format_deep_e66.out'))
+
+EXPERIMENTS.append(dict(
  id='E65',date='2026-12-10',topic='Qwen3.8 수치 기준 v0.2: E4M3 가중치 block scale + 텐서 FP32 scale 구현과 정수 상한 재검증, 실제 텐서 동적 범위',
  purpose='owner 결정(2026-12-10: E4M3 scale 채택, 면적 부담 시 E8M0 복귀)에 따라 수치 기준에 E4M3 weight scale을 구현하고 블록 정수 dot이 int32 안에서 정확한지 재검증한다.',
  setup='prof/qwen38_numeric_ref.py v0.2: 블록 항=I x 가수(1..15) x 2^(...), 텐서 scale은 누적 후 1회 곱, scale code RNE 및 최소 subnormal 클램프. 독립 구현 X(표/Fraction), E64 벡터화 양자화기와 스칼라 정책 교차검증, 합성 입력과 실제 layer 0 expert 텐서 6개(E64 다운로드, 저장소 밖)로 실행. mutation 15(신규 4).',

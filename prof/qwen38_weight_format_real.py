@@ -120,21 +120,48 @@ def evaluate(w, rs):
     return out
 
 
-def report(data):
+def parse_spec(spec):
+    """'0:0,256,511' or '45:0,256;91:0' -> [(layer, [experts])]"""
+    return [(int(a.split(":")[0]), [int(e) for e in a.split(":")[1].split(",")]) for a in spec.split(";")]
+
+
+def channel_check(data, layer, e, thr=1e-6):
+    """are the almost-zero gate_up rows the same intermediate channels in the gate half and the up half, and are the
+    matching down_proj columns almost zero too? (fused gate_up rows 0-2047 = first half, 2048-4095 = second half)"""
+    gu = load_bf16(f"{data}/layer{layer}_gate_up_expert{e}.bf16", (4096, 8192))
+    dn = load_bf16(f"{data}/layer{layer}_down_expert{e}.bf16", (8192, 2048))
+    ra = np.abs(gu).max(axis=1)
+    d1, d2 = ra[:2048] < thr, ra[2048:] < thr
+    cols = np.abs(dn).max(axis=0)
+    dead = d1 & d2
+    return dict(n1=int(d1.sum()), n2=int(d2.sum()), both=int(dead.sum()), identical=bool(np.array_equal(d1, d2)),
+                down_dead_cols_amax_max=float(cols[dead].max()) if dead.any() else 0.0,
+                down_alive_cols_amax_min=float(cols[~dead].min()) if (~dead).any() else 0.0)
+
+
+def report(data, spec="0:0,256,511"):
     rs = np.random.RandomState(1)
     rows = []
     for tag, shape in (("gate_up", (4096, 8192)), ("down", (8192, 2048))):
-        for e in (0, 256, 511):
-            p = f"{data}/layer0_{tag}_expert{e}.bf16"
-            sha = hashlib.sha256(open(p, "rb").read()).hexdigest()[:16]
-            w = load_bf16(p, shape)
-            st = stats(w)
-            print(f"== layer0 {tag} expert {e} shape {shape} sha256[:16]={sha} std={st['std']:.4e} kurtosis={st['kurt']:.2f} "
-                  f"amax/std={st['amax_over_std']:.1f} zero_frac={st['zero_frac']:.4f}")
-            ev = evaluate(w, rs)
-            print("   " + "  ".join(f"{f}: w={ev[f][0]:.4f} y={ev[f][1]:.4f}" for f in FORMATS))
-            rows.append((tag, e, ev))
-    print("== mean over the 6 tensors (weight RMSE / output RMSE)")
+        for layer, experts in parse_spec(spec):
+            for e in experts:
+                p = f"{data}/layer{layer}_{tag}_expert{e}.bf16"
+                sha = hashlib.sha256(open(p, "rb").read()).hexdigest()[:16]
+                w = load_bf16(p, shape)
+                st = stats(w)
+                ra = np.abs(w).max(axis=1)
+                print(f"== layer{layer} {tag} expert {e} shape {shape} sha256[:16]={sha} std={st['std']:.4e} kurtosis={st['kurt']:.2f} "
+                      f"amax/std={st['amax_over_std']:.1f} zero_frac={st['zero_frac']:.4f} rows amax<1e-6: {int((ra < 1e-6).sum())}/{shape[0]}"
+                      + (f" (rows 0-2047: {int((ra[:2048] < 1e-6).sum())}, rows 2048-4095: {int((ra[2048:] < 1e-6).sum())})" if tag == "gate_up" else ""))
+                ev = evaluate(w, rs)
+                print("   " + "  ".join(f"{f}: w={ev[f][0]:.4f} y={ev[f][1]:.4f}" for f in FORMATS))
+                rows.append((f"L{layer}.{tag}", e, ev))
+    for layer, experts in parse_spec(spec):
+        for e in experts:
+            c = channel_check(data, layer, e)
+            print(f"== channels layer{layer} expert {e}: dead gate rows {c['n1']}, dead up rows {c['n2']}, dead in both {c['both']}, same index set: {c['identical']}; "
+                  f"down_proj columns of the dead channels: max amax {c['down_dead_cols_amax_max']:.2e}; alive channels: min column amax {c['down_alive_cols_amax_min']:.2e}")
+    print(f"== mean over the {len(rows)} tensors (weight RMSE / output RMSE)")
     base = {f: np.mean([r[2][f][1] for r in rows]) for f in FORMATS}
     for f in FORMATS:
         wm = np.mean([r[2][f][0] for r in rows])
@@ -214,12 +241,13 @@ def self_check():
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--data")
+    ap.add_argument("--spec", default="0:0,256,511", help="layer:experts, e.g. 0:0,256,511 or 45:0,256;91:0")
     ap.add_argument("--check", action="store_true")
     a = ap.parse_args()
     if a.check:
         self_check()
     elif a.data:
-        report(a.data)
+        report(a.data, a.spec)
     else:
         ap.error("give --data DIR or --check")
 
