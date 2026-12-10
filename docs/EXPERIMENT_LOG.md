@@ -67,6 +67,7 @@
 | E57 | 2026-12-10 | Qwen3.8 전사 config·연산표를 원본 config/index/shard 헤더와 대조 | config 21개 키 불일치 0. layer_types=4층마다 full(23)/linear(69), 92층 모두 텐서 계열 일치. index 텐서 1,609개·shard 213개가 config에서 독립 유도한 이름집합과 같고 total_size 4,892,365,4 | qwen38_original_e57.out |
 | E58 | 2026-12-10 | DeepSeek 행렬 형식·bank port·phase mapping 확장 | formats5·matrix15/row30 O0/O2·독립기준 일치,invalid/canary10. byte좌표/DMA256B·양쪽4KiB/18shape·3692event 검사, C변이3+모델변이8 총11검출. FP4/FP8/BF16/FP32/router span132 | deepseek_matrix_formats_e58.out |
 | E59 | 2026-12-10 | Qwen3.8 타일 모델의 세 가정 민감도: 라우팅 편향, 가중치 포트 대 ring 링크, MTP 실효 배수 | A: s=1.0에서 clustered 4.28(10.0/14.1 tok/s), random 평균 1.85(19.3/26.9)·16순열 최악 2.01(18.2/25.4), balanced 1.69(20.5/28.6); s=1.5 최악 2.14, balanced 1.44. | qwen38_sensitivity_e59.out |
+| E67 | 2026-12-10 | Qwen3.8 거의 0인(dead) gate/up 중간 채널의 모델 전체 표집: 층 20 x expert 4 | 80 expert, 채널 5120개: dead 비율 평균 27.9%(expert 기준 표준오차 3.7%, sd 32.8%), expert별 분포는 양극화: 정확히 0%가 22개, 5% 미만 12, 5~25% 14, 25~50% 11, 50~75% 12, 75% 이상 9 | qwen38_dead_channel_e67.out |
 | E66 | 2026-12-10 | Qwen3.8 4-bit 가중치 형식 비교를 깊은 층(layer 45, 91)에서 반복, 거의 0인 gate/up 채널의 구조 확인 | 깊은 층 6텐서 평균 출력 상대 RMSE: FP4+E8M0 올림 0.1172(BF16 scale 대비 x1.18), E8M0 최근접 0.1228(x1.24), FP4+BF16 scale 0.0991, INT4+BF16 0.0956(x0.965), E8M0 16블록 0. | qwen38_weight_format_deep_e66.out |
 | E65 | 2026-12-10 | Qwen3.8 수치 기준 v0.2: E4M3 가중치 block scale + 텐서 FP32 scale 구현과 정수 상한 재검증, 실제 텐서 동적 범위 | 정수 상한 32 x 229376 x 12 x 15 = 1,321,205,760 < 2^31 (산술 확인). R=X 일치(합성 6행, 실제 gate_up K=8192 3행·down K=2048 3행), 실제 행의 최대 블록 정수항 1.13e8/3.2e7, seq32와 정 | qwen38_numeric_ref_v02_e65.out |
 | E64 | 2026-12-10 | Qwen3.8 4-bit 가중치 형식 비교: 실제 expert 가중치 6개 텐서(layer 0)에서 FP4/INT4, E8M0/BF16/E4M3 scale | 6개 텐서 평균 출력 상대 RMSE(bit/weight): FP4+E8M0 올림 32블록 0.1143(4.25), E8M0 최근접 0.1318(4.25), FP4+BF16 scale 0.0817(4.5), INT4+BF16 scale 0.0803(4.5), FP4+E8 | qwen38_weight_format_real_e64.out |
@@ -759,6 +760,17 @@
 - **정정 · 한계**: 이론 모델이며 측정 아님. Zipf 형태·층별 동일 인기도·배치 가능성, n토큰의 상관 정도(독립/완전 상관 두 극단), 1 MTP 층의 연쇄 재사용, GDN 상태 rollback 비용 미반영, t_rs 단일값, 단방향 ring 62hop 최악 규약은 가정. 완전 상관이 배수의 상한이 아니다(연산 한계로 오히려 낮음). [정정 2026-12-10, E62] B의 3+1링크 단방향 hop 수가 phase당 62로 입력되었다(62는 층당 값, phase당은 31). 정정 후 3+1링크 단방향 최악은 18.2/24.9 tok/s(eff70/100), 3+1이 2+2를 이기는 조건은 t_rs<8.9/6.2us이며 위 2.0~2.9us와 최선 32hop 사례는 폐기. A·C 결과는 영향 없음.
 - **영향 · 후속**: V-DP28. prof/qwen38_sensitivity.py, 문서 섹션, 검증표/엑셀/raw. 기존 production·모델 불변; quick 재실행 없음(E51 50/50).
 - **원본 데이터 (docs/experiments/raw/)**: qwen38_sensitivity_e59.out
+
+### E67 Qwen3.8 거의 0인(dead) gate/up 중간 채널의 모델 전체 표집: 층 20 x expert 4 (2026-12-10)
+
+- **목적**: E66에서 gate/up/down이 같은 중간 채널에서 함께 비는 구조가 보였다. 모델 전체에서 얼마나 흔한지, 그리고 DDR에서 읽는 expert 가중치 바이트를 줄일 여지가 있는지 규모를 잰다.
+- **구성 / 명령**: owner 승인 표집 다운로드(승인 약 160 MB, 실제 167,772,160 B): 층 20개(0..91 균등) x 무작위(seed 1) expert 4개의 gate_up_proj에서 연속 8채널 묶음 8개를 gate 절반과 up 절반(행 j, 2048+j)에서 HTTP Range로 읽고 행 최댓값만 남기고 바이트는 버림(prof/fetch_qwen38_rowmax.py). prof/qwen38_dead_channel_stats.py: 채널은 gate행·up행 최댓값이 모두 1e-6 미만이면 dead. 표집 오프셋은 완전 다운로드한 layer 45 expert 256과 128행 비교(불일치 0, 변조 시 검출). mutation 2.
+- **결과 (측정값)**: 80 expert, 채널 5120개: dead 비율 평균 27.9%(expert 기준 표준오차 3.7%, sd 32.8%), expert별 분포는 양극화: 정확히 0%가 22개, 5% 미만 12, 5~25% 14, 25~50% 11, 50~75% 12, 75% 이상 9. 표본 채널이 전부 dead인 expert 2개(layer 81 expert 506, layer 91 expert 71), 50~100% 19개. 층별 평균 0~70%(layer 0 70%, layer 67 0%), 깊이 3등분 29.8/21.8/32.7%. gate와 up이 어긋난 채널은 5120개 중 3개. 임계값 1e-8~1e-3에서 평균 26.5~29.0%. mutation 2/2 검출.
+- **관찰**: 거의 0인 중간 채널은 특정 층의 현상이 아니라 모델 전반의 현상이며 expert 단위로 매우 다르다(어떤 expert는 거의 전부, 어떤 expert는 전혀 없음). gate와 up은 거의 항상 같은 채널에서 함께 비어 있다(0.06% 불일치). 전부 비어 있는 expert도 있다.
+- **의견 / 해석 (확신도)**: dead 채널을 건너뛰도록 DDR에 채널 압축 배치(인덱스 메타데이터 포함)를 하면 expert 가중치 읽기가 최대 약 28% 줄 수 있다(상한: down_proj 열도 같이 건너뛸 수 있다는 가정, 라우터 선택 확률 가중 없음). 디코드가 대역폭 지배라 설계에 큰 변수이지만 상한일 뿐이며 근거가 부족하므로 가정으로 취급하고 후속 확인을 제안한다: (1) 표집한 채널의 down_proj 열 확인, (2) 라우터가 dead expert를 얼마나 선택하는지(실제 활성 분포 필요), (3) 출력 영향(값이 정확히 0이 아님).
+- **정정 · 한계**: expert 80개의 층화 무작위 표집이며 expert당 채널 64개(8x8 묶음)뿐이라 expert별 비율의 표집 오차가 있다(약 +-6%p). 평균의 표준오차는 expert를 독립으로 본 값. 연속 8채널 묶음은 E66의 3개 expert에서 채널이 흩어져 있음(자기상관 약 0)을 근거로 근사 독립으로 봄. down_proj는 표집하지 않음. 임계값 1e-6은 임의 선택(민감도 26.5~29.0%). dead 채널의 원인(pruning, 학습 결과, 저장 방식) 미확인. 가중치 접근 revision을 응답 헤더에서 얻지 못함(HF main 2026-12-10). 라우팅 확률 가중이 없어 실제 토큰당 절감과 다르다. 실제 다운로드는 승인 약 160 MB보다 5% 큰 167.8 MB.
+- **영향 · 후속**: V-DP35. prof/fetch_qwen38_rowmax.py, prof/qwen38_dead_channel_stats.py, 행 최댓값 JSON 2개(숫자만), 문서, 검증표/엑셀/raw. production 불변; quick 재실행 없음(E60 PR55에서 50/50).
+- **원본 데이터 (docs/experiments/raw/)**: qwen38_dead_channel_e67.out
 
 ### E66 Qwen3.8 4-bit 가중치 형식 비교를 깊은 층(layer 45, 91)에서 반복, 거의 0인 gate/up 채널의 구조 확인 (2026-12-10)
 
