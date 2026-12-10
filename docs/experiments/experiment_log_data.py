@@ -650,6 +650,17 @@ EXPERIMENTS.append(dict(
  raw='qwen38_sensitivity_e59.out'))
 
 EXPERIMENTS.append(dict(
+ id='E64',date='2026-12-10',topic='Qwen3.8 4-bit 가중치 형식 비교: 실제 expert 가중치 6개 텐서(layer 0)에서 FP4/INT4, E8M0/BF16/E4M3 scale',
+ purpose='합성 데이터에서 본 E8M0 scale 불리함이 실제 가중치에서도 나오는지 확인하고, 같은 저장량(4.25 bit/weight)에서 더 나은 scale 형식을 찾는다.',
+ setup='owner 승인 다운로드: model-00001/00002 safetensors에서 layer 0 experts 0/256/511의 gate_up_proj([4096,8192])·down_proj([8192,2048]) BF16을 HTTP Range로 301,989,888 B(저장소 밖 폴더, 코드 미실행). prof/qwen38_weight_format_real.py(numpy)로 K방향 block 양자화->복원, 가중치 RMSE와 y=Wx(N(0,1) 활성 64개) 출력 RMSE. 형식 6종. 양자화기를 numeric_ref의 스칼라 인코더와 교차 검증. mutation 4.',
+ result='6개 텐서 평균 출력 상대 RMSE(bit/weight): FP4+E8M0 올림 32블록 0.1143(4.25), E8M0 최근접 0.1318(4.25), FP4+BF16 scale 0.0817(4.5), INT4+BF16 scale 0.0803(4.5), FP4+E8M0 16블록 0.1107(4.5), FP4+E4M3 scale+텐서 FP32 scale 0.0840(4.25). E8M0 올림은 BF16 scale 대비 x1.40(gate_up 약 x1.16, down x1.5~2.3), E4M3 scale은 x1.03. 가중치 첨도 22~118, amax/std 17~39. 양자화기 교차검증 통과, mutation 4/4 검출.',
+ observation='실제 가중치도 두꺼운 꼬리라 2의 거듭제곱 scale은 오차를 약 40% 키운다(합성 15~34%보다 큼). 같은 8비트 scale이라도 E4M3 scale은 BF16 scale 수준(+3%)이고 저장은 4.25 bit/weight로 BF16 scale(4.5)보다 5.6% 작다. INT4와 FP4는 BF16 scale에서 거의 같다(INT4 -2%). 블록 16은 E8M0의 이득이 3%뿐이다.',
+ opinion='v1 가중치 형식 후보를 FP4(E2M1)+E4M3 block32 scale+텐서 FP32 scale로 바꿀 것을 제안한다(E8M0 후보는 철회 권고). 활성 scale은 그대로 E8M0. block dot은 정수 곱 E4M3 가수(8~15)를 곱해도 int32 안(최대 1.3e9<2.1e9)이라 정확 계산이 유지된다(산술 확인, 구현 미검증).',
+ caveat='layer 0의 expert 3개(6텐서)뿐이다: 깊은 층·다른 expert·shared expert·attention 가중치는 미확인. 출력 오차는 백색 가우시안 활성 기준 대용치이며 task 정확도 아님. 양자화는 round-to-nearest만(GPTQ/AWQ 등 보정 미포함). INT4+BF16 scale이 FP4와 같다는 결과는 정수 곱셈 하드웨어 비용 비교를 포함하지 않는다. E4M3 scale의 실제 RTL 비용 미검토. 가중치 파일은 저장소에 없고 sha256 앞 16자리만 raw에 기록.',
+ impact='V-DP32. prof/qwen38_weight_format_real.py, docs/QWEN38_NUMERIC_REFERENCE.md, 검증표/엑셀/raw. production 불변; quick 재실행 없음(E60 PR55에서 50/50).',
+ raw='qwen38_weight_format_real_e64.out'))
+
+EXPERIMENTS.append(dict(
  id='E63',date='2026-12-10',topic='Qwen3.8 수치 기준 v0.1: FP8xFP4 block32 GEMV, GDN delta rule 상태 형식, 라우터 동점 규칙, exp LUT (합성 데이터)',
  purpose='owner 승인(2026-12-10)으로 GPU·다운로드 없이 bit-exact 소프트웨어 수치 기준의 첫 판을 만들고, 정책(블록 누적 순서, GDN 상태 형식, 동점 규칙)이 오차에 미치는 영향을 잰다.',
  setup='prof/qwen38_numeric_ref.py(numpy, 합성 입력 seed 1). N1 E4M3 활성 x E2M1 가중치 block32 E8M0 scale 산술 구현 R과 표/Fraction 구현 X. N2 transformers torch_recurrent_gated_delta_rule 소스 읽기 기반 FP32 순차 기준 R과 float64 행렬형 X, T=256 dk=dv=128. N3 softmax·top-10·재정규화. N4 256항 exp LUT. N5 합성 가중치 형식 비교. mutation 11.',

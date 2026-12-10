@@ -1,0 +1,30 @@
+## qwen38_weight_format_real.py --data <layer 0 experts 0/256/511, gate_up + down, BF16, 301,989,888 bytes>
+== layer0 gate_up expert 0 shape (4096, 8192) sha256[:16]=e2ea470e70181f52 std=9.1107e-04 kurtosis=23.09 amax/std=17.0 zero_frac=0.0000
+   fp4_e8m0_c32: w=0.1174 y=0.1177  fp4_e8m0_n32: w=0.1207 y=0.1210  fp4_bf16_32: w=0.1011 y=0.1012  int4_bf16_32: w=0.0974 y=0.0974  fp4_e8m0_c16: w=0.1136 y=0.1138  fp4_e4m3_32: w=0.1016 y=0.1023
+== layer0 gate_up expert 256 shape (4096, 8192) sha256[:16]=71460f6ea4287f1d std=3.8649e-04 kurtosis=117.92 amax/std=39.2 zero_frac=0.0000
+   fp4_e8m0_c32: w=0.1175 y=0.1179  fp4_e8m0_n32: w=0.1193 y=0.1203  fp4_bf16_32: w=0.1012 y=0.1006  int4_bf16_32: w=0.0972 y=0.0977  fp4_e8m0_c16: w=0.1134 y=0.1141  fp4_e4m3_32: w=0.1017 y=0.1004
+== layer0 gate_up expert 511 shape (4096, 8192) sha256[:16]=6db88342809031d4 std=3.7858e-04 kurtosis=54.63 amax/std=37.6 zero_frac=0.0000
+   fp4_e8m0_c32: w=0.1173 y=0.1182  fp4_e8m0_n32: w=0.1216 y=0.1224  fp4_bf16_32: w=0.1010 y=0.1021  int4_bf16_32: w=0.0982 y=0.0987  fp4_e8m0_c16: w=0.1136 y=0.1147  fp4_e4m3_32: w=0.1016 y=0.1028
+== layer0 down expert 0 shape (8192, 2048) sha256[:16]=d7203dd7b6ccec96 std=1.3997e-03 kurtosis=22.35 amax/std=17.4 zero_frac=0.0000
+   fp4_e8m0_c32: w=0.1142 y=0.1131  fp4_e8m0_n32: w=0.1378 y=0.1366  fp4_bf16_32: w=0.0784 y=0.0776  int4_bf16_32: w=0.0773 y=0.0765  fp4_e8m0_c16: w=0.1100 y=0.1088  fp4_e4m3_32: w=0.0808 y=0.0799
+== layer0 down expert 256 shape (8192, 2048) sha256[:16]=1e4a9696ec7d5203 std=8.0884e-04 kurtosis=115.14 amax/std=32.1 zero_frac=0.0000
+   fp4_e8m0_c32: w=0.1090 y=0.1091  fp4_e8m0_n32: w=0.1488 y=0.1488  fp4_bf16_32: w=0.0468 y=0.0468  int4_bf16_32: w=0.0474 y=0.0478  fp4_e8m0_c16: w=0.1064 y=0.1065  fp4_e4m3_32: w=0.0528 y=0.0528
+== layer0 down expert 511 shape (8192, 2048) sha256[:16]=b04d792c88535f85 std=1.0909e-03 kurtosis=44.79 amax/std=21.6 zero_frac=0.0000
+   fp4_e8m0_c32: w=0.1120 y=0.1100  fp4_e8m0_n32: w=0.1438 y=0.1419  fp4_bf16_32: w=0.0634 y=0.0622  int4_bf16_32: w=0.0648 y=0.0636  fp4_e8m0_c16: w=0.1083 y=0.1065  fp4_e4m3_32: w=0.0672 y=0.0659
+== mean over the 6 tensors (weight RMSE / output RMSE)
+   fp4_e8m0_c32   4.25 bit/weight  w=0.1146  y=0.1143  y vs fp4_bf16_32 x1.399
+   fp4_e8m0_n32   4.25 bit/weight  w=0.1320  y=0.1318  y vs fp4_bf16_32 x1.613
+   fp4_bf16_32    4.50 bit/weight  w=0.0820  y=0.0817  y vs fp4_bf16_32 x1.000
+   int4_bf16_32   4.50 bit/weight  w=0.0804  y=0.0803  y vs fp4_bf16_32 x0.982
+   fp4_e8m0_c16   4.50 bit/weight  w=0.1109  y=0.1107  y vs fp4_bf16_32 x1.355
+   fp4_e4m3_32    4.25 bit/weight  w=0.0843  y=0.0840  y vs fp4_bf16_32 x1.028
+rc=0
+
+## qwen38_weight_format_real.py --check
+regression checks Q1-Q5 OK (heavy-tail synthetic: e8m0 ceil 0.1388, bf16 scale 0.1030)
+  mutation DETECTED  E2M1 ties rounded up: Q1 e2m1 quantiser differs at 0.25: 0.5 vs 0.0
+  mutation DETECTED  E4M3 rounding truncates: Q6 e4m3 rounding differs at 283.2961375078211: 256.0 vs 288.0
+  mutation DETECTED  INT4 scale amax/8 (clipping): Q2 int4_bf16_32 int4 bound
+  mutation DETECTED  E8M0 scale floor instead of ceil (clipping): Q2 fp4_e8m0_c32 fp4 bound
+mutations detected all (4)
+rc=0

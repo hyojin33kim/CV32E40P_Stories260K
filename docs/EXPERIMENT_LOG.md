@@ -67,6 +67,7 @@
 | E57 | 2026-12-10 | Qwen3.8 전사 config·연산표를 원본 config/index/shard 헤더와 대조 | config 21개 키 불일치 0. layer_types=4층마다 full(23)/linear(69), 92층 모두 텐서 계열 일치. index 텐서 1,609개·shard 213개가 config에서 독립 유도한 이름집합과 같고 total_size 4,892,365,4 | qwen38_original_e57.out |
 | E58 | 2026-12-10 | DeepSeek 행렬 형식·bank port·phase mapping 확장 | formats5·matrix15/row30 O0/O2·독립기준 일치,invalid/canary10. byte좌표/DMA256B·양쪽4KiB/18shape·3692event 검사, C변이3+모델변이8 총11검출. FP4/FP8/BF16/FP32/router span132 | deepseek_matrix_formats_e58.out |
 | E59 | 2026-12-10 | Qwen3.8 타일 모델의 세 가정 민감도: 라우팅 편향, 가중치 포트 대 ring 링크, MTP 실효 배수 | A: s=1.0에서 clustered 4.28(10.0/14.1 tok/s), random 평균 1.85(19.3/26.9)·16순열 최악 2.01(18.2/25.4), balanced 1.69(20.5/28.6); s=1.5 최악 2.14, balanced 1.44. | qwen38_sensitivity_e59.out |
+| E64 | 2026-12-10 | Qwen3.8 4-bit 가중치 형식 비교: 실제 expert 가중치 6개 텐서(layer 0)에서 FP4/INT4, E8M0/BF16/E4M3 scale | 6개 텐서 평균 출력 상대 RMSE(bit/weight): FP4+E8M0 올림 32블록 0.1143(4.25), E8M0 최근접 0.1318(4.25), FP4+BF16 scale 0.0817(4.5), INT4+BF16 scale 0.0803(4.5), FP4+E8 | qwen38_weight_format_real_e64.out |
 | E63 | 2026-12-10 | Qwen3.8 수치 기준 v0.1: FP8xFP4 block32 GEMV, GDN delta rule 상태 형식, 라우터 동점 규칙, exp LUT (합성 데이터) | N1: R=X 일치(인코딩 996점, GEMV 4~6행), 블록 dot은 int32 안의 정수(최대 8.8e7). K=8192 24행에서 seq32와 정확합의 BF16 출력 동일, 반올림 전 최대 상대차 1.28e-7. N2 상태 형식별 최대 상대 출력 오차: FP32 | qwen38_numeric_ref_e63.out |
 | E62 | 2026-12-10 | Qwen3.8 링크 payload 직렬화와 hot expert 복제 분석, E59 Part B hop 오류 정정 | D: 직렬화 0.293us/hop. cut-through는 phase당 +0.29us뿐이라 tok/s -0.1~-0.3%; store-and-forward는 hop마다 부과되어 B(3+2) 26.8->26.2(t_hop 1us, eff100), 3+1 단방향 24.9- | qwen38_link_repl_e62.out |
 | E60 | 2026-12-09 | 260K DDR board 합성 실행 준비·host 자원 점검 | shell syntax PASS, manifest89개 생성·복사 hash 확인. Vivado process0, AC/DC sleep0. Windows free physical1960940KiB/free virtual1516124KiB로 부족하여 실제 Vivado는 실 | zcu104_ddr_synth_preflight_e60.out |
@@ -756,6 +757,17 @@
 - **정정 · 한계**: 이론 모델이며 측정 아님. Zipf 형태·층별 동일 인기도·배치 가능성, n토큰의 상관 정도(독립/완전 상관 두 극단), 1 MTP 층의 연쇄 재사용, GDN 상태 rollback 비용 미반영, t_rs 단일값, 단방향 ring 62hop 최악 규약은 가정. 완전 상관이 배수의 상한이 아니다(연산 한계로 오히려 낮음). [정정 2026-12-10, E62] B의 3+1링크 단방향 hop 수가 phase당 62로 입력되었다(62는 층당 값, phase당은 31). 정정 후 3+1링크 단방향 최악은 18.2/24.9 tok/s(eff70/100), 3+1이 2+2를 이기는 조건은 t_rs<8.9/6.2us이며 위 2.0~2.9us와 최선 32hop 사례는 폐기. A·C 결과는 영향 없음.
 - **영향 · 후속**: V-DP28. prof/qwen38_sensitivity.py, 문서 섹션, 검증표/엑셀/raw. 기존 production·모델 불변; quick 재실행 없음(E51 50/50).
 - **원본 데이터 (docs/experiments/raw/)**: qwen38_sensitivity_e59.out
+
+### E64 Qwen3.8 4-bit 가중치 형식 비교: 실제 expert 가중치 6개 텐서(layer 0)에서 FP4/INT4, E8M0/BF16/E4M3 scale (2026-12-10)
+
+- **목적**: 합성 데이터에서 본 E8M0 scale 불리함이 실제 가중치에서도 나오는지 확인하고, 같은 저장량(4.25 bit/weight)에서 더 나은 scale 형식을 찾는다.
+- **구성 / 명령**: owner 승인 다운로드: model-00001/00002 safetensors에서 layer 0 experts 0/256/511의 gate_up_proj([4096,8192])·down_proj([8192,2048]) BF16을 HTTP Range로 301,989,888 B(저장소 밖 폴더, 코드 미실행). prof/qwen38_weight_format_real.py(numpy)로 K방향 block 양자화->복원, 가중치 RMSE와 y=Wx(N(0,1) 활성 64개) 출력 RMSE. 형식 6종. 양자화기를 numeric_ref의 스칼라 인코더와 교차 검증. mutation 4.
+- **결과 (측정값)**: 6개 텐서 평균 출력 상대 RMSE(bit/weight): FP4+E8M0 올림 32블록 0.1143(4.25), E8M0 최근접 0.1318(4.25), FP4+BF16 scale 0.0817(4.5), INT4+BF16 scale 0.0803(4.5), FP4+E8M0 16블록 0.1107(4.5), FP4+E4M3 scale+텐서 FP32 scale 0.0840(4.25). E8M0 올림은 BF16 scale 대비 x1.40(gate_up 약 x1.16, down x1.5~2.3), E4M3 scale은 x1.03. 가중치 첨도 22~118, amax/std 17~39. 양자화기 교차검증 통과, mutation 4/4 검출.
+- **관찰**: 실제 가중치도 두꺼운 꼬리라 2의 거듭제곱 scale은 오차를 약 40% 키운다(합성 15~34%보다 큼). 같은 8비트 scale이라도 E4M3 scale은 BF16 scale 수준(+3%)이고 저장은 4.25 bit/weight로 BF16 scale(4.5)보다 5.6% 작다. INT4와 FP4는 BF16 scale에서 거의 같다(INT4 -2%). 블록 16은 E8M0의 이득이 3%뿐이다.
+- **의견 / 해석 (확신도)**: v1 가중치 형식 후보를 FP4(E2M1)+E4M3 block32 scale+텐서 FP32 scale로 바꿀 것을 제안한다(E8M0 후보는 철회 권고). 활성 scale은 그대로 E8M0. block dot은 정수 곱 E4M3 가수(8~15)를 곱해도 int32 안(최대 1.3e9<2.1e9)이라 정확 계산이 유지된다(산술 확인, 구현 미검증).
+- **정정 · 한계**: layer 0의 expert 3개(6텐서)뿐이다: 깊은 층·다른 expert·shared expert·attention 가중치는 미확인. 출력 오차는 백색 가우시안 활성 기준 대용치이며 task 정확도 아님. 양자화는 round-to-nearest만(GPTQ/AWQ 등 보정 미포함). INT4+BF16 scale이 FP4와 같다는 결과는 정수 곱셈 하드웨어 비용 비교를 포함하지 않는다. E4M3 scale의 실제 RTL 비용 미검토. 가중치 파일은 저장소에 없고 sha256 앞 16자리만 raw에 기록.
+- **영향 · 후속**: V-DP32. prof/qwen38_weight_format_real.py, docs/QWEN38_NUMERIC_REFERENCE.md, 검증표/엑셀/raw. production 불변; quick 재실행 없음(E60 PR55에서 50/50).
+- **원본 데이터 (docs/experiments/raw/)**: qwen38_weight_format_real_e64.out
 
 ### E63 Qwen3.8 수치 기준 v0.1: FP8xFP4 block32 GEMV, GDN delta rule 상태 형식, 라우터 동점 규칙, exp LUT (합성 데이터) (2026-12-10)
 
