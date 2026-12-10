@@ -1,0 +1,48 @@
+{
+  "arithmetic_abi_supported": false,
+  "artifact_hashes": {
+    "deepseek_prepack_copy.csv": "4e65769239f0343d2b884e493230afec033597ab1d0c47dbba36f33504cc1db1",
+    "deepseek_prepack_phases.csv": "5deca379c7e2b2d6b17536565a66619ee9dfa56f3280d54f95991db5a2de2725",
+    "deepseek_prepack_schema.json": "1b0d2b07f1f048931ce7c33a20b8006c6a7af5f6724a6cd5a4c9337b903a3524",
+    "deepseek_prepack_shapes.csv": "a8f8c4dbd6a389d3765cc20f0a4f977dfac193edb4f848581a744ed94041177d"
+  },
+  "copy_descriptors": 773,
+  "example_descriptors": 108,
+  "experiment": "E61",
+  "faults_detected": [
+    "forward_expand",
+    "nibble_order",
+    "tile_order",
+    "scale_owner",
+    "scale_stride",
+    "tail_copy",
+    "padded_k_image",
+    "truncate_address",
+    "early_ready",
+    "drop_failed_completion",
+    "reuse",
+    "header_scale_extent"
+  ],
+  "format_status": "proposal, not production model image or ABI revision",
+  "images": 24,
+  "numeric_rows": 18,
+  "physical_bridge_verified": false,
+  "real_weights_used": false,
+  "rtl_or_gpu_executed": false,
+  "source_reaudited": false,
+  "tool_hashes": {
+    "prof/check_deepseek_matrix_formats.py": "7b23707b5cfa9238e11acce043baf80abd77817f8ee6773db6c2b78c24a7359b",
+    "prof/check_deepseek_numeric_ref.py": "49903efe12368466e043f254479fbc37ae6db972c28156c23feb74bd70fd2e3b",
+    "prof/check_deepseek_weight_image.py": "f1219c6edb1fabe7c926cec5b3a7e0f25ab89a2f3ca4e0879fff97ca68bb1032",
+    "prof/deepseek_budget.py": "9fed5befcac8f4809ccb9e5d61d7fac7da53afdbf8cf986a9043612783abe374",
+    "prof/deepseek_buffer_map.py": "ed734014f0d6f03e219c90450a0c1b4414f4912b455adfc6c6be74564d1c5a2f",
+    "prof/deepseek_command_contract.py": "d0e5ee20a9c455dfc66fff011899cc16827fc13b0a82d27f50e8fd3e78758570",
+    "prof/deepseek_fp8_mapping.py": "fc1033a48b11a5c0685acc67296deca7864ce7fee2068c353954990f80dca1c3",
+    "prof/deepseek_fp8_ref.c": "56ffe65ed5807a5c79173476b6cc0ea9bd1f692adfd1877968c8cc56119cb564",
+    "prof/deepseek_matrix_formats.c": "aa0621cc6a38c2cdc86ef11ae77d0ca738334723767ab13e18c6eebdf9f44029",
+    "prof/deepseek_matrix_formats.py": "2c83580f4461264a782b5c0ecfb237febb570f5f0d1e26caea4ae91783ee4265",
+    "prof/deepseek_numeric_gates.py": "69cdf64a15584377e74c588f2ebff8270c0be11b83e531752428436bc673904a",
+    "prof/deepseek_numeric_ref.c": "1111e91b6bdf0fed6c1c839e50748c709429b605433bb8ef4b488e09075ffd95",
+    "prof/deepseek_weight_image.py": "9d9f343d49e8a250e10c03e80c7fd6ad685d7b2e6a84d5f5352c3f866f4c64a9"
+  }
+}

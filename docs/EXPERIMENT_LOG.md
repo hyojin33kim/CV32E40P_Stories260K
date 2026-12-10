@@ -68,6 +68,7 @@
 | E58 | 2026-12-10 | DeepSeek 행렬 형식·bank port·phase mapping 확장 | formats5·matrix15/row30 O0/O2·독립기준 일치,invalid/canary10. byte좌표/DMA256B·양쪽4KiB/18shape·3692event 검사, C변이3+모델변이8 총11검출. FP4/FP8/BF16/FP32/router span132 | deepseek_matrix_formats_e58.out |
 | E59 | 2026-12-10 | Qwen3.8 타일 모델의 세 가정 민감도: 라우팅 편향, 가중치 포트 대 ring 링크, MTP 실효 배수 | A: s=1.0에서 clustered 4.28(10.0/14.1 tok/s), random 평균 1.85(19.3/26.9)·16순열 최악 2.01(18.2/25.4), balanced 1.69(20.5/28.6); s=1.5 최악 2.14, balanced 1.44. | qwen38_sensitivity_e59.out |
 | E60 | 2026-12-09 | 260K DDR board 합성 실행 준비·host 자원 점검 | shell syntax PASS, manifest89개 생성·복사 hash 확인. Vivado process0, AC/DC sleep0. Windows free physical1960940KiB/free virtual1516124KiB로 부족하여 실제 Vivado는 실 | zcu104_ddr_synth_preflight_e60.out |
+| E61 | 2026-12-10 | DeepSeek 사전배치 weight image·scale 소유권·COPY 계약 | 6경로×4shape image24 lossless왕복·COPY773·C O2/Fraction 수치18행 일치. header/scale/소유권·초중마지막CQ오류·4GiB초과주소 검사,변이12검출. K-tail초과COPY변이가수치검사에서탈출해정확byte예산검사보강후검출.  | deepseek_weight_image_e61.out |
 
 ## 2. 실험별 기록
 
@@ -764,6 +765,17 @@
 - **정정 · 한계**: 실제 Vivado Tcl·합성·배치배선·timing은 미검증. source hash/shell syntax를 합성 PASS로 해석하지 않음. 타 프로세스 종료·전원/메모리 설정 변경 없음.
 - **영향 · 후속**: V-B6부분 유지. generic RTL 불변·quick 재실행 없음(E51 50/50). Profile/15M/정수lane 범위 변경 없음.
 - **원본 데이터 (docs/experiments/raw/)**: zcu104_ddr_synth_preflight_e60.out
+
+### E61 DeepSeek 사전배치 weight image·scale 소유권·COPY 계약 (2026-12-10)
+
+- **목적**: PR53 소유자병합 후 go로 runtime pack을 줄이는 외부weight layout,scaleownership,R0 COPY순서를검토한다.
+- **구성 / 명령**: main86fd7d8(PR53~55), profile/deepseek-prepacked-weight-contract. 기존E58형식/phase·192B ABI CPU모델 사용, synthetic8MiB이하image만materialize. 원본weight/source 취득·재감사/설치/GPU/RTL/합성없음.
+- **결과 (측정값)**: 6경로×4shape image24 lossless왕복·COPY773·C O2/Fraction 수치18행 일치. header/scale/소유권·초중마지막CQ오류·4GiB초과주소 검사,변이12검출. K-tail초과COPY변이가수치검사에서탈출해정확byte예산검사보강후검출. 대표COPY108개와schema·shape20·phase2 기록.
+- **관찰**: 혼합안 matrix W+scale load15787737088/localtransform12740198400B/token,resident300054042368B 계산. E58 localpack35269902336B/token 대비감소,HC M24pad로Wload52428800B/token 증가. Ktail은유효K만파일에저장. expandedFP4대안 load20034469888/resident571844941568B. g8/g16선택배치292352/374592B로E58보다32512B감소.
+- **의견 / 해석 (확신도)**: native FP8/BF16/FP32/router 직접COPY와compact FP4의in-place역순확장을우선비교안으로권고. FP4→FP8뒤에도행별scale여서일반FP8 MATRIX_JOB으로속이면안됨. COPY만기존ABI,연산layout/scale계약은미구현. 다음은native bank bridge포트/주소/중재/오류/stop·consumer반납범위검토.
+- **정정 · 한계**: 합성image·CPU model만검증. decoder실행주체·R0 RTL/nativeSRAM bridge/physicaldrain/cache/실모델품질/GPU/wholechip/tps미검증. localtransform0은DMAwrite/compute read0아님,행렬W부분표는X/KV/lookup/output/전체tier용량아님. sourceimage immutable/pinned·bank단독소유 가정.
+- **영향 · 후속**: V-DP29부분. 모델/검사기2,CSV3/JSON2·사전배치문서·raw·인계·검증표/엑셀. E58와production/firmware/RTL불변,E56 quick50/50 OK·exit0·delta0근거유지/이번재실행없음. 신규RTL/SoC연결·연산ABI·실모델변환미착수.
+- **원본 데이터 (docs/experiments/raw/)**: deepseek_weight_image_e61.out
 
 ## 3. 판단 이력 (제가 드린 의견의 정정)
 

@@ -1,0 +1,91 @@
+{
+  "magic": "DSWGT001",
+  "version": 1,
+  "header_bytes": 128,
+  "endianness": "little",
+  "matrix_layout": "M16-major then K512-major; dense valid-K tail; bank-major then output-group within tile",
+  "scale_plane": "canonical full K/32 stride; FP4 per row even after FP8 expansion; FP8 per32 rows",
+  "scope": "COPY descriptors only; MATRIX_JOB layout/ownership lowering is not implemented",
+  "fp4_encodings": {
+    "compact": 1,
+    "expanded": 2
+  },
+  "host_integrity": "SHA256 verified before DMA; sidecar is trusted, not authentication",
+  "fields": [
+    {
+      "name": "fmt",
+      "offset": 12,
+      "bits": 32
+    },
+    {
+      "name": "encoding",
+      "offset": 16,
+      "bits": 32
+    },
+    {
+      "name": "m",
+      "offset": 20,
+      "bits": 32
+    },
+    {
+      "name": "n",
+      "offset": 24,
+      "bits": 32
+    },
+    {
+      "name": "mtile",
+      "offset": 28,
+      "bits": 32
+    },
+    {
+      "name": "ktile",
+      "offset": 32,
+      "bits": 32
+    },
+    {
+      "name": "banks",
+      "offset": 36,
+      "bits": 32
+    },
+    {
+      "name": "wire_bank_bytes",
+      "offset": 40,
+      "bits": 32
+    },
+    {
+      "name": "tile_bytes",
+      "offset": 44,
+      "bits": 32
+    },
+    {
+      "name": "payload",
+      "offset": 48,
+      "bits": 64
+    },
+    {
+      "name": "scale_offset",
+      "offset": 56,
+      "bits": 64
+    },
+    {
+      "name": "scale_stride",
+      "offset": 64,
+      "bits": 32
+    },
+    {
+      "name": "scale_rows",
+      "offset": 68,
+      "bits": 32
+    },
+    {
+      "name": "scale_bytes",
+      "offset": 72,
+      "bits": 64
+    },
+    {
+      "name": "image_bytes",
+      "offset": 80,
+      "bits": 64
+    }
+  ]
+}
