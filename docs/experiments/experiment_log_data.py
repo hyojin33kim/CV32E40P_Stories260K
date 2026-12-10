@@ -650,6 +650,17 @@ EXPERIMENTS.append(dict(
  raw='qwen38_sensitivity_e59.out'))
 
 EXPERIMENTS.append(dict(
+ id='E65',date='2026-12-10',topic='Qwen3.8 수치 기준 v0.2: E4M3 가중치 block scale + 텐서 FP32 scale 구현과 정수 상한 재검증, 실제 텐서 동적 범위',
+ purpose='owner 결정(2026-12-10: E4M3 scale 채택, 면적 부담 시 E8M0 복귀)에 따라 수치 기준에 E4M3 weight scale을 구현하고 블록 정수 dot이 int32 안에서 정확한지 재검증한다.',
+ setup='prof/qwen38_numeric_ref.py v0.2: 블록 항=I x 가수(1..15) x 2^(...), 텐서 scale은 누적 후 1회 곱, scale code RNE 및 최소 subnormal 클램프. 독립 구현 X(표/Fraction), E64 벡터화 양자화기와 스칼라 정책 교차검증, 합성 입력과 실제 layer 0 expert 텐서 6개(E64 다운로드, 저장소 밖)로 실행. mutation 15(신규 4).',
+ result='정수 상한 32 x 229376 x 12 x 15 = 1,321,205,760 < 2^31 (산술 확인). R=X 일치(합성 6행, 실제 gate_up K=8192 3행·down K=2048 3행), 실제 행의 최대 블록 정수항 1.13e8/3.2e7, seq32와 정확합 BF16 동일. 스칼라 정책과 벡터화 양자화기의 복원값 일치. 실제 텐서 스캔: gate_up expert 3개 모두 행의 59~73%가 최댓값<1e-6(<1e-8은 42~70%), 클램프 블록 53~72%이나 에너지 비중 1e-11 이하; down은 해당 없음. mutation 15/15 검출.',
+ observation='E4M3 scale+텐서 scale의 동적 범위는 텐서 최댓값 대비 약 2^20(최소 block scale 약 1e-8)이며, 이 범위 밖의 행은 사실상 0으로 처리되나 layer 0 gate_up에서는 그 에너지가 1e-11 이하라 정확도 영향이 없다. 정수 정확 계산은 가수 곱을 넣어도 유지된다(상한 대비 여유 1.6배). layer 0 gate_up expert는 대부분 행이 거의 0이어서 E64의 표본이 깊은 층을 대표하지 않을 수 있다.',
+ opinion='E4M3 scale 채택에 이 단계에서 반대 증거는 없다. 곱셈기 면적은 별도 검토가 필요하다. 거의 0인 행이 다른 층에도 흔한지(원인 미확인)는 깊은 층 표본으로 확인할 것을 제안한다.',
+ caveat='정수 상한은 코드 조합의 해석적 최악값이고 실제 최대는 1.1e8로 훨씬 작다. 실제 텐서 확인은 layer 0 expert 0의 행 3+3개뿐이며 정확도 비교는 하지 않았다(단일 내적 오차는 부호 상쇄로 잡음이 커서 E64의 텐서 전체 통계에 맡김). 거의 0인 행의 원인(미학습/희소화/레이아웃)은 미확인. 합성 입력 부분은 E63과 같은 한계.',
+ impact='V-DP33. prof/qwen38_numeric_ref.py, prof/qwen38_weight_format_real.py(옵션 하나 추가, 기존 결과 불변), 문서, 검증표/엑셀/raw. production 불변; quick 재실행 없음(E60 PR55에서 50/50).',
+ raw='qwen38_numeric_ref_v02_e65.out'))
+
+EXPERIMENTS.append(dict(
  id='E64',date='2026-12-10',topic='Qwen3.8 4-bit 가중치 형식 비교: 실제 expert 가중치 6개 텐서(layer 0)에서 FP4/INT4, E8M0/BF16/E4M3 scale',
  purpose='합성 데이터에서 본 E8M0 scale 불리함이 실제 가중치에서도 나오는지 확인하고, 같은 저장량(4.25 bit/weight)에서 더 나은 scale 형식을 찾는다.',
  setup='owner 승인 다운로드: model-00001/00002 safetensors에서 layer 0 experts 0/256/511의 gate_up_proj([4096,8192])·down_proj([8192,2048]) BF16을 HTTP Range로 301,989,888 B(저장소 밖 폴더, 코드 미실행). prof/qwen38_weight_format_real.py(numpy)로 K방향 block 양자화->복원, 가중치 RMSE와 y=Wx(N(0,1) 활성 64개) 출력 RMSE. 형식 6종. 양자화기를 numeric_ref의 스칼라 인코더와 교차 검증. mutation 4.',

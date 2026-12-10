@@ -66,7 +66,7 @@ def blocks(w, blk):
     return w.reshape(w.shape[:-1] + (w.shape[-1] // blk, blk))
 
 
-def dequant(w, fmt):
+def dequant(w, fmt, st_fp32=False):
     blk = 16 if fmt.endswith("16") else 32
     b = blocks(w.astype(np.float64), blk)
     amax = np.max(np.abs(b), axis=-1, keepdims=True)
@@ -82,6 +82,8 @@ def dequant(w, fmt):
         q = e2m1_quant(b / s) * s
     elif fmt.startswith("fp4_e4m3"):
         st = np.max(np.abs(w.astype(np.float64))) / (6.0 * 448.0)
+        if st_fp32:
+            st = float(np.float32(st))              # the tensor scale is stored as FP32 (numeric reference policy)
         s = np.maximum(e4m3_round(amax / 6.0 / st), 2.0 ** -9) * st
         q = e2m1_quant(b / s) * s
     elif fmt.startswith("int4_bf16"):

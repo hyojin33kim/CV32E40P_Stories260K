@@ -67,6 +67,7 @@
 | E57 | 2026-12-10 | Qwen3.8 전사 config·연산표를 원본 config/index/shard 헤더와 대조 | config 21개 키 불일치 0. layer_types=4층마다 full(23)/linear(69), 92층 모두 텐서 계열 일치. index 텐서 1,609개·shard 213개가 config에서 독립 유도한 이름집합과 같고 total_size 4,892,365,4 | qwen38_original_e57.out |
 | E58 | 2026-12-10 | DeepSeek 행렬 형식·bank port·phase mapping 확장 | formats5·matrix15/row30 O0/O2·독립기준 일치,invalid/canary10. byte좌표/DMA256B·양쪽4KiB/18shape·3692event 검사, C변이3+모델변이8 총11검출. FP4/FP8/BF16/FP32/router span132 | deepseek_matrix_formats_e58.out |
 | E59 | 2026-12-10 | Qwen3.8 타일 모델의 세 가정 민감도: 라우팅 편향, 가중치 포트 대 ring 링크, MTP 실효 배수 | A: s=1.0에서 clustered 4.28(10.0/14.1 tok/s), random 평균 1.85(19.3/26.9)·16순열 최악 2.01(18.2/25.4), balanced 1.69(20.5/28.6); s=1.5 최악 2.14, balanced 1.44. | qwen38_sensitivity_e59.out |
+| E65 | 2026-12-10 | Qwen3.8 수치 기준 v0.2: E4M3 가중치 block scale + 텐서 FP32 scale 구현과 정수 상한 재검증, 실제 텐서 동적 범위 | 정수 상한 32 x 229376 x 12 x 15 = 1,321,205,760 < 2^31 (산술 확인). R=X 일치(합성 6행, 실제 gate_up K=8192 3행·down K=2048 3행), 실제 행의 최대 블록 정수항 1.13e8/3.2e7, seq32와 정 | qwen38_numeric_ref_v02_e65.out |
 | E64 | 2026-12-10 | Qwen3.8 4-bit 가중치 형식 비교: 실제 expert 가중치 6개 텐서(layer 0)에서 FP4/INT4, E8M0/BF16/E4M3 scale | 6개 텐서 평균 출력 상대 RMSE(bit/weight): FP4+E8M0 올림 32블록 0.1143(4.25), E8M0 최근접 0.1318(4.25), FP4+BF16 scale 0.0817(4.5), INT4+BF16 scale 0.0803(4.5), FP4+E8 | qwen38_weight_format_real_e64.out |
 | E63 | 2026-12-10 | Qwen3.8 수치 기준 v0.1: FP8xFP4 block32 GEMV, GDN delta rule 상태 형식, 라우터 동점 규칙, exp LUT (합성 데이터) | N1: R=X 일치(인코딩 996점, GEMV 4~6행), 블록 dot은 int32 안의 정수(최대 8.8e7). K=8192 24행에서 seq32와 정확합의 BF16 출력 동일, 반올림 전 최대 상대차 1.28e-7. N2 상태 형식별 최대 상대 출력 오차: FP32 | qwen38_numeric_ref_e63.out |
 | E62 | 2026-12-10 | Qwen3.8 링크 payload 직렬화와 hot expert 복제 분석, E59 Part B hop 오류 정정 | D: 직렬화 0.293us/hop. cut-through는 phase당 +0.29us뿐이라 tok/s -0.1~-0.3%; store-and-forward는 hop마다 부과되어 B(3+2) 26.8->26.2(t_hop 1us, eff100), 3+1 단방향 24.9- | qwen38_link_repl_e62.out |
@@ -757,6 +758,17 @@
 - **정정 · 한계**: 이론 모델이며 측정 아님. Zipf 형태·층별 동일 인기도·배치 가능성, n토큰의 상관 정도(독립/완전 상관 두 극단), 1 MTP 층의 연쇄 재사용, GDN 상태 rollback 비용 미반영, t_rs 단일값, 단방향 ring 62hop 최악 규약은 가정. 완전 상관이 배수의 상한이 아니다(연산 한계로 오히려 낮음). [정정 2026-12-10, E62] B의 3+1링크 단방향 hop 수가 phase당 62로 입력되었다(62는 층당 값, phase당은 31). 정정 후 3+1링크 단방향 최악은 18.2/24.9 tok/s(eff70/100), 3+1이 2+2를 이기는 조건은 t_rs<8.9/6.2us이며 위 2.0~2.9us와 최선 32hop 사례는 폐기. A·C 결과는 영향 없음.
 - **영향 · 후속**: V-DP28. prof/qwen38_sensitivity.py, 문서 섹션, 검증표/엑셀/raw. 기존 production·모델 불변; quick 재실행 없음(E51 50/50).
 - **원본 데이터 (docs/experiments/raw/)**: qwen38_sensitivity_e59.out
+
+### E65 Qwen3.8 수치 기준 v0.2: E4M3 가중치 block scale + 텐서 FP32 scale 구현과 정수 상한 재검증, 실제 텐서 동적 범위 (2026-12-10)
+
+- **목적**: owner 결정(2026-12-10: E4M3 scale 채택, 면적 부담 시 E8M0 복귀)에 따라 수치 기준에 E4M3 weight scale을 구현하고 블록 정수 dot이 int32 안에서 정확한지 재검증한다.
+- **구성 / 명령**: prof/qwen38_numeric_ref.py v0.2: 블록 항=I x 가수(1..15) x 2^(...), 텐서 scale은 누적 후 1회 곱, scale code RNE 및 최소 subnormal 클램프. 독립 구현 X(표/Fraction), E64 벡터화 양자화기와 스칼라 정책 교차검증, 합성 입력과 실제 layer 0 expert 텐서 6개(E64 다운로드, 저장소 밖)로 실행. mutation 15(신규 4).
+- **결과 (측정값)**: 정수 상한 32 x 229376 x 12 x 15 = 1,321,205,760 < 2^31 (산술 확인). R=X 일치(합성 6행, 실제 gate_up K=8192 3행·down K=2048 3행), 실제 행의 최대 블록 정수항 1.13e8/3.2e7, seq32와 정확합 BF16 동일. 스칼라 정책과 벡터화 양자화기의 복원값 일치. 실제 텐서 스캔: gate_up expert 3개 모두 행의 59~73%가 최댓값<1e-6(<1e-8은 42~70%), 클램프 블록 53~72%이나 에너지 비중 1e-11 이하; down은 해당 없음. mutation 15/15 검출.
+- **관찰**: E4M3 scale+텐서 scale의 동적 범위는 텐서 최댓값 대비 약 2^20(최소 block scale 약 1e-8)이며, 이 범위 밖의 행은 사실상 0으로 처리되나 layer 0 gate_up에서는 그 에너지가 1e-11 이하라 정확도 영향이 없다. 정수 정확 계산은 가수 곱을 넣어도 유지된다(상한 대비 여유 1.6배). layer 0 gate_up expert는 대부분 행이 거의 0이어서 E64의 표본이 깊은 층을 대표하지 않을 수 있다.
+- **의견 / 해석 (확신도)**: E4M3 scale 채택에 이 단계에서 반대 증거는 없다. 곱셈기 면적은 별도 검토가 필요하다. 거의 0인 행이 다른 층에도 흔한지(원인 미확인)는 깊은 층 표본으로 확인할 것을 제안한다.
+- **정정 · 한계**: 정수 상한은 코드 조합의 해석적 최악값이고 실제 최대는 1.1e8로 훨씬 작다. 실제 텐서 확인은 layer 0 expert 0의 행 3+3개뿐이며 정확도 비교는 하지 않았다(단일 내적 오차는 부호 상쇄로 잡음이 커서 E64의 텐서 전체 통계에 맡김). 거의 0인 행의 원인(미학습/희소화/레이아웃)은 미확인. 합성 입력 부분은 E63과 같은 한계.
+- **영향 · 후속**: V-DP33. prof/qwen38_numeric_ref.py, prof/qwen38_weight_format_real.py(옵션 하나 추가, 기존 결과 불변), 문서, 검증표/엑셀/raw. production 불변; quick 재실행 없음(E60 PR55에서 50/50).
+- **원본 데이터 (docs/experiments/raw/)**: qwen38_numeric_ref_v02_e65.out
 
 ### E64 Qwen3.8 4-bit 가중치 형식 비교: 실제 expert 가중치 6개 텐서(layer 0)에서 FP4/INT4, E8M0/BF16/E4M3 scale (2026-12-10)
 

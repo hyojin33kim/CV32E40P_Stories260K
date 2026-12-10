@@ -7,6 +7,9 @@ What is fixed here (policy, not measured on the checkpoint):
      integer sum; the only rounding is how the block terms are accumulated. Policies: exact (rational, rounded once to
      FP32) and seq32 (FP32 term, FP32 sequential add in ascending block order). Output is rounded to BF16 (RNE).
      Two independent implementations (arithmetic R, table/Fraction X) must agree bit for bit.
+ N1b (v0.2) weight scale = E4M3 block scale (block 32) + one FP32 per-tensor scale st = amax_tensor / (6*448) (owner decision
+     2026-12-10, E64). Block term = I * Mnt * 2^(ea + pw - 10), Mnt = E4M3 significand (1..15), still an exact integer (< 2^31, checked);
+     the tensor scale st multiplies the accumulated sum once. The E8M0 weight scale of N1 stays available (`gemv_row`).
  N2  gated delta rule step exactly as transformers `torch_recurrent_gated_delta_rule` (read from the source, not run):
        S = S*exp(g); kv = S^T k; d = (v - kv)*beta; S = S + k d^T; o = S^T q  (q,k l2-normalised, q / sqrt(dk)),
      beta = sigmoid(b), g = -exp(A_log) * softplus(a + dt_bias). Reference R is FP32 with a FIXED sequential order over
@@ -19,6 +22,7 @@ usage: python3 -I qwen38_numeric_ref.py [--check]
 """
 import argparse
 import math
+import os
 import random
 import struct
 import sys
@@ -228,6 +232,88 @@ def rand_bf16(rng, n, scale=1.0, heavy=False):
     return out
 
 
+# ------------------------------------------------------------------ N1b E4M3 weight scale (v0.2)
+def tensor_scale(amax):
+    """per-tensor FP32 scale st = amax / (6*448), stored as FP32 (python float holding an fp32 value)."""
+    return f32(float(Fraction(amax) / (6 * E4M3_MAX)))
+
+
+def e4m3_parts(code):
+    """significand integer and power of two: value = Mnt * 2^pw (Mnt 1..7 subnormal, 8..15 normal)."""
+    e, m = (code >> 3) & 15, code & 7
+    return (m, -9) if e == 0 else (8 + m, e - 10)
+
+
+def quant_block_w_e4m3(ws, st):
+    """returns (E4M3 scale code, E2M1 codes) for one 32-block of weights and the tensor scale st."""
+    amax = max(abs(x) for x in ws)
+    if amax == 0:
+        return 1, [0] * len(ws)
+    target = Fraction(amax) / 6 / Fraction(st)
+    code = encode_e4m3_R(target)
+    if M.get("e4m3_floor_code"):
+        code = max(0, code - 1) if (code & 7) else code            # truncating instead of rounding (wrong)
+    if (code & 0x7F) == 0 and not M.get("no_min_clamp"):
+        code = 1                                                    # smallest subnormal instead of a zero scale
+    scale = decode_e4m3(code & 0x7F) * Fraction(st)
+    assert scale != 0, "N1b zero block scale"
+    return code, [encode_e2m1_R(x / scale) for x in ws]
+
+
+def gemv_row_e4m3(x, w, st, policy, rnd=True):
+    terms = []
+    imax = 0
+    for b in range(0, len(x), BLK):
+        ea, ac = quant_block(x[b:b + BLK], "e4m3")
+        cw, wc = quant_block_w_e4m3(w[b:b + BLK], st)
+        I = dot_block_int(ac, wc)
+        mnt, pw = e4m3_parts(cw & 0x7F)
+        if M.get("wrong_mantissa"):
+            mnt = 8
+        prod = I * mnt
+        imax = max(imax, abs(prod))
+        assert abs(prod) < 2 ** 31, "block term overflows int32"
+        terms.append(Fraction(prod) * Fraction(2) ** (ea + pw - 10))
+    sstate = Fraction(st) if not M.get("no_tensor_scale") else Fraction(1)
+    if policy == "exact":
+        tot = sum(terms, Fraction(0)) * sstate
+        return (bf16_round if rnd else float)(f32(float(tot))), imax
+    acc = np.float32(0)
+    for tm in terms:
+        acc = np.float32(acc + np.float32(float(tm)))
+    out = np.float32(acc * np.float32(float(sstate)))
+    return (bf16_round(float(out)) if rnd else float(out)), imax
+
+
+def gemv_row_e4m3_X(x, w, st):
+    """independent: dequantise with the table encoders and sum in Fractions."""
+    tot = Fraction(0)
+    for b in range(0, len(x), BLK):
+        xs, ws = x[b:b + BLK], w[b:b + BLK]
+        sa = Fraction(2) ** ceil_log2_ratio(max(max(abs(v) for v in xs), Fraction(1, 10000)), 448)
+        da = [decode_e4m3(encode_e4m3_X(v / sa)) * sa for v in xs]
+        amax = max(abs(v) for v in ws)
+        if amax == 0:
+            continue
+        code = encode_e4m3_X(amax / 6 / Fraction(st))
+        if (code & 0x7F) == 0:
+            code = 1
+        sc = decode_e4m3(code & 0x7F) * Fraction(st)
+        dw = [decode_e2m1(encode_e2m1_X(v / sc)) * sc for v in ws]
+        tot += sum(a * c for a, c in zip(da, dw))
+    return bf16_round(f32(float(tot)))
+
+
+def e4m3_int_bound():
+    """largest |sum of 32 products| * significand over every code combination (analytic worst case)."""
+    amax_prod = max(abs(int(decode_e4m3(c) * 512)) for c in range(0x7F)) * max(abs(int(decode_e2m1(c) * 2)) for c in range(16))
+    return amax_prod * 32 * 15
+
+
+def rows_tensor_scale(rows):
+    return tensor_scale(max(abs(v) for r in rows for v in r))
+
+
 # ------------------------------------------------------------------ N2 gated delta rule
 def sigmoid64(x):
     return 1.0 / (1.0 + math.exp(-x))
@@ -424,6 +510,15 @@ def report():
         a32, b32 = gemv_row(x, w, "exact", rnd=False), gemv_row(x, w, "seq32", rnd=False)
         worst32 = max(worst32, abs(a32 - b32) / (abs(a32) + 1e-30))
     print(f"  K=8192, {nrow} rows: seq32 vs exact differ in BF16 for {mism} rows (worst rel diff {worst:.2e}); before the BF16 rounding the worst rel diff is {worst32:.2e} (256 blocks, 2^-24 = 6.0e-08)")
+    print("== N1b E4M3 weight scale + tensor FP32 scale (v0.2)")
+    print(f"  integer bound: 32 * max|E4M3*2^9| * max|E2M1*2| * 15 = {e4m3_int_bound():,} < 2^31 = {2 ** 31:,}")
+    rng = random.Random(SEED + 2)
+    Kb = 512
+    rows_w = [rand_bf16(rng, Kb, scale=0.002, heavy=True) for _ in range(6)]
+    xs_ = [rand_bf16(rng, Kb) for _ in range(6)]
+    st = rows_tensor_scale(rows_w)
+    mism = sum(gemv_row_e4m3(x_, w_, st, "exact")[0] != gemv_row_e4m3_X(x_, w_, st) for x_, w_ in zip(xs_, rows_w))
+    print(f"  R(exact) vs independent X: mismatches {mism}/6")
     print("== N2 gated delta rule, T=256, dk=dv=128 (synthetic q,k,v; A from the init range, dt_bias=1)")
     q, k, v, g, beta, A = gdn_inputs(256)
     oX, SX = gdn_X(q, k, v, g, beta)
@@ -486,6 +581,34 @@ def run_checks(**mut):
         assert gemv_row(x, w, "exact") == gemv_row_X(x, w), "N1 gemv R != X"
     # N1 integer exactness bound
     assert 229376 * 12 * 32 < 2 ** 31, "N1 block dot fits int32"
+    # N1b E4M3 weight scale
+    assert e4m3_int_bound() < 2 ** 31, "N1b integer bound"
+    rng2 = random.Random(SEED + 2)
+    rows_w = [rand_bf16(rng2, 256, scale=0.002, heavy=(r % 2 == 0)) for r in range(4)]
+    rows_x = [rand_bf16(rng2, 256) for _ in range(4)]
+    rows_w[3] = rows_w[3][:32] + [Fraction(0)] * 32 + rows_w[3][64:]       # an all-zero block
+    rows_w[1] = rows_w[1][:32] + [Fraction(bf16_round(1e-8 * (1 + i % 3))) for i in range(32)] + rows_w[1][64:]   # block far below the tensor maximum: scale code 0 without the clamp
+    st = rows_tensor_scale(rows_w)
+    ref_dots = [float(sum(a * b for a, b in zip(x_, w_))) for x_, w_ in zip(rows_x, rows_w)]
+    for x_, w_, rd in zip(rows_x, rows_w, ref_dots):
+        o, im = gemv_row_e4m3(x_, w_, st, "exact")
+        assert o == gemv_row_e4m3_X(x_, w_, st), "N1b gemv R != X"
+        nrm = math.sqrt(float(sum((a * b) ** 2 for a, b in zip(x_, w_)))) + 1e-30
+        assert abs(o - rd) / nrm < 0.3, f"N1b output far from the unquantised dot: {o} vs {rd}"
+        o2, _ = gemv_row_e4m3(x_, w_, st, "seq32")
+        assert abs(o2 - o) / (abs(o) + 1e-30) < 1e-2, "N1b seq32 vs exact"
+    # scalar policy dequantisation equals the vectorised quantiser of qwen38_weight_format_real (same scale rule, fp32 tensor scale)
+    sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))     # python -I does not add the script folder
+    import qwen38_weight_format_real as wf
+    wmat = np.array([[float(v) for v in r] for r in rows_w[:3]], dtype=np.float32)
+    vec = wf.dequant(wmat, "fp4_e4m3_32", st_fp32=True)
+    st3 = rows_tensor_scale(rows_w[:3])
+    for ri in range(3):
+        for b in range(0, 256, BLK):
+            cw, wc = quant_block_w_e4m3(rows_w[ri][b:b + BLK], st3)
+            sc = decode_e4m3(cw & 0x7F) * Fraction(st3)
+            got = [float(decode_e2m1(c) * sc) for c in wc]
+            assert got == list(vec[ri, b:b + BLK]), f"N1b scalar vs vectorised dequantisation, row {ri} block {b}"
     # N2
     q, k, v, g, beta, A = gdn_inputs(24)
     oX, SX = gdn_X(q, k, v, g, beta)
@@ -520,6 +643,10 @@ def self_check():
             ("N1 E4M3 saturation removed", dict(no_saturate=True)),
             ("N1 weight scale omitted", dict(no_wscale=True)),
             ("N1 activation scale exponent one too small (clipping)", dict(floor_scale=True)),
+            ("N1b E4M3 scale code truncated instead of rounded", dict(e4m3_floor_code=True)),
+            ("N1b tensor FP32 scale not applied", dict(no_tensor_scale=True)),
+            ("N1b wrong significand in the block term", dict(wrong_mantissa=True)),
+            ("N1b zero-scale clamp removed", dict(no_min_clamp=True)),
             ("N2 decay applied after kv read", dict(decay_after=True)),
             ("N2 beta ignored", dict(no_beta=True)),
             ("N2 q scale 1/sqrt(dk) missing", dict(no_qscale=True)),
@@ -541,11 +668,63 @@ def self_check():
     print(f"mutations detected all ({len(muts)})")
 
 
+def real_rows(data, nrows=3, seed=SEED + 5):
+    """E8M0 vs E4M3 weight scale end to end on rows of the REAL layer-0 expert tensors (E64 download, kept outside the repository).
+    Rows are drawn from rows with amax > 1e-4: in layer 0 most gate_up rows are almost zero (see the counts printed).
+    Only the exact integer bound, R vs the independent X and the accumulation order are reported: the error of a few single dot
+    products is dominated by random cancellation, so format accuracy is NOT compared here (see E64, whole tensors)."""
+    sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+    import qwen38_weight_format_real as wf
+    rng = random.Random(seed)
+    print("== N1b on real weights (layer 0 expert 0): exact integer bound, R vs independent X, accumulation order")
+    for tag, shape in (("gate_up", (4096, 8192)), ("down", (8192, 2048))):
+        w = wf.load_bf16(f"{data}/layer0_{tag}_expert0.bf16", shape)
+        ra = np.abs(w).max(axis=1)
+        alive = [int(i) for i in np.where(ra > 1e-4)[0]]
+        st = tensor_scale(Fraction(float(np.abs(w).max())))
+        K = shape[1]
+        rows = rng.sample(alive, nrows)
+        imax_all, mism, mism_seq = 0, 0, 0
+        for r in rows:
+            wr = [Fraction(float(v)) for v in w[r]]
+            x = rand_bf16(rng, K)
+            o4, im = gemv_row_e4m3(x, wr, st, "exact")
+            o4s, _ = gemv_row_e4m3(x, wr, st, "seq32")
+            imax_all = max(imax_all, im)
+            mism += o4 != gemv_row_e4m3_X(x, wr, st)
+            mism_seq += o4s != o4
+        print(f"  {tag} K={K}: rows with amax<1e-4: {int((ra <= 1e-4).sum())}/{shape[0]} (sampled {nrows} of the rest); max |block integer term| {imax_all:,} "
+              f"(< 2^31: {imax_all < 2 ** 31}); R vs X mismatches {mism}/{nrows}; seq32 vs exact BF16 differ {mism_seq}/{nrows}")
+
+
+def real_range_scan(data):
+    """dynamic range of the E4M3 block scale + tensor scale on the real tensors, and how many rows are almost zero."""
+    sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+    import qwen38_weight_format_real as wf
+    print("== N1b dynamic range on the 6 real tensors (layer 0): min E4M3 block scale = 2^-9 * st; blocks whose scale code would be 0 are clamped")
+    for tag, shape in (("gate_up", (4096, 8192)), ("down", (8192, 2048))):
+        for e in (0, 256, 511):
+            w = wf.load_bf16(f"{data}/layer0_{tag}_expert{e}.bf16", shape).astype(np.float64)
+            amax_t = np.abs(w).max()
+            st = amax_t / (6 * E4M3_MAX)
+            ra = np.abs(w).max(axis=1)
+            b = w.reshape(shape[0], shape[1] // BLK, BLK)
+            ba = np.abs(b).max(axis=2)
+            clamp = (ba / 6 / st) < 2.0 ** -10
+            en = float(((b ** 2).sum(axis=2)[clamp]).sum() / (w ** 2).sum())
+            print(f"  {tag} e{e}: tensor amax {amax_t:.3e}, min block scale {2.0 ** -9 * st:.2e}; rows amax<1e-6: {int((ra < 1e-6).sum())}/{shape[0]}, <1e-8: {int((ra < 1e-8).sum())}; "
+                  f"clamped blocks {clamp.mean():.2%}, their share of the weight energy {en:.1e}")
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--check", action="store_true")
+    ap.add_argument("--data", help="directory with the real layer-0 expert tensors of E64 (optional)")
     a = ap.parse_args()
     (self_check if a.check else report)()
+    if a.data and not a.check:
+        real_range_scan(a.data)
+        real_rows(a.data)
 
 
 if __name__ == "__main__":
