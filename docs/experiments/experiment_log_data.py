@@ -752,6 +752,17 @@ CORRECTIONS = [
  ('11-27', '120 MHz 합성 대기 후 약 2시간 소비', '시도 1이 Vivado 100분 멈춤. 대기 스크립트는 21:40에 정체로 끝났지만 알림이 늦게 와서 직접 확인하지 않고 기다렸다. 멈춤 감지(25분 무출력)를 재시도 스크립트에 넣음', 'E16, 규칙 R14'),
 ]
 
+EXPERIMENTS.append(dict(
+ id='E68',date='2026-12-11',topic='DeepSeek native bank commit·tile lease·stop 계약',
+ purpose='Profile 지속 지시에 따라 E61 후속인 4bank/scale 포트·주소·중재·오류·소비자 반납을 소프트웨어로 고정한다.',
+ setup='main cb9bb38, profile/deepseek-native-bank-contract. E50 AXI subset/E61 image 재사용, synthetic fixture, 단일 outstanding event model. 다운로드·설치·GPU·RTL·합성 없음.',
+ result='5endpoint lane/strobe465, 형식6×full/tail tile12, AXI burst460의 consumer bank/scale bytes 일치. native 첫/중간/마지막 오류·held B/R·CQ 순서·소유권·stop 경계 검사, 소스변이13/13 검출.',
+ observation='전용 W/scale33024B를 상시 예약하면 선택 g8/g16은325120/407360B. E61 phase재사용292352/374592B와 구분. compact M16K512 역순word decode1024read+2048write=12288B, scale32bit preload64read 계산.',
+ opinion='초기 bridge는 tile 단독lease, native commit→B→CQ→READY 순서를 권고. stop은 이미 제시한 AXI를 drain하고 통합ACK 뒤 폐기·반납한다. timeout 강제해제 금지. 다음은 별도범위 nativebridge RTL/adversarial SRAM responder.',
+ caveat='소프트웨어 event model만 검증; direct decoder/consumer word는 원자추상화. 실제 SRAM/RTL 동시simulation/physical주소/CDC/reset·isolation복구/처리율/wholechip/실모델/GPU 미검증. 260K 보드고장 원인검증 아님.',
+ impact='V-DP36. 명세/Python2개/JSON/raw/검증표·엑셀/인계 갱신. production/RTL불변, quick재실행 없음(E56 50/50 기존근거). Qwen/보드debug worktree불변.',
+ raw='deepseek_native_bank_e68.out'))
+
 # experiments before 11-22: details are in these documents / raw files, not re-summarized here
 EARLIER = [
  ('P1: 보드 통합, 타이밍 마진, 성능 측정', 'docs/P1_REPORT.md'),
