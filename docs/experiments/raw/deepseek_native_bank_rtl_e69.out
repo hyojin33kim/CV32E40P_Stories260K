@@ -1,0 +1,27 @@
+E69 synthetic prepacked image fixture tiles=12 bursts=460; expected native windows+guards from E61 COPY CPU model
+PASS strict RTL lint bridge/lease/R0 joint (UNUSEDSIGNAL excluded)
+PASS native images seed=1 tiles=12 bursts=460 packed/native bytes and guard oracle
+PASS native bridge seed=1 cases=561 lane_strobes=465 bursts=75 native_errors=6 stop/protocol/held checks
+PASS R0+native bridge seed=1 cases=1799 COPY align16x16 lengths7 native_error3 ZERO/owner/DECERR/stop
+PASS native images seed=2 tiles=12 bursts=460 packed/native bytes and guard oracle
+PASS native bridge seed=2 cases=561 lane_strobes=465 bursts=75 native_errors=6 stop/protocol/held checks
+PASS R0+native bridge seed=2 cases=1799 COPY align16x16 lengths7 native_error3 ZERO/owner/DECERR/stop
+PASS native images seed=3 tiles=12 bursts=460 packed/native bytes and guard oracle
+PASS native bridge seed=3 cases=561 lane_strobes=465 bursts=75 native_errors=6 stop/protocol/held checks
+PASS R0+native bridge seed=3 cases=1799 COPY align16x16 lengths7 native_error3 ZERO/owner/DECERR/stop
+PASS native images seed=4 tiles=12 bursts=460 packed/native bytes and guard oracle
+PASS native bridge seed=4 cases=561 lane_strobes=465 bursts=75 native_errors=6 stop/protocol/held checks
+PASS R0+native bridge seed=4 cases=1799 COPY align16x16 lengths7 native_error3 ZERO/owner/DECERR/stop
+PASS tile lease checks=36 epoch/generation/CQ/decode/commit/stop/release
+PASS RTL mutation detected NATIVE_BE: byte enable or guard mismatch
+PASS RTL mutation detected NATIVE_LANE: read lane mismatch
+PASS RTL mutation detected NATIVE_EARLY_B: B before native commit response
+PASS RTL mutation detected NATIVE_ERROR: native write error lost
+PASS RTL mutation detected NATIVE_ADDR32: DECERR wrote native memory
+PASS RTL mutation detected NATIVE_ACK: unsafe stop ACK
+PASS RTL mutation detected NATIVE_QUIET: quiet admitted live VALID
+PASS RTL mutation detected LEASE_EPOCH: CQ stale/order rejection
+PASS RTL mutation detected LEASE_DECODE: decode gate bypass
+PASS RTL mutation detected LEASE_PENDING: consumer pending release
+PASS E69 source snapshots/fixture hash: bridge2244 image48/burst1840 R0joint7196 lease36 RTLmutations10
+E69 PASS standalone native bridge/lease/R0 transport joint RTL; no production SoC/physical SRAM/timing claim

@@ -1,0 +1,58 @@
+{
+  "experiment": "E69",
+  "scope": "actual standalone RTL simulation; no production SoC/physical SRAM/CDC/timing",
+  "seeds": [
+    1,
+    2,
+    3,
+    4
+  ],
+  "bridge_case_runs": 2244,
+  "image_tile_runs": 48,
+  "image_burst_runs": 1840,
+  "r0_transport_joint_case_runs": 7196,
+  "lease_checks": 36,
+  "rtl_mutations_detected": [
+    "NATIVE_BE",
+    "NATIVE_LANE",
+    "NATIVE_EARLY_B",
+    "NATIVE_ERROR",
+    "NATIVE_ADDR32",
+    "NATIVE_ACK",
+    "NATIVE_QUIET",
+    "LEASE_EPOCH",
+    "LEASE_DECODE",
+    "LEASE_PENDING"
+  ],
+  "source_sha256": {
+    "acc/deepseek_r0/r0_native_bank_bridge.sv": "43ccb4c7e46a207fcf8100c1018f5e086963f86d77ccc2d1b73b7429ab593074",
+    "acc/deepseek_r0/r0_native_tile_lease.sv": "19316de68ebba95ad0c6f5c772a932576029c59aa8ca37607c1001b5f03b3273",
+    "acc/deepseek_r0/tb_native/bridge.cpp": "7bcd9b60faf7c0560dab2cac563a1caff05f93d8b0255eb7b79ce017bb56cd32",
+    "acc/deepseek_r0/tb_native/lease.cpp": "06ad1b64575b154a3fbd32b20e3518784f21404ab5714a5781edd0a9927ba355",
+    "acc/deepseek_r0/tb_native/joint.cpp": "389237403716d59b50618a80ce92c96377821191477e299eff1a868b694ea2e4",
+    "acc/deepseek_r0/tb_native/r0_native_bank_joint.sv": "4d9e94ae7981636641a8b393e2f63ecebab85b9de90942645f80b4a0617875c5",
+    "acc/deepseek_r0/tb_native/run.sh": "9cb8ea103732ef848b2faa3022ff9df96c019b5b9d24d616d2afbc0bb8a19439",
+    "prof/check_deepseek_native_bank_rtl.py": "b882f5097cae737a24f69a218128e3a768d023e1e2044d02d2b1a1bccf5791be",
+    "prof/deepseek_weight_image.py": "9d9f343d49e8a250e10c03e80c7fd6ad685d7b2e6a84d5f5352c3f866f4c64a9",
+    "prof/deepseek_native_bank_contract.py": "e709b15d51016b8cae2b5a7313e987fc26ce6ef295a815081585a5250988ae3e",
+    "prof/deepseek_axi_backend_plan.py": "9a41c90b1e57e6381e263e319541c09781d3a29d2261264b0defe7f8fc872e1c",
+    "prof/check_deepseek_weight_image.py": "f1219c6edb1fabe7c926cec5b3a7e0f25ab89a2f3ca4e0879fff97ca68bb1032",
+    "acc/deepseek_r0/r0_axi_backend.sv": "1c9a965b467d2de8bc149e2fe7b7798584b1dad5ae4cf0ba50aa84277960da6c",
+    "acc/deepseek_r0/r0_axi_span_plan.sv": "7501379b85198fdc0c404185683d795c37e0d68ac348bfa1cb3ccd34e9179aa1",
+    "acc/deepseek_r0/r0_axi_read.sv": "c98639471a466af3a577db44efe2c9f1e4b24920044fe37b4d4026b60e37e4a4",
+    "acc/deepseek_r0/r0_axi_write.sv": "5b323a3183d26856341aef39a9ed01db2d141b1b317616d1b7c3f8840e83e230",
+    "acc/deepseek_r0/r0_axi_bytebuf.sv": "60a6bff1d1e361cff46e5706de2c374d6a9cf8dbf142cbe7ab1431db2c3dc415",
+    "acc/deepseek_r0/r0_axi_drain.sv": "3f45be010a68cca87643a449240fb995fd6ca05e5324cd13806cdf636c0892a5"
+  },
+  "fixture_sha256": "097db39a998791217b64167ab0c8ad218fb24115da7fa2f50bd9cd583741e55f",
+  "verilator": "Verilator 5.038 2025-07-08 rev v5.038",
+  "missing": [
+    "decoder arithmetic RTL",
+    "matrix consumer RTL",
+    "lease+bridge full controller integration",
+    "descriptor frontend/CQ integration",
+    "external DDR/fabric",
+    "physical SRAM/CDC/reset isolation recovery",
+    "synthesis/timing/whole-chip/model/tps"
+  ]
+}

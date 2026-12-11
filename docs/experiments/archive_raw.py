@@ -27,6 +27,8 @@ MAX = 200_000
 
 # exact file name or prefix (ending with *) -> description. Only what is known for sure; everything else is listed without one.
 DESC = {
+    'deepseek_native_bank_rtl_e69.out': 'E69 actual standalone native bridge/lease RTL and R0 transport joint:2244/7196 case-runs,image48tiles/1840bursts,lease36,RTLmutations10; no production SoC/physical SRAM/timing',
+    'deepseek_native_bank_quick_e69.out': 'E69 existing-production reproduce.sh quick regression; standalone native bridge not integrated into production top',
     'deepseek_native_bank_e68.out': 'E68 software native bank contract: lanes465/tiles12/bursts460,13 mutations; no RTL/physical SRAM/timing proof',
     'deepseek_weight_image_e61.out': 'E61 synthetic prepacked layouts6/images24,COPY773/numeric18,header/scale/ownership and12 mutations; no R0 RTL/SoC/GPU/physical drain proof',
     'deepseek_matrix_formats_e58.out': 'E58 offline matrix formats5,scalar C O0/O2/Fraction matrix15,port/DMA/shape18/phase3692,mutations11; no GPU or physical SRAM/tps validation',
