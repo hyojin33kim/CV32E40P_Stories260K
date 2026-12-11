@@ -1,0 +1,16 @@
+DETECTED drop_be
+DETECTED read_lane
+DETECTED early_b
+DETECTED ignore_epoch
+DETECTED ignore_generation
+DETECTED skip_decode
+DETECTED consumer_write
+DETECTED release_pending
+DETECTED ack_live_valid
+DETECTED ack_native_pending
+DETECTED ack_master
+DETECTED error_status
+DETECTED hole_decode
+PASS lanes/strobes 465 image tiles 12 AXI bursts 460 mutations 13
+PASS ownership/ordered CQ/native error/stop/held responses; capacity 325120 407360
+NOT VERIFIED RTL/native SRAM/CDC/physical map/throughput; no quick rerun

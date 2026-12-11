@@ -75,6 +75,7 @@
 | E62 | 2026-12-10 | Qwen3.8 링크 payload 직렬화와 hot expert 복제 분석, E59 Part B hop 오류 정정 | D: 직렬화 0.293us/hop. cut-through는 phase당 +0.29us뿐이라 tok/s -0.1~-0.3%; store-and-forward는 hop마다 부과되어 B(3+2) 26.8->26.2(t_hop 1us, eff100), 3+1 단방향 24.9- | qwen38_link_repl_e62.out |
 | E60 | 2026-12-09 | 260K DDR board 합성 실행 준비·host 자원 점검 | shell syntax PASS, manifest89개 생성·복사 hash 확인. Vivado process0, AC/DC sleep0. Windows free physical1960940KiB/free virtual1516124KiB로 부족하여 실제 Vivado는 실 | zcu104_ddr_synth_preflight_e60.out |
 | E61 | 2026-12-10 | DeepSeek 사전배치 weight image·scale 소유권·COPY 계약 | 6경로×4shape image24 lossless왕복·COPY773·C O2/Fraction 수치18행 일치. header/scale/소유권·초중마지막CQ오류·4GiB초과주소 검사,변이12검출. K-tail초과COPY변이가수치검사에서탈출해정확byte예산검사보강후검출.  | deepseek_weight_image_e61.out |
+| E68 | 2026-12-11 | DeepSeek native bank commit·tile lease·stop 계약 | 5endpoint lane/strobe465, 형식6×full/tail tile12, AXI burst460의 consumer bank/scale bytes 일치. native 첫/중간/마지막 오류·held B/R·CQ 순서·소유권·stop 경계 검사, 소스변이13/1 | deepseek_native_bank_e68.out |
 
 ## 2. 실험별 기록
 
@@ -848,6 +849,17 @@
 - **정정 · 한계**: 합성image·CPU model만검증. decoder실행주체·R0 RTL/nativeSRAM bridge/physicaldrain/cache/실모델품질/GPU/wholechip/tps미검증. localtransform0은DMAwrite/compute read0아님,행렬W부분표는X/KV/lookup/output/전체tier용량아님. sourceimage immutable/pinned·bank단독소유 가정.
 - **영향 · 후속**: V-DP29부분. 모델/검사기2,CSV3/JSON2·사전배치문서·raw·인계·검증표/엑셀. E58와production/firmware/RTL불변,E56 quick50/50 OK·exit0·delta0근거유지/이번재실행없음. 신규RTL/SoC연결·연산ABI·실모델변환미착수.
 - **원본 데이터 (docs/experiments/raw/)**: deepseek_weight_image_e61.out
+
+### E68 DeepSeek native bank commit·tile lease·stop 계약 (2026-12-11)
+
+- **목적**: Profile 지속 지시에 따라 E61 후속인 4bank/scale 포트·주소·중재·오류·소비자 반납을 소프트웨어로 고정한다.
+- **구성 / 명령**: main cb9bb38, profile/deepseek-native-bank-contract. E50 AXI subset/E61 image 재사용, synthetic fixture, 단일 outstanding event model. 다운로드·설치·GPU·RTL·합성 없음.
+- **결과 (측정값)**: 5endpoint lane/strobe465, 형식6×full/tail tile12, AXI burst460의 consumer bank/scale bytes 일치. native 첫/중간/마지막 오류·held B/R·CQ 순서·소유권·stop 경계 검사, 소스변이13/13 검출.
+- **관찰**: 전용 W/scale33024B를 상시 예약하면 선택 g8/g16은325120/407360B. E61 phase재사용292352/374592B와 구분. compact M16K512 역순word decode1024read+2048write=12288B, scale32bit preload64read 계산.
+- **의견 / 해석 (확신도)**: 초기 bridge는 tile 단독lease, native commit→B→CQ→READY 순서를 권고. stop은 이미 제시한 AXI를 drain하고 통합ACK 뒤 폐기·반납한다. timeout 강제해제 금지. 다음은 별도범위 nativebridge RTL/adversarial SRAM responder.
+- **정정 · 한계**: 소프트웨어 event model만 검증; direct decoder/consumer word는 원자추상화. 실제 SRAM/RTL 동시simulation/physical주소/CDC/reset·isolation복구/처리율/wholechip/실모델/GPU 미검증. 260K 보드고장 원인검증 아님.
+- **영향 · 후속**: V-DP36. 명세/Python2개/JSON/raw/검증표·엑셀/인계 갱신. production/RTL불변, quick재실행 없음(E56 50/50 기존근거). Qwen/보드debug worktree불변.
+- **원본 데이터 (docs/experiments/raw/)**: deepseek_native_bank_e68.out
 
 ## 3. 판단 이력 (제가 드린 의견의 정정)
 

@@ -1,0 +1,84 @@
+{
+  "experiment": "E68",
+  "scope": "software event model only; proposed interface, no RTL/GPU/timing",
+  "lane_strobe_cases": 465,
+  "image_tiles": 12,
+  "axi_bursts": 460,
+  "mutations": [
+    "drop_be",
+    "read_lane",
+    "early_b",
+    "ignore_epoch",
+    "ignore_generation",
+    "skip_decode",
+    "consumer_write",
+    "release_pending",
+    "ack_live_valid",
+    "ack_native_pending",
+    "ack_master",
+    "error_status",
+    "hole_decode"
+  ],
+  "windows": [
+    {
+      "name": "weight0",
+      "base": 17179869184,
+      "size": 8192
+    },
+    {
+      "name": "weight1",
+      "base": 17179934720,
+      "size": 8192
+    },
+    {
+      "name": "weight2",
+      "base": 17180000256,
+      "size": 8192
+    },
+    {
+      "name": "weight3",
+      "base": 17180065792,
+      "size": 8192
+    },
+    {
+      "name": "weight_scales",
+      "base": 17180196864,
+      "size": 256
+    }
+  ],
+  "capacities": [
+    {
+      "group": 8,
+      "shared_preserved_span": 257216,
+      "query_av_private": 32768,
+      "matrix_input_output": 2112,
+      "dedicated_weight_scale": 33024,
+      "selected_bytes": 325120,
+      "e61_phase_reuse_bytes": 292352,
+      "fits_selected_512k": true,
+      "scope": "conservative dedicated W pool, existing shared offsets retained; not whole chip"
+    },
+    {
+      "group": 16,
+      "shared_preserved_span": 306688,
+      "query_av_private": 65536,
+      "matrix_input_output": 2112,
+      "dedicated_weight_scale": 33024,
+      "selected_bytes": 407360,
+      "e61_phase_reuse_bytes": 374592,
+      "fits_selected_512k": true,
+      "scope": "conservative dedicated W pool, existing shared offsets retained; not whole chip"
+    }
+  ],
+  "native_costs": {
+    "full_128bit_beat_words": 4,
+    "fp4_full_tile_decoder_reads": 1024,
+    "fp4_full_tile_decoder_writes": 2048,
+    "fp4_full_tile_decoder_bytes": 12288,
+    "fp4_full_tile_scale_preload_words": 64
+  },
+  "sources": {
+    "deepseek_native_bank_contract.py": "e709b15d51016b8cae2b5a7313e987fc26ce6ef295a815081585a5250988ae3e",
+    "check_deepseek_native_bank_contract.py": "2d87964f5e71d312a011e4cbd8fd5125866b95afce48f1b9126103b299c9f78c"
+  }
+}

@@ -143,3 +143,5 @@ physical drain·native bridge·연산ABI·성능은미검증이다. 기존produc
 다음은 **R0에서4개bank·scale window로연결할native SRAM bridge의포트/주소/중재/오류/stop 조건과
 consumer READY/반납계약을구체화**하는것을권고한다. 이번범위는해당연결RTL이나MATRIX_JOB 확장승인이아니다.
 원본row-major를유지해야하거나실행주체의decode부담이허용되지않으면혼합안권고를재검토한다.
+
+후속 E68: [native bank 계약](DEEPSEEK_NATIVE_BANK_CONTRACT.md). 전용 W bank를 고정하면 g8 선택배치는317.5KiB이며, 위 phase 재사용285.5KiB와 구분한다. 실제 bridge RTL은 미구현이다.
