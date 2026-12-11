@@ -1,0 +1,23 @@
+E70 synthetic fixture tiles=12 COPY descriptors=108; full CQ/native/consumer path; compact transform performed by C++ client
+PASS strict full controller lint (UNUSEDSIGNAL excluded)
+PASS controller images seed=1 tiles=12 descriptors=108 CQ/decoder-native/consumer-native/guards
+PASS controller seed=1 cases=1556
+PASS controller images seed=2 tiles=12 descriptors=108 CQ/decoder-native/consumer-native/guards
+PASS controller seed=2 cases=1556
+PASS controller images seed=3 tiles=12 descriptors=108 CQ/decoder-native/consumer-native/guards
+PASS controller seed=3 cases=1556
+PASS controller images seed=4 tiles=12 descriptors=108 CQ/decoder-native/consumer-native/guards
+PASS controller seed=4 cases=1556
+PASS RTL mutation detected READONLY: client authorization/error
+PASS RTL mutation detected TOKEN: client authorization/error
+PASS RTL mutation detected OWNER: native response wrong client
+PASS RTL mutation detected HOLD: decoder response unstable
+PASS RTL mutation detected PENDING: done acknowledged while native pending
+PASS RTL mutation detected CQ_HOLD: CQ consumption bypass
+PASS RTL mutation detected CQ_STATUS: failed CQ credited
+PASS RTL mutation detected DRAIN: epoch advanced before CQ drain
+PASS RTL mutation detected DONE: done acknowledged while native pending
+PASS RTL mutation detected PUBLISH: premature publish/control pulse
+PASS RTL mutation detected NATIVE_FAULT: native unsolicited/wrong endpoint not fatal
+PASS E70 controller6224/image48/descriptor432/RTLmutations11 source23 hashes
+E70 PASS actual standalone frontend/CQ/controller/native ports; no decoder/matrix math or production SoC/timing proof

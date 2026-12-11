@@ -77,6 +77,7 @@
 | E61 | 2026-12-10 | DeepSeek 사전배치 weight image·scale 소유권·COPY 계약 | 6경로×4shape image24 lossless왕복·COPY773·C O2/Fraction 수치18행 일치. header/scale/소유권·초중마지막CQ오류·4GiB초과주소 검사,변이12검출. K-tail초과COPY변이가수치검사에서탈출해정확byte예산검사보강후검출.  | deepseek_weight_image_e61.out |
 | E68 | 2026-12-11 | DeepSeek native bank commit·tile lease·stop 계약 | 5endpoint lane/strobe465, 형식6×full/tail tile12, AXI burst460의 consumer bank/scale bytes 일치. native 첫/중간/마지막 오류·held B/R·CQ 순서·소유권·stop 경계 검사, 소스변이13/1 | deepseek_native_bank_e68.out |
 | E69 | 2026-12-11 | DeepSeek native bank bridge·tile lease·R0 transport 연결 RTL | strict lint 통과. 4seeds bridge2244 case-runs, E61 packed/native image48tile·1840burst의 전체native bytes/guard 일치, 실제 R0transport joint7196case-runs, leas | deepseek_native_bank_rtl_e69.out, deepseek_native_bank_quick_e69.out |
+| E70 | 2026-12-11 | DeepSeek frontend/CQ·native controller·port 중재 연결 RTL | strictlint/4seeds controller6224 case-runs·E61 image48tile/COPY432 descriptor-runs의 전체native bytes/guard·consumer read 일치. RTL변이11/11 semantic failure | deepseek_native_controller_e70.out, deepseek_native_controller_quick_e70.out |
 
 ## 2. 실험별 기록
 
@@ -872,6 +873,17 @@
 - **정정 · 한계**: lease 제어시험은 CQ/quiet/pending을 직접구동; 전체controller나 frontend-CQ joint아님. image의 compact FP4는packed상태. 실제decoder/consumer·외부DDR·physicalSRAM·CDC·isolation복구·합성/timing/wholechip/모델/tps 미검증.
 - **영향 · 후속**: V-DP37. 신규 standalone RTL2개·시험환경·fixture/결과도구·문서·raw·검증표/엑셀/인계. production RTL/firmware/DM/FPGA top/보드debug불변. 기존production quick50/50 OK·exit0·기록cycle delta0, 새standalone RTL 통합 아님.
 - **원본 데이터 (docs/experiments/raw/)**: deepseek_native_bank_rtl_e69.out, deepseek_native_bank_quick_e69.out
+
+### E70 DeepSeek frontend/CQ·native controller·port 중재 연결 RTL (2026-12-11)
+
+- **목적**: PR65 소유자병합 후 go와 작업중 go로 CQ/pending/done/stop을 실제 handshake에 연결한다.
+- **구성 / 명령**: main d04e92a, profile/deepseek-native-controller. 기존 frontend/R0/bridge/lease 수정 없이 연결, 신규controller/arbiter. 외부image AXI read→native COPY subset, C++ SRAM/image/client. 다운로드·설치·GPU·합성 없음.
+- **결과 (측정값)**: strictlint/4seeds controller6224 case-runs·E61 image48tile/COPY432 descriptor-runs의 전체native bytes/guard·consumer read 일치. RTL변이11/11 semantic failure 검출, source23 전후hash 일치.
+- **관찰**: CQ 소비 뒤 epoch/tag/status/dstvalid/bytes 검증·tile completion 반영, pending/live request/held client응답에서 done/publish 차단. stop은 실제bus/native/CQ/client정리→epoch전진→취소pending제거→lease반납 순서. frontend reset 없는다음tile/globaltag 계속도검사.
+- **의견 / 해석 (확신도)**: E69의가정입력을줄여실제controller 연결gate를검증했다. 다음은동일client포트에compactFP4 역순word decoder RTL을연결하고scale 의미·native오류·stop을검증하는것이적합하다.
+- **정정 · 한계**: image manifest/count/compact metadata는신뢰하는host입력이며bytecoverage bitmap없음. compact변환은C++ client, decoder/matrix 산술RTL아님. client halted/done생성실제engine·wholeMATRIX_JOB ABI·productionSoC/physicalSRAM/DDR/CDC/격리회로/합성/timing/모델/tps미검증.
+- **영향 · 후속**: V-DP38. 신규standalone RTL2개·시험환경/fixture·raw·검증표/엑셀/인계. production RTL/firmware/DM/FPGA top/보드debug불변. 기존production quick50/50 OK·exit0·기록cycle delta0, 새top production 통합회귀 아님.
+- **원본 데이터 (docs/experiments/raw/)**: deepseek_native_controller_e70.out, deepseek_native_controller_quick_e70.out
 
 ## 3. 판단 이력 (제가 드린 의견의 정정)
 

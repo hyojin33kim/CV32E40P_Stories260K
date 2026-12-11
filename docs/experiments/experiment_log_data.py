@@ -774,6 +774,17 @@ EXPERIMENTS.append(dict(
  impact='V-DP37. 신규 standalone RTL2개·시험환경·fixture/결과도구·문서·raw·검증표/엑셀/인계. production RTL/firmware/DM/FPGA top/보드debug불변. 기존production quick50/50 OK·exit0·기록cycle delta0, 새standalone RTL 통합 아님.',
  raw='deepseek_native_bank_rtl_e69.out, deepseek_native_bank_quick_e69.out'))
 
+EXPERIMENTS.append(dict(
+ id='E70',date='2026-12-11',topic='DeepSeek frontend/CQ·native controller·port 중재 연결 RTL',
+ purpose='PR65 소유자병합 후 go와 작업중 go로 CQ/pending/done/stop을 실제 handshake에 연결한다.',
+ setup='main d04e92a, profile/deepseek-native-controller. 기존 frontend/R0/bridge/lease 수정 없이 연결, 신규controller/arbiter. 외부image AXI read→native COPY subset, C++ SRAM/image/client. 다운로드·설치·GPU·합성 없음.',
+ result='strictlint/4seeds controller6224 case-runs·E61 image48tile/COPY432 descriptor-runs의 전체native bytes/guard·consumer read 일치. RTL변이11/11 semantic failure 검출, source23 전후hash 일치.',
+ observation='CQ 소비 뒤 epoch/tag/status/dstvalid/bytes 검증·tile completion 반영, pending/live request/held client응답에서 done/publish 차단. stop은 실제bus/native/CQ/client정리→epoch전진→취소pending제거→lease반납 순서. frontend reset 없는다음tile/globaltag 계속도검사.',
+ opinion='E69의가정입력을줄여실제controller 연결gate를검증했다. 다음은동일client포트에compactFP4 역순word decoder RTL을연결하고scale 의미·native오류·stop을검증하는것이적합하다.',
+ caveat='image manifest/count/compact metadata는신뢰하는host입력이며bytecoverage bitmap없음. compact변환은C++ client, decoder/matrix 산술RTL아님. client halted/done생성실제engine·wholeMATRIX_JOB ABI·productionSoC/physicalSRAM/DDR/CDC/격리회로/합성/timing/모델/tps미검증.',
+ impact='V-DP38. 신규standalone RTL2개·시험환경/fixture·raw·검증표/엑셀/인계. production RTL/firmware/DM/FPGA top/보드debug불변. 기존production quick50/50 OK·exit0·기록cycle delta0, 새top production 통합회귀 아님.',
+ raw='deepseek_native_controller_e70.out, deepseek_native_controller_quick_e70.out'))
+
 # experiments before 11-22: details are in these documents / raw files, not re-summarized here
 EARLIER = [
  ('P1: 보드 통합, 타이밍 마진, 성능 측정', 'docs/P1_REPORT.md'),

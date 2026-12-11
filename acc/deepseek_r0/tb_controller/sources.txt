@@ -1,0 +1,16 @@
+acc/deepseek_r0/r0_contract_pkg.sv
+acc/deepseek_r0/r0_desc_frontend.sv
+acc/deepseek_r0/r0_region_guard.sv
+acc/deepseek_r0/r0_transfer_planner.sv
+acc/deepseek_r0/r0_retire_epoch.sv
+acc/deepseek_r0/r0_top.sv
+acc/deepseek_r0/r0_axi_backend.sv
+acc/deepseek_r0/r0_axi_span_plan.sv
+acc/deepseek_r0/r0_axi_read.sv
+acc/deepseek_r0/r0_axi_write.sv
+acc/deepseek_r0/r0_axi_bytebuf.sv
+acc/deepseek_r0/r0_axi_drain.sv
+acc/deepseek_r0/r0_native_bank_bridge.sv
+acc/deepseek_r0/r0_native_tile_lease.sv
+acc/deepseek_r0/r0_native_port_arb.sv
+acc/deepseek_r0/r0_native_controller.sv
