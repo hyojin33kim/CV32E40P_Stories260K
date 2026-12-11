@@ -106,3 +106,5 @@ production/RTL 변경 없음. quick은 재실행하지 않았으며 E56의 50/50
 
 다음 권고는 이 subset의 native bridge RTL과 adversarial SRAM responder를 **별도 범위로 착수**하는 것이다.
 연산과 DMA overlap이 목표 처리율의 필수 조건으로 확인되면 단일 lease 안을 재검토하고 ping-pong 용량과 arbitration을 다시 계산한다.
+
+후속 E69: [standalone native bridge·lease RTL](DEEPSEEK_NATIVE_BANK_RTL.md). bridge/R0 transport의 실제 RTL simulation과 별도 lease 제어시험까지 진행했으며, 전체 controller·물리 SRAM·타이밍은 미검증이다.

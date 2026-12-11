@@ -763,6 +763,17 @@ EXPERIMENTS.append(dict(
  impact='V-DP36. 명세/Python2개/JSON/raw/검증표·엑셀/인계 갱신. production/RTL불변, quick재실행 없음(E56 50/50 기존근거). Qwen/보드debug worktree불변.',
  raw='deepseek_native_bank_e68.out'))
 
+EXPERIMENTS.append(dict(
+ id='E69',date='2026-12-11',topic='DeepSeek native bank bridge·tile lease·R0 transport 연결 RTL',
+ purpose='PR64 소유자병합 후 go로 native bridge RTL과 오류·지연 주입 SRAM 시험환경을 구현한다.',
+ setup='main ce0a4df, profile/deepseek-native-bank-rtl. 기존 Verilator/C++/Python만 사용. standalone single transaction/word, 64bit AXI→5endpoint 32bit native; 별도lease controller. production SoC 연결·다운로드·설치·GPU·합성 없음.',
+ result='strict lint 통과. 4seeds bridge2244 case-runs, E61 packed/native image48tile·1840burst의 전체native bytes/guard 일치, 실제 R0transport joint7196case-runs, lease36checks. RTL변이10/10 semantic failure 검출. source 전후hash 일치.',
+ observation='native commit응답 전 B/service 성공 없음. 첫/중간/마지막 오류에서 SLVERR와 추가native 차단·남은AXI drain. stop은 tail요청을 유지하고 native/B/R/liveVALID/clientquiet 뒤 ACK. protocol fault는 격리 없는 재사용 금지. 최종review에서 IDLE+liveVALID quiet/publish race를 보강하고 해당변이 검출.',
+ opinion='다음 gate는 bridge/lease/frontendCQ를 전체controller로 연결해 pending·done·통합ACK 생성과 오류→READY 차단을 검증하는 것이다. compact decoder와 matrix consumer 구현은 후속범위다.',
+ caveat='lease 제어시험은 CQ/quiet/pending을 직접구동; 전체controller나 frontend-CQ joint아님. image의 compact FP4는packed상태. 실제decoder/consumer·외부DDR·physicalSRAM·CDC·isolation복구·합성/timing/wholechip/모델/tps 미검증.',
+ impact='V-DP37. 신규 standalone RTL2개·시험환경·fixture/결과도구·문서·raw·검증표/엑셀/인계. production RTL/firmware/DM/FPGA top/보드debug불변. 기존production quick50/50 OK·exit0·기록cycle delta0, 새standalone RTL 통합 아님.',
+ raw='deepseek_native_bank_rtl_e69.out, deepseek_native_bank_quick_e69.out'))
+
 # experiments before 11-22: details are in these documents / raw files, not re-summarized here
 EARLIER = [
  ('P1: 보드 통합, 타이밍 마진, 성능 측정', 'docs/P1_REPORT.md'),
