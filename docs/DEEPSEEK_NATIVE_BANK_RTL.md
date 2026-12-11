@@ -89,3 +89,5 @@ production RTL·GEMV/VFU·firmware·debug module·FPGA top·합성 script는 변
 기존 120MHz 타이밍 근거를 새 bridge timing 결과로 인용하지 않는다.
 외부 DDR/fabric·물리 SRAM·CDC·reset/isolation 복구·합성/면적/timing·전체 모델 bit-exact·GPU·tps는 미검증이다.
 보드 debug worktree나 260K SRAM 고장 진단은 이번 작업 범위에 포함하지 않는다.
+
+후속 E70: [실제 frontend/CQ·controller·native port 중재 연결](DEEPSEEK_NATIVE_CONTROLLER.md). E69에서 직접 구동하던 CQ/quiet/pending을 내부 handshake로 연결했으며 decoder/matrix 산술은 미구현이다.
