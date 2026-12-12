@@ -2,6 +2,9 @@
 
 ## 2026-12-06 방향 갱신: 차기 가속기 Profile
 
+- **DeepSeek matrix consumer 계약 E72(12-12):** 소유자 PR67 main613a2d6 병합 후 go로 `profile/deepseek-matrix-consumer-contract`. [계약](DEEPSEEK_MATRIX_CONSUMER_CONTRACT.md), softwaremodel/checker·JSON. FP4expanded/ROW_K32/native layout·K32 scalarFP32후보/K512 partial·result sink/반납·stop 정의. matrix15/row129/tile27·boundary5/control36·소스변이16/16·source14hash. **software 제안이며 실제consumer RTL/산술/E71native연결 아님**. E70내부consumer오류입력없어 activation/partial/result포트와 fault→stop경로가후속RTL범위에필요. Request응답tag는software label이지E71 wire아님. 현재MATRIX_JOB지원불가/R02GPUgolden미완료. 다음권고 R1-C0=consumer제어+새입출력/fault연결 standaloneRTL/mockmath, **아직RTL미착수/후속승인필요**. 기존6production subtree E71동일·quick새실행없음(E71 50/50 OK exit0 delta0), production/firmware/DM/FPGA/보드debug불변. 다운로드/설치/GPU/합성/유료없음. raw `deepseek_matrix_consumer_e72.out`·V-DP40부분. job종료. 소유자가 12-12 후속go로 E72 결과 push와 PR 생성을 명시승인했다. 병합은 소유자가 수행한다. 기존DDR충돌/worktree그대로.
+
+
 - **DeepSeek FP4 decoder RTL E71(12-12):** main4a9f960(PR66) 기준 `feature/deepseek-fp4-decoder-e71`, 소유자 다음할일go로 직전decoder권고 구현승인. [구현문서](DEEPSEEK_FP4_DECODER_RTL.md). 실제compactE2M1→E4M3 역순word decoder+별도wrapper를 기존E70controller nativeport에 연결, 기존RTL불변. strictlint/4seeds 단독216·연결68·image48(compact8)/COPY432·RTL변이12 검출·source27hash. K32..512/signedzero/원본guard/scale보존·K admission/snapshot·read/write오류·stop/drain·done검증. **matrix 산술/GPU/실모델/productionSoC/물리SRAM/DDR/CDC/격리/합성/timing/tps미검증**, hostmanifest/count/compact/K일치는trusted입력. 다음권고=consumer matrix layout/FP4행별K32scale/누적·partial수명·port계약 고정. production/firmware/DM/FPGA top/보드debug불변. 기존productionquick50/50 OK·exit0·보고cycle delta0, 새top 통합회귀 아님. 다운로드/GPU설치/합성/유료없음·문서도구기존localwheelcache재사용. raw `deepseek_fp4_decoder_e71.out`/`deepseek_fp4_decoder_quick_e71.out`, V-DP39부분. 전용·quick job 모두 종료. 소유자가 12-12 후속go로 최종회귀기록 push와 PR 생성을 명시승인했다. 병합은 소유자가 수행한다. 기존DDR worktree의 충돌과 별도보드worktree는 건드리지 않음.
 
 

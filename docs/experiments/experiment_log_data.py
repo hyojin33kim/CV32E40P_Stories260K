@@ -796,6 +796,17 @@ EXPERIMENTS.append(dict(
  impact='V-DP39부분. 새standaloneRTL2/전용시험·sourcefixturehash·raw·문서/검증표/엑셀·인계. 기존E70/production/firmware/DM/FPGA top/보드debug불변. 새top production통합회귀 아님.',
  raw='deepseek_fp4_decoder_e71.out; deepseek_fp4_decoder_quick_e71.out'))
 
+EXPERIMENTS.append(dict(
+ id='E72',date='2026-12-12',topic='DeepSeek FP4 matrix consumer layout·scale·partial·port 계약',
+ purpose='E71 decoder 이후 consumer의 FP4행별scale·K32 수치후보·K512 partial과 결과/lease반납 경계를 명세하고 소프트웨어로 검증한다.',
+ setup='소유자 PR67병합 main613a2d6 확인 후 go=다음권고 계약진행. profile/deepseek-matrix-consumer-contract. typed Tile/read-onlynative eventmodel·E61syntheticbank·기존scalar C O0/O2와Fraction. 신규RTL/SoC/GPU/다운로드/설치/합성/유료없음.',
+ result='5shape×3stallseed matrix15/row129/Ktile27, gradualunderflow·overflow·zero경계5, control36, semantic source변이16/16 검출·source14hash. 기존acc/CPU/gen/fpga/baseline/vfu6subtree는E71동일, quick재실행없음(E71 50/50 OK exit0 delta0).',
+ observation='expandedFP8byte라도FP4 ROW_K32 scale을유지. K32 rawclear→sa→rowSW→FP32outer·K512 FP32checkpoint/마지막BF16 후보. native행scale16Bpitch·readplan·Mtail·입력snapshot·partial lineage·heldresult/done·stopoffered/pending/resultdiscard·late응답검사. M16K512native2112read는계산이지처리율아님.',
+ opinion='현재E70native포트만으로전체consumer연결은불충분하다. activation/partial/result sink와내부수치fault→stop경로가필요하다(E70 consumer오류입력없음). 다음R1-C0는이를standaloneRTL/mockmath로검증하는범위제안이며, 실제산술은원본backend수치gate와정책채택후다.',
+ caveat='계약/software만. Request epoch/generation/sequence는software correlation label이며E71 native응답wire tag가아니다. 실제late-response/drain/isolation/consumer RTL·기존top연결·MATRIX_JOB지원·GPUgolden/모델정확도·물리저장·SoC/SRAM/DDR/CDC/합성/timing/면적/전력/tps미검증.',
+ impact='V-DP40부분. softwaremodel/checker·JSON/hash·raw·문서/검증표/엑셀·인계. 기존RTL/firmware/DM/FPGA top/보드debug불변, GPU·산술RTL승인이나whole512KiB증명아님.',
+ raw='deepseek_matrix_consumer_e72.out'))
+
 # experiments before 11-22: details are in these documents / raw files, not re-summarized here
 EARLIER = [
  ('P1: 보드 통합, 타이밍 마진, 성능 측정', 'docs/P1_REPORT.md'),
