@@ -1,0 +1,24 @@
+E71 fixture12/COPY108; C++ does not expand RTL bank data; E61 Python is expected-byte oracle
+PASS strict decoder/controller lint (UNUSEDSIGNAL excluded)
+PASS decoder seed=1 cases=54 K32..512/all16codes/signed-zero/tail/guard/scale/error/stop/hold
+PASS decode integration seed=1 cases=17 images=12 descriptors=108 actual RTL expansion/CQ/native/consumer/scale/stop
+PASS decoder seed=2 cases=54 K32..512/all16codes/signed-zero/tail/guard/scale/error/stop/hold
+PASS decode integration seed=2 cases=17 images=12 descriptors=108 actual RTL expansion/CQ/native/consumer/scale/stop
+PASS decoder seed=3 cases=54 K32..512/all16codes/signed-zero/tail/guard/scale/error/stop/hold
+PASS decode integration seed=3 cases=17 images=12 descriptors=108 actual RTL expansion/CQ/native/consumer/scale/stop
+PASS decoder seed=4 cases=54 K32..512/all16codes/signed-zero/tail/guard/scale/error/stop/hold
+PASS decode integration seed=4 cases=17 images=12 descriptors=108 actual RTL expansion/CQ/native/consumer/scale/stop
+PASS RTL mutation detected SIGN: FAIL decoder expanded bytes/guard/scale
+PASS RTL mutation detected NIBBLE: FAIL decoder expanded bytes/guard/scale
+PASS RTL mutation detected FORWARD: FAIL decoder expanded bytes/guard/scale
+PASS RTL mutation detected SCALE: FAIL decoder bank/scale access
+PASS RTL mutation detected EARLY_DONE: FAIL decoder transaction count/tail
+PASS RTL mutation detected DONE_HOLD: FAIL decoder done hold
+PASS RTL mutation detected ERROR: FAIL decoder error continuation
+PASS RTL mutation detected STOP_VALID: FAIL decoder request hold
+PASS RTL mutation detected GENERATION: FAIL decoder generation snapshot
+PASS RTL mutation detected SHAPE: FAIL decoder bank/scale access
+PASS RTL mutation detected ADMISSION: FAIL decode integration bad shape admitted
+PASS RTL mutation detected K_LIVE: FAIL decode integration unexpected tile failure
+PASS E71 unit216/joint68/image48/COPY432/RTLmutations12 source27 hashes
+E71 PASS actual compact FP4 decoder RTL/controller/native path; no matrix math, GPU, production SoC or timing proof

@@ -106,3 +106,5 @@ production RTL/firmware/DM/FPGA top/보드 debug는 변경하지 않았다. 새 
 다음 권고는 **이 client 포트에 compact FP4 역순 word decoder RTL을 연결**해 scale 의미와 native 오류/stop까지 검증하는 것이다.
 matrix 연산과 전체 MATRIX_JOB ABI, physical SRAM/DDR·CDC·격리 회로·합성/timing·전체 모델/GPU/tps는 후속 gate다.
 처리율 요구에 4-bank 병렬 공급이나 DMA/compute overlap이 필수로 확인되면 단일-word·단일-lease 중재부터 재설계해야 한다.
+
+후속 E71: [compact FP4 decoder RTL 연결](DEEPSEEK_FP4_DECODER_RTL.md). 별도 `r0_native_decode_top`이 위 C++ 확장 client를 실제 decoder RTL로 대체한다. E70 소스와 위 시험 기록은 변경하지 않는다.

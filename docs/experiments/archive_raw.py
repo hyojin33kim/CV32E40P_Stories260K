@@ -27,6 +27,8 @@ MAX = 200_000
 
 # exact file name or prefix (ending with *) -> description. Only what is known for sure; everything else is listed without one.
 DESC = {
+    'deepseek_fp4_decoder_e71.out': 'E71 actual reverse-word FP4 decoder RTL/controller: unit216/joint68,image48(compact8)/COPY432,12 RTL mutations; synthetic code/byte validation, no matrix/GPU/production SoC/timing',
+    'deepseek_fp4_decoder_quick_e71.out': 'E71 existing-production quick regression; standalone decoder top not integrated into production top',
     'deepseek_native_controller_e70.out': 'E70 actual frontend/CQ/controller/bridge/lease/native arbiter RTL:6224 case-runs,image48/COPY432,RTLmutations11; decoder expansion is C++ client, no production SoC/physical SRAM/timing',
     'deepseek_native_controller_quick_e70.out': 'E70 existing-production quick regression; new standalone controller not integrated into production top',
     'deepseek_native_bank_rtl_e69.out': 'E69 actual standalone native bridge/lease RTL and R0 transport joint:2244/7196 case-runs,image48tiles/1840bursts,lease36,RTLmutations10; no production SoC/physical SRAM/timing',
