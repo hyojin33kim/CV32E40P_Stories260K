@@ -71,7 +71,8 @@ CCACHE_DISABLE=1 ./reproduce.sh quick > .scratch/deepseek_fp4_decoder_quick_e71.
 compile 오류/timeout을 mutation 검출 성공으로 세지 않는다.
 
 [전용 raw](experiments/raw/deepseek_fp4_decoder_e71.out), [source/fixture JSON](../prof/deepseek_fp4_decoder_run.json).
-기존 production quick은 실행 후 결과를 같은 기록에 확정한다. 신규 standalone top을 production에 연결한 회귀는 아니다.
+**기존 production quick은 50/50 OK·exit0·보고된 cycle delta0로 통과했다.**
+[전체 quick raw](experiments/raw/deepseek_fp4_decoder_quick_e71.out). 신규 standalone top을 production에 연결한 회귀는 아니다.
 
 ## 남은 gate와 다음 권고
 
