@@ -1,0 +1,616 @@
+{
+  "experiment": "E72",
+  "scope": "proposed FP4-expanded consumer SOFTWARE contract; scalar policy candidate not GPU golden",
+  "matrices": 15,
+  "numeric_rows": 129,
+  "tile_runs": 27,
+  "control_cases": 36,
+  "boundary_cases": [
+    {
+      "x": 1,
+      "w": 1,
+      "sa": 0,
+      "sw": 254,
+      "partial": 1023410176,
+      "bf16": 15616
+    },
+    {
+      "x": 126,
+      "w": 7,
+      "sa": 254,
+      "sw": 254,
+      "partial": 2139095040,
+      "bf16": 32640
+    },
+    {
+      "x": 0,
+      "w": 1,
+      "sa": 254,
+      "sw": 254,
+      "partial": 0,
+      "bf16": 0
+    },
+    {
+      "x": 128,
+      "w": 1,
+      "sa": 0,
+      "sw": 0,
+      "partial": 0,
+      "bf16": 0
+    },
+    {
+      "x": 56,
+      "w": 1,
+      "sa": 0,
+      "sw": 0,
+      "partial": 0,
+      "bf16": 0
+    }
+  ],
+  "semantic_mutations": {
+    "SCALE_OWNER": "FP32 arithmetic/partial",
+    "SCALE_STRIDE": "native read plan",
+    "LANE": "FP32 arithmetic/partial",
+    "NO_CLEAR": "FP32 arithmetic/partial",
+    "FTZ": "gradual underflow/overflow/zero policy",
+    "EARLY_BF16": "FP32 arithmetic/partial",
+    "NO_WEIGHT_SCALE": "FP32 arithmetic/partial",
+    "INIT_LOST": "FP32 arithmetic/partial",
+    "EARLY_OUTPUT": "early BF16 output",
+    "LEASE": "unsafe operation accepted",
+    "IDENTITY": "unsafe operation accepted",
+    "GENERATION": "unsafe operation accepted",
+    "EARLY_DONE": "",
+    "EARLY_HALTED": "",
+    "LATE_RESPONSE": "unsafe operation accepted",
+    "STOP_CHECKPOINT": ""
+  },
+  "contract": {
+    "version": "0.1_proposed_software_only",
+    "layout": "E61_FP4_EXPANDED_4BANK_ROW_SCALE16",
+    "policy": "SERIAL_FP32_K32_V1_CANDIDATE",
+    "source_format": "FP4_E2M1",
+    "bank_format": "FP8_E4M3",
+    "scale_owner": "ROW_K32",
+    "existing_MATRIX_JOB": "UNSUPPORTED_unmodified",
+    "command_encoding": "new_sideband_not_serialized",
+    "native_read_port": "existing_E71_consumer_port_not_executed_here",
+    "response_tags": "epoch/generation/sequence are software correlation labels, not E71 native wires",
+    "new_ports_required": [
+      "activation_and_scale_load",
+      "FP32_checkpoint_input",
+      "held_result_ready_discard",
+      "consumer_internal_fault_to_stop"
+    ]
+  },
+  "cc": "cc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0",
+  "source_sha256": {
+    "prof/deepseek_matrix_consumer_contract.py": "70e33e4dcdd5a3ca80283a7b748f0ca358bb7ecc5878dd2281c44153f597c375",
+    "prof/check_deepseek_matrix_consumer.py": "26d7448b4342178f1a85d117837ec91b1ef9281c1b0a9c70d64d5076a84d028a",
+    "prof/deepseek_weight_image.py": "9d9f343d49e8a250e10c03e80c7fd6ad685d7b2e6a84d5f5352c3f866f4c64a9",
+    "prof/deepseek_matrix_formats.c": "aa0621cc6a38c2cdc86ef11ae77d0ca738334723767ab13e18c6eebdf9f44029",
+    "prof/deepseek_fp8_ref.c": "56ffe65ed5807a5c79173476b6cc0ea9bd1f692adfd1877968c8cc56119cb564",
+    "prof/deepseek_numeric_ref.c": "1111e91b6bdf0fed6c1c839e50748c709429b605433bb8ef4b488e09075ffd95",
+    "prof/deepseek_fp8_mapping.py": "fc1033a48b11a5c0685acc67296deca7864ce7fee2068c353954990f80dca1c3",
+    "prof/check_deepseek_matrix_formats.py": "7b23707b5cfa9238e11acce043baf80abd77817f8ee6773db6c2b78c24a7359b",
+    "prof/check_deepseek_numeric_ref.py": "49903efe12368466e043f254479fbc37ae6db972c28156c23feb74bd70fd2e3b",
+    "prof/check_deepseek_weight_image.py": "f1219c6edb1fabe7c926cec5b3a7e0f25ab89a2f3ca4e0879fff97ca68bb1032",
+    "prof/deepseek_native_bank_contract.py": "e709b15d51016b8cae2b5a7313e987fc26ce6ef295a815081585a5250988ae3e",
+    "prof/deepseek_matrix_formats.py": "2c83580f4461264a782b5c0ecfb237febb570f5f0d1e26caea4ae91783ee4265",
+    "prof/deepseek_command_contract.py": "d0e5ee20a9c455dfc66fff011899cc16827fc13b0a82d27f50e8fd3e78758570",
+    "prof/deepseek_numeric_gates.py": "69cdf64a15584377e74c588f2ebff8270c0be11b83e531752428436bc673904a"
+  },
+  "production_subtree_same_as_e71": {
+    "acc": "ba7cb283e44234212c2c4d6ed6008ca646f7375a",
+    "cv32e40p-master": "efe2644b29b6a0ef01350343cb723ac802031846",
+    "gen": "982d70961f49bd688d1092a6a4f6d852dfec4b4a",
+    "fpga": "6fb56c17ce00ad256e6aa860bec2bc6c8c4dbb6d",
+    "baseline": "6dad77396dbe0463909472824d0218af1d48410e",
+    "vfu": "c85834e496b9c541d436f19c7438690abbabc438"
+  },
+  "previous_quick": "E71 50/50 OK exit0 cycle delta0; not rerun in E72",
+  "records": [
+    {
+      "seed": 1,
+      "m": 16,
+      "m_start": 0,
+      "n": 32,
+      "rows": 16,
+      "tiles": 1,
+      "native_reads": [
+        144
+      ],
+      "partials": [
+        53559296,
+        2250784768,
+        2303164416,
+        201719808,
+        2427076608,
+        327942144,
+        2535063552,
+        476606464,
+        2640445440,
+        569507840,
+        646422528,
+        687996928,
+        749453312,
+        792264704,
+        881180672,
+        922157056
+      ],
+      "bf16": [
+        817,
+        34344,
+        35144,
+        3078,
+        37034,
+        5004,
+        38682,
+        7272,
+        40290,
+        8690,
+        9864,
+        10498,
+        11436,
+        12089,
+        13446,
+        14071
+      ]
+    },
+    {
+      "seed": 1,
+      "m": 16,
+      "m_start": 0,
+      "n": 512,
+      "rows": 16,
+      "tiles": 1,
+      "native_reads": [
+        2112
+      ],
+      "partials": [
+        2332108511,
+        2383426796,
+        2450691122,
+        372901840,
+        2528488640,
+        2613271028,
+        2685718647,
+        2732737094,
+        650675864,
+        2863076122,
+        770730663,
+        826064922,
+        893978511,
+        3099619480,
+        3144301568,
+        3180850692
+      ],
+      "bf16": [
+        35585,
+        36368,
+        37395,
+        5690,
+        38582,
+        39875,
+        40981,
+        41698,
+        9929,
+        43687,
+        11760,
+        12605,
+        13641,
+        47296,
+        47978,
+        48536
+      ]
+    },
+    {
+      "seed": 1,
+      "m": 19,
+      "m_start": 16,
+      "n": 640,
+      "rows": 3,
+      "tiles": 2,
+      "native_reads": [
+        524,
+        131
+      ],
+      "partials": [
+        3299516984,
+        3341218568,
+        1251745924
+      ],
+      "bf16": [
+        50347,
+        50983,
+        19100
+      ]
+    },
+    {
+      "seed": 1,
+      "m": 1,
+      "m_start": 0,
+      "n": 1280,
+      "rows": 1,
+      "tiles": 3,
+      "native_reads": [
+        516,
+        516,
+        258
+      ],
+      "partials": [
+        2531959160
+      ],
+      "bf16": [
+        38635
+      ]
+    },
+    {
+      "seed": 1,
+      "m": 7,
+      "m_start": 0,
+      "n": 1024,
+      "rows": 7,
+      "tiles": 2,
+      "native_reads": [
+        1052,
+        1052
+      ],
+      "partials": [
+        302899182,
+        366759433,
+        2585118956,
+        489289710,
+        2697025228,
+        568836544,
+        2793287988
+      ],
+      "bf16": [
+        4622,
+        5596,
+        39446,
+        7466,
+        41153,
+        8680,
+        42622
+      ]
+    },
+    {
+      "seed": 2,
+      "m": 16,
+      "m_start": 0,
+      "n": 32,
+      "rows": 16,
+      "tiles": 1,
+      "native_reads": [
+        144
+      ],
+      "partials": [
+        53559296,
+        2250784768,
+        2303164416,
+        201719808,
+        2427076608,
+        327942144,
+        2535063552,
+        476606464,
+        2640445440,
+        569507840,
+        646422528,
+        687996928,
+        749453312,
+        792264704,
+        881180672,
+        922157056
+      ],
+      "bf16": [
+        817,
+        34344,
+        35144,
+        3078,
+        37034,
+        5004,
+        38682,
+        7272,
+        40290,
+        8690,
+        9864,
+        10498,
+        11436,
+        12089,
+        13446,
+        14071
+      ]
+    },
+    {
+      "seed": 2,
+      "m": 16,
+      "m_start": 0,
+      "n": 512,
+      "rows": 16,
+      "tiles": 1,
+      "native_reads": [
+        2112
+      ],
+      "partials": [
+        2332108511,
+        2383426796,
+        2450691122,
+        372901840,
+        2528488640,
+        2613271028,
+        2685718647,
+        2732737094,
+        650675864,
+        2863076122,
+        770730663,
+        826064922,
+        893978511,
+        3099619480,
+        3144301568,
+        3180850692
+      ],
+      "bf16": [
+        35585,
+        36368,
+        37395,
+        5690,
+        38582,
+        39875,
+        40981,
+        41698,
+        9929,
+        43687,
+        11760,
+        12605,
+        13641,
+        47296,
+        47978,
+        48536
+      ]
+    },
+    {
+      "seed": 2,
+      "m": 19,
+      "m_start": 16,
+      "n": 640,
+      "rows": 3,
+      "tiles": 2,
+      "native_reads": [
+        524,
+        131
+      ],
+      "partials": [
+        3299516984,
+        3341218568,
+        1251745924
+      ],
+      "bf16": [
+        50347,
+        50983,
+        19100
+      ]
+    },
+    {
+      "seed": 2,
+      "m": 1,
+      "m_start": 0,
+      "n": 1280,
+      "rows": 1,
+      "tiles": 3,
+      "native_reads": [
+        516,
+        516,
+        258
+      ],
+      "partials": [
+        2531959160
+      ],
+      "bf16": [
+        38635
+      ]
+    },
+    {
+      "seed": 2,
+      "m": 7,
+      "m_start": 0,
+      "n": 1024,
+      "rows": 7,
+      "tiles": 2,
+      "native_reads": [
+        1052,
+        1052
+      ],
+      "partials": [
+        302899182,
+        366759433,
+        2585118956,
+        489289710,
+        2697025228,
+        568836544,
+        2793287988
+      ],
+      "bf16": [
+        4622,
+        5596,
+        39446,
+        7466,
+        41153,
+        8680,
+        42622
+      ]
+    },
+    {
+      "seed": 3,
+      "m": 16,
+      "m_start": 0,
+      "n": 32,
+      "rows": 16,
+      "tiles": 1,
+      "native_reads": [
+        144
+      ],
+      "partials": [
+        53559296,
+        2250784768,
+        2303164416,
+        201719808,
+        2427076608,
+        327942144,
+        2535063552,
+        476606464,
+        2640445440,
+        569507840,
+        646422528,
+        687996928,
+        749453312,
+        792264704,
+        881180672,
+        922157056
+      ],
+      "bf16": [
+        817,
+        34344,
+        35144,
+        3078,
+        37034,
+        5004,
+        38682,
+        7272,
+        40290,
+        8690,
+        9864,
+        10498,
+        11436,
+        12089,
+        13446,
+        14071
+      ]
+    },
+    {
+      "seed": 3,
+      "m": 16,
+      "m_start": 0,
+      "n": 512,
+      "rows": 16,
+      "tiles": 1,
+      "native_reads": [
+        2112
+      ],
+      "partials": [
+        2332108511,
+        2383426796,
+        2450691122,
+        372901840,
+        2528488640,
+        2613271028,
+        2685718647,
+        2732737094,
+        650675864,
+        2863076122,
+        770730663,
+        826064922,
+        893978511,
+        3099619480,
+        3144301568,
+        3180850692
+      ],
+      "bf16": [
+        35585,
+        36368,
+        37395,
+        5690,
+        38582,
+        39875,
+        40981,
+        41698,
+        9929,
+        43687,
+        11760,
+        12605,
+        13641,
+        47296,
+        47978,
+        48536
+      ]
+    },
+    {
+      "seed": 3,
+      "m": 19,
+      "m_start": 16,
+      "n": 640,
+      "rows": 3,
+      "tiles": 2,
+      "native_reads": [
+        524,
+        131
+      ],
+      "partials": [
+        3299516984,
+        3341218568,
+        1251745924
+      ],
+      "bf16": [
+        50347,
+        50983,
+        19100
+      ]
+    },
+    {
+      "seed": 3,
+      "m": 1,
+      "m_start": 0,
+      "n": 1280,
+      "rows": 1,
+      "tiles": 3,
+      "native_reads": [
+        516,
+        516,
+        258
+      ],
+      "partials": [
+        2531959160
+      ],
+      "bf16": [
+        38635
+      ]
+    },
+    {
+      "seed": 3,
+      "m": 7,
+      "m_start": 0,
+      "n": 1024,
+      "rows": 7,
+      "tiles": 2,
+      "native_reads": [
+        1052,
+        1052
+      ],
+      "partials": [
+        302899182,
+        366759433,
+        2585118956,
+        489289710,
+        2697025228,
+        568836544,
+        2793287988
+      ],
+      "bf16": [
+        4622,
+        5596,
+        39446,
+        7466,
+        41153,
+        8680,
+        42622
+      ]
+    }
+  ],
+  "unverified": [
+    "consumer/matrix RTL",
+    "actual E71 controller/native-port execution with this consumer",
+    "GPU golden/model accuracy",
+    "result ports/serialization/physical partial storage",
+    "actual DDR/SRAM/CDC/isolation/synthesis/timing/area/power/tps"
+  ]
+}

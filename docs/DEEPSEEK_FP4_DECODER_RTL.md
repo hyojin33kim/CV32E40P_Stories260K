@@ -83,3 +83,5 @@ production SoC/CPU/RV32 물리주소, 실제 SRAM/DDR/CDC/격리, 합성/timing/
 다음 권고는 **consumer 쪽 matrix 연산의 layout/FP4 row-scale/K32 누적·partial 수명·port 계약을 고정**하는 것이다.
 기존 FP8 scale 규칙을 그대로 적용하면 수치가 틀린다. 그 계약과 원본 backend 수치 gate를 통과하기 전에 전체 MATRIX_JOB/모델 bit-exact를 주장하지 않는다.
 병렬 공급이나 DMA/compute overlap의 처리율 요구가 확정되면 현재 단일-word/단일-lease 구조를 재검토한다.
+
+후속 E72: [FP4 matrix consumer 계약](DEEPSEEK_MATRIX_CONSUMER_CONTRACT.md). layout/행별K32 scale/FP32partial·결과/stop을 소프트웨어로 검증했고, 신규 fault/input/result 포트의 실제 연결은 후속 RTL 범위로 남겼다.

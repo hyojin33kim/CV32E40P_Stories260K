@@ -79,6 +79,7 @@
 | E69 | 2026-12-11 | DeepSeek native bank bridge·tile lease·R0 transport 연결 RTL | strict lint 통과. 4seeds bridge2244 case-runs, E61 packed/native image48tile·1840burst의 전체native bytes/guard 일치, 실제 R0transport joint7196case-runs, leas | deepseek_native_bank_rtl_e69.out, deepseek_native_bank_quick_e69.out |
 | E70 | 2026-12-11 | DeepSeek frontend/CQ·native controller·port 중재 연결 RTL | strictlint/4seeds controller6224 case-runs·E61 image48tile/COPY432 descriptor-runs의 전체native bytes/guard·consumer read 일치. RTL변이11/11 semantic failure | deepseek_native_controller_e70.out, deepseek_native_controller_quick_e70.out |
 | E71 | 2026-12-12 | DeepSeek compact FP4 decoder RTL·native controller 연결 | 단독54×4=216/연결17×4=68 case-runs, 6경로full-tail image12×4=48/COPY432, RTL변이12/12 검출·source27 hash 동일. compactFP4 실제decoder image는8/48. 기존productionquick5 | deepseek_fp4_decoder_e71.out; deepseek_fp4_decoder_quick_e71.out |
+| E72 | 2026-12-12 | DeepSeek FP4 matrix consumer layout·scale·partial·port 계약 | 5shape×3stallseed matrix15/row129/Ktile27, gradualunderflow·overflow·zero경계5, control36, semantic source변이16/16 검출·source14hash. 기존acc/CPU/gen/fpga/ba | deepseek_matrix_consumer_e72.out |
 
 ## 2. 실험별 기록
 
@@ -896,6 +897,17 @@
 - **정정 · 한계**: synthetic image/독립code oracle이며GPU golden/전체MATRIX_JOB 아님. manifest/count/compact/K 일치는trusted host입력. 물리SRAM/DDR/CDC/격리/productionSoC/CPU/수치matrix/실모델/합성/timing/면적/전력/tps·DMAcomputeoverlap 미검증.
 - **영향 · 후속**: V-DP39부분. 새standaloneRTL2/전용시험·sourcefixturehash·raw·문서/검증표/엑셀·인계. 기존E70/production/firmware/DM/FPGA top/보드debug불변. 새top production통합회귀 아님.
 - **원본 데이터 (docs/experiments/raw/)**: deepseek_fp4_decoder_e71.out; deepseek_fp4_decoder_quick_e71.out
+
+### E72 DeepSeek FP4 matrix consumer layout·scale·partial·port 계약 (2026-12-12)
+
+- **목적**: E71 decoder 이후 consumer의 FP4행별scale·K32 수치후보·K512 partial과 결과/lease반납 경계를 명세하고 소프트웨어로 검증한다.
+- **구성 / 명령**: 소유자 PR67병합 main613a2d6 확인 후 go=다음권고 계약진행. profile/deepseek-matrix-consumer-contract. typed Tile/read-onlynative eventmodel·E61syntheticbank·기존scalar C O0/O2와Fraction. 신규RTL/SoC/GPU/다운로드/설치/합성/유료없음.
+- **결과 (측정값)**: 5shape×3stallseed matrix15/row129/Ktile27, gradualunderflow·overflow·zero경계5, control36, semantic source변이16/16 검출·source14hash. 기존acc/CPU/gen/fpga/baseline/vfu6subtree는E71동일, quick재실행없음(E71 50/50 OK exit0 delta0).
+- **관찰**: expandedFP8byte라도FP4 ROW_K32 scale을유지. K32 rawclear→sa→rowSW→FP32outer·K512 FP32checkpoint/마지막BF16 후보. native행scale16Bpitch·readplan·Mtail·입력snapshot·partial lineage·heldresult/done·stopoffered/pending/resultdiscard·late응답검사. M16K512native2112read는계산이지처리율아님.
+- **의견 / 해석 (확신도)**: 현재E70native포트만으로전체consumer연결은불충분하다. activation/partial/result sink와내부수치fault→stop경로가필요하다(E70 consumer오류입력없음). 다음R1-C0는이를standaloneRTL/mockmath로검증하는범위제안이며, 실제산술은원본backend수치gate와정책채택후다.
+- **정정 · 한계**: 계약/software만. Request epoch/generation/sequence는software correlation label이며E71 native응답wire tag가아니다. 실제late-response/drain/isolation/consumer RTL·기존top연결·MATRIX_JOB지원·GPUgolden/모델정확도·물리저장·SoC/SRAM/DDR/CDC/합성/timing/면적/전력/tps미검증.
+- **영향 · 후속**: V-DP40부분. softwaremodel/checker·JSON/hash·raw·문서/검증표/엑셀·인계. 기존RTL/firmware/DM/FPGA top/보드debug불변, GPU·산술RTL승인이나whole512KiB증명아님.
+- **원본 데이터 (docs/experiments/raw/)**: deepseek_matrix_consumer_e72.out
 
 ## 3. 판단 이력 (제가 드린 의견의 정정)
 

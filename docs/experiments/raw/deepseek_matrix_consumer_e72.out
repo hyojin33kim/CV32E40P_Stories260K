@@ -1,0 +1,20 @@
+PASS E72 C O0/O2 and Fraction: matrices=15 rows=129 tile_runs=27
+PASS E72 boundary cases=5: gradual underflow/overflow/signed-zero candidate
+PASS E72 software control cases=36; snapshot/scale/partial/result/done/stop/stale tokens
+PASS semantic mutation SCALE_OWNER 'FP32 arithmetic/partial'
+PASS semantic mutation SCALE_STRIDE 'native read plan'
+PASS semantic mutation LANE 'FP32 arithmetic/partial'
+PASS semantic mutation NO_CLEAR 'FP32 arithmetic/partial'
+PASS semantic mutation FTZ 'gradual underflow/overflow/zero policy'
+PASS semantic mutation EARLY_BF16 'FP32 arithmetic/partial'
+PASS semantic mutation NO_WEIGHT_SCALE 'FP32 arithmetic/partial'
+PASS semantic mutation INIT_LOST 'FP32 arithmetic/partial'
+PASS semantic mutation EARLY_OUTPUT 'early BF16 output'
+PASS semantic mutation LEASE 'unsafe operation accepted'
+PASS semantic mutation IDENTITY 'unsafe operation accepted'
+PASS semantic mutation GENERATION 'unsafe operation accepted'
+PASS semantic mutation EARLY_DONE ''
+PASS semantic mutation EARLY_HALTED ''
+PASS semantic mutation LATE_RESPONSE 'unsafe operation accepted'
+PASS semantic mutation STOP_CHECKPOINT ''
+PASS E72 mutations=16 source=14 unchanged hardware/firmware subtrees=6; no new RTL/GPU/model/quick run
