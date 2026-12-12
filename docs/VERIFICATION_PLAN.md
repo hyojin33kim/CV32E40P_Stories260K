@@ -6,11 +6,11 @@
 
 ## 1. 요약
 
-전체 105개: 통과 55, 부분 40, 미실행 8, 미정 1, 제외 1
+전체 106개: 통과 55, 부분 41, 미실행 8, 미정 1, 제외 1
 
 | 단계 | 통과 | 부분 | 미실행 | 미정 | 제외 |
 |---|---|---|---|---|---|
-| L0 도구 점검 | 3 | 35 | 0 | 0 | 0 |
+| L0 도구 점검 | 3 | 36 | 0 | 0 | 0 |
 | L1 단위 | 6 | 0 | 0 | 0 | 0 |
 | L2 통합 | 23 | 0 | 0 | 1 | 0 |
 | L3 타이밍 | 6 | 1 | 0 | 0 | 1 |
@@ -35,6 +35,7 @@
 | V-T1 | 도구 | xsim 신뢰도 점검(FPU) | 3,896 벡터(정상 범위 + SUB/F2I/비교 + 경계값, numpy IEEE와 RISC-V 규칙 기준)를 FPU RTL과 합성 네트리스트에 입력 | 3,896/3,896 일치 | fpga/xsim/run_fpu_test.sh, run_fpu_verilator.sh | 통과 | 우회 패치 후 xsim RTL 3896/3896, 네트리스트 3896/3896, Verilator RTL 3896/3896 (11-22의 1,402개 벡터는 패치 전 671/1402) | xsim 결과를 믿기 전에 매번 먼저 실행(LESSONS_LEARNED C단계) |
 | V-T2 | 도구 | 시뮬레이션 환경 빌드 | CPU, CPU 프로파일러, SoC 시뮬레이터 빌드 | 빌드 성공 | reproduce.sh 첫 단계 | 통과 | reproduce.sh quick 42/42 | Ubuntu 24.04, verilator 5.038, riscv64 gcc + picolibc |
 | V-T3 | 도구 | 시험이 틀림을 잡는지(변이 시험) | 기대값 또는 RTL을 일부러 훼손한 뒤 단위 시험 실행 | 불일치가 검출됨 | w8/test_w8_gemv.c, w8/run_test_w8.py | 통과 | 불일치 1,019건 검출 | 새 단위 시험을 추가할 때마다 반복 |
+| V-DP39 | Profile FP4 decoder RTL | compact E2M1→E4M3 역순word 확장·E70 controller 연결 | strict lint/독립 value oracle/4stall seeds/E61 image·RTL변이 | unit216·joint68·image48/COPY432·RTL변이12 검출 | acc/deepseek_r0/tb_decoder/run.sh; docs/DEEPSEEK_FP4_DECODER_RTL.md | 부분 | E71 실제 decoder RTL, K32..512·signed zero·guard/scale 보존·오류/stop·snapshot 검증, source27 hash | compact image8/전체48; matrix 산술/GPU/production SoC/물리SRAM/CDC/timing/성능 미검증; 기존production quick50/50 OK/exit0/delta0(새top 통합 아님) |
 | V-DP38 | Profile controller 연결 RTL | frontend/CQ·R0·bridge·lease·native port 중재 자동연결 | strict lint/4stall seeds/실제 CQ·client 포트/E61 image·RTL변이 | controller6224·image48/COPY432·RTL변이11 검출 | acc/deepseek_r0/tb_controller/run.sh; docs/DEEPSEEK_NATIVE_CONTROLLER.md | 부분 | E70 CQ소비·pending·done·stop/epoch/반납을 내부 handshake로 생성, source23 hash | COPY load subset; compact 확장은C++ client·decoder/matrix 산술 RTL/production SoC/물리SRAM/CDC/timing/성능미검증; 기존production quick50/50 OK/exit0/delta0 |
 | V-DP37 | Profile standalone RTL | native bank bridge·tile lease·R0 transport 연결 RTL | strict lint/4stall seeds/native byte oracle/E61 image/CQ 직접구동/RTL변이 | bridge2244·image48/burst1840·R0joint7196·lease36·RTL변이10 검출 | acc/deepseek_r0/tb_native/run.sh; docs/DEEPSEEK_NATIVE_BANK_RTL.md | 부분 | E69 실제 Verilator simulation; commit→B→R0 service 완료·오류 drain·stop 경계 | bridge/lease 전체controller·frontend CQ 연결/decoder/consumer RTL·physical SRAM/CDC/timing/성능 미검증; production불변·quick50/50 OK/exit0/delta0 |
 | V-DP36 | Profile native bank 계약 | 128bit AXI→4bank/scale 32bit native commit·tile lease·stop 계약 | Python event model·byte oracle·E61 image full/tail·native fault·소스변이 | lane/strobe465·tile12/burst460·변이13 검출; CQ/READY/drain 경계 | prof/check_deepseek_native_bank_contract.py; docs/DEEPSEEK_NATIVE_BANK_CONTRACT.md | 부분 | E68 전용W/scale33024B, g8/g16선택배치325120/407360B; compact fulltile3072 native issue 계산 | 제안명세/소프트웨어만; bridge RTL·SRAM macro·물리주소·CDC·성능 미검증; production 불변·quick 재실행 없음 |

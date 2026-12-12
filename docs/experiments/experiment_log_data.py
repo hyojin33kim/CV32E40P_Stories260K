@@ -785,6 +785,17 @@ EXPERIMENTS.append(dict(
  impact='V-DP38. 신규standalone RTL2개·시험환경/fixture·raw·검증표/엑셀/인계. production RTL/firmware/DM/FPGA top/보드debug불변. 기존production quick50/50 OK·exit0·기록cycle delta0, 새top production 통합회귀 아님.',
  raw='deepseek_native_controller_e70.out, deepseek_native_controller_quick_e70.out'))
 
+EXPERIMENTS.append(dict(
+ id='E71',date='2026-12-12',topic='DeepSeek compact FP4 decoder RTL·native controller 연결',
+ purpose='E70 C++ 확장 client를 실제 RTL로 대체하고 역순 원본보호·scale·done·오류·stop 경계를 검증한다.',
+ setup='main4a9f960(PR66), feature/deepseek-fp4-decoder-e71. 소유자 다음할일go=직전decoder권고 구현승인. 새 decoder+standalonewrapper, E70controller/production불변. Verilator strictlint/4stallseeds·C++ valueoracle·E61 Python expected bytes. 기존로컬wheelcache만venv재사용, 새취득/GPU/합성/유료없음.',
+ result='단독54×4=216/연결17×4=68 case-runs, 6경로full-tail image12×4=48/COPY432, RTL변이12/12 검출·source27 hash 동일. compactFP4 실제decoder image는8/48. 기존productionquick50/50 OK·exit0·보고cycle delta0.',
+ observation='E2M1→E4M3 signedzero 포함16code, K32..512 block32/invalidK7, packedword역순read→두wordwrite로in-place source보호. scale endpoint요청없고FP4행별K32소유권유지. 오류8위치/세phase×req-rsp stop6, donehold·shape/generation/K snapshot·CQ/consumer/native byteguard검사.',
+ opinion='전송/소유권 기반 위에서 첫 code변환RTL 연결gate를 통과했다. 다음은 consumer matrix의 layout/FP4 row-scale/K32 누적·partial수명·port계약을 고정하고 원본backend 수치gate와 연결하는 것이 적합하다.',
+ caveat='synthetic image/독립code oracle이며GPU golden/전체MATRIX_JOB 아님. manifest/count/compact/K 일치는trusted host입력. 물리SRAM/DDR/CDC/격리/productionSoC/CPU/수치matrix/실모델/합성/timing/면적/전력/tps·DMAcomputeoverlap 미검증.',
+ impact='V-DP39부분. 새standaloneRTL2/전용시험·sourcefixturehash·raw·문서/검증표/엑셀·인계. 기존E70/production/firmware/DM/FPGA top/보드debug불변. 새top production통합회귀 아님.',
+ raw='deepseek_fp4_decoder_e71.out; deepseek_fp4_decoder_quick_e71.out'))
+
 # experiments before 11-22: details are in these documents / raw files, not re-summarized here
 EARLIER = [
  ('P1: 보드 통합, 타이밍 마진, 성능 측정', 'docs/P1_REPORT.md'),

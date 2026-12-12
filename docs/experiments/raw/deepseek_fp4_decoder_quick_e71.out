@@ -1,0 +1,100 @@
+
+=== build simulators (CPU, CPU profiler, CPU + accelerator SoC)
+
+=== G0: HOLD regression (stored HOLD ELF, ctx 1/128/512) on CPU sim and SoC sim
+OK   Vcv32e40p_top ctx1 HOLD dump byte-identical (except cycle word)
+OK   Vcv32e40p_top ctx128 HOLD dump byte-identical (except cycle word)
+OK   Vcv32e40p_top ctx512 HOLD dump byte-identical (except cycle word)
+OK   Vsoc_top ctx1 HOLD dump byte-identical (except cycle word)
+OK   Vsoc_top ctx128 HOLD dump byte-identical (except cycle word)
+OK   Vsoc_top ctx512 HOLD dump byte-identical (except cycle word)
+OK   Vsoc_chip ctx1 HOLD dump byte-identical (except cycle word)
+OK   Vsoc_chip ctx128 HOLD dump byte-identical (except cycle word)
+OK   Vsoc_chip ctx512 HOLD dump byte-identical (except cycle word)
+
+=== host reference C (ref/kv golden files)
+OK   ref_1.bin
+OK   ref_128.bin
+OK   ref_512.bin
+OK   kv_1.bin
+OK   kv_128.bin
+OK   kv_512.bin
+OK   after_kv_1.bin
+OK   after_kv_128.bin
+OK   after_kv_512.bin
+
+=== single-step profiles: SW baseline, then each offload level on the accelerator
+
+=== DDR-centred layout (weights and KV cache in the DDR window, 128 KiB SRAM): logits and KV against the on-chip layout above
+ctx   1: logits equal, KV blocks differing 0/10, firmware step cycles 175,235, run cycles 213721, AXI writes 80 (bad 0), AXI read bursts 8769 lines 64992 -> PASS
+ctx 128: logits equal, KV blocks differing 0/10, firmware step cycles 235,135, run cycles 273621, AXI writes 80 (bad 0), AXI read bursts 9969 lines 85312 -> PASS
+ctx 512: logits equal, KV blocks differing 0/10, firmware step cycles 411,688, run cycles 450174, AXI writes 80 (bad 0), AXI read bursts 13809 lines 146752 -> PASS
+ctx   1: logits equal, KV blocks differing 0/10, firmware step cycles 183,654, run cycles 215011, AXI writes 592 (bad 0), AXI read bursts 8763 lines 64992 -> PASS
+ctx 128: logits equal, KV blocks differing 0/10, firmware step cycles 243,554, run cycles 274911, AXI writes 592 (bad 0), AXI read bursts 9963 lines 85312 -> PASS
+ctx 512: logits equal, KV blocks differing 0/10, firmware step cycles 420,107, run cycles 451464, AXI writes 592 (bad 0), AXI read bursts 13803 lines 146752 -> PASS
+ctx   1: W8 logits equal (nonzero True), token 403 vs 403, step cycles 161,353 -> 169,630 (+5.1 %) -> PASS
+ctx 128: W8 logits equal (nonzero True), token 403 vs 403, step cycles 221,170 -> 229,447 (+3.7 %) -> PASS
+
+=== Option A: host accuracy vs llama2.c (512 steps), exp2 RTL vs C model
+vfu_exp2: 33554432 inputs [bf000000..c0ffffff], 0 mismatches
+
+=== VFU unit test (expf / softmax / SiLU / divide / divide+softmax vs RISC-V software, bitwise)
+total 28,672 elements, mismatches 0
+
+=== E2E generation, 8 steps (-Os reference first, then the offload levels)
+
+=== compare with committed results
+OK   prof/O2u_d2 ctx1                     cycles 3,041,364 (delta +0) bit-exact vs HOLD True
+OK   prof/O2u_d2 ctx128                   cycles 5,611,119 (delta +0) bit-exact vs HOLD True
+OK   prof/O2u_d2 ctx512                   cycles 13,425,012 (delta +0) bit-exact vs HOLD True
+OK   prof/acc_all_d2 ctx1                 cycles 1,154,135 (delta +0) bit-exact vs HOLD True
+OK   prof/acc_all_d2 ctx128               cycles 1,545,727 (delta +0) bit-exact vs HOLD True
+OK   prof/acc_all_d2 ctx512               cycles 2,738,004 (delta +0) bit-exact vs HOLD True
+OK   prof/acc_attn_d2 ctx1                cycles 1,304,469 (delta +0) bit-exact vs HOLD True
+OK   prof/acc_attn_d2 ctx128              cycles 2,754,424 (delta +0) bit-exact vs HOLD True
+OK   prof/acc_attn_d2 ctx512              cycles 7,183,397 (delta +0) bit-exact vs HOLD True
+OK   prof/acc_ffn_d2 ctx1                 cycles 1,317,111 (delta +0) bit-exact vs HOLD True
+OK   prof/acc_ffn_d2 ctx128               cycles 3,882,654 (delta +0) bit-exact vs HOLD True
+OK   prof/acc_ffn_d2 ctx512               cycles 11,685,010 (delta +0) bit-exact vs HOLD True
+OK   prof/acc_full_d2 ctx1                cycles 164,143 (delta +0) bit-exact vs HOLD True
+OK   prof/acc_full_d2 ctx128              cycles 482,555 (delta +0) bit-exact vs HOLD True
+OK   prof/acc_full_d2 ctx512              cycles 1,454,026 (delta +0) bit-exact vs HOLD True
+OK   prof/acc_full_opta_d2 ctx1           cycles 147,875 (delta +0) bit-exact vs SW Option A True
+OK   prof/acc_full_opta_d2 ctx128         cycles 204,175 (delta +0) bit-exact vs SW Option A True
+OK   prof/acc_full_opta_d2 ctx512         cycles 373,168 (delta +0) bit-exact vs SW Option A True
+OK   prof/chip_full_opta_d2 ctx1          cycles 148,262 (delta +0) bit-exact vs SW Option A True
+OK   prof/chip_full_opta_d2 ctx128        cycles 205,082 (delta +0) bit-exact vs SW Option A True
+OK   prof/chip_full_opta_d2 ctx512        cycles 373,795 (delta +0) bit-exact vs SW Option A True
+OK   prof/ddr_full_d2 ctx1                cycles 184,546 (delta +0) bit-exact vs HOLD True
+OK   prof/ddr_full_d2 ctx128              cycles 502,958 (delta +0) bit-exact vs HOLD True
+OK   prof/ddr_full_d2 ctx512              cycles 1,474,429 (delta +0) bit-exact vs HOLD True
+OK   prof/ddr_full_opta_d2 ctx1           cycles 168,278 (delta +0) bit-exact vs SW Option A True
+OK   prof/ddr_full_opta_d2 ctx128         cycles 224,578 (delta +0) bit-exact vs SW Option A True
+OK   prof/ddr_full_opta_d2 ctx512         cycles 393,571 (delta +0) bit-exact vs SW Option A True
+OK   prof/gen_O2u_d2 ctx1                 cycles 3,041,363 (delta +0) bit-exact vs HOLD True
+OK   prof/gen_O2u_d2 ctx128               cycles 5,611,118 (delta +0) bit-exact vs HOLD True
+OK   prof/gen_O2u_d2 ctx512               cycles 13,425,011 (delta +0) bit-exact vs HOLD True
+OK   prof/gen_O2u_opta_d2 ctx1            cycles 2,960,330 (delta +0) bit-exact vs SW Option A True
+OK   prof/gen_O2u_opta_d2 ctx128          cycles 4,747,806 (delta +0) bit-exact vs SW Option A True
+OK   prof/gen_O2u_opta_d2 ctx512          cycles 10,143,044 (delta +0) bit-exact vs SW Option A True
+OK   gen/out_8_O2u_accall_d2_L0_G1        pass True bit-exact vs -Os True cycles 9,339,411 (delta +0 vs committed)
+OK   gen/out_8_O2u_accattn_d2_L0_G1       pass True bit-exact vs -Os True cycles 10,761,937 (delta +0 vs committed)
+OK   gen/out_8_O2u_accfull_d2_L0_G1       pass True bit-exact vs -Os True cycles 1,399,103 (delta +0 vs committed)
+OK   gen/out_8_O2u_opta_accfull_d2_L0_G1  pass True bit-exact vs -Os True cycles 1,198,891 (delta +0 vs committed)
+OK   gen/out_8_Os_d2                      pass True bit-exact vs -Os None cycles 36,692,796 (delta +0 vs committed)
+OK   gen/out_8_Os_opta_d2                 pass True bit-exact vs -Os None cycles 36,043,332 (delta +0 vs committed)
+OK   opta host accuracy                   512 tokens match 1.000, rel L2 max 3.42e-06
+OK   exp2 RTL vs C model                  vfu_exp2: 33554432 inputs [bf000000..c0ffffff], 0 mismatches
+OK   vfu unit test                        28,672 elements, 0 mismatches
+OK   ddr/p2 ctx1                          DDR layout, logits in SRAM: PASS, cycles 175,235 (delta +0)
+OK   ddr/p2 ctx128                        DDR layout, logits in SRAM: PASS, cycles 235,135 (delta +0)
+OK   ddr/p2 ctx512                        DDR layout, logits in SRAM: PASS, cycles 411,688 (delta +0)
+OK   ddr/p2_logits ctx1                   DDR layout, logits in DDR (-DLOGITS_DDR): PASS, cycles 183,654 (delta +0)
+OK   ddr/p2_logits ctx128                 DDR layout, logits in DDR (-DLOGITS_DDR): PASS, cycles 243,554 (delta +0)
+OK   ddr/p2_logits ctx512                 DDR layout, logits in DDR (-DLOGITS_DDR): PASS, cycles 420,107 (delta +0)
+OK   ddr/p5_w8 ctx1                       DDR layout, int8 chunked vs one call: PASS, cycles 169,630 (delta +0)
+OK   ddr/p5_w8 ctx128                     DDR layout, int8 chunked vs one call: PASS, cycles 229,447 (delta +0)
+
+50/50 OK
+
+E71 existing-production quick exit=0; reported cycle delta0; standalone decoder top not integrated into production top
