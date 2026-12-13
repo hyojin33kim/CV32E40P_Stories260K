@@ -11,6 +11,8 @@
 
 [사례 index](../prof/deepseek_v1_case_index.csv)는 입력/기대값 포함 canonical 사례 hash를 기록한다. 전체 bundle은 scratch에서 재생성하며 commit하지 않는다. 원본 source7개 hash는 E39의 **역사적 기록**이다. E74에서 source를 다시 취득하거나 감사/import하지 않았다. CPU 후보 C/Python hash와 bundle digest가 변경되면 새 bundle을 생성하고 검토한다.
 
+소유자 확인: 현재 원본 커널 대조에 사용할 GPU 환경이 없다. 원본 backend 대조 후 수치 정책을 결정한다. CPU 후보만으로 정책을 채택하지 않으며 GPU 확보/유료 환경/설치/다운로드는 착수하지 않았다.
+
 ## 실제 backend에서 필요한 순서
 
 1. 원본 revision `314113f8a7dadb388215396ba5fbee2c610a04d6`과 기록된 source hash를 실행 환경에서 확인한다. import할 파일·실행 adapter·환경을 검토한다.
