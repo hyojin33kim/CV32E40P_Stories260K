@@ -28,6 +28,7 @@ MAX = 200_000
 # exact file name or prefix (ending with *) -> description. Only what is known for sure; everything else is listed without one.
 DESC = {
     'deepseek_consumer_start_fault_prefx_e73.out': 'E73 pre-fix semantic failure: one-clock arithmetic fault before/at math start was lost; fixed by capturing throughout admitted-job lifetime and re-detected by FAULT_START mutation',
+    'deepseek_profile_v1_e74.out': 'E74 requirements1.0-review:CPU supplement17 O0/O2,quant52/build,invalid19,semantic mutations14; P0 conditional budgets only; R02/GPU/trace/product target/tier open',
     'deepseek_consumer_control_e73.out': 'E73 R1-C0 actual standalone consumer control/E71 load/decoder/native RTL:unit5/joint248/tile104,17 RTL mutations,source25; arithmetic is opaque C++ mock',
     'deepseek_consumer_checkpoint_prefx_e73.out': 'E73 pre-fix semantic failure: checkpoint availability exposed during held result before lease completion; fixed by IDLE gate and re-detected by CHECKPOINT mutation',
     'deepseek_consumer_quick_e73.out': 'E73 existing-production quick50/50 OK exit0/reported cycle delta0; new standalone consumer top not integrated into production',

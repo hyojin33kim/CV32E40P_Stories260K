@@ -1,0 +1,18 @@
+id,kind,shape,output_elements,case_sha256
+fp8_random_32,fp8_gemm,"{""k"": 32, ""m"": 1, ""n"": 1}",1,3ff3f48ce7e347ab6d87c3dc91d100d90f15e1d70aee4b0529147d5368ed4b95
+fp8_random_64,fp8_gemm,"{""k"": 64, ""m"": 1, ""n"": 1}",1,52b6512ba7b3b47bf31e862124362e7739de92be945371ba57e39d1dce3b7de0
+fp8_random_96,fp8_gemm,"{""k"": 96, ""m"": 1, ""n"": 1}",1,38be8a206b63f251a42168cb3cfdf3a4fc8a6fb849355786ffe33de421ee1448
+fp8_random_512,fp8_gemm,"{""k"": 512, ""m"": 1, ""n"": 1}",1,b6b8f9a00b52c06cde8876abaedc244a6ef8c7b95988674203ec1b167dc09b78
+fp8_random_640,fp8_gemm,"{""k"": 640, ""m"": 1, ""n"": 1}",1,9d5581e867f7c2ad8448b88d80a88c517c416857d697d28777334249afa8c334
+fp8_random_1280,fp8_gemm,"{""k"": 1280, ""m"": 1, ""n"": 1}",1,3a7c1211858d1ed225d593b572042a195d4b8afa29fac921361a1be247f9f31f
+fp8_random_20480,fp8_gemm,"{""k"": 20480, ""m"": 1, ""n"": 1}",1,f08969ca8a944607fbf9fa83c084443aa9c86e1f0139021da083203b2b8aaf80
+fp8_signed_zero,fp8_gemm,"{""k"": 32, ""m"": 1, ""n"": 1}",1,b1b57b19ad6ce8f0b51ae3852b25b2b058daeddcc3b37da2bc7cb1c8df4105f2
+fp8_cancel,fp8_gemm,"{""k"": 32, ""m"": 1, ""n"": 1}",1,7209ed69bdf4a60ecfd454012782bfb989c4cd93b4dfeedd576b9ef068087aa4
+fp8_tiny,fp8_gemm,"{""k"": 32, ""m"": 1, ""n"": 1}",1,765fc0edd9fab641110dfeb516919123ed0f5a5608df113eab7a3737845f7c55
+fp8_overflow,fp8_gemm,"{""k"": 32, ""m"": 1, ""n"": 1}",1,dacd79529bb94a53d24fe85fc5aea89d0f598a451d7fe89da66f5a7da5119fb0
+fp8_nan_after_overflow,fp8_gemm,"{""k"": 64, ""m"": 1, ""n"": 1}",1,16789e6854be9c868f803393fb81ca10b7bf6aebd7146e2b4e6bad54d2d9a3cc
+fp4_K32_reduction,fp4_gemm,"{""k"": 32, ""m"": 1, ""n"": 1}",1,1a365a84d2971cb7485a590ead61e81f7f219f53b8a2d1c4a24a24980857dbdc
+fp4_scale_intermediate_overflow,fp4_gemm,"{""k"": 32, ""m"": 1, ""n"": 1}",1,a38ca35bab5b8948210272cccfe11db32c6bef97236d653a6d036766bce053f7
+fp4_scale_contribution_ftz,fp4_gemm,"{""k"": 32, ""m"": 1, ""n"": 1}",1,493d7314bceb02d1f9aa9860042fd93efbbeb1f927059f5d64ef3d28e69a38c6
+attention_tile32,sparse_attn,"{""dim"": 512, ""heads"": 16, ""rows"": 65}",8192,22150e1db35d50043eff9e9348bdbc894b4efefd1966583c2240818ce18e558f
+attention_rounded_den,sparse_attn,"{""dim"": 512, ""heads"": 16, ""rows"": 65}",8192,289692bf781c550a7e811e313d71cd5d4c17301c7dd3f89cd7fb6f44b8ec2407

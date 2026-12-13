@@ -1,0 +1,6 @@
+PASS E74 CPU supplement17 O0/O2 independent references; quant52/build; legacy37 unchanged
+PASS E74 requirements12/budgets12; invalid guards19; semantic mutations14: efficiency,credits_floor,double_weight,compact_padding,local_expand,false_measurement,false_requirement,promote_R02,promote_GPU,ignore_bits,synthetic_gate,source_gate,version_gate,smoke_gate
+PASS CLI5: prepare/reuse rejection/parser-only compare/raw mismatch/stale-output removal; no GPU executed
+P0 compact replacement-only: 15934759760 B/token; peak19918449700 B/s at efficiency80%; fullburst credits13 at256B/200ns
+OPEN R02 original GPU backend/numerical policy, runtime trace, final product targets, memory tier/cost, physical sizing. Not a v1 release.
+No GPU/source download/install/RTL/production change; quick not rerun; E73 production50/50 prior evidence only.

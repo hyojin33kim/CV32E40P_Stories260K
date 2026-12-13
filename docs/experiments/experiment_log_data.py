@@ -818,6 +818,17 @@ EXPERIMENTS.append(dict(
  impact='V-DP41부분. 신규standalone제어RTL2·시험/기록JSON·raw4·검증표/엑셀/인계. 기존E70/E71·production불변, quick은기존production근거이며새top통합회귀아님. R1-C0만신규RTL보류해제, R1-C1/P5/V-G6미착수.',
  raw='deepseek_consumer_control_e73.out; deepseek_consumer_checkpoint_prefx_e73.out; deepseek_consumer_start_fault_prefx_e73.out; deepseek_consumer_quick_e73.out'))
 
+EXPERIMENTS.append(dict(
+ id='E74',date='2026-12-13',topic='DeepSeek 요구사항1.0-review·수치qualification 준비',
+ purpose='차기가속기Profile 목표와현재부분RTL을연결하고P0조건부자원·수치backend완료gate를정리한다.',
+ setup='PR69 소유자병합 maind8cd9a3 확인, profile/deepseek-requirements-v1. 목표/남은일설명후go로수치조건·요구사항정리진행. 기존P0만사용·최종제품/tier미선택. 신규GPU/원본취득/설치/RTL/합성/유료없음.',
+ result='CPU보충17(FP8×FP8 12/FP4반례3/attention2) C O0/O2·독립기준일치, quant52/build 및음성3. invalidguard19·semantic변이14/14검출·요구12/예산12. E41 schema1기존37불변·GPU실행아님.',
+ observation='P0 compactweight교체조건부15.934759760GB/token·eff80 peak19.918449700GB/s·256B/200ns fullburstcredits13. E44 nonmatrix고정·coldmatrix항만교체,전체traffic상하한/schedule재검증아님. SRAM역할대안비가산·whole512KiB미증명.',
+ opinion='R1-C1산술보다원본backend수치정책·runtime trace보정·최종workload/tier/비용결정을우선한다. CPU후보를GPUgolden으로승격하지않고요구R01..R12 partial_open·release_ready=false유지.',
+ caveat='E39 sourcehash는역사기록·재감사없음. 보충17 GPUadapter미구현/원본GPU실행·수치정책/모델정확도/성능/trace미검증. metadata자기기입은실행증명아님. P1..P3민감도뿐·최종목표미승인.',
+ impact='V-DP42부분. 수치bundle재생성/비교CLI·checker/CSV3/JSON2·문서/검증표/엑셀/인계. v0.2보존. production6subtree불변·quick재실행없음(E73과거50/50 OK exit0 delta0). R1-C1/P5/V-G6미착수.',
+ raw='deepseek_profile_v1_e74.out'))
+
 # experiments before 11-22: details are in these documents / raw files, not re-summarized here
 EARLIER = [
  ('P1: 보드 통합, 타이밍 마진, 성능 측정', 'docs/P1_REPORT.md'),
