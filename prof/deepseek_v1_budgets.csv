@@ -1,0 +1,13 @@
+workload,context,batch,tps,layout,conditional_named_bytes_per_token,weight_scale_bytes_per_token,nonmatrix_baseline_held_bytes,useful_bytes_per_s,peak_bytes_per_s_if_eff80,logical_mac_per_s,assumed_burst_bytes,assumed_latency_ns,full_burst_outstanding_floor,local_compact_transform_bytes_per_token,performance_measured,physical_traffic_bound,nonmatrix_schedule_revalidated
+P0_selected_first_validation,4096,1,1,E44_named_baseline,15876965200,15729942528,147022672,15876965200,19846206500,17849647104,256,200,13,0,False,False,False
+P0_selected_first_validation,4096,1,1,E61_compact_weight_replacement_only,15934759760,15787737088,147022672,15934759760,19918449700,17849647104,256,200,13,12740198400,False,False,False
+P0_selected_first_validation,4096,1,1,E61_expanded_weight_replacement_only,20181492560,20034469888,147022672,20181492560,25226865700,17849647104,256,200,16,0,False,False,False
+P1_sensitivity_only,32768,1,1,E44_named_baseline,15885181776,15729942528,155239248,15885181776,19856477220,18344574976,256,200,13,0,False,False,False
+P1_sensitivity_only,32768,1,1,E61_compact_weight_replacement_only,15942976336,15787737088,155239248,15942976336,19928720420,18344574976,256,200,13,12740198400,False,False,False
+P1_sensitivity_only,32768,1,1,E61_expanded_weight_replacement_only,20189709136,20034469888,155239248,20189709136,25237136420,18344574976,256,200,16,0,False,False,False
+P2_sensitivity_only,32768,1,10,E44_named_baseline,15885181776,15729942528,155239248,158851817760,198564772200,183445749760,256,200,125,0,False,False,False
+P2_sensitivity_only,32768,1,10,E61_compact_weight_replacement_only,15942976336,15787737088,155239248,159429763360,199287204200,183445749760,256,200,125,12740198400,False,False,False
+P2_sensitivity_only,32768,1,10,E61_expanded_weight_replacement_only,20189709136,20034469888,155239248,201897091360,252371364200,183445749760,256,200,158,0,False,False,False
+P3_sensitivity_only,1048576,1,10,E44_named_baseline,16057869136,15729942528,327926608,160578691360,200723364200,287464488960,256,200,126,0,False,False,False
+P3_sensitivity_only,1048576,1,10,E61_compact_weight_replacement_only,16115663696,15787737088,327926608,161156636960,201445796200,287464488960,256,200,126,12740198400,False,False,False
+P3_sensitivity_only,1048576,1,10,E61_expanded_weight_replacement_only,20362396496,20034469888,327926608,203623964960,254529956200,287464488960,256,200,160,0,False,False,False

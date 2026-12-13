@@ -1,5 +1,7 @@
 # DeepSeek 차기 가속기 요구사항 v0.2 — E44
 
+> 최신 검토: [요구사항 1.0-review / E74](DEEPSEEK_REQUIREMENTS_V1_REVIEW.md). 아래는 E44 당시의 v0.2 기록이며, 후속 P0 선택·부분 RTL 근거/현재 미완료 gate는 최신 검토본을 따른다.
+
 **소유자 선택(2026-12-08):** 후속 설계 기준 A는 **group8·M16/K512 단일 weight tile·Q/output/full logits 외부 보존·host sampling**이다. 512 KiB combined local-memory 검토 범위와 DMA/내부 operand 공급을 함께 검토한다. 이는 부품·SRAM macro·RTL 착수·달성 성능의 승인안이 아니다. A와512 KiB 검토 범위는 선택했고, 목표 context/token-s/batch·외부 메모리 계층/비용 경계는 아직 미정이다.
 
 [분석과 근거](DEEPSEEK_REQUIREMENTS_V02_ANALYSIS.md), [후보 CSV](../prof/deepseek_v02_candidates.csv), [요구 R01~R12](../prof/deepseek_v02_requirements.csv), [v0.1 및 E39~E43 보충 보관본](DEEPSEEK_ACCELERATOR_REQUIREMENTS_V01.md). v0.1/E42/E43 수치 CSV는 변경하지 않았다. 모든 요구는 **draft / rtl_authorized=false**다.

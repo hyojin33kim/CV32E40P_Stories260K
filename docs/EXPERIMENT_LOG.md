@@ -81,6 +81,7 @@
 | E71 | 2026-12-12 | DeepSeek compact FP4 decoder RTL·native controller 연결 | 단독54×4=216/연결17×4=68 case-runs, 6경로full-tail image12×4=48/COPY432, RTL변이12/12 검출·source27 hash 동일. compactFP4 실제decoder image는8/48. 기존productionquick5 | deepseek_fp4_decoder_e71.out; deepseek_fp4_decoder_quick_e71.out |
 | E72 | 2026-12-12 | DeepSeek FP4 matrix consumer layout·scale·partial·port 계약 | 5shape×3stallseed matrix15/row129/Ktile27, gradualunderflow·overflow·zero경계5, control36, semantic source변이16/16 검출·source14hash. 기존acc/CPU/gen/fpga/ba | deepseek_matrix_consumer_e72.out |
 | E73 | 2026-12-13 | DeepSeek R1-C0 consumer 제어·입출력·fault→stop RTL | 단독hold5, 62사례×4seed=248case-runs/정상·tail·복구104tile-runs, RTL변이17/17·source25hash PASS. 기존productionquick50/50 OK·exit0·보고cycle delta0. checkpoint노출·ma | deepseek_consumer_control_e73.out; deepseek_consumer_checkpoint_prefx_e73.out; deepseek_consumer_start_fault_prefx_e73.out; deepseek_consumer_quick_e73.out |
+| E74 | 2026-12-13 | DeepSeek 요구사항1.0-review·수치qualification 준비 | CPU보충17(FP8×FP8 12/FP4반례3/attention2) C O0/O2·독립기준일치, quant52/build 및음성3. invalidguard19·semantic변이14/14검출·요구12/예산12. E41 schema1기존37불변·GPU실행아님. | deepseek_profile_v1_e74.out |
 
 ## 2. 실험별 기록
 
@@ -920,6 +921,17 @@
 - **정정 · 한계**: 수치multiply/add/BF16rounding·GPU/모델정확도/성능은검증아님. wide입출력capture이며실제operand/result DMA/물리저장/CPU/SoC/SRAM/DDR/CDC/격리/합성/timing/면적/전력/tps·MATRIX_JOB지원미검증. 미래실제engine의halted/drain생성도미구현·반드시후속검증.
 - **영향 · 후속**: V-DP41부분. 신규standalone제어RTL2·시험/기록JSON·raw4·검증표/엑셀/인계. 기존E70/E71·production불변, quick은기존production근거이며새top통합회귀아님. R1-C0만신규RTL보류해제, R1-C1/P5/V-G6미착수.
 - **원본 데이터 (docs/experiments/raw/)**: deepseek_consumer_control_e73.out; deepseek_consumer_checkpoint_prefx_e73.out; deepseek_consumer_start_fault_prefx_e73.out; deepseek_consumer_quick_e73.out
+
+### E74 DeepSeek 요구사항1.0-review·수치qualification 준비 (2026-12-13)
+
+- **목적**: 차기가속기Profile 목표와현재부분RTL을연결하고P0조건부자원·수치backend완료gate를정리한다.
+- **구성 / 명령**: PR69 소유자병합 maind8cd9a3 확인, profile/deepseek-requirements-v1. 목표/남은일설명후go로수치조건·요구사항정리진행. 기존P0만사용·최종제품/tier미선택. 신규GPU/원본취득/설치/RTL/합성/유료없음.
+- **결과 (측정값)**: CPU보충17(FP8×FP8 12/FP4반례3/attention2) C O0/O2·독립기준일치, quant52/build 및음성3. invalidguard19·semantic변이14/14검출·요구12/예산12. E41 schema1기존37불변·GPU실행아님.
+- **관찰**: P0 compactweight교체조건부15.934759760GB/token·eff80 peak19.918449700GB/s·256B/200ns fullburstcredits13. E44 nonmatrix고정·coldmatrix항만교체,전체traffic상하한/schedule재검증아님. SRAM역할대안비가산·whole512KiB미증명.
+- **의견 / 해석 (확신도)**: R1-C1산술보다원본backend수치정책·runtime trace보정·최종workload/tier/비용결정을우선한다. CPU후보를GPUgolden으로승격하지않고요구R01..R12 partial_open·release_ready=false유지.
+- **정정 · 한계**: E39 sourcehash는역사기록·재감사없음. 보충17 GPUadapter미구현/원본GPU실행·수치정책/모델정확도/성능/trace미검증. metadata자기기입은실행증명아님. P1..P3민감도뿐·최종목표미승인.
+- **영향 · 후속**: V-DP42부분. 수치bundle재생성/비교CLI·checker/CSV3/JSON2·문서/검증표/엑셀/인계. v0.2보존. production6subtree불변·quick재실행없음(E73과거50/50 OK exit0 delta0). R1-C1/P5/V-G6미착수.
+- **원본 데이터 (docs/experiments/raw/)**: deepseek_profile_v1_e74.out
 
 ## 3. 판단 이력 (제가 드린 의견의 정정)
 
