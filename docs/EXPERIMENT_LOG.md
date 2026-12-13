@@ -80,6 +80,7 @@
 | E70 | 2026-12-11 | DeepSeek frontend/CQ·native controller·port 중재 연결 RTL | strictlint/4seeds controller6224 case-runs·E61 image48tile/COPY432 descriptor-runs의 전체native bytes/guard·consumer read 일치. RTL변이11/11 semantic failure | deepseek_native_controller_e70.out, deepseek_native_controller_quick_e70.out |
 | E71 | 2026-12-12 | DeepSeek compact FP4 decoder RTL·native controller 연결 | 단독54×4=216/연결17×4=68 case-runs, 6경로full-tail image12×4=48/COPY432, RTL변이12/12 검출·source27 hash 동일. compactFP4 실제decoder image는8/48. 기존productionquick5 | deepseek_fp4_decoder_e71.out; deepseek_fp4_decoder_quick_e71.out |
 | E72 | 2026-12-12 | DeepSeek FP4 matrix consumer layout·scale·partial·port 계약 | 5shape×3stallseed matrix15/row129/Ktile27, gradualunderflow·overflow·zero경계5, control36, semantic source변이16/16 검출·source14hash. 기존acc/CPU/gen/fpga/ba | deepseek_matrix_consumer_e72.out |
+| E73 | 2026-12-13 | DeepSeek R1-C0 consumer 제어·입출력·fault→stop RTL | 단독hold5, 62사례×4seed=248case-runs/정상·tail·복구104tile-runs, RTL변이17/17·source25hash PASS. 기존productionquick50/50 OK·exit0·보고cycle delta0. checkpoint노출·ma | deepseek_consumer_control_e73.out; deepseek_consumer_checkpoint_prefx_e73.out; deepseek_consumer_start_fault_prefx_e73.out; deepseek_consumer_quick_e73.out |
 
 ## 2. 실험별 기록
 
@@ -908,6 +909,17 @@
 - **정정 · 한계**: 계약/software만. Request epoch/generation/sequence는software correlation label이며E71 native응답wire tag가아니다. 실제late-response/drain/isolation/consumer RTL·기존top연결·MATRIX_JOB지원·GPUgolden/모델정확도·물리저장·SoC/SRAM/DDR/CDC/합성/timing/면적/전력/tps미검증.
 - **영향 · 후속**: V-DP40부분. softwaremodel/checker·JSON/hash·raw·문서/검증표/엑셀·인계. 기존RTL/firmware/DM/FPGA top/보드debug불변, GPU·산술RTL승인이나whole512KiB증명아님.
 - **원본 데이터 (docs/experiments/raw/)**: deepseek_matrix_consumer_e72.out
+
+### E73 DeepSeek R1-C0 consumer 제어·입출력·fault→stop RTL (2026-12-13)
+
+- **목적**: E72 제어계약을 실제RTL로 옮겨 E71 loader/decoder/native와 연결하고 결과소비·partial·소유권·취소/오류 경계를 검증한다. 산술은mock으로 분리한다.
+- **구성 / 명령**: 소유자 PR68병합 maina18032d 확인 후 go로 R1-C0 standaloneRTL 착수승인. feature/deepseek-consumer-control. 새제어부/top2, Verilator strictlint·C++ externalimage/SRAM/opaque arithmetic mock. 12-12 전용·quick 실행,12-13 startfaultpulse 수정·전용최종재실행. 기존RTL/firmware/DM/FPGA/보드debug불변·새다운로드/설치/GPU/합성/유료없음.
+- **결과 (측정값)**: 단독hold5, 62사례×4seed=248case-runs/정상·tail·복구104tile-runs, RTL변이17/17·source25hash PASS. 기존productionquick50/50 OK·exit0·보고cycle delta0. checkpoint노출·mathstart전/동시faultpulse유실pre-fix실패재현후IDLE gate·admitted-job faultlatch수정.
+- **관찰**: job48B·activation512/sa16/FP32seed64B snapshot, FP4 rowK32scale·read-only native와math start/op/result handshake. K32..512모든tail/paddingFF·mask·중간FP32width bit보존·BF16field최종조건·lineage·heldresult/done·fault자동stop/epoch2재실행·late math응답ACK즉시차단확인. math는product/누적없는opaquepattern반환.
+- **의견 / 해석 (확신도)**: 소프트웨어 제안을 실제제어연결증거로 옮겼다. 다음R1-C1 산술을 붙이기 전 math포트의 수치정책·독립기준·원본backend대조gate를 확정해야 한다. E72 CPU후보와이번mock을GPUgolden으로세지않는다.
+- **정정 · 한계**: 수치multiply/add/BF16rounding·GPU/모델정확도/성능은검증아님. wide입출력capture이며실제operand/result DMA/물리저장/CPU/SoC/SRAM/DDR/CDC/격리/합성/timing/면적/전력/tps·MATRIX_JOB지원미검증. 미래실제engine의halted/drain생성도미구현·반드시후속검증.
+- **영향 · 후속**: V-DP41부분. 신규standalone제어RTL2·시험/기록JSON·raw4·검증표/엑셀/인계. 기존E70/E71·production불변, quick은기존production근거이며새top통합회귀아님. R1-C0만신규RTL보류해제, R1-C1/P5/V-G6미착수.
+- **원본 데이터 (docs/experiments/raw/)**: deepseek_consumer_control_e73.out; deepseek_consumer_checkpoint_prefx_e73.out; deepseek_consumer_start_fault_prefx_e73.out; deepseek_consumer_quick_e73.out
 
 ## 3. 판단 이력 (제가 드린 의견의 정정)
 

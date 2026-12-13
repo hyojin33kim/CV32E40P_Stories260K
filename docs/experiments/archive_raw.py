@@ -27,6 +27,10 @@ MAX = 200_000
 
 # exact file name or prefix (ending with *) -> description. Only what is known for sure; everything else is listed without one.
 DESC = {
+    'deepseek_consumer_start_fault_prefx_e73.out': 'E73 pre-fix semantic failure: one-clock arithmetic fault before/at math start was lost; fixed by capturing throughout admitted-job lifetime and re-detected by FAULT_START mutation',
+    'deepseek_consumer_control_e73.out': 'E73 R1-C0 actual standalone consumer control/E71 load/decoder/native RTL:unit5/joint248/tile104,17 RTL mutations,source25; arithmetic is opaque C++ mock',
+    'deepseek_consumer_checkpoint_prefx_e73.out': 'E73 pre-fix semantic failure: checkpoint availability exposed during held result before lease completion; fixed by IDLE gate and re-detected by CHECKPOINT mutation',
+    'deepseek_consumer_quick_e73.out': 'E73 existing-production quick50/50 OK exit0/reported cycle delta0; new standalone consumer top not integrated into production',
     'deepseek_matrix_consumer_e72.out': 'E72 proposed SOFTWARE FP4 consumer:matrix15/row129/tile27,boundary5/control36,16 source mutations,source14; no consumer RTL/GPU/native physical execution, E71 quick evidence retained',
     'deepseek_fp4_decoder_e71.out': 'E71 actual reverse-word FP4 decoder RTL/controller: unit216/joint68,image48(compact8)/COPY432,12 RTL mutations; synthetic code/byte validation, no matrix/GPU/production SoC/timing',
     'deepseek_fp4_decoder_quick_e71.out': 'E71 existing-production quick regression; standalone decoder top not integrated into production top',

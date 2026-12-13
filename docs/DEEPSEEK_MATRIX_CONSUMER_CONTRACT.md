@@ -140,3 +140,5 @@ software request/response stall 반복이며 AXI/native 실제 cycle latency를 
 미검증은 위 consumer RTL, 실제 E71 연결, GPU/모델 정확도, 실제 operand/result 저장·SoC/SRAM/DDR/CDC/격리,
 합성/timing/면적/전력/token/s다. 기존 generic RTL/firmware/DM/FPGA·보드 debug는 수정하지 않았다.
 새 다운로드·패키지 설치·GPU 실행·합성·유료 자원 사용도 없다.
+
+후속 E73: [R1-C0 consumer 제어 RTL](DEEPSEEK_CONSUMER_CONTROL_RTL.md). 기존 E71 경로에 실제 입출력/제어/fault→stop을 연결했고, 산술은 외부 opaque mock으로 유지한다. E72 소프트웨어 수치 대조와 E73 제어 RTL 증거는 구분한다.
