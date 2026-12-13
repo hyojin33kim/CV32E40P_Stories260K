@@ -1,0 +1,26 @@
+E73 R1-C0 RTL/control actual E71 load/decoder/native path; C++ arithmetic is opaque bit-pattern mock
+PASS strict complete consumer/decoder/controller lint (UNUSEDSIGNAL excluded)
+PASS consumer unit cases=5 native/math/result held stop drain
+PASS consumer integration seed=1 cases=62 tiles=26 real loader/decoder/native/control; arithmetic is opaque mock
+PASS consumer integration seed=2 cases=62 tiles=26 real loader/decoder/native/control; arithmetic is opaque mock
+PASS consumer integration seed=3 cases=62 tiles=26 real loader/decoder/native/control; arithmetic is opaque mock
+PASS consumer integration seed=4 cases=62 tiles=26 real loader/decoder/native/control; arithmetic is opaque mock
+PASS RTL mutation detected LINEAGE: FAIL consumer integration checkpoint lineage admitted
+PASS RTL mutation detected EARLY_DONE: FAIL consumer integration result lease released
+PASS RTL mutation detected REQ_STOP: FAIL consumer unit native request hold
+PASS RTL mutation detected SCALE_STRIDE: FAIL consumer integration native consumer plan
+PASS RTL mutation detected SCALE_OWNER: FAIL consumer integration math weight/row scale
+PASS RTL mutation detected SNAPSHOT: FAIL consumer integration activation snapshot
+PASS RTL mutation detected MASK: FAIL consumer integration partial result/mask bits
+PASS RTL mutation detected BF16_EARLY: FAIL consumer integration BF16 final/mask
+PASS RTL mutation detected RESULT_HOLD: FAIL consumer integration result lease released
+PASS RTL mutation detected OP_HOLD: FAIL consumer unit math operand hold
+PASS RTL mutation detected PARTIAL_BITS: FAIL consumer integration partial seed snapshot
+PASS RTL mutation detected FAULT_STOP: FAIL consumer integration fault stop adapter
+PASS RTL mutation detected HALTED: FAIL consumer integration cancelled result withdrawn/released
+PASS RTL mutation detected UNEXPECTED: FAIL consumer integration late math response reused ACK
+PASS RTL mutation detected CHECKPOINT: FAIL consumer integration checkpoint exposed before lease completion
+PASS RTL mutation detected START_HOLD: FAIL consumer unit math start hold
+PASS RTL mutation detected FAULT_START: FAIL consumer integration math start fault pulse lost
+PASS E73 unit5/joint248/tile104/RTLmutations17 source25 hashes; numerical output is mock only
+E73 PASS consumer control/native/decoder integration; arithmetic mock, no numerical RTL/SoC/timing proof

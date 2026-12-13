@@ -807,6 +807,17 @@ EXPERIMENTS.append(dict(
  impact='V-DP40부분. softwaremodel/checker·JSON/hash·raw·문서/검증표/엑셀·인계. 기존RTL/firmware/DM/FPGA top/보드debug불변, GPU·산술RTL승인이나whole512KiB증명아님.',
  raw='deepseek_matrix_consumer_e72.out'))
 
+EXPERIMENTS.append(dict(
+ id='E73',date='2026-12-13',topic='DeepSeek R1-C0 consumer 제어·입출력·fault→stop RTL',
+ purpose='E72 제어계약을 실제RTL로 옮겨 E71 loader/decoder/native와 연결하고 결과소비·partial·소유권·취소/오류 경계를 검증한다. 산술은mock으로 분리한다.',
+ setup='소유자 PR68병합 maina18032d 확인 후 go로 R1-C0 standaloneRTL 착수승인. feature/deepseek-consumer-control. 새제어부/top2, Verilator strictlint·C++ externalimage/SRAM/opaque arithmetic mock. 12-12 전용·quick 실행,12-13 startfaultpulse 수정·전용최종재실행. 기존RTL/firmware/DM/FPGA/보드debug불변·새다운로드/설치/GPU/합성/유료없음.',
+ result='단독hold5, 62사례×4seed=248case-runs/정상·tail·복구104tile-runs, RTL변이17/17·source25hash PASS. 기존productionquick50/50 OK·exit0·보고cycle delta0. checkpoint노출·mathstart전/동시faultpulse유실pre-fix실패재현후IDLE gate·admitted-job faultlatch수정.',
+ observation='job48B·activation512/sa16/FP32seed64B snapshot, FP4 rowK32scale·read-only native와math start/op/result handshake. K32..512모든tail/paddingFF·mask·중간FP32width bit보존·BF16field최종조건·lineage·heldresult/done·fault자동stop/epoch2재실행·late math응답ACK즉시차단확인. math는product/누적없는opaquepattern반환.',
+ opinion='소프트웨어 제안을 실제제어연결증거로 옮겼다. 다음R1-C1 산술을 붙이기 전 math포트의 수치정책·독립기준·원본backend대조gate를 확정해야 한다. E72 CPU후보와이번mock을GPUgolden으로세지않는다.',
+ caveat='수치multiply/add/BF16rounding·GPU/모델정확도/성능은검증아님. wide입출력capture이며실제operand/result DMA/물리저장/CPU/SoC/SRAM/DDR/CDC/격리/합성/timing/면적/전력/tps·MATRIX_JOB지원미검증. 미래실제engine의halted/drain생성도미구현·반드시후속검증.',
+ impact='V-DP41부분. 신규standalone제어RTL2·시험/기록JSON·raw4·검증표/엑셀/인계. 기존E70/E71·production불변, quick은기존production근거이며새top통합회귀아님. R1-C0만신규RTL보류해제, R1-C1/P5/V-G6미착수.',
+ raw='deepseek_consumer_control_e73.out; deepseek_consumer_checkpoint_prefx_e73.out; deepseek_consumer_start_fault_prefx_e73.out; deepseek_consumer_quick_e73.out'))
+
 # experiments before 11-22: details are in these documents / raw files, not re-summarized here
 EARLIER = [
  ('P1: 보드 통합, 타이밍 마진, 성능 측정', 'docs/P1_REPORT.md'),
