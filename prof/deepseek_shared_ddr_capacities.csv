@@ -1,0 +1,9 @@
+scope,ddrc_capacity,unit,static_enumerated_bytes,minimum_open_chain_tiles,physical_ddrs,excludes_runtime_layout_headroom,physical_fit_verified
+historical_matrix_only,16,GB,299995619328,11,20,True,False
+historical_matrix_lookup,16,GB,504077478928,17,32,True,False
+historical_matrix_only,32,GB,299995619328,6,10,True,False
+historical_matrix_lookup,32,GB,504077478928,9,16,True,False
+historical_matrix_only,16,GiB,299995619328,10,18,True,False
+historical_matrix_lookup,16,GiB,504077478928,16,30,True,False
+historical_matrix_only,32,GiB,299995619328,6,10,True,False
+historical_matrix_lookup,32,GiB,504077478928,9,16,True,False

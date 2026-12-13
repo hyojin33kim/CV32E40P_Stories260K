@@ -1,0 +1,17 @@
+tiles,edges,physical_ddrs,capacity_label,capacity_unit,total_bytes,raw_Bps,average_ddrcs_per_tile,endpoints
+2,1,2,16,GB,32000000000,112000000000,1.0,owner-confirmed chain count 2(N-1); count each shared pair once
+2,1,2,16,GiB,34359738368,112000000000,1.0,owner-confirmed chain count 2(N-1); count each shared pair once
+2,1,2,32,GB,64000000000,112000000000,1.0,owner-confirmed chain count 2(N-1); count each shared pair once
+2,1,2,32,GiB,68719476736,112000000000,1.0,owner-confirmed chain count 2(N-1); count each shared pair once
+4,3,6,16,GB,96000000000,336000000000,1.5,owner-confirmed chain count 2(N-1); count each shared pair once
+4,3,6,16,GiB,103079215104,336000000000,1.5,owner-confirmed chain count 2(N-1); count each shared pair once
+4,3,6,32,GB,192000000000,336000000000,1.5,owner-confirmed chain count 2(N-1); count each shared pair once
+4,3,6,32,GiB,206158430208,336000000000,1.5,owner-confirmed chain count 2(N-1); count each shared pair once
+8,7,14,16,GB,224000000000,784000000000,1.75,owner-confirmed chain count 2(N-1); count each shared pair once
+8,7,14,16,GiB,240518168576,784000000000,1.75,owner-confirmed chain count 2(N-1); count each shared pair once
+8,7,14,32,GB,448000000000,784000000000,1.75,owner-confirmed chain count 2(N-1); count each shared pair once
+8,7,14,32,GiB,481036337152,784000000000,1.75,owner-confirmed chain count 2(N-1); count each shared pair once
+16,15,30,16,GB,480000000000,1680000000000,1.875,owner-confirmed chain count 2(N-1); count each shared pair once
+16,15,30,16,GiB,515396075520,1680000000000,1.875,owner-confirmed chain count 2(N-1); count each shared pair once
+16,15,30,32,GB,960000000000,1680000000000,1.875,owner-confirmed chain count 2(N-1); count each shared pair once
+16,15,30,32,GiB,1030792151040,1680000000000,1.875,owner-confirmed chain count 2(N-1); count each shared pair once

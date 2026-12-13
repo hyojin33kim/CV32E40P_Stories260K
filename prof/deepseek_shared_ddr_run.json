@@ -1,0 +1,72 @@
+{
+  "experiment": "E75",
+  "scope": "abstract software shared-DDR physical ownership and opaque-u32 linear TP exchange; no PHY/RTL/FP arithmetic",
+  "protocol_rejections": 52,
+  "transport": {
+    "collectives": 36,
+    "handoffs": 936,
+    "messages": 468
+  },
+  "semantic_mutations_detected": [
+    "duplicate_ddr",
+    "chain_endpoints",
+    "bit_byte",
+    "omit_ddr_read",
+    "omit_return_handoff",
+    "private_ddr_scaling",
+    "half_blackout",
+    "buffer_alias",
+    "refresh_gate",
+    "driver_release",
+    "stale_ack",
+    "training_gate",
+    "publish_visibility",
+    "message_identity",
+    "early_reuse",
+    "broadcast_payload"
+  ],
+  "table_rows": {
+    "topologies": 16,
+    "capacities": 8,
+    "schedules": 360,
+    "buffers": 240
+  },
+  "source_sha256": {
+    "prof/deepseek_v1_budgets.csv": "ce9197c2ca5d5c5c7cb5eb2b7f12ca79faa64efb9ced4bde50f77d10b777394f",
+    "prof/deepseek_shared_ddr.py": "a78a695381d1fc550054054b2648813405de4aeb61dea530712749e44a134ea4",
+    "prof/check_deepseek_shared_ddr.py": "e7d80f8bc7ed49db21a49d747737e6e56f2cd4c2c31b8a70f08331d855389b91",
+    "prof/deepseek_budget.py": "9fed5befcac8f4809ccb9e5d61d7fac7da53afdbf8cf986a9043612783abe374",
+    "prof/deepseek_system_envelope.py": "608b183cb5228453294e2821f802e4b6fe0ad74dd7b336916340686a4914af27",
+    "prof/deepseek_matrix_inventory.csv": "8e8e6125b46f509e97cae8078753ab80621eab635db9850bec326386ec65545a"
+  },
+  "owner_inputs": {
+    "no_dedicated_ddr": true,
+    "ddrcs_per_edge": 2,
+    "ddrc_data_bits": 64,
+    "rate_Gbps_per_bit": 7,
+    "capacity_per_ddrc_options": [
+      16,
+      32
+    ],
+    "sram_options": [
+      16,
+      32,
+      64,
+      128
+    ],
+    "weight_KV_in_ddr": true,
+    "separate_data_link_assumed": false,
+    "tp": "linear reduce/broadcast via DDR write-handoff-read"
+  },
+  "endpoint_configuration_confirmed": true,
+  "one_way_handoff_measured": false,
+  "PHY_SI_training_verified": false,
+  "timing_flags_are_abstract_external_preconditions": true,
+  "model_collective_count_verified": false,
+  "FP_numeric_policy_adopted": false,
+  "R02_closed": false,
+  "whole_chip_sram_fit_verified": false,
+  "production_changed": false,
+  "quick_rerun": false,
+  "prior_quick": "E73 existing production50/50 OK exit0 delta0, historical only"
+}

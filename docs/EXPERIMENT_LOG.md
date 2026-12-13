@@ -82,6 +82,7 @@
 | E72 | 2026-12-12 | DeepSeek FP4 matrix consumer layout·scale·partial·port 계약 | 5shape×3stallseed matrix15/row129/Ktile27, gradualunderflow·overflow·zero경계5, control36, semantic source변이16/16 검출·source14hash. 기존acc/CPU/gen/fpga/ba | deepseek_matrix_consumer_e72.out |
 | E73 | 2026-12-13 | DeepSeek R1-C0 consumer 제어·입출력·fault→stop RTL | 단독hold5, 62사례×4seed=248case-runs/정상·tail·복구104tile-runs, RTL변이17/17·source25hash PASS. 기존productionquick50/50 OK·exit0·보고cycle delta0. checkpoint노출·ma | deepseek_consumer_control_e73.out; deepseek_consumer_checkpoint_prefx_e73.out; deepseek_consumer_start_fault_prefx_e73.out; deepseek_consumer_quick_e73.out |
 | E74 | 2026-12-13 | DeepSeek 요구사항1.0-review·수치qualification 준비 | CPU보충17(FP8×FP8 12/FP4반례3/attention2) C O0/O2·독립기준일치, quant52/build 및음성3. invalidguard19·semantic변이14/14검출·요구12/예산12. E41 schema1기존37불변·GPU실행아님. | deepseek_profile_v1_e74.out |
+| E75 | 2026-12-13 | 공유DDR two-PHY 소유권인계·선형TP 소프트웨어계약 | protocol 거부52·opaqueu32 collective36(N2/4/8/16×길이1/17/5120×seed3)/message468/handoff936·semantic변이16/16·source6hash PASS. topology16/capacity8/schedul | deepseek_shared_ddr_e75.out |
 
 ## 2. 실험별 기록
 
@@ -932,6 +933,17 @@
 - **정정 · 한계**: E39 sourcehash는역사기록·재감사없음. 보충17 GPUadapter미구현/원본GPU실행·수치정책/모델정확도/성능/trace미검증. metadata자기기입은실행증명아님. P1..P3민감도뿐·최종목표미승인.
 - **영향 · 후속**: V-DP42부분. 수치bundle재생성/비교CLI·checker/CSV3/JSON2·문서/검증표/엑셀/인계. v0.2보존. production6subtree불변·quick재실행없음(E73과거50/50 OK exit0 delta0). R1-C1/P5/V-G6미착수.
 - **원본 데이터 (docs/experiments/raw/)**: deepseek_profile_v1_e74.out
+
+### E75 공유DDR two-PHY 소유권인계·선형TP 소프트웨어계약 (2026-12-13)
+
+- **목적**: 소유자DDR/SRAM/TP입력에맞춰pair인계·DDR mailbox·linear reduce/broadcast와조건부대역폭/용량/버퍼를정리한다.
+- **구성 / 명령**: PR70 소유자병합 main6840428 후go. profile/deepseek-shared-ddr-tp. 동일DDR에양쪽DDRC/PHY·좌우2개씩공유·전용없음·64bit7Gbps·16/32GB/DDRC·SRAM16~128MB·Weight/KV DDR. 작업중별도payload링크없는write→handoff→read 선형TP소유자재확인. 실제PHY/GPU/원본취득/설치/합성/RTL없음.
+- **결과 (측정값)**: protocol 거부52·opaqueu32 collective36(N2/4/8/16×길이1/17/5120×seed3)/message468/handoff936·semantic변이16/16·source6hash PASS. topology16/capacity8/schedule360/buffer240. E74weightanchor·D5120/HC4검사.
+- **관찰**: 공유-only openchain N타일은2(N−1)DDR:8tile14개/raw784GB/s;소유자가후속전체수확인. 타일2점유raw112GB/s·eff80가정89.6. N8/P20480/h1us collective data6.4+인계28us. h100us buffer named18,407,424B(16MB초과32MB내). C80/token은가정이며실모델TP호출수아님.
+- **의견 / 해석 (확신도)**: 대역폭증설뿐아니라oneway전체handoff시간이TP통신지연을지배할수있다. 실제PHY park/release/resume/CK/refresh계약을우선하고h범위후SRAM/TP스케줄을재평가한다.
+- **정정 · 한계**: 소프트웨어flag gate/uint32전달만·FP수치정책채택아님. PHY dual-master지원/SI/clock/refresh/training/실handoff·mailbox물리DMA·실제shard/연산/overlap/모델정확도/tps/wholeSRAM미검증. 용량은역사적distinct장부·MB/GiB분리·lookup상주미확정·전체DDR수2(N−1)소유자확인.
+- **영향 · 후속**: V-DP43부분. Pythonmodel/checker·CSV4/JSON·raw·계약/검증표/엑셀/인계. E74기록보존·production6subtree불변·quick재실행없음(E73과거50/50 OK exit0 delta0). R02/R1-C1/P5/V-G6보류.
+- **원본 데이터 (docs/experiments/raw/)**: deepseek_shared_ddr_e75.out
 
 ## 3. 판단 이력 (제가 드린 의견의 정정)
 
