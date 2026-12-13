@@ -1,0 +1,5 @@
+PASS E76 interval/inverse-budget checks; invalid guards15; semantic mutations9: unknown_zero,false_measured,component_max,missing_duplicate,omit_read,omit_count,budget_fraction,negative_clamp,false_product
+PASS public source references4/vendor questions9/conditional h budget rows216; source3 hashes
+TP8/P20480/C80/communication fraction10% example: target1/10/100tps => required h_max44.414285714/4.235714286/0.217857143us; requirements, not measured latency or approved product targets.
+OPEN target DDRC/PHY IP+version, explicit dual-PHY topology support, pin release/clock/refresh/context/data preservation/PVT bounds. Actual h lower/upper unknown (null), never zero.
+Public trained-state switching<3us is not pair ownership handoff. No vendor contact/IP download/RTL/PHY/GPU execution; production unchanged, quick not rerun.

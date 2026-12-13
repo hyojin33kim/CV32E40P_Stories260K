@@ -1,5 +1,7 @@
 # 공유 DDR 소유권 인계·선형 TP 스케줄 — E75
 
+> 후속 [DDRC/PHY 지원조건·지연 요구 E76](DEEPSEEK_PHY_HANDOFF_QUALIFICATION.md): 실제 지원/지연은 미확정이며, 공개 trained-state 전환시간과 두-PHY 인계시간을 구분한다.
+
 2026-12-13, 소유자 PR70 병합 main6840428 기준. **소프트웨어 계약·조건부 계산이며 DDRC/PHY/RTL/전체 모델의 동작 증명이 아니다.**
 
 ## 확정 입력과 열린 조건

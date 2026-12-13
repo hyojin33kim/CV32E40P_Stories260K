@@ -1,0 +1,29 @@
+{
+  "experiment": "E76",
+  "invalid_input_guards": 15,
+  "semantic_mutations_detected": [
+    "unknown_zero",
+    "false_measured",
+    "component_max",
+    "missing_duplicate",
+    "omit_read",
+    "omit_count",
+    "budget_fraction",
+    "negative_clamp",
+    "false_product"
+  ],
+  "questions": 9,
+  "budget_rows": 216,
+  "source_sha256": {
+    "prof/deepseek_phy_handoff.py": "952ef2900d908064f2b75e30a433a6f4d9b6d2d58a87535fb65bfc8d628f9a48",
+    "prof/check_deepseek_phy_handoff.py": "c2220e7faec5ba02e82b0ed32fc8d763e2937967cfdebf30675af385a5eee2b9",
+    "prof/deepseek_shared_ddr.py": "a78a695381d1fc550054054b2648813405de4aeb61dea530712749e44a134ea4"
+  },
+  "public_sources": 4,
+  "actual_handoff_lower_us": null,
+  "actual_handoff_upper_us": null,
+  "actual_IP_support_verified": false,
+  "hardware_executed": false,
+  "production_changed": false,
+  "quick_rerun": false
+}

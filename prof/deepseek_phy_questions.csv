@@ -1,0 +1,10 @@
+id,topic,acceptance,status,vendor_document_reference,physical_support_established
+Q01,two-master physical topology,"Written qualification of same DDR attached to two separate PHYs at7Gbps with exact process/package/DRAM/ranks/PCB, non-owner loading and SI/termination corner results.",unknown,,False
+Q02,pin release and non-owner behavior,"Pin-by-pin OE/Hi-Z/termination/control for CA/CS/CK/DQ/DQS/reset; release and enable bounds, powered-off leakage and isolation behavior; ALERT/shared input routing.",unknown,,False
+Q03,clock and reset continuity,"Approved CK owner/phase or stop/restart sequence, PHY PLL/DLL dependencies and DRAM state; prevent new owner initialization/reset from destroying shared memory.",unknown,,False
+Q04,drain and common DRAM state,"Bound request admission stop, controller plus DFI/PHY/device pipeline drain, writes visible/recovered, bank/timing state parked consistently; no AXI-B-only completion claim.",unknown,,False
+Q05,refresh and maintenance,"One refresh authority and residual deadline across handoff and fault, temperature derating, scrub/tracking scheduling, documented self-refresh availability if used.",unknown,,False
+Q06,two PHY contexts and shared DRAM settings,Save/restore both local PHY delays/Vref/equalizer and DRAM-side MR/ODT/training state; prove compatibility or define non-destructive transition and retraining costs.,unknown,,False
+Q07,data-preserving resume,"Define reserved scratch for any training, prove Weight/KV/mailbox retained across both directions and tracking/PVT; distinguish warm resume from destructive cold init.",unknown,,False
+Q08,fault containment,"Timeout/stale ACK/reset/power loss behavior; independent isolation evidence before peer enable and continued memory maintenance, without automatic unsafe takeover.",unknown,,False
+Q09,bounded two-channel pair timing,"Per-stage min/max in both directions at PVT/load/refresh/tracking corners; define pair parallel/serial dependencies, arbitration bound and exact req-to-peer-ready measurement points.",unknown,,False
