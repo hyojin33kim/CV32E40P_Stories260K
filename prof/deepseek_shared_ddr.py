@@ -149,7 +149,7 @@ def topology(n,capacity_gb,unit=10**9):
     pairs=n-1;ddrs=2*pairs
     return dict(tiles=n,edges=pairs,physical_ddrs=ddrs,capacity_label=capacity_gb,capacity_unit='GB' if unit==10**9 else 'GiB',
         total_bytes=ddrs*capacity_gb*unit,raw_Bps=ddrs*RAW_DDRC_BPS,
-        average_ddrcs_per_tile=ddrs/n,endpoints='no outside DDR; sensitivity, endpoint owner decision pending')
+        average_ddrcs_per_tile=ddrs/n,endpoints='owner-confirmed chain count 2(N-1); count each shared pair once')
 
 
 def capacity_rows():

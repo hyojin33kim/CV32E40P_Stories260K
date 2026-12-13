@@ -33,8 +33,8 @@
   },
   "source_sha256": {
     "prof/deepseek_v1_budgets.csv": "ce9197c2ca5d5c5c7cb5eb2b7f12ca79faa64efb9ced4bde50f77d10b777394f",
-    "prof/deepseek_shared_ddr.py": "f7b5b11be3126bad23ba331ddba7616bf9bcb7170f3e02e1e1bd3cd79c4869af",
-    "prof/check_deepseek_shared_ddr.py": "19c2915d8a79305dbe33e5f96387db7e00142ce16ef6a06baabae9671a20a88f",
+    "prof/deepseek_shared_ddr.py": "a78a695381d1fc550054054b2648813405de4aeb61dea530712749e44a134ea4",
+    "prof/check_deepseek_shared_ddr.py": "e7d80f8bc7ed49db21a49d747737e6e56f2cd4c2c31b8a70f08331d855389b91",
     "prof/deepseek_budget.py": "9fed5befcac8f4809ccb9e5d61d7fac7da53afdbf8cf986a9043612783abe374",
     "prof/deepseek_system_envelope.py": "608b183cb5228453294e2821f802e4b6fe0ad74dd7b336916340686a4914af27",
     "prof/deepseek_matrix_inventory.csv": "8e8e6125b46f509e97cae8078753ab80621eab635db9850bec326386ec65545a"
@@ -58,7 +58,7 @@
     "separate_data_link_assumed": false,
     "tp": "linear reduce/broadcast via DDR write-handoff-read"
   },
-  "endpoint_configuration_confirmed": false,
+  "endpoint_configuration_confirmed": true,
   "one_way_handoff_measured": false,
   "PHY_SI_training_verified": false,
   "timing_flags_are_abstract_external_preconditions": true,

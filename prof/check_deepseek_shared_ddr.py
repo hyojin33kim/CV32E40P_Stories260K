@@ -155,7 +155,7 @@ def main():
         source_sha256=hashes,owner_inputs=dict(no_dedicated_ddr=True,ddrcs_per_edge=2,ddrc_data_bits=64,rate_Gbps_per_bit=7,
           capacity_per_ddrc_options=[16,32],sram_options=[16,32,64,128],weight_KV_in_ddr=True,
           separate_data_link_assumed=False,tp='linear reduce/broadcast via DDR write-handoff-read'),
-        endpoint_configuration_confirmed=False,one_way_handoff_measured=False,PHY_SI_training_verified=False,
+        endpoint_configuration_confirmed=True,one_way_handoff_measured=False,PHY_SI_training_verified=False,
         timing_flags_are_abstract_external_preconditions=True,model_collective_count_verified=False,
         FP_numeric_policy_adopted=False,R02_closed=False,whole_chip_sram_fit_verified=False,
         production_changed=False,quick_rerun=False,prior_quick='E73 existing production50/50 OK exit0 delta0, historical only')
@@ -165,9 +165,9 @@ def main():
     print(f'PASS E75 protocol invalid/late/fault guards{gates}; opaque-u32 collectives{result["collectives"]}/messages{result["messages"]}/handoffs{result["handoffs"]}')
     print(f'PASS semantic source mutations{len(faults)}: '+','.join(faults))
     print('PASS table rows '+json.dumps(run['table_rows'],sort_keys=True)+'; source6 hashes; integer transport only')
-    print('Open-chain8 example: physical DDR14, raw784GB/s total, not 16/896; endpoints unconfirmed. Interior tile occupancy2 DDRCs raw112GB/s; assumed80%=89.6GB/s before handoff.')
+    print('Owner-confirmed chain8 example: physical DDR14, raw784GB/s total; total count2(N-1). Interior tile occupancy2 DDRCs raw112GB/s; assumed80%=89.6GB/s before handoff.')
     print('TP8 payload20480B h1us example: collective DDR573440B/handoffs28/data6.4us+handoff28us; illustrative80collectives=>2752us/token exchange, no compute/other traffic.')
     print('SRAM h100us/payload20480B example: named18407424B, does not fit16MB; fits32MB named roles only; no SRAM selection/physical whole-chip claim.')
-    print('OPEN physical dual-PHY/clock/refresh/training/SI, endpoints, actual TP numerical schedule/compute/overlap/shard balance, SRAM ports/ECC, model accuracy/tps. No RTL/GPU/download/install/production changes; quick not rerun.')
+    print('OPEN physical dual-PHY/clock/refresh/training/SI, actual TP numerical schedule/compute/overlap/shard balance, SRAM ports/ECC, model accuracy/tps. No RTL/GPU/download/install/production changes; quick not rerun.')
 
 if __name__=='__main__':main()

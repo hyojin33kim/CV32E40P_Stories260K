@@ -12,7 +12,9 @@
 - 순차 layer 배치보다 TP를 지향한다. **별도 통신 링크 없이, 공유 DDR의 write→소유권 인계→read를 사용하는 선형 reduce/broadcast**를 이번 기준 스케줄로 확인했다.
 - P0(4K/B1/1tps)는 첫 검증 기준이다. GPU 환경 없음·원본 backend 대조 후 수치 정책 결정은 유지한다.
 
-열린 조건: 양끝 바깥 DDR/끝점 구성, 타일 수, 실제 PHY IP와 배선/종단·CK/refresh 구조, 인계 시간·training 유지 가능성, lookup 상주 위치, 실제 수치 collective/호출 횟수·연산률·shard 배치·비용.
+소유자는 후속 응답에서 “맨 마지막 Tile은 오른쪽에 2개 붙어 있으므로 체인은 2(N-1)”로 전체 DDR 수를 확인했다. 공유 pair를 한 번씩만 계상하며 총수는 확정 입력으로 사용한다.
+
+열린 조건: 타일 수, 실제 PHY IP와 배선/종단·CK/refresh 구조, 인계 시간·training 유지 가능성, lookup 상주 위치, 실제 수치 collective/호출 횟수·연산률·shard 배치·비용.
 
 이 입력은 E74의 메모리 계층/용량 미정 상태를 구체화한다. **512 KiB는 과거 A 역할 장부 검토 범위**이고, 새 전체 타일 SRAM 후보는16~128 MB다. group8/M16/K512·외부 logits/host sampling의 과거 선택과 수치 미확정 상태는 별개다. [E74](DEEPSEEK_REQUIREMENTS_V1_REVIEW.md)의 JSON/CSV는 당시 결과로 보존하며 새 설계 파라미터로 소급 변경하지 않는다.
 
@@ -26,7 +28,7 @@ T0 ── [DDR pair E0] ── T1 ── [DDR pair E1] ── T2 ...
        두 타일 각각 DDRC/PHY 연결, 한쪽만 접근/구동
 ```
 
-**양끝 바깥 DDR가 없는 유한 open chain 가정:** N타일에는 N−1 pair, 실제 DDR은2(N−1)개다. 한 타일이 보이는 좌/우4개를 전용 용량으로 합산하지 않는다. 전체 평균 DDR 점유는 `2(N−1)/N`이며 끝점은 내부 타일과 다르다. 예를 들어8타일이면 DDR14개, 원시 합784 GB/s, DDRC당16/32 GB이면224/448 GB다. `N×112 GB/s`는 이 유한 chain의 정확한 전체 대역폭이 아니다. 소유자가 말한 타일당2개는 내부/정상상태 기준이며 끝점 추가 구성에 따라 전체 장부를 갱신해야 한다.
+**소유자 확인 유한 chain 장부:** N타일에는 N−1 pair, 실제 DDR은2(N−1)개다. 한 타일이 보이는 좌/우4개를 전용 용량으로 합산하지 않는다. 전체 평균 DDR 점유는 `2(N−1)/N`이며 끝점은 내부 타일과 다르다. 예를 들어8타일이면 DDR14개, 원시 합784 GB/s, DDRC당16/32 GB이면224/448 GB다. `N×112 GB/s`는 이 유한 chain의 정확한 전체 대역폭이 아니다. 소유자가 말한 타일당2개는 내부/정상상태 기준이며 확정된 전체 DDR 수2(N−1)개와 구분한다.
 
 현재 정적 distinct 열거 matrix299,995,619,328 B / matrix+lookup504,077,478,928 B를 모두 이 DDR에 넣는 조건에서:
 
@@ -128,4 +130,4 @@ P=20,480 B, h=100 µs, d=0, r=89.6 GB/s이면 prefetch17,940,480 B + workspace/t
 
 산출물: [run JSON](../prof/deepseek_shared_ddr_run.json), [topology](../prof/deepseek_shared_ddr_topologies.csv), [capacity](../prof/deepseek_shared_ddr_capacities.csv), [schedule](../prof/deepseek_shared_ddr_schedules.csv), [buffer](../prof/deepseek_shared_ddr_buffers.csv), [raw](experiments/raw/deepseek_shared_ddr_e75.out).
 
-다음 우선순위는 **끝점 구성 → 실제 DDRC/PHY의 park/release/resume·refresh/CK 지원 계약 → h 범위 산정 → 모델별 TP collective/partition/수치 계약**이다. 새 RTL/PHY 도입·GPU/설치/취득/유료 작업은 수행하지 않았다. R02 및 R1-C1/P5/V-G6 보류는 유지한다.
+다음 우선순위는 **실제 DDRC/PHY의 park/release/resume·refresh/CK 지원 계약 → h 범위 산정 → 모델별 TP collective/partition/수치 계약**이다. 새 RTL/PHY 도입·GPU/설치/취득/유료 작업은 수행하지 않았다. R02 및 R1-C1/P5/V-G6 보류는 유지한다.
