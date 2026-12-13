@@ -829,6 +829,17 @@ EXPERIMENTS.append(dict(
  impact='V-DP42부분. 수치bundle재생성/비교CLI·checker/CSV3/JSON2·문서/검증표/엑셀/인계. v0.2보존. production6subtree불변·quick재실행없음(E73과거50/50 OK exit0 delta0). R1-C1/P5/V-G6미착수.',
  raw='deepseek_profile_v1_e74.out'))
 
+EXPERIMENTS.append(dict(
+ id='E75',date='2026-12-13',topic='공유DDR two-PHY 소유권인계·선형TP 소프트웨어계약',
+ purpose='소유자DDR/SRAM/TP입력에맞춰pair인계·DDR mailbox·linear reduce/broadcast와조건부대역폭/용량/버퍼를정리한다.',
+ setup='PR70 소유자병합 main6840428 후go. profile/deepseek-shared-ddr-tp. 동일DDR에양쪽DDRC/PHY·좌우2개씩공유·전용없음·64bit7Gbps·16/32GB/DDRC·SRAM16~128MB·Weight/KV DDR. 작업중별도payload링크없는write→handoff→read 선형TP소유자재확인. 실제PHY/GPU/원본취득/설치/합성/RTL없음.',
+ result='protocol 거부52·opaqueu32 collective36(N2/4/8/16×길이1/17/5120×seed3)/message468/handoff936·semantic변이16/16·source6hash PASS. topology16/capacity8/schedule360/buffer240. E74weightanchor·D5120/HC4검사.',
+ observation='공유-only openchain N타일은2(N−1)DDR:8tile14개/raw784GB/s;끝점미응답. 타일2점유raw112GB/s·eff80가정89.6. N8/P20480/h1us collective data6.4+인계28us. h100us buffer named18,407,424B(16MB초과32MB내). C80/token은가정이며실모델TP호출수아님.',
+ opinion='대역폭증설뿐아니라oneway전체handoff시간이TP통신지연을지배할수있다. 끝점·실제PHY park/release/resume/CK/refresh계약을우선하고h범위후SRAM/TP스케줄을재평가한다.',
+ caveat='소프트웨어flag gate/uint32전달만·FP수치정책채택아님. PHY dual-master지원/SI/clock/refresh/training/실handoff·mailbox물리DMA·실제shard/연산/overlap/모델정확도/tps/wholeSRAM미검증. 용량은역사적distinct장부·MB/GiB분리·lookup상주와끝점미확정.',
+ impact='V-DP43부분. Pythonmodel/checker·CSV4/JSON·raw·계약/검증표/엑셀/인계. E74기록보존·production6subtree불변·quick재실행없음(E73과거50/50 OK exit0 delta0). R02/R1-C1/P5/V-G6보류.',
+ raw='deepseek_shared_ddr_e75.out'))
+
 # experiments before 11-22: details are in these documents / raw files, not re-summarized here
 EARLIER = [
  ('P1: 보드 통합, 타이밍 마진, 성능 측정', 'docs/P1_REPORT.md'),

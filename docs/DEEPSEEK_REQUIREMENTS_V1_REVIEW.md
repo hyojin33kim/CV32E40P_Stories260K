@@ -1,5 +1,7 @@
 # DeepSeek 차기 가속기 요구사항 1.0-review — E74
 
+> 후속 메모리 입력은 [공유 DDR·TP 계약 E75](DEEPSEEK_SHARED_DDR_TP_CONTRACT.md)를 따른다. 전용 DDR 없이 두 PHY가 공유하고, SRAM16~128 MB 옵션으로 검토한다. 아래512 KiB/F1 미정 문구와 E74 CSV/JSON은 당시 기록이다.
+
 2026-12-13. **검토본이며 v1.0 확정·제품 사양 동결이 아니다.** 목표는 DeepSeek 원본 구현의 연산·정밀도·메모리 요구를 근거로 차기 가속기 사양을 결정하는 것이다. 현재 ZCU104에서 전체 모델을 실행하는 것이 목표는 아니다.
 
 기준은 소유자가 선택한 A(group8, M16/K512, local 512 KiB 검토, Q/O/full logits 외부, host sampling)와 첫 검증 P0(4K context / batch1 / 1 token/s)다. P0는 달성 성능이 아니다. 최종 제품 context·batch·token/s·비용·메모리 tier는 미정이다. 기존 [v0.2](DEEPSEEK_ACCELERATOR_REQUIREMENTS.md)와 수치 CSV는 역사적 근거로 보존한다.
