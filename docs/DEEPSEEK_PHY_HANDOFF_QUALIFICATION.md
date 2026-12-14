@@ -1,6 +1,6 @@
 # DDRC/PHY 인계 지원조건·지연 요구 — E76
 
-2026-12-13. E75 PR71 headf08162b에서 분리한 `profile/deepseek-phy-handoff-qualification`. **공개 자료 조사·공급사 확인 항목·계산 요구값까지 완료했으며, 실제 IP의 공유 지원과 지연은 미확정이다.** IP 공급사/제품/버전은 현재 세션·저장소에 제공되지 않았다. 확인 질문을 보냈으나 답을 임의로 정하지 않는다.
+2026-12-13. E75 PR71 headf08162b에서 분리한 `profile/deepseek-phy-handoff-qualification`. **공개 자료 조사·공급사 확인 항목·계산 요구값까지 완료했으며, 실제 IP의 공유 지원과 지연은 미확정이다.** 후속 응답에서 소유자는 DDRC/PHY가 자사 IP임을 확인했다. 제품/top·버전·RTL 및 실제 CK 연결 자료는 아직 제공되지 않았다.
 
 소유자 확인: 물리 DDR 총수2(N−1), DDR당 양쪽의 독립 DDRC/PHY 연결, 별도 payload 링크 없는 DDR write→소유권 인계→read 선형 TP. E75는 [PR71](https://github.com/hyojin33kim/CV32E40P_Stories260K/pull/71)로 공개했고 소유자 병합을 확인했다. E76은 새 RTL이나 실제 PHY 실행 작업이 아니다.
 
@@ -93,4 +93,8 @@ N8/P20,480B/C80/eff80%(B89.6GB/s), 통신 시간 배정10% 예:
 - 질문9/공개 source4/요구 h216행·source3 hash. [run JSON](../prof/deepseek_phy_handoff_run.json), [raw](experiments/raw/deepseek_phy_handoff_e76.out).
 - 실제 IP 코드/PHY/DDR/RTL/GPU 실행·실측은 없고, production6subtree 불변·quick 재실행 없음. R02/R1-C1/P5/V-G6 보류는 유지한다.
 
-**다음에 필요한 핵심 정보는 DDRC/PHY 공급사·제품명·버전과 대상 DRAM/공정·패키지·CK 연결 조건이다.** 그 자료로 Q01~Q09를 채우고 timing diagram·pair별 양방향 h 범위를 확정해야 한다. 현재 실제 h 최소/최대와 두-PHY 지원을 확정할 근거는 부족하다.
+**다음에 필요한 핵심 정보는 자사 DDRC/PHY의 top·버전·RTL/file list와 대상 DRAM/공정·패키지·CK 연결 조건이다.** 그 자료로 Q01~Q09를 채우고 timing diagram·pair별 양방향 h 범위를 확정해야 한다. 현재 실제 h 최소/최대와 두-PHY 지원을 확정할 근거는 부족하다.
+
+## 2026-12-14 자료 요청 준비 상태
+
+소유자 요청으로 담당자용 PDF5쪽(자료 요청·회신 양식2쪽, RTL 특성 추출 프롬프트3쪽)과 복사용 Markdown을 로컬 deliverable로 작성했다. RTL 명시/문서 규약/조건부 추론/미확인을 구분하고 pin별 구동권, drain·refresh·context·fault 및 양방향 h를 근거와 함께 추출하도록 했다. PDF/프롬프트는 담당자에게 전송하지 않았으며 실제 RTL 분석도 미착수다. 새 자료 없이 실제 인계 지원·지연을 확정하지 않는다.
