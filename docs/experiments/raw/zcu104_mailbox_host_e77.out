@@ -1,0 +1,28 @@
+test_bad_addresses_never_truncate (test_ddr_board.Tests.test_bad_addresses_never_truncate) ... ok
+test_bad_allocation_freed_unpublished (test_ddr_board.Tests.test_bad_allocation_freed_unpublished) ... ok
+test_bad_image_and_abi (test_ddr_board.Tests.test_bad_image_and_abi) ... ok
+test_busy_timeout_keeps_buffer (test_ddr_board.Tests.test_busy_timeout_keeps_buffer) ... ok
+test_double_prepare_rejected (test_ddr_board.Tests.test_double_prepare_rejected) ... ok
+test_exception_after_publish_keeps_ownership (test_ddr_board.Tests.test_exception_after_publish_keeps_ownership) ... ok
+test_layout_cache_and_cleanup_order (test_ddr_board.Tests.test_layout_cache_and_cleanup_order) ... ok
+test_run_rejection_and_axi_error (test_ddr_board.Tests.test_run_rejection_and_axi_error) ... ok
+test_unknown_owner_untouched (test_ddr_board.Tests.test_unknown_owner_untouched) ... ok
+test_bad_header (test_zcu104_mailbox.Tests.test_bad_header) ... ok
+test_bad_shape (test_zcu104_mailbox.Tests.test_bad_shape) ... ok
+test_detect_bad_results (test_zcu104_mailbox.Tests.test_detect_bad_results) ... ok
+test_hwh_gate (test_zcu104_mailbox.Tests.test_hwh_gate) ... ok
+test_nonboard_inventory (test_zcu104_mailbox.Tests.test_nonboard_inventory) ... ok
+test_normal_shapes (test_zcu104_mailbox.Tests.test_normal_shapes) ... ok
+
+----------------------------------------------------------------------
+Ran 15 tests in 0.463s
+
+OK
+DETECTED early_free FAIL: test_busy_timeout_keeps_buffer (test_ddr_board.Tests.test_busy_timeout_keeps_buffer)
+DETECTED no_flush FAIL: test_layout_cache_and_cleanup_order (test_ddr_board.Tests.test_layout_cache_and_cleanup_order)
+DETECTED omit_busy FAIL: test_busy_timeout_keeps_buffer (test_ddr_board.Tests.test_busy_timeout_keeps_buffer)
+DETECTED address_truncation FAIL: test_bad_addresses_never_truncate (test_ddr_board.Tests.test_bad_addresses_never_truncate) (a=4294967296)
+DETECTED wrong_sram_layout FAIL: test_layout_cache_and_cleanup_order (test_ddr_board.Tests.test_layout_cache_and_cleanup_order)
+PASS host semantic mutations=5
+PASS actual runner main SIGTERM unwinds to cleanup (fake board only)
+DETECTED removed SIGTERM handler: process killed without cleanup

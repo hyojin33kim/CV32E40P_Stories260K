@@ -1,0 +1,7 @@
+PASS ZCU104 mailbox real-RTL cases=18 payload_words=17112 checks=234005 cycles=276325; simulated DDR, no physical PHY handoff
+PASS DDR board CPU/DM/AR-AW-W-B-R STOP/drain/ownership checks=414 cycles=2626
+DETECTED firmware mutation XOR: FAIL mailbox mailbox checksum at cycle 890
+DETECTED firmware mutation ACK: FAIL mailbox mailbox epoch ACK at cycle 904
+DETECTED firmware mutation OUT: FAIL mailbox mailbox payload or input/guard memory changed at cycle 897
+DETECTED firmware mutation STRIDE: FAIL mailbox mailbox checksum at cycle 1110
+DETECTED firmware mutation BOUND: FAIL mailbox invalid mailbox rejected at cycle 335884

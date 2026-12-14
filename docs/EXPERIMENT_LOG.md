@@ -83,6 +83,7 @@
 | E73 | 2026-12-13 | DeepSeek R1-C0 consumer 제어·입출력·fault→stop RTL | 단독hold5, 62사례×4seed=248case-runs/정상·tail·복구104tile-runs, RTL변이17/17·source25hash PASS. 기존productionquick50/50 OK·exit0·보고cycle delta0. checkpoint노출·ma | deepseek_consumer_control_e73.out; deepseek_consumer_checkpoint_prefx_e73.out; deepseek_consumer_start_fault_prefx_e73.out; deepseek_consumer_quick_e73.out |
 | E74 | 2026-12-13 | DeepSeek 요구사항1.0-review·수치qualification 준비 | CPU보충17(FP8×FP8 12/FP4반례3/attention2) C O0/O2·독립기준일치, quant52/build 및음성3. invalidguard19·semantic변이14/14검출·요구12/예산12. E41 schema1기존37불변·GPU실행아님. | deepseek_profile_v1_e74.out |
 | E75 | 2026-12-13 | 공유DDR two-PHY 소유권인계·선형TP 소프트웨어계약 | protocol 거부52·opaqueu32 collective36(N2/4/8/16×길이1/17/5120×seed3)/message468/handoff936·semantic변이16/16·source6hash PASS. topology16/capacity8/schedul | deepseek_shared_ddr_e75.out |
+| E77 | 2026-12-14 | ZCU104 DDR1 논리mailbox 실RTL/host 검증·실보드kit | 정상15/음성3 RTL18·payload17112u32/check234005·기존E51STOP/drain414통과. FW변이XOR/ACK/OUT/STRIDE/BOUND5검출, host15tests/결과오류7모드·기존host변이5/SIGTERMfault검출·source1 | zcu104_mailbox_e77.out; zcu104_mailbox_rtl_e77.out; zcu104_mailbox_host_e77.out; zcu104_mailbox_counter_prefx_e77.out |
 
 ## 2. 실험별 기록
 
@@ -944,6 +945,17 @@
 - **정정 · 한계**: 소프트웨어flag gate/uint32전달만·FP수치정책채택아님. PHY dual-master지원/SI/clock/refresh/training/실handoff·mailbox물리DMA·실제shard/연산/overlap/모델정확도/tps/wholeSRAM미검증. 용량은역사적distinct장부·MB/GiB분리·lookup상주미확정·전체DDR수2(N−1)소유자확인.
 - **영향 · 후속**: V-DP43부분. Pythonmodel/checker·CSV4/JSON·raw·계약/검증표/엑셀/인계. E74기록보존·production6subtree불변·quick재실행없음(E73과거50/50 OK exit0 delta0). R02/R1-C1/P5/V-G6보류.
 - **원본 데이터 (docs/experiments/raw/)**: deepseek_shared_ddr_e75.out
+
+### E77 ZCU104 DDR1 논리mailbox 실RTL/host 검증·실보드kit (2026-12-14)
+
+- **목적**: 소유자ZCU104우선검증지시에따라PS privateDDR→RV32→STOP/drain→PS의데이터보존·제어와보드실행선행조건을검증한다.
+- **구성 / 명령**: mainb7c66f9·profile/zcu104-shared-ddr-validation. 기존E51 top/CPU/DM/AXI Verilator+simDDR·probeasm·PYNQhostkit. boarddebugworktree읽기만·원본충돌그대로·production/추가RTL/GPU/취득/설치/보드program없음.
+- **결과 (측정값)**: 정상15/음성3 RTL18·payload17112u32/check234005·기존E51STOP/drain414통과. FW변이XOR/ACK/OUT/STRIDE/BOUND5검출, host15tests/결과오류7모드·기존host변이5/SIGTERMfault검출·source16hash. standalonekit·inventory/HWH gate준비.
+- **관찰**: 초기probe가CPUread에도accburstCSR>0을요구해cycle907실패, RTLissue_cpu/issue_acc확인후시험조건·출력명수정. 로컬releaseHWH chip_axi_wrap은DDR1아니라MMIO전거부. hostinventory는ZCU아님·실보드결과아님.
+- **의견 / 해석 (확신도)**: ZCU104단일PS DDRC/PHY로논리write→권한인계→read와cache/buffer수명을먼저확인한다. 실제두PHY동일DDR/7Gbps/SI/ASIC h는별도gate. 먼저보드inventory·현재bit/hwh식별후DDR1실행으로간다.
+- **정정 · 한계**: 실제보드접속endpoint/운영자회신없음·matchingDDR1bit/hwh/timing미확보. WindowsfreeRAM1631088KiB/virtual1603372KiB·Vivado0/sleep0으로약13GB footprint대비부족·합성/route/bit미착수. 실제program/MMIO/실측DDR/h/모델정확도/tps미검증.
+- **영향 · 후속**: V-DP45부분·보드gate미실행유지. 새probefirmware/test/hostkit·JSON/raw4·문서/검증표/엑셀/인계. productionRTL/firmware/FPGA/DM불변·quick재실행없음(E73과거50/50). E77게시미승인.
+- **원본 데이터 (docs/experiments/raw/)**: zcu104_mailbox_e77.out; zcu104_mailbox_rtl_e77.out; zcu104_mailbox_host_e77.out; zcu104_mailbox_counter_prefx_e77.out
 
 ## 3. 판단 이력 (제가 드린 의견의 정정)
 

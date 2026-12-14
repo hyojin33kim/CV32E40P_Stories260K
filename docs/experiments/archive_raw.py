@@ -28,6 +28,10 @@ MAX = 200_000
 # exact file name or prefix (ending with *) -> description. Only what is known for sure; everything else is listed without one.
 DESC = {
     'deepseek_consumer_start_fault_prefx_e73.out': 'E73 pre-fix semantic failure: one-clock arithmetic fault before/at math start was lost; fixed by capturing throughout admitted-job lifetime and re-detected by FAULT_START mutation',
+    'zcu104_mailbox_e77.out': 'E77 ZCU104 preparation:real RTL mailbox18/words17112/check234005+E51drain414,FWmut5/host15/7badresult/hostmut5/signal; no real board execution',
+    'zcu104_mailbox_rtl_e77.out': 'E77 real RV32/DDR1 RTL with simulated DDR:normal15/invalid3 plus E51STOPdrain414 and firmware mutations5; no physical PHY switching',
+    'zcu104_mailbox_host_e77.out': 'E77 offline host15 and existinghost mutations5/SIGTERM fault; fake board only, not actual PYNQ board result',
+    'zcu104_mailbox_counter_prefx_e77.out': 'E77 initial incorrect test assertion:CPU-only reads expected nonzero accelerator burst CSR; source confirms CPU path excluded, corrected test not production RTL',
     'deepseek_shared_ddr_e75.out': 'E75 abstract two-PHY shared DDR ownership/mailbox and opaque-u32 linear TP:guards52/collectives36/messages468/handoffs936/mutations16; no PHY/RTL/FP/model performance proof',
     'deepseek_profile_v1_e74.out': 'E74 requirements1.0-review:CPU supplement17 O0/O2,quant52/build,invalid19,semantic mutations14; P0 conditional budgets only; R02/GPU/trace/product target/tier open',
     'deepseek_consumer_control_e73.out': 'E73 R1-C0 actual standalone consumer control/E71 load/decoder/native RTL:unit5/joint248/tile104,17 RTL mutations,source25; arithmetic is opaque C++ mock',
