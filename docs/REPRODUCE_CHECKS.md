@@ -135,3 +135,11 @@
 C O0/O2·Fraction279사례/4234행, 유한 FP8×FP4 product4064조합, stop48/invalid8, 실제 loader/decoder/consumer 연결4seed128case 및 RTL변이9종.
 기존 quick50은 별도 production 회귀이며 새 standalone 산술 top을 포함하지 않는다. GPU 수치정책·전체 모델·합성/timing 증거는 아니다.
 [구현/재현/한계](DEEPSEEK_MATRIX_ARITHMETIC_RTL.md).
+
+## DeepSeek multi-format 및 attention RTL 후보 (E79/E80)
+
+- `bash acc/deepseek_r1/tb_dense/run.sh`: FP8공유scale·BF16·router. C O0/O2/Fraction65matrix77tile275rowtile,4seed native308/R0연결308tile·RTL변이11.
+- `bash acc/deepseek_attention/tb/run.sh`: 실제QK/online64/AV/sink/divide·기존VFU fdlibm exp 후보.21head1233BF16,4seed84head·RTL변이9.
+
+source hash가실행중바뀌면최종기록을거부한다. 원본GPU정책/전체모델/SoC/물리DDR/합성/timing증거는아니다.
+[구현·인터페이스·한계](DEEPSEEK_DENSE_ATTENTION_RTL.md). 기존quick50은별도production회귀다.

@@ -851,6 +851,28 @@ EXPERIMENTS.append(dict(
  impact='V-DP46부분·산술RTL+별도통합top·시험/JSON·raw·문서/검증표/엑셀. production/firmware/DM/FPGA기존파일불변, productionquick50/50은별도근거·새top통합회귀아님. R1-C1후보구현만보류해제,R02/정책채택/P5/V-G6는기존gate유지.',
  raw='deepseek_matrix_math_e78.out; deepseek_matrix_math_padding_prefx_e78.out; deepseek_matrix_math_quick_e78.out'))
 
+EXPERIMENTS.append(dict(
+ id='E79',date='2026-12-14',topic='FP8×FP8·BF16/router 실제산술/native consumer·R0연결 RTL',
+ purpose='소유자1/2/3 go의1·2를실제수치RTL과기존R0데이터공급경로로구현한다.',
+ setup='기준5590324(E78), feature/deepseek-multiformat-attention. shared E4M3/E8M0/BF16함수·FPnew FP32unit·dense math/native consumer/R0 wrapper 신규. 기존E78/production소스불변. CPU후보구현승인이고GPU정책채택아님. 새취득/설치/합성/GPU/유료/외부게시없음.',
+ result='C O0/O2/Fraction65matrix/77tile/275rowtile. 4seed native308tile 및실제AXI COPY/CQ/native/lease/math joint308tile. RTL변이11/11·전체top lint·source전후hash JSON. productionquick50/50 OK exit0·보고cycle delta0.',
+ observation='FP8 weightscale는global32행×32K공유·fullNstride, FP4행scale와분리. BF16/router는전체K직렬FP32누적·routeractivation FP32/출력FP32보존. bank row8..15는word512page·K512checkpoint key/seed·snapshot/hold/drain/epoch2재실행. wideheader축소전rows/K검사·결과수락뒤lease done유지.',
+ opinion='FP4외에공유expert/attention projection/BF16행렬/router를계산할독립수치경로가생겼다. 형식간scale소유권과전체K/K32누적정책을분리한후연산unit을재사용한다. 처리율/전체모델완료주장없음.',
+ caveat='GPU tree/FTZ/정책/R02/전체모델정확도·trace·SoC/실SRAM/DDR/CDC/격리/ASICmacro/합성/timing/면적/전력/tps미검증. nativecanonical이미지는host계약·CPUdriver/globalimage변환/activationquantizer/resultDMA/MATRIX_JOB미구현. NaN분류만비교.',
+ impact='V-DP47부분. 신규RTL/packing/checker/검증JSON·raw/구현문서/검증표/엑셀/인계. E78 FP4/production/DM/FPGA불변·quick은새top통합시험아님. P5/V-G6/DDR물리IP범위불변.',
+ raw='deepseek_dense_e79.out; deepseek_extended_quick_e80.out'))
+
+EXPERIMENTS.append(dict(
+ id='E80',date='2026-12-14',topic='per-head BF16 latentKV QK/online64/AV/sink/divide 실제RTL 후보',
+ purpose='소유자go의3번attention후보를mock없이실제산술및gather/stop인터페이스로구현한다.',
+ setup='기준5590324(E78), E79와동일branch. 기존VFU lane의실제fdlibm exp/subexp와FP32divide·별도FP32 MUL/ADD unit. 기존sf_exp.c를scratchportabilityshim으로C O0/O2빌드하고기존nr_attention의exp만대체·E40본문불변. 새다운로드/설치/GPU/합성/유료없음.',
+ result='21head/1233BF16 C O0/O2일치·host/PythonBF16차이0·hostden최대상대차1.0083987515e-7(새GPU허용오차승인아님). 실제RTL4seed84head·각stop9phase/invalid10/native비유한KV·scoreoverflow fault3/unsolicited1. RTL변이9/9·sourcehashJSON·lint통과. 기존productionquick50/50 OK exit0 delta0.',
+ observation='dim1..512/localpool1..640/count0..640. QK직렬FP32→64행max/alpha→FP32den·BF16probability→AVrescale/누적→sinkden→실FP32divide/BF16RNE. mask/dupe/63·64·65·511·512·513·640경계·empty·snapshot·VFU취소drain검증. cache64KiB는논리배열이며실macro아님.',
+ opinion='기존데이터공급제어뿐이던범위에attention계산경로를추가했다. fdlibm CPU후보와host/glibc/GPU를구분하고den차이를보존한다. 원본GPU대조/정책채택전후속처리율·물리설계를확정하지않는다.',
+ caveat='per-head localKVpool의같은latentvector를K/V로쓰는E40subset. multihead dispatcher·global1Mcontext주소lowering/선별·sqrt회로/실KV DMA/SoC/DDR/CDC/격리/physicalSRAM/ASICmacro/합성/timing/전력/tps/전체모델정확도·GPU golden미검증. vector응답을DDR버스/대역폭증거로보지않음.',
+ impact='V-DP48부분·attentionRTL/fixture/semanticmutation/JSON·raw·문서/검증표/엑셀/인계. R02/정책채택/P5/V-G6·공유DDR물리gate유지. 기존production불변·quick은새attention top통합회귀아님.',
+ raw='deepseek_attention_e80.out; deepseek_extended_quick_e80.out'))
+
 # experiments before 11-22: details are in these documents / raw files, not re-summarized here
 EARLIER = [
  ('P1: 보드 통합, 타이밍 마진, 성능 측정', 'docs/P1_REPORT.md'),

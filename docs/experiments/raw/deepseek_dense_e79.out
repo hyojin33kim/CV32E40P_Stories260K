@@ -1,0 +1,23 @@
+PASS dense C O0/O2/Fraction {"formats": 3, "matrix_cases": 65, "row_tiles": 275, "tile_cases": 77}
+PASS dense strict lint (existing vendor lint excluded)
+PASS dense RTL seed=1 tiles=77 stop=3 invalid=8 checkpoint/native-error checks cycles=1096678
+PASS dense RTL seed=2 tiles=77 stop=3 invalid=8 checkpoint/native-error checks cycles=1096686
+PASS dense RTL seed=3 tiles=77 stop=3 invalid=8 checkpoint/native-error checks cycles=1096696
+PASS dense RTL seed=4 tiles=77 stop=3 invalid=8 checkpoint/native-error checks cycles=1096714
+PASS dense R0 integration seed=1 tiles=77 guard=4 stop_recovery=2 actual AXI/CQ/native/lease/math cycles=1731580
+PASS dense R0 integration seed=2 tiles=77 guard=4 stop_recovery=2 actual AXI/CQ/native/lease/math cycles=1731757
+PASS dense R0 integration seed=3 tiles=77 guard=4 stop_recovery=2 actual AXI/CQ/native/lease/math cycles=1731955
+PASS dense R0 integration seed=4 tiles=77 guard=4 stop_recovery=2 actual AXI/CQ/native/lease/math cycles=1731441
+PASS dense RTL mutation SCALE: FAIL dense RTL FP32 fmt=0 n=512 off=0 row=0
+PASS dense RTL mutation BANK: FAIL dense RTL native bank/scale plan
+PASS dense RTL mutation ROUTER: FAIL dense RTL FP32 fmt=2 n=32 off=0 row=0
+PASS dense RTL mutation RESET: FAIL dense RTL FP32 fmt=1 n=512 off=0 row=0
+PASS dense RTL mutation CP: FAIL dense RTL FP32 fmt=0 n=640 off=512 row=0
+PASS dense RTL mutation EARLY: FAIL dense RTL FP32 fmt=0 n=32 off=0 row=0
+PASS dense RTL mutation HOLD: FAIL dense RTL result hold
+PASS dense RTL mutation DRAIN: FAIL dense RTL held native request cancelled
+PASS dense RTL mutation LINEAGE: FAIL dense RTL checkpoint mismatch admitted
+PASS dense RTL mutation BF16: FAIL dense RTL FP32 fmt=1 n=32 off=0 row=0
+PASS dense RTL mutation WRAP_GUARD: FAIL dense R0 integration dense wrapper job guard
+PASS dense source hashes unchanged=94; mutations=11; R02 open
+E79 PASS FP8/shared32x32 scale, BF16 matrix, FP32/BF16 router; CPU candidate only

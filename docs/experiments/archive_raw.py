@@ -27,6 +27,9 @@ MAX = 200_000
 
 # exact file name or prefix (ending with *) -> description. Only what is known for sure; everything else is listed without one.
 DESC = {
+    'deepseek_dense_e79.out': 'E79 actual FP8/shared32x32 scale, BF16 and FP32/BF16 router RTL:65matrix77tile275rowtile C O0/O2/Fraction;4seed native308/R0joint308,11 semantic RTL mutations; CPU candidates, not GPU or physical timing proof',
+    'deepseek_attention_e80.out': 'E80 actual per-head QK/online64/BF16 probability/AV/sink/divide RTL:21cases1233BF16,4seed84head,9semantic RTL mutations; fdlibm CPU candidate, host den differences retained, no GPU/DDR/SoC/timing proof',
+    'deepseek_extended_quick_e80.out': 'E79/E80 existing-production reproduce.sh quick50/50 OK exit0 reported cycle delta0; new standalone dense/attention tops not production-integrated',
     'deepseek_matrix_math_padding_prefx_e78.out': 'E78 pre-fix semantic failure: changing inactive scale padding wrongly rejected a valid M-tail packet; fixed by active-lane scale comparison and re-detected by PADDING RTL mutation',
     'deepseek_matrix_math_e78.out': 'E78 actual FP8 x expanded-FP4 arithmetic RTL: C O0/O2/Fraction279cases4234rows/products4064, stop48/invalid8, real loader/decoder/consumer joint128tile128, RTLmutations9/source42; E72 CPU candidate, not GPU policy or timing proof',
     'deepseek_matrix_math_quick_e78.out': 'E78 existing-production reproduce.sh quick; new arithmetic top is standalone and not production-integrated',

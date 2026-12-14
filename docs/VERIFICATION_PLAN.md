@@ -6,12 +6,12 @@
 
 ## 1. 요약
 
-전체 111개: 통과 55, 부분 46, 미실행 8, 미정 1, 제외 1
+전체 113개: 통과 55, 부분 48, 미실행 8, 미정 1, 제외 1
 
 | 단계 | 통과 | 부분 | 미실행 | 미정 | 제외 |
 |---|---|---|---|---|---|
 | L0 도구 점검 | 3 | 40 | 0 | 0 | 0 |
-| L1 단위 | 6 | 1 | 0 | 0 | 0 |
+| L1 단위 | 6 | 3 | 0 | 0 | 0 |
 | L2 통합 | 23 | 0 | 0 | 1 | 0 |
 | L3 타이밍 | 6 | 1 | 0 | 0 | 1 |
 | L4 합성 후 | 0 | 0 | 1 | 0 | 0 |
@@ -80,6 +80,8 @@
 
 | ID | 분류 | 점검 항목 | 방법 / 자극 | 합격 기준 | 실행 위치 | 상태 | 근거 | 비고 |
 |---|---|---|---|---|---|---|---|---|
+| V-DP48 | DeepSeek attention RTL 후보 | per-head latentKV QK·online64 softmax·BF16 probability·AV·sink/divide | fdlibm C O0/O2·host/Python독립비교·실제RTL4stall seeds·RTL변이 | 21head/1233BF16·4seed84head·stop9/invalid10/fault3·변이9검출 | acc/deepseek_attention/tb/run.sh; docs/DEEPSEEK_DENSE_ATTENTION_RTL.md | 부분 | E80 dim512/localKV640·empty/mask/dupe/tileboundary·sourcehashJSON. 선택BF16 host/Python차이0, FP32den host상대차max1.0084e-7·새허용오차승인아님 | fdlibm/직렬CPU후보·R02/GPU/전체모델/멀티head dispatch/globalKV주소lowering/실SRAM/DDR/SoC/합성/timing/tps미검증. vector native응답은실DDRBW아님. productionquick50/50 별도 |
+| V-DP47 | DeepSeek dense multi-format RTL 후보 | FP8 shared32x32scale·BF16matrix·FP32/BF16router 및 R0연결 | 기존C O0/O2·Fraction·77tile4seed native/R0연결·RTL변이 | 65matrix/77tile/275rowtile·native308/R0joint308·변이11검출 | acc/deepseek_r1/tb_dense/run.sh; docs/DEEPSEEK_DENSE_ATTENTION_RTL.md | 부분 | E79 fullN scale stride·row32block·BF16bank512page·routerFP32보존·K512partial/lineage·snapshot·hold/stop/epoch2·header축소전guard 검증. productionquick50/50 OK exit0 delta0 | scalarCPU후보이며R02/GPU/최종정책/전체모델/SoC/실SRAM/DDR/CDC/합성/timing/tps미검증. MATRIX_JOB ABI/activationquantizer/DMA 미구현. 기존FP4/production불변 |
 | V-DP46 | DeepSeek 산술 RTL 후보 | FP8×expanded-FP4 K32 FP32 MUL/ADD·두scale·partial·최종BF16 RNE | C O0/O2·독립Fraction·실제RTL/loader연결·stall4seed·semantic RTL변이 | 단독279/4234행·product4064·stop48/invalid8·joint128/tile128·변이9검출 | acc/deepseek_r1/tb_math/run.sh; docs/DEEPSEEK_MATRIX_ARITHMETIC_RTL.md | 부분 | E78 실제FPnew FP32 unit공유·FMA없음·scale0subnormal/overflow/underflow·K512checkpoint·hold/stop/fault검증·source42hash·productionquick50/50 OK exit0 delta0 | E72 CPU후보의RTL화이며R02/원본GPU/정책채택/전체모델/다른matrix·attention/물리SRAM/DDR/SoC/합성/timing/성능은미검증. NaN분류만일치·payload제외. productionquick별도·새top통합아님 |
 | V-U1 | RTL | VFU(expf, softmax, SiLU, 나눗셈, 나눗셈+softmax) | RISC-V 소프트웨어 결과와 비교. 7개 명령 전부, softmax 계열 벡터 길이 1, 2, 8, 512와 무작위 1~512 포함. 규모는 quick/standard/full로 선택 | 비트 단위 일치 | vfu/run_test.py (reproduce.sh) | 통과 | PR #3 기록: 1.31M 벡터 불일치 0 | quick은 작은 규모만 재실행. 이번 세션에서 1.31M을 다시 돌리지는 않음 |
 | V-U2 | RTL | exp2 RTL vs C 모델 (입력 전체 2^32) | vfu_exp2의 32비트 입력 패턴 전부(inf, NaN 포함, 4,294,967,296개)를 한 cycle에 하나씩 넣고 5 cycle 뒤 출력을 C 모델 exp2q_bits와 비트 비교 | 불일치 0 | acc/tb_exp2/run.sh (Verilator), opta/exp2q.h | 통과 | 4개 구간(0x00000000~0x3fffffff, 0x40000000~0x7fffffff, 0x80000000~0xbfffffff, 0xc0000000~0xffffffff) 모두 1,073,741,824개 불일치 0, 합계 4,294,967,296개(구간당 약 1분 15초) | C 모델과의 일치이며, 모델이 수학적 2^y에 얼마나 가까운지(정확도)는 별개(opta/test_exp2q.c, reproduce.sh의 exp2_accuracy.txt). 입력을 연속으로 넣는 경우만 시험(정지, 리셋 중간은 아님). vfu_exp2 단독이며 VFU 안에서 앞단과 연결된 경우는 V-U1이 확인. 실험 E12 |

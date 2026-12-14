@@ -1,0 +1,6 @@
+`verilator_config
+lint_off -file "*cv32e40p-master*"
+lint_off -rule WIDTHCONCAT -file "cv32e40p-master/rtl/cv32e40p_fp_wrapper.sv"
+lint_off -rule UNOPTFLAT -file "cv32e40p-master/rtl/vendor/pulp_platform_fpnew/src/fpnew_fma_multi.sv"
+lint_off -rule UNOPTFLAT -file "cv32e40p-master/rtl/vendor/pulp_platform_fpnew/src/fpnew_cast_multi.sv"
+lint_off -rule UNUSEDPARAM -file "acc/vfu_lane.sv"
