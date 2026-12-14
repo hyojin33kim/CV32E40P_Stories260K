@@ -1,0 +1,18 @@
+PASS C O0/O2 + independent Fraction: cases=279 rows=4234 exhaustive_products=4064
+PASS complete loader/decoder/consumer/arithmetic lint (vendor lint excluded, no UNOPTFLAT suppression)
+PASS arithmetic RTL cases=279 rows=4234 stop_phases=48 invalid=8 cycles=1543071
+PASS real arithmetic integration seed=1 cases=32 tiles=32 cycles=755693 C candidate FP32/BF16; no GPU/SoC/timing claim
+PASS real arithmetic integration seed=2 cases=32 tiles=32 cycles=754806 C candidate FP32/BF16; no GPU/SoC/timing claim
+PASS real arithmetic integration seed=3 cases=32 tiles=32 cycles=755247 C candidate FP32/BF16; no GPU/SoC/timing claim
+PASS real arithmetic integration seed=4 cases=32 tiles=32 cycles=754782 C candidate FP32/BF16; no GPU/SoC/timing claim
+PASS RTL mutation detected ROUND: FAIL arithmetic RTL BF16 case=254
+PASS RTL mutation detected WEIGHT_SCALE: FAIL arithmetic RTL FP32 case=254 row=0 got=3242332324 expected=3214362272
+PASS RTL mutation detected XSCALE: FAIL arithmetic RTL FP32 case=254 row=0 got=3282716120 expected=3214362272
+PASS RTL mutation detected CLEAR: FAIL arithmetic RTL FP32 case=1 row=1 got=0 expected=981467136
+PASS RTL mutation detected EARLY_BF16: FAIL arithmetic RTL FP32 case=254 row=0 got=3214344192 expected=3214362272
+PASS RTL mutation detected STOP: FAIL arithmetic RTL stop flush
+PASS RTL mutation detected PACKET: FAIL arithmetic RTL invalid operand rejected
+PASS RTL mutation detected HOLD: FAIL arithmetic RTL result hold
+PASS RTL mutation detected PADDING: FAIL arithmetic RTL operand fault case=254
+PASS source hashes unchanged=42; evidence recorded; R02 open
+E78 PASS actual FP8 x expanded-FP4, FP32 serial K32/scales/partial, final BF16 RNE; CPU candidate only, R02 open

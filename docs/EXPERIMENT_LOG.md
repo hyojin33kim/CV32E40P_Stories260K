@@ -83,6 +83,7 @@
 | E73 | 2026-12-13 | DeepSeek R1-C0 consumer 제어·입출력·fault→stop RTL | 단독hold5, 62사례×4seed=248case-runs/정상·tail·복구104tile-runs, RTL변이17/17·source25hash PASS. 기존productionquick50/50 OK·exit0·보고cycle delta0. checkpoint노출·ma | deepseek_consumer_control_e73.out; deepseek_consumer_checkpoint_prefx_e73.out; deepseek_consumer_start_fault_prefx_e73.out; deepseek_consumer_quick_e73.out |
 | E74 | 2026-12-13 | DeepSeek 요구사항1.0-review·수치qualification 준비 | CPU보충17(FP8×FP8 12/FP4반례3/attention2) C O0/O2·독립기준일치, quant52/build 및음성3. invalidguard19·semantic변이14/14검출·요구12/예산12. E41 schema1기존37불변·GPU실행아님. | deepseek_profile_v1_e74.out |
 | E75 | 2026-12-13 | 공유DDR two-PHY 소유권인계·선형TP 소프트웨어계약 | protocol 거부52·opaqueu32 collective36(N2/4/8/16×길이1/17/5120×seed3)/message468/handoff936·semantic변이16/16·source6hash PASS. topology16/capacity8/schedul | deepseek_shared_ddr_e75.out |
+| E78 | 2026-12-14 | DeepSeek R1-C1 FP8×FP4 산술RTL 후보·실제consumer연결 | C O0/O2+독립Fraction279사례4234행·유한FP8×FP4 product4064조합. 단독RTL같은사례/행+stop48/invalid8. 실제R0/CQ/compactdecoder/native/consumer/math연결4seed×32=128case/tile1 | deepseek_matrix_math_e78.out; deepseek_matrix_math_padding_prefx_e78.out; deepseek_matrix_math_quick_e78.out |
 
 ## 2. 실험별 기록
 
@@ -944,6 +945,17 @@
 - **정정 · 한계**: 소프트웨어flag gate/uint32전달만·FP수치정책채택아님. PHY dual-master지원/SI/clock/refresh/training/실handoff·mailbox물리DMA·실제shard/연산/overlap/모델정확도/tps/wholeSRAM미검증. 용량은역사적distinct장부·MB/GiB분리·lookup상주미확정·전체DDR수2(N−1)소유자확인.
 - **영향 · 후속**: V-DP43부분. Pythonmodel/checker·CSV4/JSON·raw·계약/검증표/엑셀/인계. E74기록보존·production6subtree불변·quick재실행없음(E73과거50/50 OK exit0 delta0). R02/R1-C1/P5/V-G6보류.
 - **원본 데이터 (docs/experiments/raw/)**: deepseek_shared_ddr_e75.out
+
+### E78 DeepSeek R1-C1 FP8×FP4 산술RTL 후보·실제consumer연결 (2026-12-14)
+
+- **목적**: 소유자의곱셈/누적/scale/BF16rounding구현지시에따라E73 opaque mock을E72 CPU후보의실제산술RTL로대체한다.
+- **구성 / 명령**: mainb7c66f9 기준 feature/deepseek-matrix-arithmetic 별도worktree. 기존merge충돌보존. 사용자이번지시는후보구현승인이며E74 원본대조후정책채택방침은유지. 기존vendoredFPnew FMA unit의MUL/ADD모드·2pipeline·한unit직렬공유; 실제fusedMAC없음. 새다운로드/GPU/합성/유료/외부게시없음.
+- **결과 (측정값)**: C O0/O2+독립Fraction279사례4234행·유한FP8×FP4 product4064조합. 단독RTL같은사례/행+stop48/invalid8. 실제R0/CQ/compactdecoder/native/consumer/math연결4seed×32=128case/tile128. strictlint·semanticRTL변이9/9·source42hash일치. 기존productionquick50/50 OK·exit0·보고cycle delta0.
+- **관찰**: K32 rawFP32직렬MUL후ADD·activationE8M0→rowweightE8M0→FP32partial. K512중간BF16금지·최종RNE. scale0=2^-127/gradualunderflow·재확대/overflow·ties·lane/Ktail·snapshot·heldresult·faultstop/epoch2복구검증. stop의result-valid/busy조합feedback은clockedstate출력으로제거·UNOPTFLAT억제없음. 비활성scale padding변화의정상입력거부를pre-fix실패로재현·활성lane만비교하도록수정하고PADDING변이로재검출.
+- **의견 / 해석 (확신도)**: 데이터공급/제어뿐이던E73에처음실제수치RTL을연결했다. 정확한표현은E72 CPU후보구현이지GPUgolden/최종수치정책채택/전체DeepSeek완료가아니다. 다음은원본backend대조·정책결정과합성/처리율평가.
+- **정정 · 한계**: FP4-expanded subset만·FP8weight/BF16/FP32/router/attention/nonlinear미구현. NaNsign/payload는계약밖·분류만비교. FPexceptionstatus architectural출력없음. 단일unit직렬이라목표처리율주장없음. GPU/모델정확도/실SRAM/DDR/SoC/CDC/격리/DMA/ASICmacro/DFT/합성/timing/면적/전력/tps미검증.
+- **영향 · 후속**: V-DP46부분·산술RTL+별도통합top·시험/JSON·raw·문서/검증표/엑셀. production/firmware/DM/FPGA기존파일불변, productionquick50/50은별도근거·새top통합회귀아님. R1-C1후보구현만보류해제,R02/정책채택/P5/V-G6는기존gate유지.
+- **원본 데이터 (docs/experiments/raw/)**: deepseek_matrix_math_e78.out; deepseek_matrix_math_padding_prefx_e78.out; deepseek_matrix_math_quick_e78.out
 
 ## 3. 판단 이력 (제가 드린 의견의 정정)
 

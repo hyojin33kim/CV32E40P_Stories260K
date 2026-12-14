@@ -840,6 +840,17 @@ EXPERIMENTS.append(dict(
  impact='V-DP43부분. Pythonmodel/checker·CSV4/JSON·raw·계약/검증표/엑셀/인계. E74기록보존·production6subtree불변·quick재실행없음(E73과거50/50 OK exit0 delta0). R02/R1-C1/P5/V-G6보류.',
  raw='deepseek_shared_ddr_e75.out'))
 
+EXPERIMENTS.append(dict(
+ id='E78',date='2026-12-14',topic='DeepSeek R1-C1 FP8×FP4 산술RTL 후보·실제consumer연결',
+ purpose='소유자의곱셈/누적/scale/BF16rounding구현지시에따라E73 opaque mock을E72 CPU후보의실제산술RTL로대체한다.',
+ setup='mainb7c66f9 기준 feature/deepseek-matrix-arithmetic 별도worktree. 기존merge충돌보존. 사용자이번지시는후보구현승인이며E74 원본대조후정책채택방침은유지. 기존vendoredFPnew FMA unit의MUL/ADD모드·2pipeline·한unit직렬공유; 실제fusedMAC없음. 새다운로드/GPU/합성/유료/외부게시없음.',
+ result='C O0/O2+독립Fraction279사례4234행·유한FP8×FP4 product4064조합. 단독RTL같은사례/행+stop48/invalid8. 실제R0/CQ/compactdecoder/native/consumer/math연결4seed×32=128case/tile128. strictlint·semanticRTL변이9/9·source42hash일치. 기존productionquick50/50 OK·exit0·보고cycle delta0.',
+ observation='K32 rawFP32직렬MUL후ADD·activationE8M0→rowweightE8M0→FP32partial. K512중간BF16금지·최종RNE. scale0=2^-127/gradualunderflow·재확대/overflow·ties·lane/Ktail·snapshot·heldresult·faultstop/epoch2복구검증. stop의result-valid/busy조합feedback은clockedstate출력으로제거·UNOPTFLAT억제없음. 비활성scale padding변화의정상입력거부를pre-fix실패로재현·활성lane만비교하도록수정하고PADDING변이로재검출.',
+ opinion='데이터공급/제어뿐이던E73에처음실제수치RTL을연결했다. 정확한표현은E72 CPU후보구현이지GPUgolden/최종수치정책채택/전체DeepSeek완료가아니다. 다음은원본backend대조·정책결정과합성/처리율평가.',
+ caveat='FP4-expanded subset만·FP8weight/BF16/FP32/router/attention/nonlinear미구현. NaNsign/payload는계약밖·분류만비교. FPexceptionstatus architectural출력없음. 단일unit직렬이라목표처리율주장없음. GPU/모델정확도/실SRAM/DDR/SoC/CDC/격리/DMA/ASICmacro/DFT/합성/timing/면적/전력/tps미검증.',
+ impact='V-DP46부분·산술RTL+별도통합top·시험/JSON·raw·문서/검증표/엑셀. production/firmware/DM/FPGA기존파일불변, productionquick50/50은별도근거·새top통합회귀아님. R1-C1후보구현만보류해제,R02/정책채택/P5/V-G6는기존gate유지.',
+ raw='deepseek_matrix_math_e78.out; deepseek_matrix_math_padding_prefx_e78.out; deepseek_matrix_math_quick_e78.out'))
+
 # experiments before 11-22: details are in these documents / raw files, not re-summarized here
 EARLIER = [
  ('P1: 보드 통합, 타이밍 마진, 성능 측정', 'docs/P1_REPORT.md'),

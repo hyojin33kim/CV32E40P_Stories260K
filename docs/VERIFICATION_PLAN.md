@@ -6,12 +6,12 @@
 
 ## 1. 요약
 
-전체 110개: 통과 55, 부분 45, 미실행 8, 미정 1, 제외 1
+전체 111개: 통과 55, 부분 46, 미실행 8, 미정 1, 제외 1
 
 | 단계 | 통과 | 부분 | 미실행 | 미정 | 제외 |
 |---|---|---|---|---|---|
 | L0 도구 점검 | 3 | 40 | 0 | 0 | 0 |
-| L1 단위 | 6 | 0 | 0 | 0 | 0 |
+| L1 단위 | 6 | 1 | 0 | 0 | 0 |
 | L2 통합 | 23 | 0 | 0 | 1 | 0 |
 | L3 타이밍 | 6 | 1 | 0 | 0 | 1 |
 | L4 합성 후 | 0 | 0 | 1 | 0 | 0 |
@@ -80,6 +80,7 @@
 
 | ID | 분류 | 점검 항목 | 방법 / 자극 | 합격 기준 | 실행 위치 | 상태 | 근거 | 비고 |
 |---|---|---|---|---|---|---|---|---|
+| V-DP46 | DeepSeek 산술 RTL 후보 | FP8×expanded-FP4 K32 FP32 MUL/ADD·두scale·partial·최종BF16 RNE | C O0/O2·독립Fraction·실제RTL/loader연결·stall4seed·semantic RTL변이 | 단독279/4234행·product4064·stop48/invalid8·joint128/tile128·변이9검출 | acc/deepseek_r1/tb_math/run.sh; docs/DEEPSEEK_MATRIX_ARITHMETIC_RTL.md | 부분 | E78 실제FPnew FP32 unit공유·FMA없음·scale0subnormal/overflow/underflow·K512checkpoint·hold/stop/fault검증·source42hash·productionquick50/50 OK exit0 delta0 | E72 CPU후보의RTL화이며R02/원본GPU/정책채택/전체모델/다른matrix·attention/물리SRAM/DDR/SoC/합성/timing/성능은미검증. NaN분류만일치·payload제외. productionquick별도·새top통합아님 |
 | V-U1 | RTL | VFU(expf, softmax, SiLU, 나눗셈, 나눗셈+softmax) | RISC-V 소프트웨어 결과와 비교. 7개 명령 전부, softmax 계열 벡터 길이 1, 2, 8, 512와 무작위 1~512 포함. 규모는 quick/standard/full로 선택 | 비트 단위 일치 | vfu/run_test.py (reproduce.sh) | 통과 | PR #3 기록: 1.31M 벡터 불일치 0 | quick은 작은 규모만 재실행. 이번 세션에서 1.31M을 다시 돌리지는 않음 |
 | V-U2 | RTL | exp2 RTL vs C 모델 (입력 전체 2^32) | vfu_exp2의 32비트 입력 패턴 전부(inf, NaN 포함, 4,294,967,296개)를 한 cycle에 하나씩 넣고 5 cycle 뒤 출력을 C 모델 exp2q_bits와 비트 비교 | 불일치 0 | acc/tb_exp2/run.sh (Verilator), opta/exp2q.h | 통과 | 4개 구간(0x00000000~0x3fffffff, 0x40000000~0x7fffffff, 0x80000000~0xbfffffff, 0xc0000000~0xffffffff) 모두 1,073,741,824개 불일치 0, 합계 4,294,967,296개(구간당 약 1분 15초) | C 모델과의 일치이며, 모델이 수학적 2^y에 얼마나 가까운지(정확도)는 별개(opta/test_exp2q.c, reproduce.sh의 exp2_accuracy.txt). 입력을 연속으로 넣는 경우만 시험(정지, 리셋 중간은 아님). vfu_exp2 단독이며 VFU 안에서 앞단과 연결된 경우는 V-U1이 확인. 실험 E12 |
 | V-U3 | RTL | GEMV 모드 D(int8 가중치, 행별 scale) 무작위 시험 | 무작위 행렬과 scale, 모드 D 실행 후 C 기준과 비교 | 불일치 0 | w8/test_w8_gemv.c, w8/run_test_w8.py | 통과 | 366건 불일치 0 (이어서 355건, 14건 추가 시험) | fmul+fadd, FMA 미사용 기준 |

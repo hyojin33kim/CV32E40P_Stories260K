@@ -128,3 +128,10 @@
 ## E50: 실제 AXI 전송 RTL은 전용 시험으로 확인
 
 `bash acc/deepseek_r0/tb_axi/run.sh`는 backend80742/joint740 case-runs와 RTL 변이9종·strict lint를 검사한다. 기존 quick50항목은 새 wrapper를 포함하지 않는다. [E50 구현/재현/한계](DEEPSEEK_AXI_TRANSPORT.md)에서 전용 RTL simulation, 기존 production 회귀, 미구현인 실제 SoC/isolation 장치를 구분한다.
+
+## DeepSeek 산술 RTL 후보 (E78)
+
+`bash acc/deepseek_r1/tb_math/run.sh`는 E72 CPU 후보의 실제 FP32 곱셈/덧셈/두 scale/partial/BF16 RTL을 검사한다.
+C O0/O2·Fraction279사례/4234행, 유한 FP8×FP4 product4064조합, stop48/invalid8, 실제 loader/decoder/consumer 연결4seed128case 및 RTL변이9종.
+기존 quick50은 별도 production 회귀이며 새 standalone 산술 top을 포함하지 않는다. GPU 수치정책·전체 모델·합성/timing 증거는 아니다.
+[구현/재현/한계](DEEPSEEK_MATRIX_ARITHMETIC_RTL.md).
