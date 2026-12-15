@@ -1,5 +1,7 @@
 # DDR5 controller/model 로컬 bring-up — E83
 
+**후속 E84:** [native 검증과 PHY simulation 보정](DEEPSEEK_DDR5_NATIVE_VALIDATION.md). 아래 실패는 E83 당시의 원본 기록이며, 현재 실행 코드/상태는 E84와 결과 JSON을 따른다.
+
 2026-12-15, 기준 `9e7daa9`, `feature/deepseek-ddr5-smoke`.
 
 **취득·격리 설치·Verilog 생성·Verilator 실행 완료. A2 read/write는 실패했고 chip 연결은 아직 하지 않았다.**

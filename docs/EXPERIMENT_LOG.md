@@ -89,6 +89,7 @@
 | E81 | 2026-12-15 | SRAM 수명·선택 역할 재산정과 MB/MiB 후보 검토 | 62역할·poolspan합446960B(shared224112/attention72576/weight33024/matrix2560/code65536/control8192/TP40960).16/32/64/128 MB/MiB8안·handoff민감도40안. h100us/B8 | deepseek_sram_roles_e81.out |
 | E82 | 2026-12-15 | 공통 native SRAM backend와 AXI bridge 실제저장체 연결 RTL | native latency1/3/8×4seed=12runs 각836거래. 실제AXI bridge+SRAM latency1/3×4seed=8runs 각116read. BE/GUARD/HOLD/AXI_QUIET functional RTL변이4종 검출·source7hash. | deepseek_native_sram_e82.out; deepseek_native_sram_mutation_lint_e82.out; deepseek_native_sram_define_lint_e82.out; deepseek_sram_quick_e82.out |
 | E83 | 2026-12-15 | DDR5 고정 소스 취득·격리 실행과 미통과 smoke 재현 | 네트워크12081477B(JSON포함), source3/wheel12 digest15·설치된주요source4hash확인. offline pip check/RTL생성/빌드 성공. smoke exit1, read16/16불일치(최상위byte0), tINIT2 ERROR1· | deepseek_ddr5_e83.out; deepseek_ddr5_smoke_e83.out; deepseek_ddr5_diagnostics_e83.out |
+| E84 | 2026-12-15 | DDR5 native64 정렬·초기화 오류 해결과 x8 mask 기능 검증 | 4seed(1/7/23/101) 모두exit0. 각131주소/1703write/1703read/1703모델저장check·REF101·불일치0·ERROR/WARN0,합계write/read/check각6812건. TX/RX UI제거·maskFIFOread제거·mask폭축소 | deepseek_ddr5_native_e84.out; deepseek_ddr5_native_diagnostics_e84.out |
 
 ## 2. 실험별 기록
 
@@ -1016,6 +1017,17 @@
 - **정정 · 한계**: reset/MR/training생략fixture이며제대로실행된training검증아님. upstream DFITimingsChecker실제인스턴스없음·독립vendor모델아님·BL32없음. -Wno-fatal warning존재/strictlint미통과. semantic mutation은baseline실패로증명없음. ASICPHY/JEDEC전체timing/AXI128주소64/CPU/FW/DMA/SRAM/chip/보드미검증.
 - **영향 · 후속**: V-DP51부분·A2미통과를정직하게기록. 자체acquire/generate/C++/runner·source/wheel lock·resultJSON·raw·문서추가. 취득원본/생성RTL/binary는Git밖. productionRTL/FW/DM/FPGA불변, 새quick없음(E82직전50/50 exit0 delta0근거유지). 외부게시/push없음.
 - **원본 데이터 (docs/experiments/raw/)**: deepseek_ddr5_e83.out; deepseek_ddr5_smoke_e83.out; deepseek_ddr5_diagnostics_e83.out
+
+### E84 DDR5 native64 정렬·초기화 오류 해결과 x8 mask 기능 검증 (2026-12-15)
+
+- **목적**: E83의바이트소실/tINIT2를분리해해결하고 실제controller/PHY/pinmodel의native데이터/mask정합성과시험검출력을확인한다.
+- **구성 / 명령**: 기준26e47b9/feature-deepseek-ddr5-smoke. 동일고정source/외부venv·추가취득없음. simulation-only TX/RX1UI deskew·write19/DQSinc1/read22·reset warmup gate·실DFII CS/RESET순서. PHY DMFIFO re누락/x8mask폭1→2를별도compat로보정, controller/DRAM원본불변. native64/x8/128MiB·stage7/MR preset 유지.
+- **결과 (측정값)**: 4seed(1/7/23/101) 모두exit0. 각131주소/1703write/1703read/1703모델저장check·REF101·불일치0·ERROR/WARN0,합계write/read/check각6812건. TX/RX UI제거·maskFIFOread제거·mask폭축소 변이4종 모두컴파일후수치3406/1703/2882/2882건불일치·exit1검출. suite exit0, source원본7/자체5hash불변·archive/wheel15 digest.
+- **관찰**: E83입력0123456789abcdef→모델23456789abcdef00→native0023456789abcdef을관측해송수신손실상쇄위험분리. mask0때DFImaskff이나DMI1,고정소스BasePHYDMPath에FIFO re구동없고중간mask폭1bit임을확인했다. 수정후12mask(0/단일byte8/55/aa/ff)·모든bank·row경계·최상단두유효word와seeded주소를모델저장byte와독립native반환양쪽비교.
+- **의견 / 해석 (확신도)**: A2 native부분의실제DDR5기능근거확보. physicaltiming의대신이아닌simulation PHYadapter보정이다. 다음AXI128/주소64guard·readFIFO/writepreload·backpressure와burst/error를검증한뒤A3 DMA/SRAM에연결한다.
+- **정정 · 한계**: nativecrossbar RREADY/WVALID소비제어없어TB는scheduleddata공급/항상read수락. 범위밖64주소DECERR·AXI/STOP/drain/CPU/FW/chip은없다. stage7/MR preset이므로fullinit/training아님. 모델checker전체JEDEC아님·-Wno-fatal경고존재/strictlint·합성·ASICPHY·FPGA미검증. 변이도commandERROR/WARN0으로데이터oracle필수.
+- **영향 · 후속**: V-DP52부분(한정native기능통과), E83실패raw보존. generator/TB/runner·compat2·JSON·문서/검증표/엑셀/인계갱신. 추가네트워크0/누적12081477B. productionRTL/FW/DM/FPGA불변·새quick없음(E82직전50/50근거유지), push/게시없음.
+- **원본 데이터 (docs/experiments/raw/)**: deepseek_ddr5_native_e84.out; deepseek_ddr5_native_diagnostics_e84.out
 
 ## 3. 판단 이력 (제가 드린 의견의 정정)
 

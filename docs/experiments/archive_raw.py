@@ -27,6 +27,8 @@ MAX = 200_000
 
 # exact file name or prefix (ending with *) -> description. Only what is known for sure; everything else is listed without one.
 DESC = {
+    'deepseek_ddr5_native_e84.out': 'E84 actual controller/SimPHY/pin DRAM native64: 4 seeds each1703write/read/storecheck and REF101, ERROR/WARN0;4 completed numeric RTL mutations; simulation PHY corrections, no AXI/chip/ASIC PHY proof',
+    'deepseek_ddr5_native_diagnostics_e84.out': 'E84 labeled diagnostic excerpts: independent model storage exposes E83 TX/RX shifts; zero-mask DFIff/DMI1; fixed 16word/reset and final multi-seed/model/mutation counts',
     'deepseek_ddr5_e83.out': 'E83 pinned DDR5 source acquisition/offline venv/export/build execution; smoke FAILED 16/16 readback, tINIT2 ERROR1; no DDR5/chip/mutation proof',
     'deepseek_ddr5_smoke_e83.out': 'E83 raw controller/SimPHY/pin DRAM model smoke; 16/16 high-byte mismatch and tINIT2 error; accelerated init, not a passed test',
     'deepseek_ddr5_diagnostics_e83.out': 'E83 diagnostic excerpts: latency/phase settings change missing-byte location, DQS preamble may Finish; failed baselines, not semantic mutation proof',

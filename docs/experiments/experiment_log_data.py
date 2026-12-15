@@ -905,6 +905,17 @@ EXPERIMENTS.append(dict(
  impact='V-DP51부분·A2미통과를정직하게기록. 자체acquire/generate/C++/runner·source/wheel lock·resultJSON·raw·문서추가. 취득원본/생성RTL/binary는Git밖. productionRTL/FW/DM/FPGA불변, 새quick없음(E82직전50/50 exit0 delta0근거유지). 외부게시/push없음.',
  raw='deepseek_ddr5_e83.out; deepseek_ddr5_smoke_e83.out; deepseek_ddr5_diagnostics_e83.out'))
 
+EXPERIMENTS.append(dict(
+ id='E84',date='2026-12-15',topic='DDR5 native64 정렬·초기화 오류 해결과 x8 mask 기능 검증',
+ purpose='E83의바이트소실/tINIT2를분리해해결하고 실제controller/PHY/pinmodel의native데이터/mask정합성과시험검출력을확인한다.',
+ setup='기준26e47b9/feature-deepseek-ddr5-smoke. 동일고정source/외부venv·추가취득없음. simulation-only TX/RX1UI deskew·write19/DQSinc1/read22·reset warmup gate·실DFII CS/RESET순서. PHY DMFIFO re누락/x8mask폭1→2를별도compat로보정, controller/DRAM원본불변. native64/x8/128MiB·stage7/MR preset 유지.',
+ result='4seed(1/7/23/101) 모두exit0. 각131주소/1703write/1703read/1703모델저장check·REF101·불일치0·ERROR/WARN0,합계write/read/check각6812건. TX/RX UI제거·maskFIFOread제거·mask폭축소 변이4종 모두컴파일후수치3406/1703/2882/2882건불일치·exit1검출. suite exit0, source원본7/자체5hash불변·archive/wheel15 digest.',
+ observation='E83입력0123456789abcdef→모델23456789abcdef00→native0023456789abcdef을관측해송수신손실상쇄위험분리. mask0때DFImaskff이나DMI1,고정소스BasePHYDMPath에FIFO re구동없고중간mask폭1bit임을확인했다. 수정후12mask(0/단일byte8/55/aa/ff)·모든bank·row경계·최상단두유효word와seeded주소를모델저장byte와독립native반환양쪽비교.',
+ opinion='A2 native부분의실제DDR5기능근거확보. physicaltiming의대신이아닌simulation PHYadapter보정이다. 다음AXI128/주소64guard·readFIFO/writepreload·backpressure와burst/error를검증한뒤A3 DMA/SRAM에연결한다.',
+ caveat='nativecrossbar RREADY/WVALID소비제어없어TB는scheduleddata공급/항상read수락. 범위밖64주소DECERR·AXI/STOP/drain/CPU/FW/chip은없다. stage7/MR preset이므로fullinit/training아님. 모델checker전체JEDEC아님·-Wno-fatal경고존재/strictlint·합성·ASICPHY·FPGA미검증. 변이도commandERROR/WARN0으로데이터oracle필수.',
+ impact='V-DP52부분(한정native기능통과), E83실패raw보존. generator/TB/runner·compat2·JSON·문서/검증표/엑셀/인계갱신. 추가네트워크0/누적12081477B. productionRTL/FW/DM/FPGA불변·새quick없음(E82직전50/50근거유지), push/게시없음.',
+ raw='deepseek_ddr5_native_e84.out; deepseek_ddr5_native_diagnostics_e84.out'))
+
 # experiments before 11-22: details are in these documents / raw files, not re-summarized here
 EARLIER = [
  ('P1: 보드 통합, 타이밍 마진, 성능 측정', 'docs/P1_REPORT.md'),
