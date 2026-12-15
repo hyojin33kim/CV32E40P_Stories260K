@@ -1,0 +1,9 @@
+capacity,unit,capacity_bytes,selected_bytes,remaining_unassigned_bytes,fits_selected_only,full_chip_verified,capacity_selected,macro_port_verified
+16,MB,16000000,446960,15553040,True,False,False,False
+16,MiB,16777216,446960,16330256,True,False,False,False
+32,MB,32000000,446960,31553040,True,False,False,False
+32,MiB,33554432,446960,33107472,True,False,False,False
+64,MB,64000000,446960,63553040,True,False,False,False
+64,MiB,67108864,446960,66661904,True,False,False,False
+128,MB,128000000,446960,127553040,True,False,False,False
+128,MiB,134217728,446960,133770768,True,False,False,False

@@ -1,0 +1,231 @@
+pip_check exit=0
+generate_baseline exit=0
+build_baseline exit=0
+smoke_1 exit=0
+smoke_7 exit=0
+smoke_23 exit=0
+smoke_101 exit=0
+generate_tx_no_ui exit=0
+build_tx_no_ui exit=0
+mutant_tx_no_ui exit=1
+generate_rx_no_ui exit=0
+build_rx_no_ui exit=0
+mutant_rx_no_ui exit=1
+generate_mask_no_fifo_read exit=0
+build_mask_no_fifo_read exit=0
+mutant_mask_no_fifo_read exit=1
+generate_mask_narrow exit=0
+build_mask_narrow exit=0
+mutant_mask_narrow exit=1
+{
+  "download_bytes": 12081477,
+  "budget_bytes": 100000000,
+  "verified_archives_and_wheels": 15,
+  "imported_source_sha256": {
+    "litedram/core/controller.py": "1222ceb71ed08b2bc71a85e4d2aaa9ac8a9d9618ef9c437010d18bb8fa713edb",
+    "litedram/dfii.py": "c0766a1025db1422ed0f0a5a3b3a513ccb836dd3063d14861b644415f0eaf32d",
+    "litedram/phy/ddr5/simphy.py": "60d71703b78fe1010ff2551103c134a8fcbb2d3a1f5b3c286d6edb701cb72519",
+    "litedram/phy/ddr5/sdram_simulation_model.py": "694dd61619d3d6794d41123c122f2e2fa7a34faecb9bf2dbdfc3a9321aeaa355",
+    "litedram/phy/ddr5/BasePHYDMPath.py": "b742e802ea72bbffcbdb791f6e2e2da648bef38c3aa76242e5692f79e6f02dbc",
+    "litedram/phy/ddr5/BasePHYDQInterfaces.py": "af7676e3e32a83a5e4cafa85104e86006a4b55569c7a4392f657641706e127e0",
+    "litedram/phy/ddr5/basephy.py": "63be8ee56eb82c7b55c20515e04e854ca94ca7077be23c7644129f5c2f160ca8"
+  },
+  "fixture_source_sha256": {
+    "deepseek_ddr5_generate.py": "b898e1a996a0cbb95699f763aed07401ada8a84dc479e902bd3d247bde04854e",
+    "deepseek_ddr5_sim_phy.py": "fce0080137eb8be0f3a106fdac3a750ed7c6b1ad19c5db49849ff31b7687ecea",
+    "deepseek_ddr5_compat.py": "6c54a9e0a48df2940ef74de983ac338f69b83488fdfa405df35d1b0bb8d4152e",
+    "deepseek_ddr5_smoke.cpp": "afa83df05029559dc575f2d47f1fb1a2f44440dfb47e2dd8fd14d0ae5411e949",
+    "deepseek_ddr5_run.py": "e52829cf8c6a214940b614f06f574e5dd2bb0139fa849b3c4094bf8ec56cb174"
+  },
+  "isolated_venv": true,
+  "offline_pip_check": true,
+  "rtl_generated": true,
+  "rtl_executed": true,
+  "baselines": [
+    {
+      "smoke_exit": 0,
+      "model_error_count": 0,
+      "model_warning_count": 0,
+      "counts": {
+        "seed": 1,
+        "addresses": 131,
+        "writes": 1703,
+        "reads": 1703,
+        "model_checks": 1703,
+        "failures": 0
+      },
+      "refresh_count": 101,
+      "issues": [],
+      "passed": true
+    },
+    {
+      "smoke_exit": 0,
+      "model_error_count": 0,
+      "model_warning_count": 0,
+      "counts": {
+        "seed": 7,
+        "addresses": 131,
+        "writes": 1703,
+        "reads": 1703,
+        "model_checks": 1703,
+        "failures": 0
+      },
+      "refresh_count": 101,
+      "issues": [],
+      "passed": true
+    },
+    {
+      "smoke_exit": 0,
+      "model_error_count": 0,
+      "model_warning_count": 0,
+      "counts": {
+        "seed": 23,
+        "addresses": 131,
+        "writes": 1703,
+        "reads": 1703,
+        "model_checks": 1703,
+        "failures": 0
+      },
+      "refresh_count": 101,
+      "issues": [],
+      "passed": true
+    },
+    {
+      "smoke_exit": 0,
+      "model_error_count": 0,
+      "model_warning_count": 0,
+      "counts": {
+        "seed": 101,
+        "addresses": 131,
+        "writes": 1703,
+        "reads": 1703,
+        "model_checks": 1703,
+        "failures": 0
+      },
+      "refresh_count": 101,
+      "issues": [],
+      "passed": true
+    }
+  ],
+  "mutants": [
+    {
+      "name": "tx_no_ui",
+      "detected": true,
+      "smoke_exit": 1,
+      "model_error_count": 0,
+      "model_warning_count": 0,
+      "counts": {
+        "seed": 1,
+        "addresses": 131,
+        "writes": 1703,
+        "reads": 1703,
+        "model_checks": 1703,
+        "failures": 3406
+      },
+      "refresh_count": 101,
+      "issues": [
+        "FAIL STORE addr=0 expected=df451c8e9aad70fb actual=00df451c8e9aad70",
+        "FAIL STORE addr=1 expected=b0a463f26b6f74da actual=00b0a463f26b6f74",
+        "FAIL STORE addr=2 expected=0926ef3d0399dcb3 actual=000926ef3d0399dc",
+        "FAIL STORE addr=3 expected=4ec9852fe3eba3ca actual=004ec9852fe3eba3",
+        "FAIL STORE addr=4 expected=3dd0c4dbbea7c60d actual=003dd0c4dbbea7c6",
+        "FAIL STORE addr=5 expected=6dd395bc0d68aac1 actual=006dd395bc0d68aa",
+        "FAIL STORE addr=6 expected=a728a838eda8ebd4 actual=00a728a838eda8eb",
+        "FAIL STORE addr=7 expected=66863c817535cf03 actual=0066863c817535cf"
+      ],
+      "passed": false
+    },
+    {
+      "name": "rx_no_ui",
+      "detected": true,
+      "smoke_exit": 1,
+      "model_error_count": 0,
+      "model_warning_count": 0,
+      "counts": {
+        "seed": 1,
+        "addresses": 131,
+        "writes": 1703,
+        "reads": 1703,
+        "model_checks": 1703,
+        "failures": 1703
+      },
+      "refresh_count": 101,
+      "issues": [
+        "FAIL READ addr=0 expected=df451c8e9aad70fb actual=00df451c8e9aad70",
+        "FAIL READ addr=1 expected=b0a463f26b6f74da actual=00b0a463f26b6f74",
+        "FAIL READ addr=2 expected=0926ef3d0399dcb3 actual=000926ef3d0399dc",
+        "FAIL READ addr=3 expected=4ec9852fe3eba3ca actual=004ec9852fe3eba3",
+        "FAIL READ addr=4 expected=3dd0c4dbbea7c60d actual=003dd0c4dbbea7c6",
+        "FAIL READ addr=5 expected=6dd395bc0d68aac1 actual=006dd395bc0d68aa",
+        "FAIL READ addr=6 expected=a728a838eda8ebd4 actual=00a728a838eda8eb",
+        "FAIL READ addr=7 expected=66863c817535cf03 actual=0066863c817535cf"
+      ],
+      "passed": false
+    },
+    {
+      "name": "mask_no_fifo_read",
+      "detected": true,
+      "smoke_exit": 1,
+      "model_error_count": 0,
+      "model_warning_count": 0,
+      "counts": {
+        "seed": 1,
+        "addresses": 131,
+        "writes": 1703,
+        "reads": 1703,
+        "model_checks": 1703,
+        "failures": 2882
+      },
+      "refresh_count": 101,
+      "issues": [
+        "FAIL STORE addr=0 expected=df451c8e9aad70fb actual=2dd4b088bfbf3c27",
+        "FAIL STORE addr=1 expected=b0a463f26b6f74da actual=e2d16126f1b5ab9f",
+        "FAIL STORE addr=2 expected=0926ef3d0399dcb3 actual=67b49cf1ea5fc708",
+        "FAIL STORE addr=3 expected=4ec9852fe3eba3ca actual=1c3039ce1397ba86",
+        "FAIL STORE addr=4 expected=3dd0c4dbbea7c60d actual=cba8d25675e8f473",
+        "FAIL STORE addr=5 expected=6dd395bc0d68aac1 actual=61e4a3b20f06595b",
+        "FAIL STORE addr=6 expected=a728a838eda8ebd4 actual=7b5504dca7f76329",
+        "FAIL STORE addr=7 expected=66863c817535cf03 actual=c07d1308c05b67af"
+      ],
+      "passed": false
+    },
+    {
+      "name": "mask_narrow",
+      "detected": true,
+      "smoke_exit": 1,
+      "model_error_count": 0,
+      "model_warning_count": 0,
+      "counts": {
+        "seed": 1,
+        "addresses": 131,
+        "writes": 1703,
+        "reads": 1703,
+        "model_checks": 1703,
+        "failures": 2882
+      },
+      "refresh_count": 101,
+      "issues": [
+        "FAIL STORE addr=0 expected=df451c8e9aad70fb actual=2dd41c8ebfbf70fb",
+        "FAIL STORE addr=1 expected=b0a463f26b6f74da actual=e2d163f2f1b574da",
+        "FAIL STORE addr=2 expected=0926ef3d0399dcb3 actual=67b4ef3dea5fdcb3",
+        "FAIL STORE addr=3 expected=4ec9852fe3eba3ca actual=1c30852f1397a3ca",
+        "FAIL STORE addr=4 expected=3dd0c4dbbea7c60d actual=cba8c4db75e8c60d",
+        "FAIL STORE addr=5 expected=6dd395bc0d68aac1 actual=61e495bc0f06aac1",
+        "FAIL STORE addr=6 expected=a728a838eda8ebd4 actual=7b55a838a7f7ebd4",
+        "FAIL STORE addr=7 expected=66863c817535cf03 actual=c07d3c81c05bcf03"
+      ],
+      "passed": false
+    }
+  ],
+  "native_functional_verified": true,
+  "DDR5_functional_verified": true,
+  "accelerated_init": true,
+  "reset_cs_sequence_verified": true,
+  "reset_training_verified": false,
+  "native_read_backpressure_verified": false,
+  "AXI_verified": false,
+  "chip_level_verified": false,
+  "mutation_proof": true,
+  "production_changes": false,
+  "scope": "x8 one-rank native64 128MiB fixture; simulation PHY deskew+mask compatibility; no ASIC PHY claim"
+}

@@ -27,6 +27,22 @@ MAX = 200_000
 
 # exact file name or prefix (ending with *) -> description. Only what is known for sure; everything else is listed without one.
 DESC = {
+    'deepseek_ddr5_native_e84.out': 'E84 actual controller/SimPHY/pin DRAM native64: 4 seeds each1703write/read/storecheck and REF101, ERROR/WARN0;4 completed numeric RTL mutations; simulation PHY corrections, no AXI/chip/ASIC PHY proof',
+    'deepseek_ddr5_native_diagnostics_e84.out': 'E84 labeled diagnostic excerpts: independent model storage exposes E83 TX/RX shifts; zero-mask DFIff/DMI1; fixed 16word/reset and final multi-seed/model/mutation counts',
+    'deepseek_ddr5_e83.out': 'E83 pinned DDR5 source acquisition/offline venv/export/build execution; smoke FAILED 16/16 readback, tINIT2 ERROR1; no DDR5/chip/mutation proof',
+    'deepseek_ddr5_smoke_e83.out': 'E83 raw controller/SimPHY/pin DRAM model smoke; 16/16 high-byte mismatch and tINIT2 error; accelerated init, not a passed test',
+    'deepseek_ddr5_diagnostics_e83.out': 'E83 diagnostic excerpts: latency/phase settings change missing-byte location, DQS preamble may Finish; failed baselines, not semantic mutation proof',
+    'deepseek_sram_roles_e81.out': 'E81 selected SRAM role review:62 roles446960B,8 MB/MiB options,40 conditional handoff/prefetch cases,10 semantic source mutations and overlap rejection; not full-chip/PHY/macro proof',
+    'deepseek_native_sram_e82.out': 'E82 generic native SRAM RTL:12 latency/seed runs836transactions each,8 actual AXI bridge+SRAM joint runs116reads each,4 functional RTL mutations; no macro/ECC/SoC/timing proof',
+    'deepseek_native_sram_mutation_lint_e82.out': 'E82 preliminary BE/GUARD/legacy ADDR32 mutation compile/lint failures, excluded from functional detection counts; final variants use semantic output failures',
+    'deepseek_native_sram_define_lint_e82.out': 'E82 strict Verilator lint with SYNTHESIS define for generic AXI SRAM subsystem; elaboration only, no synthesis/macro/timing proof',
+    'deepseek_sram_quick_e82.out': 'E82 existing-production reproduce.sh quick regression; new SRAM subsystem remains standalone',
+    'deepseek_dense_e79.out': 'E79 actual FP8/shared32x32 scale, BF16 and FP32/BF16 router RTL:65matrix77tile275rowtile C O0/O2/Fraction;4seed native308/R0joint308,11 semantic RTL mutations; CPU candidates, not GPU or physical timing proof',
+    'deepseek_attention_e80.out': 'E80 actual per-head QK/online64/BF16 probability/AV/sink/divide RTL:21cases1233BF16,4seed84head,9semantic RTL mutations; fdlibm CPU candidate, host den differences retained, no GPU/DDR/SoC/timing proof',
+    'deepseek_extended_quick_e80.out': 'E79/E80 existing-production reproduce.sh quick50/50 OK exit0 reported cycle delta0; new standalone dense/attention tops not production-integrated',
+    'deepseek_matrix_math_padding_prefx_e78.out': 'E78 pre-fix semantic failure: changing inactive scale padding wrongly rejected a valid M-tail packet; fixed by active-lane scale comparison and re-detected by PADDING RTL mutation',
+    'deepseek_matrix_math_e78.out': 'E78 actual FP8 x expanded-FP4 arithmetic RTL: C O0/O2/Fraction279cases4234rows/products4064, stop48/invalid8, real loader/decoder/consumer joint128tile128, RTLmutations9/source42; E72 CPU candidate, not GPU policy or timing proof',
+    'deepseek_matrix_math_quick_e78.out': 'E78 existing-production reproduce.sh quick; new arithmetic top is standalone and not production-integrated',
     'deepseek_consumer_start_fault_prefx_e73.out': 'E73 pre-fix semantic failure: one-clock arithmetic fault before/at math start was lost; fixed by capturing throughout admitted-job lifetime and re-detected by FAULT_START mutation',
     'deepseek_shared_ddr_e75.out': 'E75 abstract two-PHY shared DDR ownership/mailbox and opaque-u32 linear TP:guards52/collectives36/messages468/handoffs936/mutations16; no PHY/RTL/FP/model performance proof',
     'deepseek_profile_v1_e74.out': 'E74 requirements1.0-review:CPU supplement17 O0/O2,quant52/build,invalid19,semantic mutations14; P0 conditional budgets only; R02/GPU/trace/product target/tier open',

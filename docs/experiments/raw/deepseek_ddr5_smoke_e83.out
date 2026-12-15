@@ -1,0 +1,1766 @@
+[            2000 ps] [INFO] RESET released
+[            2000 ps] [ERROR] tINIT2 violated: RESET deasserted too fast
+[            3000 ps] [INFO] ACT: bank= 0 row=     0
+[            3000 ps] [DEBUG] ACTIVATE
+[            3000 ps] [INFO] FSM: Reset -> NORMAL
+[           59000 ps] [INFO] PRE: all banks
+[           59000 ps] [DEBUG] PRECHARGE
+[           79000 ps] [INFO] REF: all banks
+[           79000 ps] [DEBUG] REFRESH
+[         1000000 ps] [INFO] FSM reset
+[         1001000 ps] [INFO] FSM: NORMAL -> Reset
+[         1002000 ps] [INFO] FSM: Reset -> NORMAL
+CONFIG read_increment=0 write_dq_increment=0 dqs_increment=0
+[         1067000 ps] [INFO] ACT: bank= 0 row=     0
+[         1067000 ps] [DEBUG] ACTIVATE
+[         1200000 ps] [DEBUG] WRITE: bank= 0 row=     0, col=   0
+[         1200000 ps] [DEBUG] WRITE
+[0 ps] [DEBUG] PREAMBLE_P: DQS preamble on bit=0, dqs 0 dqs_oe 0
+[0 ps] [DEBUG] PREAMBLE_P: DQS preamble on bit=0, dqs 0 dqs_oe 0
+[0 ps] [DEBUG] PREAMBLE_P: DQS preamble on bit=0, dqs 0 dqs_oe 0
+[0 ps] [DEBUG] PREAMBLE_N: DQS preamble on bit=1, dqs 0 dqs_oe 0
+[0 ps] [DEBUG] PREAMBLE_P: DQS preamble on bit=0, dqs 0 dqs_oe 1
+[0 ps] [DEBUG] PREAMBLE_N: DQS preamble on bit=1, dqs 0 dqs_oe 1
+[          608000 ps] [DEBUG] Write Sync: bl_width= 0
+[0 ps] [DEBUG] P_WRITE[ 0]: bank= 0, row=     0, col=   0, dq=0x00, dm=0x0
+[0 ps] [DEBUG] P_WRITE[ 0]: bank= 0, row=     0, col=   0, dq=0x00, dm=0x0
+[0 ps] [DEBUG] P_WRITE[ 0]: bank= 0, row=     0, col=   0, dq=0x00, dm=0x0
+[0 ps] [DEBUG] P_WRITE[ 0]: bank= 0, row=     0, col=   0, dq=0x00, dm=0x0
+[0 ps] [DEBUG] N_WRITE[ 1]: bank= 0, row=     0, col=   0, dq=0x00, dm=0x0
+[0 ps] [DEBUG] P_WRITE[ 0]: bank= 0, row=     0, col=   0, dq=0x00, dm=0x0
+[0 ps] [DEBUG] N_WRITE[ 1]: bank= 0, row=     0, col=   0, dq=0x00, dm=0x0
+[0 ps] [DEBUG] P_WRITE[ 0]: bank= 0, row=     0, col=   0, dq=0x00, dm=0x0
+[0 ps] [DEBUG] N_WRITE[ 1]: bank= 0, row=     0, col=   0, dq=0x00, dm=0x0
+[0 ps] [DEBUG] P_WRITE[ 2]: bank= 0, row=     0, col=   2, dq=0x00, dm=0x0
+[0 ps] [DEBUG] N_WRITE[ 1]: bank= 0, row=     0, col=   2, dq=0x00, dm=0x0
+[0 ps] [DEBUG] P_WRITE[ 2]: bank= 0, row=     0, col=   2, dq=0xef, dm=0x1
+[0 ps] [DEBUG] N_WRITE[ 1]: bank= 0, row=     0, col=   2, dq=0xef, dm=0x1
+[0 ps] [DEBUG] P_WRITE[ 2]: bank= 0, row=     0, col=   2, dq=0xef, dm=0x1
+[0 ps] [DEBUG] N_WRITE[ 1]: bank= 0, row=     0, col=   2, dq=0xef, dm=0x1
+[0 ps] [DEBUG] P_WRITE[ 2]: bank= 0, row=     0, col=   2, dq=0xef, dm=0x1
+[0 ps] [DEBUG] N_WRITE[ 3]: bank= 0, row=     0, col=   2, dq=0xef, dm=0x1
+[0 ps] [DEBUG] P_WRITE[ 2]: bank= 0, row=     0, col=   2, dq=0xcd, dm=0x1
+[0 ps] [DEBUG] N_WRITE[ 3]: bank= 0, row=     0, col=   2, dq=0xcd, dm=0x1
+[0 ps] [DEBUG] P_WRITE[ 2]: bank= 0, row=     0, col=   2, dq=0xcd, dm=0x1
+[0 ps] [DEBUG] N_WRITE[ 3]: bank= 0, row=     0, col=   2, dq=0xcd, dm=0x1
+[         1220000 ps] [DEBUG] WRITE: bank= 0 row=     0, col=   8
+[         1220000 ps] [DEBUG] WRITE
+[0 ps] [DEBUG] P_WRITE[ 4]: bank= 0, row=     0, col=   4, dq=0xcd, dm=0x1
+[0 ps] [DEBUG] N_WRITE[ 3]: bank= 0, row=     0, col=   4, dq=0xcd, dm=0x1
+[0 ps] [DEBUG] P_WRITE[ 4]: bank= 0, row=     0, col=   4, dq=0xab, dm=0x1
+[0 ps] [DEBUG] N_WRITE[ 3]: bank= 0, row=     0, col=   4, dq=0xab, dm=0x1
+[0 ps] [DEBUG] P_WRITE[ 4]: bank= 0, row=     0, col=   4, dq=0xab, dm=0x1
+[0 ps] [DEBUG] N_WRITE[ 3]: bank= 0, row=     0, col=   4, dq=0xab, dm=0x1
+[0 ps] [DEBUG] P_WRITE[ 4]: bank= 0, row=     0, col=   4, dq=0xab, dm=0x1
+[0 ps] [DEBUG] N_WRITE[ 5]: bank= 0, row=     0, col=   4, dq=0xab, dm=0x1
+[0 ps] [DEBUG] P_WRITE[ 4]: bank= 0, row=     0, col=   4, dq=0x89, dm=0x1
+[0 ps] [DEBUG] N_WRITE[ 5]: bank= 0, row=     0, col=   4, dq=0x89, dm=0x1
+[0 ps] [DEBUG] P_WRITE[ 4]: bank= 0, row=     0, col=   4, dq=0x89, dm=0x1
+[0 ps] [DEBUG] N_WRITE[ 5]: bank= 0, row=     0, col=   4, dq=0x89, dm=0x1
+[0 ps] [DEBUG] P_WRITE[ 6]: bank= 0, row=     0, col=   6, dq=0x89, dm=0x1
+[0 ps] [DEBUG] N_WRITE[ 5]: bank= 0, row=     0, col=   6, dq=0x89, dm=0x1
+[0 ps] [DEBUG] P_WRITE[ 6]: bank= 0, row=     0, col=   6, dq=0x67, dm=0x1
+[0 ps] [DEBUG] N_WRITE[ 5]: bank= 0, row=     0, col=   6, dq=0x67, dm=0x1
+[0 ps] [DEBUG] P_WRITE[ 6]: bank= 0, row=     0, col=   6, dq=0x67, dm=0x1
+[0 ps] [DEBUG] N_WRITE[ 5]: bank= 0, row=     0, col=   6, dq=0x67, dm=0x1
+[0 ps] [DEBUG] P_WRITE[ 6]: bank= 0, row=     0, col=   6, dq=0x67, dm=0x1
+[0 ps] [DEBUG] N_WRITE[ 7]: bank= 0, row=     0, col=   6, dq=0x67, dm=0x1
+[0 ps] [DEBUG] P_WRITE[ 6]: bank= 0, row=     0, col=   6, dq=0x45, dm=0x1
+[0 ps] [DEBUG] N_WRITE[ 7]: bank= 0, row=     0, col=   6, dq=0x45, dm=0x1
+[0 ps] [DEBUG] P_WRITE[ 6]: bank= 0, row=     0, col=   6, dq=0x45, dm=0x1
+[0 ps] [DEBUG] N_WRITE[ 7]: bank= 0, row=     0, col=   6, dq=0x45, dm=0x1
+[0 ps] [DEBUG] N_WRITE[ 7]: bank= 0, row=     0, col=   8, dq=0x45, dm=0x1
+[0 ps] [DEBUG] N_WRITE[ 7]: bank= 0, row=     0, col=   8, dq=0x23, dm=0x1
+[0 ps] [DEBUG] N_WRITE[ 7]: bank= 0, row=     0, col=   8, dq=0x23, dm=0x1
+[0 ps] [DEBUG] PREAMBLE_P: DQS preamble on bit=0, dqs 0 dqs_oe 0
+[0 ps] [DEBUG] PREAMBLE_P: DQS preamble on bit=0, dqs 0 dqs_oe 0
+[0 ps] [DEBUG] PREAMBLE_P: DQS preamble on bit=0, dqs 0 dqs_oe 0
+[0 ps] [DEBUG] PREAMBLE_N: DQS preamble on bit=1, dqs 0 dqs_oe 0
+[0 ps] [DEBUG] PREAMBLE_P: DQS preamble on bit=0, dqs 0 dqs_oe 1
+[0 ps] [DEBUG] PREAMBLE_N: DQS preamble on bit=1, dqs 0 dqs_oe 1
+[          618000 ps] [DEBUG] Write Sync: bl_width= 8
+[0 ps] [DEBUG] P_WRITE[ 0]: bank= 0, row=     0, col=   8, dq=0x00, dm=0x0
+[0 ps] [DEBUG] P_WRITE[ 0]: bank= 0, row=     0, col=   8, dq=0x00, dm=0x0
+[0 ps] [DEBUG] P_WRITE[ 0]: bank= 0, row=     0, col=   8, dq=0x00, dm=0x0
+[0 ps] [DEBUG] P_WRITE[ 0]: bank= 0, row=     0, col=   8, dq=0x00, dm=0x0
+[0 ps] [DEBUG] N_WRITE[ 1]: bank= 0, row=     0, col=   8, dq=0x00, dm=0x0
+[0 ps] [DEBUG] P_WRITE[ 0]: bank= 0, row=     0, col=   8, dq=0x00, dm=0x0
+[0 ps] [DEBUG] N_WRITE[ 1]: bank= 0, row=     0, col=   8, dq=0x00, dm=0x0
+[0 ps] [DEBUG] P_WRITE[ 0]: bank= 0, row=     0, col=   8, dq=0x00, dm=0x0
+[0 ps] [DEBUG] N_WRITE[ 1]: bank= 0, row=     0, col=   8, dq=0x00, dm=0x0
+[0 ps] [DEBUG] P_WRITE[ 2]: bank= 0, row=     0, col=  10, dq=0x00, dm=0x0
+[0 ps] [DEBUG] N_WRITE[ 1]: bank= 0, row=     0, col=  10, dq=0x00, dm=0x0
+[0 ps] [DEBUG] P_WRITE[ 2]: bank= 0, row=     0, col=  10, dq=0xfe, dm=0x1
+[0 ps] [DEBUG] N_WRITE[ 1]: bank= 0, row=     0, col=  10, dq=0xfe, dm=0x1
+[0 ps] [DEBUG] P_WRITE[ 2]: bank= 0, row=     0, col=  10, dq=0xfe, dm=0x1
+[0 ps] [DEBUG] N_WRITE[ 1]: bank= 0, row=     0, col=  10, dq=0xfe, dm=0x1
+[0 ps] [DEBUG] P_WRITE[ 2]: bank= 0, row=     0, col=  10, dq=0xfe, dm=0x1
+[0 ps] [DEBUG] N_WRITE[ 3]: bank= 0, row=     0, col=  10, dq=0xfe, dm=0x1
+[0 ps] [DEBUG] P_WRITE[ 2]: bank= 0, row=     0, col=  10, dq=0xdc, dm=0x1
+[0 ps] [DEBUG] N_WRITE[ 3]: bank= 0, row=     0, col=  10, dq=0xdc, dm=0x1
+[0 ps] [DEBUG] P_WRITE[ 2]: bank= 0, row=     0, col=  10, dq=0xdc, dm=0x1
+[0 ps] [DEBUG] N_WRITE[ 3]: bank= 0, row=     0, col=  10, dq=0xdc, dm=0x1
+[         1240000 ps] [DEBUG] WRITE: bank= 0 row=     0, col=  16
+[         1240000 ps] [DEBUG] WRITE
+[0 ps] [DEBUG] P_WRITE[ 4]: bank= 0, row=     0, col=  12, dq=0xdc, dm=0x1
+[0 ps] [DEBUG] N_WRITE[ 3]: bank= 0, row=     0, col=  12, dq=0xdc, dm=0x1
+[0 ps] [DEBUG] P_WRITE[ 4]: bank= 0, row=     0, col=  12, dq=0xba, dm=0x1
+[0 ps] [DEBUG] N_WRITE[ 3]: bank= 0, row=     0, col=  12, dq=0xba, dm=0x1
+[0 ps] [DEBUG] P_WRITE[ 4]: bank= 0, row=     0, col=  12, dq=0xba, dm=0x1
+[0 ps] [DEBUG] N_WRITE[ 3]: bank= 0, row=     0, col=  12, dq=0xba, dm=0x1
+[0 ps] [DEBUG] P_WRITE[ 4]: bank= 0, row=     0, col=  12, dq=0xba, dm=0x1
+[0 ps] [DEBUG] N_WRITE[ 5]: bank= 0, row=     0, col=  12, dq=0xba, dm=0x1
+[0 ps] [DEBUG] P_WRITE[ 4]: bank= 0, row=     0, col=  12, dq=0x98, dm=0x1
+[0 ps] [DEBUG] N_WRITE[ 5]: bank= 0, row=     0, col=  12, dq=0x98, dm=0x1
+[0 ps] [DEBUG] P_WRITE[ 4]: bank= 0, row=     0, col=  12, dq=0x98, dm=0x1
+[0 ps] [DEBUG] N_WRITE[ 5]: bank= 0, row=     0, col=  12, dq=0x98, dm=0x1
+[0 ps] [DEBUG] P_WRITE[ 6]: bank= 0, row=     0, col=  14, dq=0x98, dm=0x1
+[0 ps] [DEBUG] N_WRITE[ 5]: bank= 0, row=     0, col=  14, dq=0x98, dm=0x1
+[0 ps] [DEBUG] P_WRITE[ 6]: bank= 0, row=     0, col=  14, dq=0x76, dm=0x1
+[0 ps] [DEBUG] N_WRITE[ 5]: bank= 0, row=     0, col=  14, dq=0x76, dm=0x1
+[0 ps] [DEBUG] P_WRITE[ 6]: bank= 0, row=     0, col=  14, dq=0x76, dm=0x1
+[0 ps] [DEBUG] N_WRITE[ 5]: bank= 0, row=     0, col=  14, dq=0x76, dm=0x1
+[0 ps] [DEBUG] P_WRITE[ 6]: bank= 0, row=     0, col=  14, dq=0x76, dm=0x1
+[0 ps] [DEBUG] N_WRITE[ 7]: bank= 0, row=     0, col=  14, dq=0x76, dm=0x1
+[0 ps] [DEBUG] P_WRITE[ 6]: bank= 0, row=     0, col=  14, dq=0x54, dm=0x1
+[0 ps] [DEBUG] N_WRITE[ 7]: bank= 0, row=     0, col=  14, dq=0x54, dm=0x1
+[0 ps] [DEBUG] P_WRITE[ 6]: bank= 0, row=     0, col=  14, dq=0x54, dm=0x1
+[0 ps] [DEBUG] N_WRITE[ 7]: bank= 0, row=     0, col=  14, dq=0x54, dm=0x1
+[0 ps] [DEBUG] N_WRITE[ 7]: bank= 0, row=     0, col=  16, dq=0x54, dm=0x1
+[0 ps] [DEBUG] N_WRITE[ 7]: bank= 0, row=     0, col=  16, dq=0x32, dm=0x1
+[0 ps] [DEBUG] N_WRITE[ 7]: bank= 0, row=     0, col=  16, dq=0x32, dm=0x1
+[0 ps] [DEBUG] PREAMBLE_P: DQS preamble on bit=0, dqs 0 dqs_oe 0
+[0 ps] [DEBUG] PREAMBLE_P: DQS preamble on bit=0, dqs 0 dqs_oe 0
+[0 ps] [DEBUG] PREAMBLE_P: DQS preamble on bit=0, dqs 0 dqs_oe 0
+[0 ps] [DEBUG] PREAMBLE_N: DQS preamble on bit=1, dqs 0 dqs_oe 0
+[0 ps] [DEBUG] PREAMBLE_P: DQS preamble on bit=0, dqs 0 dqs_oe 1
+[0 ps] [DEBUG] PREAMBLE_N: DQS preamble on bit=1, dqs 0 dqs_oe 1
+[          628000 ps] [DEBUG] Write Sync: bl_width= 8
+[0 ps] [DEBUG] P_WRITE[ 0]: bank= 0, row=     0, col=  16, dq=0x00, dm=0x0
+[0 ps] [DEBUG] P_WRITE[ 0]: bank= 0, row=     0, col=  16, dq=0x00, dm=0x0
+[0 ps] [DEBUG] P_WRITE[ 0]: bank= 0, row=     0, col=  16, dq=0x00, dm=0x0
+[0 ps] [DEBUG] P_WRITE[ 0]: bank= 0, row=     0, col=  16, dq=0x00, dm=0x0
+[0 ps] [DEBUG] N_WRITE[ 1]: bank= 0, row=     0, col=  16, dq=0x00, dm=0x0
+[0 ps] [DEBUG] P_WRITE[ 0]: bank= 0, row=     0, col=  16, dq=0x00, dm=0x0
+[0 ps] [DEBUG] N_WRITE[ 1]: bank= 0, row=     0, col=  16, dq=0x00, dm=0x0
+[0 ps] [DEBUG] P_WRITE[ 0]: bank= 0, row=     0, col=  16, dq=0x00, dm=0x0
+[0 ps] [DEBUG] N_WRITE[ 1]: bank= 0, row=     0, col=  16, dq=0x00, dm=0x0
+[0 ps] [DEBUG] P_WRITE[ 2]: bank= 0, row=     0, col=  18, dq=0x00, dm=0x0
+[0 ps] [DEBUG] N_WRITE[ 1]: bank= 0, row=     0, col=  18, dq=0x00, dm=0x0
+[0 ps] [DEBUG] P_WRITE[ 2]: bank= 0, row=     0, col=  18, dq=0xcd, dm=0x1
+[0 ps] [DEBUG] N_WRITE[ 1]: bank= 0, row=     0, col=  18, dq=0xcd, dm=0x1
+[0 ps] [DEBUG] P_WRITE[ 2]: bank= 0, row=     0, col=  18, dq=0xcd, dm=0x1
+[0 ps] [DEBUG] N_WRITE[ 1]: bank= 0, row=     0, col=  18, dq=0xcd, dm=0x1
+[0 ps] [DEBUG] P_WRITE[ 2]: bank= 0, row=     0, col=  18, dq=0xcd, dm=0x1
+[0 ps] [DEBUG] N_WRITE[ 3]: bank= 0, row=     0, col=  18, dq=0xcd, dm=0x1
+[0 ps] [DEBUG] P_WRITE[ 2]: bank= 0, row=     0, col=  18, dq=0xef, dm=0x1
+[0 ps] [DEBUG] N_WRITE[ 3]: bank= 0, row=     0, col=  18, dq=0xef, dm=0x1
+[0 ps] [DEBUG] P_WRITE[ 2]: bank= 0, row=     0, col=  18, dq=0xef, dm=0x1
+[0 ps] [DEBUG] N_WRITE[ 3]: bank= 0, row=     0, col=  18, dq=0xef, dm=0x1
+[         1260000 ps] [DEBUG] WRITE: bank= 0 row=     0, col=  24
+[         1260000 ps] [DEBUG] WRITE
+[0 ps] [DEBUG] P_WRITE[ 4]: bank= 0, row=     0, col=  20, dq=0xef, dm=0x1
+[0 ps] [DEBUG] N_WRITE[ 3]: bank= 0, row=     0, col=  20, dq=0xef, dm=0x1
+[0 ps] [DEBUG] P_WRITE[ 4]: bank= 0, row=     0, col=  20, dq=0x89, dm=0x1
+[0 ps] [DEBUG] N_WRITE[ 3]: bank= 0, row=     0, col=  20, dq=0x89, dm=0x1
+[0 ps] [DEBUG] P_WRITE[ 4]: bank= 0, row=     0, col=  20, dq=0x89, dm=0x1
+[0 ps] [DEBUG] N_WRITE[ 3]: bank= 0, row=     0, col=  20, dq=0x89, dm=0x1
+[0 ps] [DEBUG] P_WRITE[ 4]: bank= 0, row=     0, col=  20, dq=0x89, dm=0x1
+[0 ps] [DEBUG] N_WRITE[ 5]: bank= 0, row=     0, col=  20, dq=0x89, dm=0x1
+[0 ps] [DEBUG] P_WRITE[ 4]: bank= 0, row=     0, col=  20, dq=0xab, dm=0x1
+[0 ps] [DEBUG] N_WRITE[ 5]: bank= 0, row=     0, col=  20, dq=0xab, dm=0x1
+[0 ps] [DEBUG] P_WRITE[ 4]: bank= 0, row=     0, col=  20, dq=0xab, dm=0x1
+[0 ps] [DEBUG] N_WRITE[ 5]: bank= 0, row=     0, col=  20, dq=0xab, dm=0x1
+[0 ps] [DEBUG] P_WRITE[ 6]: bank= 0, row=     0, col=  22, dq=0xab, dm=0x1
+[0 ps] [DEBUG] N_WRITE[ 5]: bank= 0, row=     0, col=  22, dq=0xab, dm=0x1
+[0 ps] [DEBUG] P_WRITE[ 6]: bank= 0, row=     0, col=  22, dq=0x45, dm=0x1
+[0 ps] [DEBUG] N_WRITE[ 5]: bank= 0, row=     0, col=  22, dq=0x45, dm=0x1
+[0 ps] [DEBUG] P_WRITE[ 6]: bank= 0, row=     0, col=  22, dq=0x45, dm=0x1
+[0 ps] [DEBUG] N_WRITE[ 5]: bank= 0, row=     0, col=  22, dq=0x45, dm=0x1
+[0 ps] [DEBUG] P_WRITE[ 6]: bank= 0, row=     0, col=  22, dq=0x45, dm=0x1
+[0 ps] [DEBUG] N_WRITE[ 7]: bank= 0, row=     0, col=  22, dq=0x45, dm=0x1
+[0 ps] [DEBUG] P_WRITE[ 6]: bank= 0, row=     0, col=  22, dq=0x67, dm=0x1
+[0 ps] [DEBUG] N_WRITE[ 7]: bank= 0, row=     0, col=  22, dq=0x67, dm=0x1
+[0 ps] [DEBUG] P_WRITE[ 6]: bank= 0, row=     0, col=  22, dq=0x67, dm=0x1
+[0 ps] [DEBUG] N_WRITE[ 7]: bank= 0, row=     0, col=  22, dq=0x67, dm=0x1
+[0 ps] [DEBUG] N_WRITE[ 7]: bank= 0, row=     0, col=  24, dq=0x67, dm=0x1
+[0 ps] [DEBUG] N_WRITE[ 7]: bank= 0, row=     0, col=  24, dq=0x01, dm=0x1
+[0 ps] [DEBUG] N_WRITE[ 7]: bank= 0, row=     0, col=  24, dq=0x01, dm=0x1
+[0 ps] [DEBUG] PREAMBLE_P: DQS preamble on bit=0, dqs 0 dqs_oe 0
+[0 ps] [DEBUG] PREAMBLE_P: DQS preamble on bit=0, dqs 0 dqs_oe 0
+[0 ps] [DEBUG] PREAMBLE_P: DQS preamble on bit=0, dqs 0 dqs_oe 0
+[0 ps] [DEBUG] PREAMBLE_N: DQS preamble on bit=1, dqs 0 dqs_oe 0
+[0 ps] [DEBUG] PREAMBLE_P: DQS preamble on bit=0, dqs 0 dqs_oe 1
+[0 ps] [DEBUG] PREAMBLE_N: DQS preamble on bit=1, dqs 0 dqs_oe 1
+[          638000 ps] [DEBUG] Write Sync: bl_width= 8
+[0 ps] [DEBUG] P_WRITE[ 0]: bank= 0, row=     0, col=  24, dq=0x00, dm=0x0
+[0 ps] [DEBUG] P_WRITE[ 0]: bank= 0, row=     0, col=  24, dq=0x00, dm=0x0
+[0 ps] [DEBUG] P_WRITE[ 0]: bank= 0, row=     0, col=  24, dq=0x00, dm=0x0
+[0 ps] [DEBUG] P_WRITE[ 0]: bank= 0, row=     0, col=  24, dq=0x00, dm=0x0
+[0 ps] [DEBUG] N_WRITE[ 1]: bank= 0, row=     0, col=  24, dq=0x00, dm=0x0
+[0 ps] [DEBUG] P_WRITE[ 0]: bank= 0, row=     0, col=  24, dq=0x00, dm=0x0
+[0 ps] [DEBUG] N_WRITE[ 1]: bank= 0, row=     0, col=  24, dq=0x00, dm=0x0
+[0 ps] [DEBUG] P_WRITE[ 0]: bank= 0, row=     0, col=  24, dq=0x00, dm=0x0
+[0 ps] [DEBUG] N_WRITE[ 1]: bank= 0, row=     0, col=  24, dq=0x00, dm=0x0
+[0 ps] [DEBUG] P_WRITE[ 2]: bank= 0, row=     0, col=  26, dq=0x00, dm=0x0
+[0 ps] [DEBUG] N_WRITE[ 1]: bank= 0, row=     0, col=  26, dq=0x00, dm=0x0
+[0 ps] [DEBUG] P_WRITE[ 2]: bank= 0, row=     0, col=  26, dq=0xdc, dm=0x1
+[0 ps] [DEBUG] N_WRITE[ 1]: bank= 0, row=     0, col=  26, dq=0xdc, dm=0x1
+[0 ps] [DEBUG] P_WRITE[ 2]: bank= 0, row=     0, col=  26, dq=0xdc, dm=0x1
+[0 ps] [DEBUG] N_WRITE[ 1]: bank= 0, row=     0, col=  26, dq=0xdc, dm=0x1
+[0 ps] [DEBUG] P_WRITE[ 2]: bank= 0, row=     0, col=  26, dq=0xdc, dm=0x1
+[0 ps] [DEBUG] N_WRITE[ 3]: bank= 0, row=     0, col=  26, dq=0xdc, dm=0x1
+[0 ps] [DEBUG] P_WRITE[ 2]: bank= 0, row=     0, col=  26, dq=0xfe, dm=0x1
+[0 ps] [DEBUG] N_WRITE[ 3]: bank= 0, row=     0, col=  26, dq=0xfe, dm=0x1
+[0 ps] [DEBUG] P_WRITE[ 2]: bank= 0, row=     0, col=  26, dq=0xfe, dm=0x1
+[0 ps] [DEBUG] N_WRITE[ 3]: bank= 0, row=     0, col=  26, dq=0xfe, dm=0x1
+[         1280000 ps] [DEBUG] WRITE: bank= 0 row=     0, col=  32
+[         1280000 ps] [DEBUG] WRITE
+[0 ps] [DEBUG] P_WRITE[ 4]: bank= 0, row=     0, col=  28, dq=0xfe, dm=0x1
+[0 ps] [DEBUG] N_WRITE[ 3]: bank= 0, row=     0, col=  28, dq=0xfe, dm=0x1
+[0 ps] [DEBUG] P_WRITE[ 4]: bank= 0, row=     0, col=  28, dq=0x98, dm=0x1
+[0 ps] [DEBUG] N_WRITE[ 3]: bank= 0, row=     0, col=  28, dq=0x98, dm=0x1
+[0 ps] [DEBUG] P_WRITE[ 4]: bank= 0, row=     0, col=  28, dq=0x98, dm=0x1
+[0 ps] [DEBUG] N_WRITE[ 3]: bank= 0, row=     0, col=  28, dq=0x98, dm=0x1
+[0 ps] [DEBUG] P_WRITE[ 4]: bank= 0, row=     0, col=  28, dq=0x98, dm=0x1
+[0 ps] [DEBUG] N_WRITE[ 5]: bank= 0, row=     0, col=  28, dq=0x98, dm=0x1
+[0 ps] [DEBUG] P_WRITE[ 4]: bank= 0, row=     0, col=  28, dq=0xba, dm=0x1
+[0 ps] [DEBUG] N_WRITE[ 5]: bank= 0, row=     0, col=  28, dq=0xba, dm=0x1
+[0 ps] [DEBUG] P_WRITE[ 4]: bank= 0, row=     0, col=  28, dq=0xba, dm=0x1
+[0 ps] [DEBUG] N_WRITE[ 5]: bank= 0, row=     0, col=  28, dq=0xba, dm=0x1
+[0 ps] [DEBUG] P_WRITE[ 6]: bank= 0, row=     0, col=  30, dq=0xba, dm=0x1
+[0 ps] [DEBUG] N_WRITE[ 5]: bank= 0, row=     0, col=  30, dq=0xba, dm=0x1
+[0 ps] [DEBUG] P_WRITE[ 6]: bank= 0, row=     0, col=  30, dq=0x54, dm=0x1
+[0 ps] [DEBUG] N_WRITE[ 5]: bank= 0, row=     0, col=  30, dq=0x54, dm=0x1
+[0 ps] [DEBUG] P_WRITE[ 6]: bank= 0, row=     0, col=  30, dq=0x54, dm=0x1
+[0 ps] [DEBUG] N_WRITE[ 5]: bank= 0, row=     0, col=  30, dq=0x54, dm=0x1
+[0 ps] [DEBUG] P_WRITE[ 6]: bank= 0, row=     0, col=  30, dq=0x54, dm=0x1
+[0 ps] [DEBUG] N_WRITE[ 7]: bank= 0, row=     0, col=  30, dq=0x54, dm=0x1
+[0 ps] [DEBUG] P_WRITE[ 6]: bank= 0, row=     0, col=  30, dq=0x76, dm=0x1
+[0 ps] [DEBUG] N_WRITE[ 7]: bank= 0, row=     0, col=  30, dq=0x76, dm=0x1
+[0 ps] [DEBUG] P_WRITE[ 6]: bank= 0, row=     0, col=  30, dq=0x76, dm=0x1
+[0 ps] [DEBUG] N_WRITE[ 7]: bank= 0, row=     0, col=  30, dq=0x76, dm=0x1
+[0 ps] [DEBUG] N_WRITE[ 7]: bank= 0, row=     0, col=  32, dq=0x76, dm=0x1
+[0 ps] [DEBUG] N_WRITE[ 7]: bank= 0, row=     0, col=  32, dq=0x10, dm=0x1
+[0 ps] [DEBUG] N_WRITE[ 7]: bank= 0, row=     0, col=  32, dq=0x10, dm=0x1
+[0 ps] [DEBUG] PREAMBLE_P: DQS preamble on bit=0, dqs 0 dqs_oe 0
+[0 ps] [DEBUG] PREAMBLE_P: DQS preamble on bit=0, dqs 0 dqs_oe 0
+[0 ps] [DEBUG] PREAMBLE_P: DQS preamble on bit=0, dqs 0 dqs_oe 0
+[0 ps] [DEBUG] PREAMBLE_N: DQS preamble on bit=1, dqs 0 dqs_oe 0
+[0 ps] [DEBUG] PREAMBLE_P: DQS preamble on bit=0, dqs 0 dqs_oe 1
+[0 ps] [DEBUG] PREAMBLE_N: DQS preamble on bit=1, dqs 0 dqs_oe 1
+[          648000 ps] [DEBUG] Write Sync: bl_width= 8
+[0 ps] [DEBUG] P_WRITE[ 0]: bank= 0, row=     0, col=  32, dq=0x00, dm=0x0
+[0 ps] [DEBUG] P_WRITE[ 0]: bank= 0, row=     0, col=  32, dq=0x00, dm=0x0
+[0 ps] [DEBUG] P_WRITE[ 0]: bank= 0, row=     0, col=  32, dq=0x00, dm=0x0
+[0 ps] [DEBUG] P_WRITE[ 0]: bank= 0, row=     0, col=  32, dq=0x00, dm=0x0
+[0 ps] [DEBUG] N_WRITE[ 1]: bank= 0, row=     0, col=  32, dq=0x00, dm=0x0
+[0 ps] [DEBUG] P_WRITE[ 0]: bank= 0, row=     0, col=  32, dq=0x00, dm=0x0
+[0 ps] [DEBUG] N_WRITE[ 1]: bank= 0, row=     0, col=  32, dq=0x00, dm=0x0
+[0 ps] [DEBUG] P_WRITE[ 0]: bank= 0, row=     0, col=  32, dq=0x00, dm=0x0
+[0 ps] [DEBUG] N_WRITE[ 1]: bank= 0, row=     0, col=  32, dq=0x00, dm=0x0
+[0 ps] [DEBUG] P_WRITE[ 2]: bank= 0, row=     0, col=  34, dq=0x00, dm=0x0
+[0 ps] [DEBUG] N_WRITE[ 1]: bank= 0, row=     0, col=  34, dq=0x00, dm=0x0
+[0 ps] [DEBUG] P_WRITE[ 2]: bank= 0, row=     0, col=  34, dq=0xab, dm=0x1
+[0 ps] [DEBUG] N_WRITE[ 1]: bank= 0, row=     0, col=  34, dq=0xab, dm=0x1
+[0 ps] [DEBUG] P_WRITE[ 2]: bank= 0, row=     0, col=  34, dq=0xab, dm=0x1
+[0 ps] [DEBUG] N_WRITE[ 1]: bank= 0, row=     0, col=  34, dq=0xab, dm=0x1
+[0 ps] [DEBUG] P_WRITE[ 2]: bank= 0, row=     0, col=  34, dq=0xab, dm=0x1
+[0 ps] [DEBUG] N_WRITE[ 3]: bank= 0, row=     0, col=  34, dq=0xab, dm=0x1
+[0 ps] [DEBUG] P_WRITE[ 2]: bank= 0, row=     0, col=  34, dq=0x89, dm=0x1
+[0 ps] [DEBUG] N_WRITE[ 3]: bank= 0, row=     0, col=  34, dq=0x89, dm=0x1
+[0 ps] [DEBUG] P_WRITE[ 2]: bank= 0, row=     0, col=  34, dq=0x89, dm=0x1
+[0 ps] [DEBUG] N_WRITE[ 3]: bank= 0, row=     0, col=  34, dq=0x89, dm=0x1
+[         1300000 ps] [DEBUG] WRITE: bank= 0 row=     0, col=  40
+[         1300000 ps] [DEBUG] WRITE
+[0 ps] [DEBUG] P_WRITE[ 4]: bank= 0, row=     0, col=  36, dq=0x89, dm=0x1
+[0 ps] [DEBUG] N_WRITE[ 3]: bank= 0, row=     0, col=  36, dq=0x89, dm=0x1
+[0 ps] [DEBUG] P_WRITE[ 4]: bank= 0, row=     0, col=  36, dq=0xef, dm=0x1
+[0 ps] [DEBUG] N_WRITE[ 3]: bank= 0, row=     0, col=  36, dq=0xef, dm=0x1
+[0 ps] [DEBUG] P_WRITE[ 4]: bank= 0, row=     0, col=  36, dq=0xef, dm=0x1
+[0 ps] [DEBUG] N_WRITE[ 3]: bank= 0, row=     0, col=  36, dq=0xef, dm=0x1
+[0 ps] [DEBUG] P_WRITE[ 4]: bank= 0, row=     0, col=  36, dq=0xef, dm=0x1
+[0 ps] [DEBUG] N_WRITE[ 5]: bank= 0, row=     0, col=  36, dq=0xef, dm=0x1
+[0 ps] [DEBUG] P_WRITE[ 4]: bank= 0, row=     0, col=  36, dq=0xcd, dm=0x1
+[0 ps] [DEBUG] N_WRITE[ 5]: bank= 0, row=     0, col=  36, dq=0xcd, dm=0x1
+[0 ps] [DEBUG] P_WRITE[ 4]: bank= 0, row=     0, col=  36, dq=0xcd, dm=0x1
+[0 ps] [DEBUG] N_WRITE[ 5]: bank= 0, row=     0, col=  36, dq=0xcd, dm=0x1
+[0 ps] [DEBUG] P_WRITE[ 6]: bank= 0, row=     0, col=  38, dq=0xcd, dm=0x1
+[0 ps] [DEBUG] N_WRITE[ 5]: bank= 0, row=     0, col=  38, dq=0xcd, dm=0x1
+[0 ps] [DEBUG] P_WRITE[ 6]: bank= 0, row=     0, col=  38, dq=0x23, dm=0x1
+[0 ps] [DEBUG] N_WRITE[ 5]: bank= 0, row=     0, col=  38, dq=0x23, dm=0x1
+[0 ps] [DEBUG] P_WRITE[ 6]: bank= 0, row=     0, col=  38, dq=0x23, dm=0x1
+[0 ps] [DEBUG] N_WRITE[ 5]: bank= 0, row=     0, col=  38, dq=0x23, dm=0x1
+[0 ps] [DEBUG] P_WRITE[ 6]: bank= 0, row=     0, col=  38, dq=0x23, dm=0x1
+[0 ps] [DEBUG] N_WRITE[ 7]: bank= 0, row=     0, col=  38, dq=0x23, dm=0x1
+[0 ps] [DEBUG] P_WRITE[ 6]: bank= 0, row=     0, col=  38, dq=0x01, dm=0x1
+[0 ps] [DEBUG] N_WRITE[ 7]: bank= 0, row=     0, col=  38, dq=0x01, dm=0x1
+[0 ps] [DEBUG] P_WRITE[ 6]: bank= 0, row=     0, col=  38, dq=0x01, dm=0x1
+[0 ps] [DEBUG] N_WRITE[ 7]: bank= 0, row=     0, col=  38, dq=0x01, dm=0x1
+[0 ps] [DEBUG] N_WRITE[ 7]: bank= 0, row=     0, col=  40, dq=0x01, dm=0x1
+[0 ps] [DEBUG] N_WRITE[ 7]: bank= 0, row=     0, col=  40, dq=0x67, dm=0x1
+[0 ps] [DEBUG] N_WRITE[ 7]: bank= 0, row=     0, col=  40, dq=0x67, dm=0x1
+[0 ps] [DEBUG] PREAMBLE_P: DQS preamble on bit=0, dqs 0 dqs_oe 0
+[0 ps] [DEBUG] PREAMBLE_P: DQS preamble on bit=0, dqs 0 dqs_oe 0
+[0 ps] [DEBUG] PREAMBLE_P: DQS preamble on bit=0, dqs 0 dqs_oe 0
+[0 ps] [DEBUG] PREAMBLE_N: DQS preamble on bit=1, dqs 0 dqs_oe 0
+[0 ps] [DEBUG] PREAMBLE_P: DQS preamble on bit=0, dqs 0 dqs_oe 1
+[0 ps] [DEBUG] PREAMBLE_N: DQS preamble on bit=1, dqs 0 dqs_oe 1
+[          658000 ps] [DEBUG] Write Sync: bl_width= 8
+[0 ps] [DEBUG] P_WRITE[ 0]: bank= 0, row=     0, col=  40, dq=0x00, dm=0x0
+[0 ps] [DEBUG] P_WRITE[ 0]: bank= 0, row=     0, col=  40, dq=0x00, dm=0x0
+[0 ps] [DEBUG] P_WRITE[ 0]: bank= 0, row=     0, col=  40, dq=0x00, dm=0x0
+[0 ps] [DEBUG] P_WRITE[ 0]: bank= 0, row=     0, col=  40, dq=0x00, dm=0x0
+[0 ps] [DEBUG] N_WRITE[ 1]: bank= 0, row=     0, col=  40, dq=0x00, dm=0x0
+[0 ps] [DEBUG] P_WRITE[ 0]: bank= 0, row=     0, col=  40, dq=0x00, dm=0x0
+[0 ps] [DEBUG] N_WRITE[ 1]: bank= 0, row=     0, col=  40, dq=0x00, dm=0x0
+[0 ps] [DEBUG] P_WRITE[ 0]: bank= 0, row=     0, col=  40, dq=0x00, dm=0x0
+[0 ps] [DEBUG] N_WRITE[ 1]: bank= 0, row=     0, col=  40, dq=0x00, dm=0x0
+[0 ps] [DEBUG] P_WRITE[ 2]: bank= 0, row=     0, col=  42, dq=0x00, dm=0x0
+[0 ps] [DEBUG] N_WRITE[ 1]: bank= 0, row=     0, col=  42, dq=0x00, dm=0x0
+[0 ps] [DEBUG] P_WRITE[ 2]: bank= 0, row=     0, col=  42, dq=0xba, dm=0x1
+[0 ps] [DEBUG] N_WRITE[ 1]: bank= 0, row=     0, col=  42, dq=0xba, dm=0x1
+[0 ps] [DEBUG] P_WRITE[ 2]: bank= 0, row=     0, col=  42, dq=0xba, dm=0x1
+[0 ps] [DEBUG] N_WRITE[ 1]: bank= 0, row=     0, col=  42, dq=0xba, dm=0x1
+[0 ps] [DEBUG] P_WRITE[ 2]: bank= 0, row=     0, col=  42, dq=0xba, dm=0x1
+[0 ps] [DEBUG] N_WRITE[ 3]: bank= 0, row=     0, col=  42, dq=0xba, dm=0x1
+[0 ps] [DEBUG] P_WRITE[ 2]: bank= 0, row=     0, col=  42, dq=0x98, dm=0x1
+[0 ps] [DEBUG] N_WRITE[ 3]: bank= 0, row=     0, col=  42, dq=0x98, dm=0x1
+[0 ps] [DEBUG] P_WRITE[ 2]: bank= 0, row=     0, col=  42, dq=0x98, dm=0x1
+[0 ps] [DEBUG] N_WRITE[ 3]: bank= 0, row=     0, col=  42, dq=0x98, dm=0x1
+[         1320000 ps] [DEBUG] WRITE: bank= 0 row=     0, col=  48
+[         1320000 ps] [DEBUG] WRITE
+[0 ps] [DEBUG] P_WRITE[ 4]: bank= 0, row=     0, col=  44, dq=0x98, dm=0x1
+[0 ps] [DEBUG] N_WRITE[ 3]: bank= 0, row=     0, col=  44, dq=0x98, dm=0x1
+[0 ps] [DEBUG] P_WRITE[ 4]: bank= 0, row=     0, col=  44, dq=0xfe, dm=0x1
+[0 ps] [DEBUG] N_WRITE[ 3]: bank= 0, row=     0, col=  44, dq=0xfe, dm=0x1
+[0 ps] [DEBUG] P_WRITE[ 4]: bank= 0, row=     0, col=  44, dq=0xfe, dm=0x1
+[0 ps] [DEBUG] N_WRITE[ 3]: bank= 0, row=     0, col=  44, dq=0xfe, dm=0x1
+[0 ps] [DEBUG] P_WRITE[ 4]: bank= 0, row=     0, col=  44, dq=0xfe, dm=0x1
+[0 ps] [DEBUG] N_WRITE[ 5]: bank= 0, row=     0, col=  44, dq=0xfe, dm=0x1
+[0 ps] [DEBUG] P_WRITE[ 4]: bank= 0, row=     0, col=  44, dq=0xdc, dm=0x1
+[0 ps] [DEBUG] N_WRITE[ 5]: bank= 0, row=     0, col=  44, dq=0xdc, dm=0x1
+[0 ps] [DEBUG] P_WRITE[ 4]: bank= 0, row=     0, col=  44, dq=0xdc, dm=0x1
+[0 ps] [DEBUG] N_WRITE[ 5]: bank= 0, row=     0, col=  44, dq=0xdc, dm=0x1
+[0 ps] [DEBUG] P_WRITE[ 6]: bank= 0, row=     0, col=  46, dq=0xdc, dm=0x1
+[0 ps] [DEBUG] N_WRITE[ 5]: bank= 0, row=     0, col=  46, dq=0xdc, dm=0x1
+[0 ps] [DEBUG] P_WRITE[ 6]: bank= 0, row=     0, col=  46, dq=0x32, dm=0x1
+[0 ps] [DEBUG] N_WRITE[ 5]: bank= 0, row=     0, col=  46, dq=0x32, dm=0x1
+[0 ps] [DEBUG] P_WRITE[ 6]: bank= 0, row=     0, col=  46, dq=0x32, dm=0x1
+[0 ps] [DEBUG] N_WRITE[ 5]: bank= 0, row=     0, col=  46, dq=0x32, dm=0x1
+[0 ps] [DEBUG] P_WRITE[ 6]: bank= 0, row=     0, col=  46, dq=0x32, dm=0x1
+[0 ps] [DEBUG] N_WRITE[ 7]: bank= 0, row=     0, col=  46, dq=0x32, dm=0x1
+[0 ps] [DEBUG] P_WRITE[ 6]: bank= 0, row=     0, col=  46, dq=0x10, dm=0x1
+[0 ps] [DEBUG] N_WRITE[ 7]: bank= 0, row=     0, col=  46, dq=0x10, dm=0x1
+[0 ps] [DEBUG] P_WRITE[ 6]: bank= 0, row=     0, col=  46, dq=0x10, dm=0x1
+[0 ps] [DEBUG] N_WRITE[ 7]: bank= 0, row=     0, col=  46, dq=0x10, dm=0x1
+[0 ps] [DEBUG] N_WRITE[ 7]: bank= 0, row=     0, col=  48, dq=0x10, dm=0x1
+[0 ps] [DEBUG] N_WRITE[ 7]: bank= 0, row=     0, col=  48, dq=0x76, dm=0x1
+[0 ps] [DEBUG] N_WRITE[ 7]: bank= 0, row=     0, col=  48, dq=0x76, dm=0x1
+[0 ps] [DEBUG] PREAMBLE_P: DQS preamble on bit=0, dqs 0 dqs_oe 0
+[0 ps] [DEBUG] PREAMBLE_P: DQS preamble on bit=0, dqs 0 dqs_oe 0
+[0 ps] [DEBUG] PREAMBLE_P: DQS preamble on bit=0, dqs 0 dqs_oe 0
+[0 ps] [DEBUG] PREAMBLE_N: DQS preamble on bit=1, dqs 0 dqs_oe 0
+[0 ps] [DEBUG] PREAMBLE_P: DQS preamble on bit=0, dqs 0 dqs_oe 1
+[0 ps] [DEBUG] PREAMBLE_N: DQS preamble on bit=1, dqs 0 dqs_oe 1
+[          668000 ps] [DEBUG] Write Sync: bl_width= 8
+[0 ps] [DEBUG] P_WRITE[ 0]: bank= 0, row=     0, col=  48, dq=0x00, dm=0x0
+[0 ps] [DEBUG] P_WRITE[ 0]: bank= 0, row=     0, col=  48, dq=0x00, dm=0x0
+[0 ps] [DEBUG] P_WRITE[ 0]: bank= 0, row=     0, col=  48, dq=0x00, dm=0x0
+[0 ps] [DEBUG] P_WRITE[ 0]: bank= 0, row=     0, col=  48, dq=0x00, dm=0x0
+[0 ps] [DEBUG] N_WRITE[ 1]: bank= 0, row=     0, col=  48, dq=0x00, dm=0x0
+[0 ps] [DEBUG] P_WRITE[ 0]: bank= 0, row=     0, col=  48, dq=0x00, dm=0x0
+[0 ps] [DEBUG] N_WRITE[ 1]: bank= 0, row=     0, col=  48, dq=0x00, dm=0x0
+[0 ps] [DEBUG] P_WRITE[ 0]: bank= 0, row=     0, col=  48, dq=0x00, dm=0x0
+[0 ps] [DEBUG] N_WRITE[ 1]: bank= 0, row=     0, col=  48, dq=0x00, dm=0x0
+[0 ps] [DEBUG] P_WRITE[ 2]: bank= 0, row=     0, col=  50, dq=0x00, dm=0x0
+[0 ps] [DEBUG] N_WRITE[ 1]: bank= 0, row=     0, col=  50, dq=0x00, dm=0x0
+[0 ps] [DEBUG] P_WRITE[ 2]: bank= 0, row=     0, col=  50, dq=0x89, dm=0x1
+[0 ps] [DEBUG] N_WRITE[ 1]: bank= 0, row=     0, col=  50, dq=0x89, dm=0x1
+[0 ps] [DEBUG] P_WRITE[ 2]: bank= 0, row=     0, col=  50, dq=0x89, dm=0x1
+[0 ps] [DEBUG] N_WRITE[ 1]: bank= 0, row=     0, col=  50, dq=0x89, dm=0x1
+[0 ps] [DEBUG] P_WRITE[ 2]: bank= 0, row=     0, col=  50, dq=0x89, dm=0x1
+[0 ps] [DEBUG] N_WRITE[ 3]: bank= 0, row=     0, col=  50, dq=0x89, dm=0x1
+[0 ps] [DEBUG] P_WRITE[ 2]: bank= 0, row=     0, col=  50, dq=0xab, dm=0x1
+[0 ps] [DEBUG] N_WRITE[ 3]: bank= 0, row=     0, col=  50, dq=0xab, dm=0x1
+[0 ps] [DEBUG] P_WRITE[ 2]: bank= 0, row=     0, col=  50, dq=0xab, dm=0x1
+[0 ps] [DEBUG] N_WRITE[ 3]: bank= 0, row=     0, col=  50, dq=0xab, dm=0x1
+[         1340000 ps] [DEBUG] WRITE: bank= 0 row=     0, col=  56
+[         1340000 ps] [DEBUG] WRITE
+[0 ps] [DEBUG] P_WRITE[ 4]: bank= 0, row=     0, col=  52, dq=0xab, dm=0x1
+[0 ps] [DEBUG] N_WRITE[ 3]: bank= 0, row=     0, col=  52, dq=0xab, dm=0x1
+[0 ps] [DEBUG] P_WRITE[ 4]: bank= 0, row=     0, col=  52, dq=0xcd, dm=0x1
+[0 ps] [DEBUG] N_WRITE[ 3]: bank= 0, row=     0, col=  52, dq=0xcd, dm=0x1
+[0 ps] [DEBUG] P_WRITE[ 4]: bank= 0, row=     0, col=  52, dq=0xcd, dm=0x1
+[0 ps] [DEBUG] N_WRITE[ 3]: bank= 0, row=     0, col=  52, dq=0xcd, dm=0x1
+[0 ps] [DEBUG] P_WRITE[ 4]: bank= 0, row=     0, col=  52, dq=0xcd, dm=0x1
+[0 ps] [DEBUG] N_WRITE[ 5]: bank= 0, row=     0, col=  52, dq=0xcd, dm=0x1
+[0 ps] [DEBUG] P_WRITE[ 4]: bank= 0, row=     0, col=  52, dq=0xef, dm=0x1
+[0 ps] [DEBUG] N_WRITE[ 5]: bank= 0, row=     0, col=  52, dq=0xef, dm=0x1
+[0 ps] [DEBUG] P_WRITE[ 4]: bank= 0, row=     0, col=  52, dq=0xef, dm=0x1
+[0 ps] [DEBUG] N_WRITE[ 5]: bank= 0, row=     0, col=  52, dq=0xef, dm=0x1
+[0 ps] [DEBUG] P_WRITE[ 6]: bank= 0, row=     0, col=  54, dq=0xef, dm=0x1
+[0 ps] [DEBUG] N_WRITE[ 5]: bank= 0, row=     0, col=  54, dq=0xef, dm=0x1
+[0 ps] [DEBUG] P_WRITE[ 6]: bank= 0, row=     0, col=  54, dq=0x01, dm=0x1
+[0 ps] [DEBUG] N_WRITE[ 5]: bank= 0, row=     0, col=  54, dq=0x01, dm=0x1
+[0 ps] [DEBUG] P_WRITE[ 6]: bank= 0, row=     0, col=  54, dq=0x01, dm=0x1
+[0 ps] [DEBUG] N_WRITE[ 5]: bank= 0, row=     0, col=  54, dq=0x01, dm=0x1
+[0 ps] [DEBUG] P_WRITE[ 6]: bank= 0, row=     0, col=  54, dq=0x01, dm=0x1
+[0 ps] [DEBUG] N_WRITE[ 7]: bank= 0, row=     0, col=  54, dq=0x01, dm=0x1
+[0 ps] [DEBUG] P_WRITE[ 6]: bank= 0, row=     0, col=  54, dq=0x23, dm=0x1
+[0 ps] [DEBUG] N_WRITE[ 7]: bank= 0, row=     0, col=  54, dq=0x23, dm=0x1
+[0 ps] [DEBUG] P_WRITE[ 6]: bank= 0, row=     0, col=  54, dq=0x23, dm=0x1
+[0 ps] [DEBUG] N_WRITE[ 7]: bank= 0, row=     0, col=  54, dq=0x23, dm=0x1
+[0 ps] [DEBUG] N_WRITE[ 7]: bank= 0, row=     0, col=  56, dq=0x23, dm=0x1
+[0 ps] [DEBUG] N_WRITE[ 7]: bank= 0, row=     0, col=  56, dq=0x45, dm=0x1
+[0 ps] [DEBUG] N_WRITE[ 7]: bank= 0, row=     0, col=  56, dq=0x45, dm=0x1
+[0 ps] [DEBUG] PREAMBLE_P: DQS preamble on bit=0, dqs 0 dqs_oe 0
+[0 ps] [DEBUG] PREAMBLE_P: DQS preamble on bit=0, dqs 0 dqs_oe 0
+[0 ps] [DEBUG] PREAMBLE_P: DQS preamble on bit=0, dqs 0 dqs_oe 0
+[0 ps] [DEBUG] PREAMBLE_N: DQS preamble on bit=1, dqs 0 dqs_oe 0
+[0 ps] [DEBUG] PREAMBLE_P: DQS preamble on bit=0, dqs 0 dqs_oe 1
+[0 ps] [DEBUG] PREAMBLE_N: DQS preamble on bit=1, dqs 0 dqs_oe 1
+[          678000 ps] [DEBUG] Write Sync: bl_width= 8
+[0 ps] [DEBUG] P_WRITE[ 0]: bank= 0, row=     0, col=  56, dq=0x00, dm=0x0
+[0 ps] [DEBUG] P_WRITE[ 0]: bank= 0, row=     0, col=  56, dq=0x00, dm=0x0
+[0 ps] [DEBUG] P_WRITE[ 0]: bank= 0, row=     0, col=  56, dq=0x00, dm=0x0
+[0 ps] [DEBUG] P_WRITE[ 0]: bank= 0, row=     0, col=  56, dq=0x00, dm=0x0
+[0 ps] [DEBUG] N_WRITE[ 1]: bank= 0, row=     0, col=  56, dq=0x00, dm=0x0
+[0 ps] [DEBUG] P_WRITE[ 0]: bank= 0, row=     0, col=  56, dq=0x00, dm=0x0
+[0 ps] [DEBUG] N_WRITE[ 1]: bank= 0, row=     0, col=  56, dq=0x00, dm=0x0
+[0 ps] [DEBUG] P_WRITE[ 0]: bank= 0, row=     0, col=  56, dq=0x00, dm=0x0
+[0 ps] [DEBUG] N_WRITE[ 1]: bank= 0, row=     0, col=  56, dq=0x00, dm=0x0
+[0 ps] [DEBUG] P_WRITE[ 2]: bank= 0, row=     0, col=  58, dq=0x00, dm=0x0
+[0 ps] [DEBUG] N_WRITE[ 1]: bank= 0, row=     0, col=  58, dq=0x00, dm=0x0
+[0 ps] [DEBUG] P_WRITE[ 2]: bank= 0, row=     0, col=  58, dq=0x98, dm=0x1
+[0 ps] [DEBUG] N_WRITE[ 1]: bank= 0, row=     0, col=  58, dq=0x98, dm=0x1
+[0 ps] [DEBUG] P_WRITE[ 2]: bank= 0, row=     0, col=  58, dq=0x98, dm=0x1
+[0 ps] [DEBUG] N_WRITE[ 1]: bank= 0, row=     0, col=  58, dq=0x98, dm=0x1
+[0 ps] [DEBUG] P_WRITE[ 2]: bank= 0, row=     0, col=  58, dq=0x98, dm=0x1
+[0 ps] [DEBUG] N_WRITE[ 3]: bank= 0, row=     0, col=  58, dq=0x98, dm=0x1
+[0 ps] [DEBUG] P_WRITE[ 2]: bank= 0, row=     0, col=  58, dq=0xba, dm=0x1
+[0 ps] [DEBUG] N_WRITE[ 3]: bank= 0, row=     0, col=  58, dq=0xba, dm=0x1
+[0 ps] [DEBUG] P_WRITE[ 2]: bank= 0, row=     0, col=  58, dq=0xba, dm=0x1
+[0 ps] [DEBUG] N_WRITE[ 3]: bank= 0, row=     0, col=  58, dq=0xba, dm=0x1
+[         1360000 ps] [DEBUG] WRITE: bank= 0 row=     0, col=  64
+[         1360000 ps] [DEBUG] WRITE
+[0 ps] [DEBUG] P_WRITE[ 4]: bank= 0, row=     0, col=  60, dq=0xba, dm=0x1
+[0 ps] [DEBUG] N_WRITE[ 3]: bank= 0, row=     0, col=  60, dq=0xba, dm=0x1
+[0 ps] [DEBUG] P_WRITE[ 4]: bank= 0, row=     0, col=  60, dq=0xdc, dm=0x1
+[0 ps] [DEBUG] N_WRITE[ 3]: bank= 0, row=     0, col=  60, dq=0xdc, dm=0x1
+[0 ps] [DEBUG] P_WRITE[ 4]: bank= 0, row=     0, col=  60, dq=0xdc, dm=0x1
+[0 ps] [DEBUG] N_WRITE[ 3]: bank= 0, row=     0, col=  60, dq=0xdc, dm=0x1
+[0 ps] [DEBUG] P_WRITE[ 4]: bank= 0, row=     0, col=  60, dq=0xdc, dm=0x1
+[0 ps] [DEBUG] N_WRITE[ 5]: bank= 0, row=     0, col=  60, dq=0xdc, dm=0x1
+[0 ps] [DEBUG] P_WRITE[ 4]: bank= 0, row=     0, col=  60, dq=0xfe, dm=0x1
+[0 ps] [DEBUG] N_WRITE[ 5]: bank= 0, row=     0, col=  60, dq=0xfe, dm=0x1
+[0 ps] [DEBUG] P_WRITE[ 4]: bank= 0, row=     0, col=  60, dq=0xfe, dm=0x1
+[0 ps] [DEBUG] N_WRITE[ 5]: bank= 0, row=     0, col=  60, dq=0xfe, dm=0x1
+[0 ps] [DEBUG] P_WRITE[ 6]: bank= 0, row=     0, col=  62, dq=0xfe, dm=0x1
+[0 ps] [DEBUG] N_WRITE[ 5]: bank= 0, row=     0, col=  62, dq=0xfe, dm=0x1
+[0 ps] [DEBUG] P_WRITE[ 6]: bank= 0, row=     0, col=  62, dq=0x10, dm=0x1
+[0 ps] [DEBUG] N_WRITE[ 5]: bank= 0, row=     0, col=  62, dq=0x10, dm=0x1
+[0 ps] [DEBUG] P_WRITE[ 6]: bank= 0, row=     0, col=  62, dq=0x10, dm=0x1
+[0 ps] [DEBUG] N_WRITE[ 5]: bank= 0, row=     0, col=  62, dq=0x10, dm=0x1
+[0 ps] [DEBUG] P_WRITE[ 6]: bank= 0, row=     0, col=  62, dq=0x10, dm=0x1
+[0 ps] [DEBUG] N_WRITE[ 7]: bank= 0, row=     0, col=  62, dq=0x10, dm=0x1
+[0 ps] [DEBUG] P_WRITE[ 6]: bank= 0, row=     0, col=  62, dq=0x32, dm=0x1
+[0 ps] [DEBUG] N_WRITE[ 7]: bank= 0, row=     0, col=  62, dq=0x32, dm=0x1
+[0 ps] [DEBUG] P_WRITE[ 6]: bank= 0, row=     0, col=  62, dq=0x32, dm=0x1
+[0 ps] [DEBUG] N_WRITE[ 7]: bank= 0, row=     0, col=  62, dq=0x32, dm=0x1
+[0 ps] [DEBUG] N_WRITE[ 7]: bank= 0, row=     0, col=  64, dq=0x32, dm=0x1
+[0 ps] [DEBUG] N_WRITE[ 7]: bank= 0, row=     0, col=  64, dq=0x54, dm=0x1
+[0 ps] [DEBUG] N_WRITE[ 7]: bank= 0, row=     0, col=  64, dq=0x54, dm=0x1
+[0 ps] [DEBUG] PREAMBLE_P: DQS preamble on bit=0, dqs 0 dqs_oe 0
+[0 ps] [DEBUG] PREAMBLE_P: DQS preamble on bit=0, dqs 0 dqs_oe 0
+[0 ps] [DEBUG] PREAMBLE_P: DQS preamble on bit=0, dqs 0 dqs_oe 0
+[0 ps] [DEBUG] PREAMBLE_N: DQS preamble on bit=1, dqs 0 dqs_oe 0
+[0 ps] [DEBUG] PREAMBLE_P: DQS preamble on bit=0, dqs 0 dqs_oe 1
+[0 ps] [DEBUG] PREAMBLE_N: DQS preamble on bit=1, dqs 0 dqs_oe 1
+[          688000 ps] [DEBUG] Write Sync: bl_width= 8
+[0 ps] [DEBUG] P_WRITE[ 0]: bank= 0, row=     0, col=  64, dq=0x00, dm=0x0
+[0 ps] [DEBUG] P_WRITE[ 0]: bank= 0, row=     0, col=  64, dq=0x00, dm=0x0
+[0 ps] [DEBUG] P_WRITE[ 0]: bank= 0, row=     0, col=  64, dq=0x00, dm=0x0
+[0 ps] [DEBUG] P_WRITE[ 0]: bank= 0, row=     0, col=  64, dq=0x00, dm=0x0
+[0 ps] [DEBUG] N_WRITE[ 1]: bank= 0, row=     0, col=  64, dq=0x00, dm=0x0
+[0 ps] [DEBUG] P_WRITE[ 0]: bank= 0, row=     0, col=  64, dq=0x00, dm=0x0
+[0 ps] [DEBUG] N_WRITE[ 1]: bank= 0, row=     0, col=  64, dq=0x00, dm=0x0
+[0 ps] [DEBUG] P_WRITE[ 0]: bank= 0, row=     0, col=  64, dq=0x00, dm=0x0
+[0 ps] [DEBUG] N_WRITE[ 1]: bank= 0, row=     0, col=  64, dq=0x00, dm=0x0
+[0 ps] [DEBUG] P_WRITE[ 2]: bank= 0, row=     0, col=  66, dq=0x00, dm=0x0
+[0 ps] [DEBUG] N_WRITE[ 1]: bank= 0, row=     0, col=  66, dq=0x00, dm=0x0
+[0 ps] [DEBUG] P_WRITE[ 2]: bank= 0, row=     0, col=  66, dq=0x67, dm=0x1
+[0 ps] [DEBUG] N_WRITE[ 1]: bank= 0, row=     0, col=  66, dq=0x67, dm=0x1
+[0 ps] [DEBUG] P_WRITE[ 2]: bank= 0, row=     0, col=  66, dq=0x67, dm=0x1
+[0 ps] [DEBUG] N_WRITE[ 1]: bank= 0, row=     0, col=  66, dq=0x67, dm=0x1
+[0 ps] [DEBUG] P_WRITE[ 2]: bank= 0, row=     0, col=  66, dq=0x67, dm=0x1
+[0 ps] [DEBUG] N_WRITE[ 3]: bank= 0, row=     0, col=  66, dq=0x67, dm=0x1
+[0 ps] [DEBUG] P_WRITE[ 2]: bank= 0, row=     0, col=  66, dq=0x45, dm=0x1
+[0 ps] [DEBUG] N_WRITE[ 3]: bank= 0, row=     0, col=  66, dq=0x45, dm=0x1
+[0 ps] [DEBUG] P_WRITE[ 2]: bank= 0, row=     0, col=  66, dq=0x45, dm=0x1
+[0 ps] [DEBUG] N_WRITE[ 3]: bank= 0, row=     0, col=  66, dq=0x45, dm=0x1
+[         1380000 ps] [DEBUG] WRITE: bank= 0 row=     0, col=  72
+[         1380000 ps] [DEBUG] WRITE
+[0 ps] [DEBUG] P_WRITE[ 4]: bank= 0, row=     0, col=  68, dq=0x45, dm=0x1
+[0 ps] [DEBUG] N_WRITE[ 3]: bank= 0, row=     0, col=  68, dq=0x45, dm=0x1
+[0 ps] [DEBUG] P_WRITE[ 4]: bank= 0, row=     0, col=  68, dq=0x23, dm=0x1
+[0 ps] [DEBUG] N_WRITE[ 3]: bank= 0, row=     0, col=  68, dq=0x23, dm=0x1
+[0 ps] [DEBUG] P_WRITE[ 4]: bank= 0, row=     0, col=  68, dq=0x23, dm=0x1
+[0 ps] [DEBUG] N_WRITE[ 3]: bank= 0, row=     0, col=  68, dq=0x23, dm=0x1
+[0 ps] [DEBUG] P_WRITE[ 4]: bank= 0, row=     0, col=  68, dq=0x23, dm=0x1
+[0 ps] [DEBUG] N_WRITE[ 5]: bank= 0, row=     0, col=  68, dq=0x23, dm=0x1
+[0 ps] [DEBUG] P_WRITE[ 4]: bank= 0, row=     0, col=  68, dq=0x01, dm=0x1
+[0 ps] [DEBUG] N_WRITE[ 5]: bank= 0, row=     0, col=  68, dq=0x01, dm=0x1
+[0 ps] [DEBUG] P_WRITE[ 4]: bank= 0, row=     0, col=  68, dq=0x01, dm=0x1
+[0 ps] [DEBUG] N_WRITE[ 5]: bank= 0, row=     0, col=  68, dq=0x01, dm=0x1
+[0 ps] [DEBUG] P_WRITE[ 6]: bank= 0, row=     0, col=  70, dq=0x01, dm=0x1
+[0 ps] [DEBUG] N_WRITE[ 5]: bank= 0, row=     0, col=  70, dq=0x01, dm=0x1
+[0 ps] [DEBUG] P_WRITE[ 6]: bank= 0, row=     0, col=  70, dq=0xef, dm=0x1
+[0 ps] [DEBUG] N_WRITE[ 5]: bank= 0, row=     0, col=  70, dq=0xef, dm=0x1
+[0 ps] [DEBUG] P_WRITE[ 6]: bank= 0, row=     0, col=  70, dq=0xef, dm=0x1
+[0 ps] [DEBUG] N_WRITE[ 5]: bank= 0, row=     0, col=  70, dq=0xef, dm=0x1
+[0 ps] [DEBUG] P_WRITE[ 6]: bank= 0, row=     0, col=  70, dq=0xef, dm=0x1
+[0 ps] [DEBUG] N_WRITE[ 7]: bank= 0, row=     0, col=  70, dq=0xef, dm=0x1
+[0 ps] [DEBUG] P_WRITE[ 6]: bank= 0, row=     0, col=  70, dq=0xcd, dm=0x1
+[0 ps] [DEBUG] N_WRITE[ 7]: bank= 0, row=     0, col=  70, dq=0xcd, dm=0x1
+[0 ps] [DEBUG] P_WRITE[ 6]: bank= 0, row=     0, col=  70, dq=0xcd, dm=0x1
+[0 ps] [DEBUG] N_WRITE[ 7]: bank= 0, row=     0, col=  70, dq=0xcd, dm=0x1
+[0 ps] [DEBUG] N_WRITE[ 7]: bank= 0, row=     0, col=  72, dq=0xcd, dm=0x1
+[0 ps] [DEBUG] N_WRITE[ 7]: bank= 0, row=     0, col=  72, dq=0xab, dm=0x1
+[0 ps] [DEBUG] N_WRITE[ 7]: bank= 0, row=     0, col=  72, dq=0xab, dm=0x1
+[0 ps] [DEBUG] PREAMBLE_P: DQS preamble on bit=0, dqs 0 dqs_oe 0
+[0 ps] [DEBUG] PREAMBLE_P: DQS preamble on bit=0, dqs 0 dqs_oe 0
+[0 ps] [DEBUG] PREAMBLE_P: DQS preamble on bit=0, dqs 0 dqs_oe 0
+[0 ps] [DEBUG] PREAMBLE_N: DQS preamble on bit=1, dqs 0 dqs_oe 0
+[0 ps] [DEBUG] PREAMBLE_P: DQS preamble on bit=0, dqs 0 dqs_oe 1
+[0 ps] [DEBUG] PREAMBLE_N: DQS preamble on bit=1, dqs 0 dqs_oe 1
+[          698000 ps] [DEBUG] Write Sync: bl_width= 8
+[0 ps] [DEBUG] P_WRITE[ 0]: bank= 0, row=     0, col=  72, dq=0x00, dm=0x0
+[0 ps] [DEBUG] P_WRITE[ 0]: bank= 0, row=     0, col=  72, dq=0x00, dm=0x0
+[0 ps] [DEBUG] P_WRITE[ 0]: bank= 0, row=     0, col=  72, dq=0x00, dm=0x0
+[0 ps] [DEBUG] P_WRITE[ 0]: bank= 0, row=     0, col=  72, dq=0x00, dm=0x0
+[0 ps] [DEBUG] N_WRITE[ 1]: bank= 0, row=     0, col=  72, dq=0x00, dm=0x0
+[0 ps] [DEBUG] P_WRITE[ 0]: bank= 0, row=     0, col=  72, dq=0x00, dm=0x0
+[0 ps] [DEBUG] N_WRITE[ 1]: bank= 0, row=     0, col=  72, dq=0x00, dm=0x0
+[0 ps] [DEBUG] P_WRITE[ 0]: bank= 0, row=     0, col=  72, dq=0x00, dm=0x0
+[0 ps] [DEBUG] N_WRITE[ 1]: bank= 0, row=     0, col=  72, dq=0x00, dm=0x0
+[0 ps] [DEBUG] P_WRITE[ 2]: bank= 0, row=     0, col=  74, dq=0x00, dm=0x0
+[0 ps] [DEBUG] N_WRITE[ 1]: bank= 0, row=     0, col=  74, dq=0x00, dm=0x0
+[0 ps] [DEBUG] P_WRITE[ 2]: bank= 0, row=     0, col=  74, dq=0x76, dm=0x1
+[0 ps] [DEBUG] N_WRITE[ 1]: bank= 0, row=     0, col=  74, dq=0x76, dm=0x1
+[0 ps] [DEBUG] P_WRITE[ 2]: bank= 0, row=     0, col=  74, dq=0x76, dm=0x1
+[0 ps] [DEBUG] N_WRITE[ 1]: bank= 0, row=     0, col=  74, dq=0x76, dm=0x1
+[0 ps] [DEBUG] P_WRITE[ 2]: bank= 0, row=     0, col=  74, dq=0x76, dm=0x1
+[0 ps] [DEBUG] N_WRITE[ 3]: bank= 0, row=     0, col=  74, dq=0x76, dm=0x1
+[0 ps] [DEBUG] P_WRITE[ 2]: bank= 0, row=     0, col=  74, dq=0x54, dm=0x1
+[0 ps] [DEBUG] N_WRITE[ 3]: bank= 0, row=     0, col=  74, dq=0x54, dm=0x1
+[0 ps] [DEBUG] P_WRITE[ 2]: bank= 0, row=     0, col=  74, dq=0x54, dm=0x1
+[0 ps] [DEBUG] N_WRITE[ 3]: bank= 0, row=     0, col=  74, dq=0x54, dm=0x1
+[         1400000 ps] [DEBUG] WRITE: bank= 0 row=     0, col=  80
+[         1400000 ps] [DEBUG] WRITE
+[0 ps] [DEBUG] P_WRITE[ 4]: bank= 0, row=     0, col=  76, dq=0x54, dm=0x1
+[0 ps] [DEBUG] N_WRITE[ 3]: bank= 0, row=     0, col=  76, dq=0x54, dm=0x1
+[0 ps] [DEBUG] P_WRITE[ 4]: bank= 0, row=     0, col=  76, dq=0x32, dm=0x1
+[0 ps] [DEBUG] N_WRITE[ 3]: bank= 0, row=     0, col=  76, dq=0x32, dm=0x1
+[0 ps] [DEBUG] P_WRITE[ 4]: bank= 0, row=     0, col=  76, dq=0x32, dm=0x1
+[0 ps] [DEBUG] N_WRITE[ 3]: bank= 0, row=     0, col=  76, dq=0x32, dm=0x1
+[0 ps] [DEBUG] P_WRITE[ 4]: bank= 0, row=     0, col=  76, dq=0x32, dm=0x1
+[0 ps] [DEBUG] N_WRITE[ 5]: bank= 0, row=     0, col=  76, dq=0x32, dm=0x1
+[0 ps] [DEBUG] P_WRITE[ 4]: bank= 0, row=     0, col=  76, dq=0x10, dm=0x1
+[0 ps] [DEBUG] N_WRITE[ 5]: bank= 0, row=     0, col=  76, dq=0x10, dm=0x1
+[0 ps] [DEBUG] P_WRITE[ 4]: bank= 0, row=     0, col=  76, dq=0x10, dm=0x1
+[0 ps] [DEBUG] N_WRITE[ 5]: bank= 0, row=     0, col=  76, dq=0x10, dm=0x1
+[0 ps] [DEBUG] P_WRITE[ 6]: bank= 0, row=     0, col=  78, dq=0x10, dm=0x1
+[0 ps] [DEBUG] N_WRITE[ 5]: bank= 0, row=     0, col=  78, dq=0x10, dm=0x1
+[0 ps] [DEBUG] P_WRITE[ 6]: bank= 0, row=     0, col=  78, dq=0xfe, dm=0x1
+[0 ps] [DEBUG] N_WRITE[ 5]: bank= 0, row=     0, col=  78, dq=0xfe, dm=0x1
+[0 ps] [DEBUG] P_WRITE[ 6]: bank= 0, row=     0, col=  78, dq=0xfe, dm=0x1
+[0 ps] [DEBUG] N_WRITE[ 5]: bank= 0, row=     0, col=  78, dq=0xfe, dm=0x1
+[0 ps] [DEBUG] P_WRITE[ 6]: bank= 0, row=     0, col=  78, dq=0xfe, dm=0x1
+[0 ps] [DEBUG] N_WRITE[ 7]: bank= 0, row=     0, col=  78, dq=0xfe, dm=0x1
+[0 ps] [DEBUG] P_WRITE[ 6]: bank= 0, row=     0, col=  78, dq=0xdc, dm=0x1
+[0 ps] [DEBUG] N_WRITE[ 7]: bank= 0, row=     0, col=  78, dq=0xdc, dm=0x1
+[0 ps] [DEBUG] P_WRITE[ 6]: bank= 0, row=     0, col=  78, dq=0xdc, dm=0x1
+[0 ps] [DEBUG] N_WRITE[ 7]: bank= 0, row=     0, col=  78, dq=0xdc, dm=0x1
+[0 ps] [DEBUG] N_WRITE[ 7]: bank= 0, row=     0, col=  80, dq=0xdc, dm=0x1
+[0 ps] [DEBUG] N_WRITE[ 7]: bank= 0, row=     0, col=  80, dq=0xba, dm=0x1
+[0 ps] [DEBUG] N_WRITE[ 7]: bank= 0, row=     0, col=  80, dq=0xba, dm=0x1
+[0 ps] [DEBUG] PREAMBLE_P: DQS preamble on bit=0, dqs 0 dqs_oe 0
+[0 ps] [DEBUG] PREAMBLE_P: DQS preamble on bit=0, dqs 0 dqs_oe 0
+[0 ps] [DEBUG] PREAMBLE_P: DQS preamble on bit=0, dqs 0 dqs_oe 0
+[0 ps] [DEBUG] PREAMBLE_N: DQS preamble on bit=1, dqs 0 dqs_oe 0
+[0 ps] [DEBUG] PREAMBLE_P: DQS preamble on bit=0, dqs 0 dqs_oe 1
+[0 ps] [DEBUG] PREAMBLE_N: DQS preamble on bit=1, dqs 0 dqs_oe 1
+[          708000 ps] [DEBUG] Write Sync: bl_width= 8
+[0 ps] [DEBUG] P_WRITE[ 0]: bank= 0, row=     0, col=  80, dq=0x00, dm=0x0
+[0 ps] [DEBUG] P_WRITE[ 0]: bank= 0, row=     0, col=  80, dq=0x00, dm=0x0
+[0 ps] [DEBUG] P_WRITE[ 0]: bank= 0, row=     0, col=  80, dq=0x00, dm=0x0
+[0 ps] [DEBUG] P_WRITE[ 0]: bank= 0, row=     0, col=  80, dq=0x00, dm=0x0
+[0 ps] [DEBUG] N_WRITE[ 1]: bank= 0, row=     0, col=  80, dq=0x00, dm=0x0
+[0 ps] [DEBUG] P_WRITE[ 0]: bank= 0, row=     0, col=  80, dq=0x00, dm=0x0
+[0 ps] [DEBUG] N_WRITE[ 1]: bank= 0, row=     0, col=  80, dq=0x00, dm=0x0
+[0 ps] [DEBUG] P_WRITE[ 0]: bank= 0, row=     0, col=  80, dq=0x00, dm=0x0
+[0 ps] [DEBUG] N_WRITE[ 1]: bank= 0, row=     0, col=  80, dq=0x00, dm=0x0
+[0 ps] [DEBUG] P_WRITE[ 2]: bank= 0, row=     0, col=  82, dq=0x00, dm=0x0
+[0 ps] [DEBUG] N_WRITE[ 1]: bank= 0, row=     0, col=  82, dq=0x00, dm=0x0
+[0 ps] [DEBUG] P_WRITE[ 2]: bank= 0, row=     0, col=  82, dq=0x45, dm=0x1
+[0 ps] [DEBUG] N_WRITE[ 1]: bank= 0, row=     0, col=  82, dq=0x45, dm=0x1
+[0 ps] [DEBUG] P_WRITE[ 2]: bank= 0, row=     0, col=  82, dq=0x45, dm=0x1
+[0 ps] [DEBUG] N_WRITE[ 1]: bank= 0, row=     0, col=  82, dq=0x45, dm=0x1
+[0 ps] [DEBUG] P_WRITE[ 2]: bank= 0, row=     0, col=  82, dq=0x45, dm=0x1
+[0 ps] [DEBUG] N_WRITE[ 3]: bank= 0, row=     0, col=  82, dq=0x45, dm=0x1
+[0 ps] [DEBUG] P_WRITE[ 2]: bank= 0, row=     0, col=  82, dq=0x67, dm=0x1
+[0 ps] [DEBUG] N_WRITE[ 3]: bank= 0, row=     0, col=  82, dq=0x67, dm=0x1
+[0 ps] [DEBUG] P_WRITE[ 2]: bank= 0, row=     0, col=  82, dq=0x67, dm=0x1
+[0 ps] [DEBUG] N_WRITE[ 3]: bank= 0, row=     0, col=  82, dq=0x67, dm=0x1
+[         1420000 ps] [DEBUG] WRITE: bank= 0 row=     0, col=  88
+[         1420000 ps] [DEBUG] WRITE
+[0 ps] [DEBUG] P_WRITE[ 4]: bank= 0, row=     0, col=  84, dq=0x67, dm=0x1
+[0 ps] [DEBUG] N_WRITE[ 3]: bank= 0, row=     0, col=  84, dq=0x67, dm=0x1
+[0 ps] [DEBUG] P_WRITE[ 4]: bank= 0, row=     0, col=  84, dq=0x01, dm=0x1
+[0 ps] [DEBUG] N_WRITE[ 3]: bank= 0, row=     0, col=  84, dq=0x01, dm=0x1
+[0 ps] [DEBUG] P_WRITE[ 4]: bank= 0, row=     0, col=  84, dq=0x01, dm=0x1
+[0 ps] [DEBUG] N_WRITE[ 3]: bank= 0, row=     0, col=  84, dq=0x01, dm=0x1
+[0 ps] [DEBUG] P_WRITE[ 4]: bank= 0, row=     0, col=  84, dq=0x01, dm=0x1
+[0 ps] [DEBUG] N_WRITE[ 5]: bank= 0, row=     0, col=  84, dq=0x01, dm=0x1
+[0 ps] [DEBUG] P_WRITE[ 4]: bank= 0, row=     0, col=  84, dq=0x23, dm=0x1
+[0 ps] [DEBUG] N_WRITE[ 5]: bank= 0, row=     0, col=  84, dq=0x23, dm=0x1
+[0 ps] [DEBUG] P_WRITE[ 4]: bank= 0, row=     0, col=  84, dq=0x23, dm=0x1
+[0 ps] [DEBUG] N_WRITE[ 5]: bank= 0, row=     0, col=  84, dq=0x23, dm=0x1
+[0 ps] [DEBUG] P_WRITE[ 6]: bank= 0, row=     0, col=  86, dq=0x23, dm=0x1
+[0 ps] [DEBUG] N_WRITE[ 5]: bank= 0, row=     0, col=  86, dq=0x23, dm=0x1
+[0 ps] [DEBUG] P_WRITE[ 6]: bank= 0, row=     0, col=  86, dq=0xcd, dm=0x1
+[0 ps] [DEBUG] N_WRITE[ 5]: bank= 0, row=     0, col=  86, dq=0xcd, dm=0x1
+[0 ps] [DEBUG] P_WRITE[ 6]: bank= 0, row=     0, col=  86, dq=0xcd, dm=0x1
+[0 ps] [DEBUG] N_WRITE[ 5]: bank= 0, row=     0, col=  86, dq=0xcd, dm=0x1
+[0 ps] [DEBUG] P_WRITE[ 6]: bank= 0, row=     0, col=  86, dq=0xcd, dm=0x1
+[0 ps] [DEBUG] N_WRITE[ 7]: bank= 0, row=     0, col=  86, dq=0xcd, dm=0x1
+[0 ps] [DEBUG] P_WRITE[ 6]: bank= 0, row=     0, col=  86, dq=0xef, dm=0x1
+[0 ps] [DEBUG] N_WRITE[ 7]: bank= 0, row=     0, col=  86, dq=0xef, dm=0x1
+[0 ps] [DEBUG] P_WRITE[ 6]: bank= 0, row=     0, col=  86, dq=0xef, dm=0x1
+[0 ps] [DEBUG] N_WRITE[ 7]: bank= 0, row=     0, col=  86, dq=0xef, dm=0x1
+[0 ps] [DEBUG] N_WRITE[ 7]: bank= 0, row=     0, col=  88, dq=0xef, dm=0x1
+[0 ps] [DEBUG] N_WRITE[ 7]: bank= 0, row=     0, col=  88, dq=0x89, dm=0x1
+[0 ps] [DEBUG] N_WRITE[ 7]: bank= 0, row=     0, col=  88, dq=0x89, dm=0x1
+[0 ps] [DEBUG] PREAMBLE_P: DQS preamble on bit=0, dqs 0 dqs_oe 0
+[0 ps] [DEBUG] PREAMBLE_P: DQS preamble on bit=0, dqs 0 dqs_oe 0
+[0 ps] [DEBUG] PREAMBLE_P: DQS preamble on bit=0, dqs 0 dqs_oe 0
+[0 ps] [DEBUG] PREAMBLE_N: DQS preamble on bit=1, dqs 0 dqs_oe 0
+[0 ps] [DEBUG] PREAMBLE_P: DQS preamble on bit=0, dqs 0 dqs_oe 1
+[0 ps] [DEBUG] PREAMBLE_N: DQS preamble on bit=1, dqs 0 dqs_oe 1
+[          718000 ps] [DEBUG] Write Sync: bl_width= 8
+[0 ps] [DEBUG] P_WRITE[ 0]: bank= 0, row=     0, col=  88, dq=0x00, dm=0x0
+[0 ps] [DEBUG] P_WRITE[ 0]: bank= 0, row=     0, col=  88, dq=0x00, dm=0x0
+[0 ps] [DEBUG] P_WRITE[ 0]: bank= 0, row=     0, col=  88, dq=0x00, dm=0x0
+[0 ps] [DEBUG] P_WRITE[ 0]: bank= 0, row=     0, col=  88, dq=0x00, dm=0x0
+[0 ps] [DEBUG] N_WRITE[ 1]: bank= 0, row=     0, col=  88, dq=0x00, dm=0x0
+[0 ps] [DEBUG] P_WRITE[ 0]: bank= 0, row=     0, col=  88, dq=0x00, dm=0x0
+[0 ps] [DEBUG] N_WRITE[ 1]: bank= 0, row=     0, col=  88, dq=0x00, dm=0x0
+[0 ps] [DEBUG] P_WRITE[ 0]: bank= 0, row=     0, col=  88, dq=0x00, dm=0x0
+[0 ps] [DEBUG] N_WRITE[ 1]: bank= 0, row=     0, col=  88, dq=0x00, dm=0x0
+[0 ps] [DEBUG] P_WRITE[ 2]: bank= 0, row=     0, col=  90, dq=0x00, dm=0x0
+[0 ps] [DEBUG] N_WRITE[ 1]: bank= 0, row=     0, col=  90, dq=0x00, dm=0x0
+[0 ps] [DEBUG] P_WRITE[ 2]: bank= 0, row=     0, col=  90, dq=0x54, dm=0x1
+[0 ps] [DEBUG] N_WRITE[ 1]: bank= 0, row=     0, col=  90, dq=0x54, dm=0x1
+[0 ps] [DEBUG] P_WRITE[ 2]: bank= 0, row=     0, col=  90, dq=0x54, dm=0x1
+[0 ps] [DEBUG] N_WRITE[ 1]: bank= 0, row=     0, col=  90, dq=0x54, dm=0x1
+[0 ps] [DEBUG] P_WRITE[ 2]: bank= 0, row=     0, col=  90, dq=0x54, dm=0x1
+[0 ps] [DEBUG] N_WRITE[ 3]: bank= 0, row=     0, col=  90, dq=0x54, dm=0x1
+[0 ps] [DEBUG] P_WRITE[ 2]: bank= 0, row=     0, col=  90, dq=0x76, dm=0x1
+[0 ps] [DEBUG] N_WRITE[ 3]: bank= 0, row=     0, col=  90, dq=0x76, dm=0x1
+[0 ps] [DEBUG] P_WRITE[ 2]: bank= 0, row=     0, col=  90, dq=0x76, dm=0x1
+[0 ps] [DEBUG] N_WRITE[ 3]: bank= 0, row=     0, col=  90, dq=0x76, dm=0x1
+[         1440000 ps] [DEBUG] WRITE: bank= 0 row=     0, col=  96
+[         1440000 ps] [DEBUG] WRITE
+[0 ps] [DEBUG] P_WRITE[ 4]: bank= 0, row=     0, col=  92, dq=0x76, dm=0x1
+[0 ps] [DEBUG] N_WRITE[ 3]: bank= 0, row=     0, col=  92, dq=0x76, dm=0x1
+[0 ps] [DEBUG] P_WRITE[ 4]: bank= 0, row=     0, col=  92, dq=0x10, dm=0x1
+[0 ps] [DEBUG] N_WRITE[ 3]: bank= 0, row=     0, col=  92, dq=0x10, dm=0x1
+[0 ps] [DEBUG] P_WRITE[ 4]: bank= 0, row=     0, col=  92, dq=0x10, dm=0x1
+[0 ps] [DEBUG] N_WRITE[ 3]: bank= 0, row=     0, col=  92, dq=0x10, dm=0x1
+[0 ps] [DEBUG] P_WRITE[ 4]: bank= 0, row=     0, col=  92, dq=0x10, dm=0x1
+[0 ps] [DEBUG] N_WRITE[ 5]: bank= 0, row=     0, col=  92, dq=0x10, dm=0x1
+[0 ps] [DEBUG] P_WRITE[ 4]: bank= 0, row=     0, col=  92, dq=0x32, dm=0x1
+[0 ps] [DEBUG] N_WRITE[ 5]: bank= 0, row=     0, col=  92, dq=0x32, dm=0x1
+[0 ps] [DEBUG] P_WRITE[ 4]: bank= 0, row=     0, col=  92, dq=0x32, dm=0x1
+[0 ps] [DEBUG] N_WRITE[ 5]: bank= 0, row=     0, col=  92, dq=0x32, dm=0x1
+[0 ps] [DEBUG] P_WRITE[ 6]: bank= 0, row=     0, col=  94, dq=0x32, dm=0x1
+[0 ps] [DEBUG] N_WRITE[ 5]: bank= 0, row=     0, col=  94, dq=0x32, dm=0x1
+[0 ps] [DEBUG] P_WRITE[ 6]: bank= 0, row=     0, col=  94, dq=0xdc, dm=0x1
+[0 ps] [DEBUG] N_WRITE[ 5]: bank= 0, row=     0, col=  94, dq=0xdc, dm=0x1
+[0 ps] [DEBUG] P_WRITE[ 6]: bank= 0, row=     0, col=  94, dq=0xdc, dm=0x1
+[0 ps] [DEBUG] N_WRITE[ 5]: bank= 0, row=     0, col=  94, dq=0xdc, dm=0x1
+[0 ps] [DEBUG] P_WRITE[ 6]: bank= 0, row=     0, col=  94, dq=0xdc, dm=0x1
+[0 ps] [DEBUG] N_WRITE[ 7]: bank= 0, row=     0, col=  94, dq=0xdc, dm=0x1
+[0 ps] [DEBUG] P_WRITE[ 6]: bank= 0, row=     0, col=  94, dq=0xfe, dm=0x1
+[0 ps] [DEBUG] N_WRITE[ 7]: bank= 0, row=     0, col=  94, dq=0xfe, dm=0x1
+[0 ps] [DEBUG] P_WRITE[ 6]: bank= 0, row=     0, col=  94, dq=0xfe, dm=0x1
+[0 ps] [DEBUG] N_WRITE[ 7]: bank= 0, row=     0, col=  94, dq=0xfe, dm=0x1
+[0 ps] [DEBUG] N_WRITE[ 7]: bank= 0, row=     0, col=  96, dq=0xfe, dm=0x1
+[0 ps] [DEBUG] N_WRITE[ 7]: bank= 0, row=     0, col=  96, dq=0x98, dm=0x1
+[0 ps] [DEBUG] N_WRITE[ 7]: bank= 0, row=     0, col=  96, dq=0x98, dm=0x1
+[0 ps] [DEBUG] PREAMBLE_P: DQS preamble on bit=0, dqs 0 dqs_oe 0
+[0 ps] [DEBUG] PREAMBLE_P: DQS preamble on bit=0, dqs 0 dqs_oe 0
+[0 ps] [DEBUG] PREAMBLE_P: DQS preamble on bit=0, dqs 0 dqs_oe 0
+[0 ps] [DEBUG] PREAMBLE_N: DQS preamble on bit=1, dqs 0 dqs_oe 0
+[0 ps] [DEBUG] PREAMBLE_P: DQS preamble on bit=0, dqs 0 dqs_oe 1
+[0 ps] [DEBUG] PREAMBLE_N: DQS preamble on bit=1, dqs 0 dqs_oe 1
+[          728000 ps] [DEBUG] Write Sync: bl_width= 8
+[0 ps] [DEBUG] P_WRITE[ 0]: bank= 0, row=     0, col=  96, dq=0x00, dm=0x0
+[0 ps] [DEBUG] P_WRITE[ 0]: bank= 0, row=     0, col=  96, dq=0x00, dm=0x0
+[0 ps] [DEBUG] P_WRITE[ 0]: bank= 0, row=     0, col=  96, dq=0x00, dm=0x0
+[0 ps] [DEBUG] P_WRITE[ 0]: bank= 0, row=     0, col=  96, dq=0x00, dm=0x0
+[0 ps] [DEBUG] N_WRITE[ 1]: bank= 0, row=     0, col=  96, dq=0x00, dm=0x0
+[0 ps] [DEBUG] P_WRITE[ 0]: bank= 0, row=     0, col=  96, dq=0x00, dm=0x0
+[0 ps] [DEBUG] N_WRITE[ 1]: bank= 0, row=     0, col=  96, dq=0x00, dm=0x0
+[0 ps] [DEBUG] P_WRITE[ 0]: bank= 0, row=     0, col=  96, dq=0x00, dm=0x0
+[0 ps] [DEBUG] N_WRITE[ 1]: bank= 0, row=     0, col=  96, dq=0x00, dm=0x0
+[0 ps] [DEBUG] P_WRITE[ 2]: bank= 0, row=     0, col=  98, dq=0x00, dm=0x0
+[0 ps] [DEBUG] N_WRITE[ 1]: bank= 0, row=     0, col=  98, dq=0x00, dm=0x0
+[0 ps] [DEBUG] P_WRITE[ 2]: bank= 0, row=     0, col=  98, dq=0x23, dm=0x1
+[0 ps] [DEBUG] N_WRITE[ 1]: bank= 0, row=     0, col=  98, dq=0x23, dm=0x1
+[0 ps] [DEBUG] P_WRITE[ 2]: bank= 0, row=     0, col=  98, dq=0x23, dm=0x1
+[0 ps] [DEBUG] N_WRITE[ 1]: bank= 0, row=     0, col=  98, dq=0x23, dm=0x1
+[0 ps] [DEBUG] P_WRITE[ 2]: bank= 0, row=     0, col=  98, dq=0x23, dm=0x1
+[0 ps] [DEBUG] N_WRITE[ 3]: bank= 0, row=     0, col=  98, dq=0x23, dm=0x1
+[0 ps] [DEBUG] P_WRITE[ 2]: bank= 0, row=     0, col=  98, dq=0x01, dm=0x1
+[0 ps] [DEBUG] N_WRITE[ 3]: bank= 0, row=     0, col=  98, dq=0x01, dm=0x1
+[0 ps] [DEBUG] P_WRITE[ 2]: bank= 0, row=     0, col=  98, dq=0x01, dm=0x1
+[0 ps] [DEBUG] N_WRITE[ 3]: bank= 0, row=     0, col=  98, dq=0x01, dm=0x1
+[         1460000 ps] [DEBUG] WRITE: bank= 0 row=     0, col= 104
+[         1460000 ps] [DEBUG] WRITE
+[0 ps] [DEBUG] P_WRITE[ 4]: bank= 0, row=     0, col= 100, dq=0x01, dm=0x1
+[0 ps] [DEBUG] N_WRITE[ 3]: bank= 0, row=     0, col= 100, dq=0x01, dm=0x1
+[0 ps] [DEBUG] P_WRITE[ 4]: bank= 0, row=     0, col= 100, dq=0x67, dm=0x1
+[0 ps] [DEBUG] N_WRITE[ 3]: bank= 0, row=     0, col= 100, dq=0x67, dm=0x1
+[0 ps] [DEBUG] P_WRITE[ 4]: bank= 0, row=     0, col= 100, dq=0x67, dm=0x1
+[0 ps] [DEBUG] N_WRITE[ 3]: bank= 0, row=     0, col= 100, dq=0x67, dm=0x1
+[0 ps] [DEBUG] P_WRITE[ 4]: bank= 0, row=     0, col= 100, dq=0x67, dm=0x1
+[0 ps] [DEBUG] N_WRITE[ 5]: bank= 0, row=     0, col= 100, dq=0x67, dm=0x1
+[0 ps] [DEBUG] P_WRITE[ 4]: bank= 0, row=     0, col= 100, dq=0x45, dm=0x1
+[0 ps] [DEBUG] N_WRITE[ 5]: bank= 0, row=     0, col= 100, dq=0x45, dm=0x1
+[0 ps] [DEBUG] P_WRITE[ 4]: bank= 0, row=     0, col= 100, dq=0x45, dm=0x1
+[0 ps] [DEBUG] N_WRITE[ 5]: bank= 0, row=     0, col= 100, dq=0x45, dm=0x1
+[0 ps] [DEBUG] P_WRITE[ 6]: bank= 0, row=     0, col= 102, dq=0x45, dm=0x1
+[0 ps] [DEBUG] N_WRITE[ 5]: bank= 0, row=     0, col= 102, dq=0x45, dm=0x1
+[0 ps] [DEBUG] P_WRITE[ 6]: bank= 0, row=     0, col= 102, dq=0xab, dm=0x1
+[0 ps] [DEBUG] N_WRITE[ 5]: bank= 0, row=     0, col= 102, dq=0xab, dm=0x1
+[0 ps] [DEBUG] P_WRITE[ 6]: bank= 0, row=     0, col= 102, dq=0xab, dm=0x1
+[0 ps] [DEBUG] N_WRITE[ 5]: bank= 0, row=     0, col= 102, dq=0xab, dm=0x1
+[0 ps] [DEBUG] P_WRITE[ 6]: bank= 0, row=     0, col= 102, dq=0xab, dm=0x1
+[0 ps] [DEBUG] N_WRITE[ 7]: bank= 0, row=     0, col= 102, dq=0xab, dm=0x1
+[0 ps] [DEBUG] P_WRITE[ 6]: bank= 0, row=     0, col= 102, dq=0x89, dm=0x1
+[0 ps] [DEBUG] N_WRITE[ 7]: bank= 0, row=     0, col= 102, dq=0x89, dm=0x1
+[0 ps] [DEBUG] P_WRITE[ 6]: bank= 0, row=     0, col= 102, dq=0x89, dm=0x1
+[0 ps] [DEBUG] N_WRITE[ 7]: bank= 0, row=     0, col= 102, dq=0x89, dm=0x1
+[0 ps] [DEBUG] N_WRITE[ 7]: bank= 0, row=     0, col= 104, dq=0x89, dm=0x1
+[0 ps] [DEBUG] N_WRITE[ 7]: bank= 0, row=     0, col= 104, dq=0xef, dm=0x1
+[0 ps] [DEBUG] N_WRITE[ 7]: bank= 0, row=     0, col= 104, dq=0xef, dm=0x1
+[0 ps] [DEBUG] PREAMBLE_P: DQS preamble on bit=0, dqs 0 dqs_oe 0
+[0 ps] [DEBUG] PREAMBLE_P: DQS preamble on bit=0, dqs 0 dqs_oe 0
+[0 ps] [DEBUG] PREAMBLE_P: DQS preamble on bit=0, dqs 0 dqs_oe 0
+[0 ps] [DEBUG] PREAMBLE_N: DQS preamble on bit=1, dqs 0 dqs_oe 0
+[0 ps] [DEBUG] PREAMBLE_P: DQS preamble on bit=0, dqs 0 dqs_oe 1
+[0 ps] [DEBUG] PREAMBLE_N: DQS preamble on bit=1, dqs 0 dqs_oe 1
+[          738000 ps] [DEBUG] Write Sync: bl_width= 8
+[0 ps] [DEBUG] P_WRITE[ 0]: bank= 0, row=     0, col= 104, dq=0x00, dm=0x0
+[0 ps] [DEBUG] P_WRITE[ 0]: bank= 0, row=     0, col= 104, dq=0x00, dm=0x0
+[0 ps] [DEBUG] P_WRITE[ 0]: bank= 0, row=     0, col= 104, dq=0x00, dm=0x0
+[0 ps] [DEBUG] P_WRITE[ 0]: bank= 0, row=     0, col= 104, dq=0x00, dm=0x0
+[0 ps] [DEBUG] N_WRITE[ 1]: bank= 0, row=     0, col= 104, dq=0x00, dm=0x0
+[0 ps] [DEBUG] P_WRITE[ 0]: bank= 0, row=     0, col= 104, dq=0x00, dm=0x0
+[0 ps] [DEBUG] N_WRITE[ 1]: bank= 0, row=     0, col= 104, dq=0x00, dm=0x0
+[0 ps] [DEBUG] P_WRITE[ 0]: bank= 0, row=     0, col= 104, dq=0x00, dm=0x0
+[0 ps] [DEBUG] N_WRITE[ 1]: bank= 0, row=     0, col= 104, dq=0x00, dm=0x0
+[0 ps] [DEBUG] P_WRITE[ 2]: bank= 0, row=     0, col= 106, dq=0x00, dm=0x0
+[0 ps] [DEBUG] N_WRITE[ 1]: bank= 0, row=     0, col= 106, dq=0x00, dm=0x0
+[0 ps] [DEBUG] P_WRITE[ 2]: bank= 0, row=     0, col= 106, dq=0x32, dm=0x1
+[0 ps] [DEBUG] N_WRITE[ 1]: bank= 0, row=     0, col= 106, dq=0x32, dm=0x1
+[0 ps] [DEBUG] P_WRITE[ 2]: bank= 0, row=     0, col= 106, dq=0x32, dm=0x1
+[0 ps] [DEBUG] N_WRITE[ 1]: bank= 0, row=     0, col= 106, dq=0x32, dm=0x1
+[0 ps] [DEBUG] P_WRITE[ 2]: bank= 0, row=     0, col= 106, dq=0x32, dm=0x1
+[0 ps] [DEBUG] N_WRITE[ 3]: bank= 0, row=     0, col= 106, dq=0x32, dm=0x1
+[0 ps] [DEBUG] P_WRITE[ 2]: bank= 0, row=     0, col= 106, dq=0x10, dm=0x1
+[0 ps] [DEBUG] N_WRITE[ 3]: bank= 0, row=     0, col= 106, dq=0x10, dm=0x1
+[0 ps] [DEBUG] P_WRITE[ 2]: bank= 0, row=     0, col= 106, dq=0x10, dm=0x1
+[0 ps] [DEBUG] N_WRITE[ 3]: bank= 0, row=     0, col= 106, dq=0x10, dm=0x1
+[         1480000 ps] [DEBUG] WRITE: bank= 0 row=     0, col= 112
+[         1480000 ps] [DEBUG] WRITE
+[0 ps] [DEBUG] P_WRITE[ 4]: bank= 0, row=     0, col= 108, dq=0x10, dm=0x1
+[0 ps] [DEBUG] N_WRITE[ 3]: bank= 0, row=     0, col= 108, dq=0x10, dm=0x1
+[0 ps] [DEBUG] P_WRITE[ 4]: bank= 0, row=     0, col= 108, dq=0x76, dm=0x1
+[0 ps] [DEBUG] N_WRITE[ 3]: bank= 0, row=     0, col= 108, dq=0x76, dm=0x1
+[0 ps] [DEBUG] P_WRITE[ 4]: bank= 0, row=     0, col= 108, dq=0x76, dm=0x1
+[0 ps] [DEBUG] N_WRITE[ 3]: bank= 0, row=     0, col= 108, dq=0x76, dm=0x1
+[0 ps] [DEBUG] P_WRITE[ 4]: bank= 0, row=     0, col= 108, dq=0x76, dm=0x1
+[0 ps] [DEBUG] N_WRITE[ 5]: bank= 0, row=     0, col= 108, dq=0x76, dm=0x1
+[0 ps] [DEBUG] P_WRITE[ 4]: bank= 0, row=     0, col= 108, dq=0x54, dm=0x1
+[0 ps] [DEBUG] N_WRITE[ 5]: bank= 0, row=     0, col= 108, dq=0x54, dm=0x1
+[0 ps] [DEBUG] P_WRITE[ 4]: bank= 0, row=     0, col= 108, dq=0x54, dm=0x1
+[0 ps] [DEBUG] N_WRITE[ 5]: bank= 0, row=     0, col= 108, dq=0x54, dm=0x1
+[0 ps] [DEBUG] P_WRITE[ 6]: bank= 0, row=     0, col= 110, dq=0x54, dm=0x1
+[0 ps] [DEBUG] N_WRITE[ 5]: bank= 0, row=     0, col= 110, dq=0x54, dm=0x1
+[0 ps] [DEBUG] P_WRITE[ 6]: bank= 0, row=     0, col= 110, dq=0xba, dm=0x1
+[0 ps] [DEBUG] N_WRITE[ 5]: bank= 0, row=     0, col= 110, dq=0xba, dm=0x1
+[0 ps] [DEBUG] P_WRITE[ 6]: bank= 0, row=     0, col= 110, dq=0xba, dm=0x1
+[0 ps] [DEBUG] N_WRITE[ 5]: bank= 0, row=     0, col= 110, dq=0xba, dm=0x1
+[0 ps] [DEBUG] P_WRITE[ 6]: bank= 0, row=     0, col= 110, dq=0xba, dm=0x1
+[0 ps] [DEBUG] N_WRITE[ 7]: bank= 0, row=     0, col= 110, dq=0xba, dm=0x1
+[0 ps] [DEBUG] P_WRITE[ 6]: bank= 0, row=     0, col= 110, dq=0x98, dm=0x1
+[0 ps] [DEBUG] N_WRITE[ 7]: bank= 0, row=     0, col= 110, dq=0x98, dm=0x1
+[0 ps] [DEBUG] P_WRITE[ 6]: bank= 0, row=     0, col= 110, dq=0x98, dm=0x1
+[0 ps] [DEBUG] N_WRITE[ 7]: bank= 0, row=     0, col= 110, dq=0x98, dm=0x1
+[0 ps] [DEBUG] N_WRITE[ 7]: bank= 0, row=     0, col= 112, dq=0x98, dm=0x1
+[0 ps] [DEBUG] N_WRITE[ 7]: bank= 0, row=     0, col= 112, dq=0xfe, dm=0x1
+[0 ps] [DEBUG] N_WRITE[ 7]: bank= 0, row=     0, col= 112, dq=0xfe, dm=0x1
+[0 ps] [DEBUG] PREAMBLE_P: DQS preamble on bit=0, dqs 0 dqs_oe 0
+[0 ps] [DEBUG] PREAMBLE_P: DQS preamble on bit=0, dqs 0 dqs_oe 0
+[0 ps] [DEBUG] PREAMBLE_P: DQS preamble on bit=0, dqs 0 dqs_oe 0
+[0 ps] [DEBUG] PREAMBLE_N: DQS preamble on bit=1, dqs 0 dqs_oe 0
+[0 ps] [DEBUG] PREAMBLE_P: DQS preamble on bit=0, dqs 0 dqs_oe 1
+[0 ps] [DEBUG] PREAMBLE_N: DQS preamble on bit=1, dqs 0 dqs_oe 1
+[          748000 ps] [DEBUG] Write Sync: bl_width= 8
+[0 ps] [DEBUG] P_WRITE[ 0]: bank= 0, row=     0, col= 112, dq=0x00, dm=0x0
+[0 ps] [DEBUG] P_WRITE[ 0]: bank= 0, row=     0, col= 112, dq=0x00, dm=0x0
+[0 ps] [DEBUG] P_WRITE[ 0]: bank= 0, row=     0, col= 112, dq=0x00, dm=0x0
+[0 ps] [DEBUG] P_WRITE[ 0]: bank= 0, row=     0, col= 112, dq=0x00, dm=0x0
+[0 ps] [DEBUG] N_WRITE[ 1]: bank= 0, row=     0, col= 112, dq=0x00, dm=0x0
+[0 ps] [DEBUG] P_WRITE[ 0]: bank= 0, row=     0, col= 112, dq=0x00, dm=0x0
+[0 ps] [DEBUG] N_WRITE[ 1]: bank= 0, row=     0, col= 112, dq=0x00, dm=0x0
+[0 ps] [DEBUG] P_WRITE[ 0]: bank= 0, row=     0, col= 112, dq=0x00, dm=0x0
+[0 ps] [DEBUG] N_WRITE[ 1]: bank= 0, row=     0, col= 112, dq=0x00, dm=0x0
+[0 ps] [DEBUG] P_WRITE[ 2]: bank= 0, row=     0, col= 114, dq=0x00, dm=0x0
+[0 ps] [DEBUG] N_WRITE[ 1]: bank= 0, row=     0, col= 114, dq=0x00, dm=0x0
+[0 ps] [DEBUG] P_WRITE[ 2]: bank= 0, row=     0, col= 114, dq=0x01, dm=0x1
+[0 ps] [DEBUG] N_WRITE[ 1]: bank= 0, row=     0, col= 114, dq=0x01, dm=0x1
+[0 ps] [DEBUG] P_WRITE[ 2]: bank= 0, row=     0, col= 114, dq=0x01, dm=0x1
+[0 ps] [DEBUG] N_WRITE[ 1]: bank= 0, row=     0, col= 114, dq=0x01, dm=0x1
+[0 ps] [DEBUG] P_WRITE[ 2]: bank= 0, row=     0, col= 114, dq=0x01, dm=0x1
+[0 ps] [DEBUG] N_WRITE[ 3]: bank= 0, row=     0, col= 114, dq=0x01, dm=0x1
+[0 ps] [DEBUG] P_WRITE[ 2]: bank= 0, row=     0, col= 114, dq=0x23, dm=0x1
+[0 ps] [DEBUG] N_WRITE[ 3]: bank= 0, row=     0, col= 114, dq=0x23, dm=0x1
+[0 ps] [DEBUG] P_WRITE[ 2]: bank= 0, row=     0, col= 114, dq=0x23, dm=0x1
+[0 ps] [DEBUG] N_WRITE[ 3]: bank= 0, row=     0, col= 114, dq=0x23, dm=0x1
+[         1500000 ps] [DEBUG] WRITE: bank= 0 row=     0, col= 120
+[         1500000 ps] [DEBUG] WRITE
+[0 ps] [DEBUG] P_WRITE[ 4]: bank= 0, row=     0, col= 116, dq=0x23, dm=0x1
+[0 ps] [DEBUG] N_WRITE[ 3]: bank= 0, row=     0, col= 116, dq=0x23, dm=0x1
+[0 ps] [DEBUG] P_WRITE[ 4]: bank= 0, row=     0, col= 116, dq=0x45, dm=0x1
+[0 ps] [DEBUG] N_WRITE[ 3]: bank= 0, row=     0, col= 116, dq=0x45, dm=0x1
+[0 ps] [DEBUG] P_WRITE[ 4]: bank= 0, row=     0, col= 116, dq=0x45, dm=0x1
+[0 ps] [DEBUG] N_WRITE[ 3]: bank= 0, row=     0, col= 116, dq=0x45, dm=0x1
+[0 ps] [DEBUG] P_WRITE[ 4]: bank= 0, row=     0, col= 116, dq=0x45, dm=0x1
+[0 ps] [DEBUG] N_WRITE[ 5]: bank= 0, row=     0, col= 116, dq=0x45, dm=0x1
+[0 ps] [DEBUG] P_WRITE[ 4]: bank= 0, row=     0, col= 116, dq=0x67, dm=0x1
+[0 ps] [DEBUG] N_WRITE[ 5]: bank= 0, row=     0, col= 116, dq=0x67, dm=0x1
+[0 ps] [DEBUG] P_WRITE[ 4]: bank= 0, row=     0, col= 116, dq=0x67, dm=0x1
+[0 ps] [DEBUG] N_WRITE[ 5]: bank= 0, row=     0, col= 116, dq=0x67, dm=0x1
+[0 ps] [DEBUG] P_WRITE[ 6]: bank= 0, row=     0, col= 118, dq=0x67, dm=0x1
+[0 ps] [DEBUG] N_WRITE[ 5]: bank= 0, row=     0, col= 118, dq=0x67, dm=0x1
+[0 ps] [DEBUG] P_WRITE[ 6]: bank= 0, row=     0, col= 118, dq=0x89, dm=0x1
+[0 ps] [DEBUG] N_WRITE[ 5]: bank= 0, row=     0, col= 118, dq=0x89, dm=0x1
+[0 ps] [DEBUG] P_WRITE[ 6]: bank= 0, row=     0, col= 118, dq=0x89, dm=0x1
+[0 ps] [DEBUG] N_WRITE[ 5]: bank= 0, row=     0, col= 118, dq=0x89, dm=0x1
+[0 ps] [DEBUG] P_WRITE[ 6]: bank= 0, row=     0, col= 118, dq=0x89, dm=0x1
+[0 ps] [DEBUG] N_WRITE[ 7]: bank= 0, row=     0, col= 118, dq=0x89, dm=0x1
+[0 ps] [DEBUG] P_WRITE[ 6]: bank= 0, row=     0, col= 118, dq=0xab, dm=0x1
+[0 ps] [DEBUG] N_WRITE[ 7]: bank= 0, row=     0, col= 118, dq=0xab, dm=0x1
+[0 ps] [DEBUG] P_WRITE[ 6]: bank= 0, row=     0, col= 118, dq=0xab, dm=0x1
+[0 ps] [DEBUG] N_WRITE[ 7]: bank= 0, row=     0, col= 118, dq=0xab, dm=0x1
+[0 ps] [DEBUG] N_WRITE[ 7]: bank= 0, row=     0, col= 120, dq=0xab, dm=0x1
+[0 ps] [DEBUG] N_WRITE[ 7]: bank= 0, row=     0, col= 120, dq=0xcd, dm=0x1
+[0 ps] [DEBUG] N_WRITE[ 7]: bank= 0, row=     0, col= 120, dq=0xcd, dm=0x1
+[0 ps] [DEBUG] PREAMBLE_P: DQS preamble on bit=0, dqs 0 dqs_oe 0
+[0 ps] [DEBUG] PREAMBLE_P: DQS preamble on bit=0, dqs 0 dqs_oe 0
+[0 ps] [DEBUG] PREAMBLE_P: DQS preamble on bit=0, dqs 0 dqs_oe 0
+[0 ps] [DEBUG] PREAMBLE_N: DQS preamble on bit=1, dqs 0 dqs_oe 0
+[0 ps] [DEBUG] PREAMBLE_P: DQS preamble on bit=0, dqs 0 dqs_oe 1
+[0 ps] [DEBUG] PREAMBLE_N: DQS preamble on bit=1, dqs 0 dqs_oe 1
+[          758000 ps] [DEBUG] Write Sync: bl_width= 8
+[0 ps] [DEBUG] P_WRITE[ 0]: bank= 0, row=     0, col= 120, dq=0x00, dm=0x0
+[0 ps] [DEBUG] P_WRITE[ 0]: bank= 0, row=     0, col= 120, dq=0x00, dm=0x0
+[0 ps] [DEBUG] P_WRITE[ 0]: bank= 0, row=     0, col= 120, dq=0x00, dm=0x0
+[0 ps] [DEBUG] P_WRITE[ 0]: bank= 0, row=     0, col= 120, dq=0x00, dm=0x0
+[0 ps] [DEBUG] N_WRITE[ 1]: bank= 0, row=     0, col= 120, dq=0x00, dm=0x0
+[0 ps] [DEBUG] P_WRITE[ 0]: bank= 0, row=     0, col= 120, dq=0x00, dm=0x0
+[0 ps] [DEBUG] N_WRITE[ 1]: bank= 0, row=     0, col= 120, dq=0x00, dm=0x0
+[0 ps] [DEBUG] P_WRITE[ 0]: bank= 0, row=     0, col= 120, dq=0x00, dm=0x0
+[0 ps] [DEBUG] N_WRITE[ 1]: bank= 0, row=     0, col= 120, dq=0x00, dm=0x0
+[0 ps] [DEBUG] P_WRITE[ 2]: bank= 0, row=     0, col= 122, dq=0x00, dm=0x0
+[0 ps] [DEBUG] N_WRITE[ 1]: bank= 0, row=     0, col= 122, dq=0x00, dm=0x0
+[0 ps] [DEBUG] P_WRITE[ 2]: bank= 0, row=     0, col= 122, dq=0x10, dm=0x1
+[0 ps] [DEBUG] N_WRITE[ 1]: bank= 0, row=     0, col= 122, dq=0x10, dm=0x1
+[0 ps] [DEBUG] P_WRITE[ 2]: bank= 0, row=     0, col= 122, dq=0x10, dm=0x1
+[0 ps] [DEBUG] N_WRITE[ 1]: bank= 0, row=     0, col= 122, dq=0x10, dm=0x1
+[0 ps] [DEBUG] P_WRITE[ 2]: bank= 0, row=     0, col= 122, dq=0x10, dm=0x1
+[0 ps] [DEBUG] N_WRITE[ 3]: bank= 0, row=     0, col= 122, dq=0x10, dm=0x1
+[0 ps] [DEBUG] P_WRITE[ 2]: bank= 0, row=     0, col= 122, dq=0x32, dm=0x1
+[0 ps] [DEBUG] N_WRITE[ 3]: bank= 0, row=     0, col= 122, dq=0x32, dm=0x1
+[0 ps] [DEBUG] P_WRITE[ 2]: bank= 0, row=     0, col= 122, dq=0x32, dm=0x1
+[0 ps] [DEBUG] N_WRITE[ 3]: bank= 0, row=     0, col= 122, dq=0x32, dm=0x1
+[0 ps] [DEBUG] P_WRITE[ 4]: bank= 0, row=     0, col= 124, dq=0x32, dm=0x1
+[0 ps] [DEBUG] N_WRITE[ 3]: bank= 0, row=     0, col= 124, dq=0x32, dm=0x1
+[0 ps] [DEBUG] P_WRITE[ 4]: bank= 0, row=     0, col= 124, dq=0x54, dm=0x1
+[0 ps] [DEBUG] N_WRITE[ 3]: bank= 0, row=     0, col= 124, dq=0x54, dm=0x1
+[0 ps] [DEBUG] P_WRITE[ 4]: bank= 0, row=     0, col= 124, dq=0x54, dm=0x1
+[0 ps] [DEBUG] N_WRITE[ 3]: bank= 0, row=     0, col= 124, dq=0x54, dm=0x1
+[0 ps] [DEBUG] P_WRITE[ 4]: bank= 0, row=     0, col= 124, dq=0x54, dm=0x1
+[0 ps] [DEBUG] N_WRITE[ 5]: bank= 0, row=     0, col= 124, dq=0x54, dm=0x1
+[0 ps] [DEBUG] P_WRITE[ 4]: bank= 0, row=     0, col= 124, dq=0x76, dm=0x1
+[0 ps] [DEBUG] N_WRITE[ 5]: bank= 0, row=     0, col= 124, dq=0x76, dm=0x1
+[0 ps] [DEBUG] P_WRITE[ 4]: bank= 0, row=     0, col= 124, dq=0x76, dm=0x1
+[0 ps] [DEBUG] N_WRITE[ 5]: bank= 0, row=     0, col= 124, dq=0x76, dm=0x1
+[0 ps] [DEBUG] P_WRITE[ 6]: bank= 0, row=     0, col= 126, dq=0x76, dm=0x1
+[0 ps] [DEBUG] N_WRITE[ 5]: bank= 0, row=     0, col= 126, dq=0x76, dm=0x1
+[0 ps] [DEBUG] P_WRITE[ 6]: bank= 0, row=     0, col= 126, dq=0x98, dm=0x1
+[0 ps] [DEBUG] N_WRITE[ 5]: bank= 0, row=     0, col= 126, dq=0x98, dm=0x1
+[0 ps] [DEBUG] P_WRITE[ 6]: bank= 0, row=     0, col= 126, dq=0x98, dm=0x1
+[0 ps] [DEBUG] N_WRITE[ 5]: bank= 0, row=     0, col= 126, dq=0x98, dm=0x1
+[0 ps] [DEBUG] P_WRITE[ 6]: bank= 0, row=     0, col= 126, dq=0x98, dm=0x1
+[0 ps] [DEBUG] N_WRITE[ 7]: bank= 0, row=     0, col= 126, dq=0x98, dm=0x1
+[0 ps] [DEBUG] P_WRITE[ 6]: bank= 0, row=     0, col= 126, dq=0xba, dm=0x1
+[0 ps] [DEBUG] N_WRITE[ 7]: bank= 0, row=     0, col= 126, dq=0xba, dm=0x1
+[0 ps] [DEBUG] P_WRITE[ 6]: bank= 0, row=     0, col= 126, dq=0xba, dm=0x1
+[0 ps] [DEBUG] N_WRITE[ 7]: bank= 0, row=     0, col= 126, dq=0xba, dm=0x1
+[0 ps] [DEBUG] N_WRITE[ 7]: bank= 0, row=     0, col= 128, dq=0xba, dm=0x1
+[0 ps] [DEBUG] N_WRITE[ 7]: bank= 0, row=     0, col= 128, dq=0xdc, dm=0x1
+[0 ps] [DEBUG] N_WRITE[ 7]: bank= 0, row=     0, col= 128, dq=0xdc, dm=0x1
+[         2040000 ps] [DEBUG] READ: bank= 0 row=     0, col=   0
+[         2040000 ps] [DEBUG] READ
+[         1029500 ps] [DEBUG] Read Sync: bl_width= 8
+[0 ps] [DEBUG] P_READ[ 0]: bank= 0, row=     0, col=   0, dq=0x00
+[0 ps] [DEBUG] P_READ[ 0]: bank= 0, row=     0, col=   0, dq=0x00
+[0 ps] [DEBUG] P_READ[ 0]: bank= 0, row=     0, col=   0, dq=0x00
+[0 ps] [DEBUG] P_READ[ 0]: bank= 0, row=     0, col=   0, dq=0xef
+[0 ps] [DEBUG] N_READ[ 1]: bank= 0, row=     0, col=   0, dq=0xef
+[0 ps] [DEBUG] P_READ[ 0]: bank= 0, row=     0, col=   0, dq=0xef
+[0 ps] [DEBUG] N_READ[ 1]: bank= 0, row=     0, col=   0, dq=0xef
+[0 ps] [DEBUG] P_READ[ 0]: bank= 0, row=     0, col=   0, dq=0x00
+[0 ps] [DEBUG] N_READ[ 1]: bank= 0, row=     0, col=   0, dq=0x00
+[0 ps] [DEBUG] P_READ[ 2]: bank= 0, row=     0, col=   2, dq=0xcd
+[0 ps] [DEBUG] N_READ[ 1]: bank= 0, row=     0, col=   2, dq=0xcd
+[0 ps] [DEBUG] P_READ[ 2]: bank= 0, row=     0, col=   2, dq=0xcd
+[0 ps] [DEBUG] N_READ[ 1]: bank= 0, row=     0, col=   2, dq=0xcd
+[0 ps] [DEBUG] P_READ[ 2]: bank= 0, row=     0, col=   2, dq=0xef
+[0 ps] [DEBUG] N_READ[ 1]: bank= 0, row=     0, col=   2, dq=0xef
+[0 ps] [DEBUG] P_READ[ 2]: bank= 0, row=     0, col=   2, dq=0xab
+[0 ps] [DEBUG] N_READ[ 3]: bank= 0, row=     0, col=   2, dq=0xab
+[0 ps] [DEBUG] P_READ[ 2]: bank= 0, row=     0, col=   2, dq=0xab
+[0 ps] [DEBUG] N_READ[ 3]: bank= 0, row=     0, col=   2, dq=0xab
+[0 ps] [DEBUG] P_READ[ 2]: bank= 0, row=     0, col=   2, dq=0xcd
+[0 ps] [DEBUG] N_READ[ 3]: bank= 0, row=     0, col=   2, dq=0xcd
+[0 ps] [DEBUG] P_READ[ 4]: bank= 0, row=     0, col=   4, dq=0x89
+[0 ps] [DEBUG] N_READ[ 3]: bank= 0, row=     0, col=   4, dq=0x89
+[0 ps] [DEBUG] P_READ[ 4]: bank= 0, row=     0, col=   4, dq=0x89
+[0 ps] [DEBUG] N_READ[ 3]: bank= 0, row=     0, col=   4, dq=0x89
+[0 ps] [DEBUG] P_READ[ 4]: bank= 0, row=     0, col=   4, dq=0xab
+[0 ps] [DEBUG] N_READ[ 3]: bank= 0, row=     0, col=   4, dq=0xab
+[0 ps] [DEBUG] P_READ[ 4]: bank= 0, row=     0, col=   4, dq=0x67
+[0 ps] [DEBUG] N_READ[ 5]: bank= 0, row=     0, col=   4, dq=0x67
+[0 ps] [DEBUG] P_READ[ 4]: bank= 0, row=     0, col=   4, dq=0x67
+[0 ps] [DEBUG] N_READ[ 5]: bank= 0, row=     0, col=   4, dq=0x67
+[0 ps] [DEBUG] P_READ[ 4]: bank= 0, row=     0, col=   4, dq=0x89
+[0 ps] [DEBUG] N_READ[ 5]: bank= 0, row=     0, col=   4, dq=0x89
+[0 ps] [DEBUG] P_READ[ 6]: bank= 0, row=     0, col=   6, dq=0x45
+[0 ps] [DEBUG] N_READ[ 5]: bank= 0, row=     0, col=   6, dq=0x45
+[0 ps] [DEBUG] P_READ[ 6]: bank= 0, row=     0, col=   6, dq=0x45
+[0 ps] [DEBUG] N_READ[ 5]: bank= 0, row=     0, col=   6, dq=0x45
+[0 ps] [DEBUG] P_READ[ 6]: bank= 0, row=     0, col=   6, dq=0x67
+[0 ps] [DEBUG] N_READ[ 5]: bank= 0, row=     0, col=   6, dq=0x67
+[0 ps] [DEBUG] P_READ[ 6]: bank= 0, row=     0, col=   6, dq=0x23
+[0 ps] [DEBUG] N_READ[ 7]: bank= 0, row=     0, col=   6, dq=0x23
+[0 ps] [DEBUG] P_READ[ 6]: bank= 0, row=     0, col=   6, dq=0x23
+[0 ps] [DEBUG] N_READ[ 7]: bank= 0, row=     0, col=   6, dq=0x23
+[0 ps] [DEBUG] P_READ[ 6]: bank= 0, row=     0, col=   6, dq=0x45
+[0 ps] [DEBUG] N_READ[ 7]: bank= 0, row=     0, col=   6, dq=0x45
+[0 ps] [DEBUG] N_READ[ 7]: bank= 0, row=     0, col=   8, dq=0x00
+[0 ps] [DEBUG] N_READ[ 7]: bank= 0, row=     0, col=   8, dq=0x00
+[0 ps] [DEBUG] N_READ[ 7]: bank= 0, row=     0, col=   8, dq=0x23
+FAIL addr=0 expected=0123456789abcdef actual=0023456789abcdef
+[         2172000 ps] [DEBUG] READ: bank= 0 row=     0, col=   8
+[         2172000 ps] [DEBUG] READ
+[         1095500 ps] [DEBUG] Read Sync: bl_width= 8
+[0 ps] [DEBUG] P_READ[ 0]: bank= 0, row=     0, col=   8, dq=0x00
+[0 ps] [DEBUG] P_READ[ 0]: bank= 0, row=     0, col=   8, dq=0x00
+[0 ps] [DEBUG] P_READ[ 0]: bank= 0, row=     0, col=   8, dq=0x00
+[0 ps] [DEBUG] P_READ[ 0]: bank= 0, row=     0, col=   8, dq=0xfe
+[0 ps] [DEBUG] N_READ[ 1]: bank= 0, row=     0, col=   8, dq=0xfe
+[0 ps] [DEBUG] P_READ[ 0]: bank= 0, row=     0, col=   8, dq=0xfe
+[0 ps] [DEBUG] N_READ[ 1]: bank= 0, row=     0, col=   8, dq=0xfe
+[0 ps] [DEBUG] P_READ[ 0]: bank= 0, row=     0, col=   8, dq=0x00
+[0 ps] [DEBUG] N_READ[ 1]: bank= 0, row=     0, col=   8, dq=0x00
+[0 ps] [DEBUG] P_READ[ 2]: bank= 0, row=     0, col=  10, dq=0xdc
+[0 ps] [DEBUG] N_READ[ 1]: bank= 0, row=     0, col=  10, dq=0xdc
+[0 ps] [DEBUG] P_READ[ 2]: bank= 0, row=     0, col=  10, dq=0xdc
+[0 ps] [DEBUG] N_READ[ 1]: bank= 0, row=     0, col=  10, dq=0xdc
+[0 ps] [DEBUG] P_READ[ 2]: bank= 0, row=     0, col=  10, dq=0xfe
+[0 ps] [DEBUG] N_READ[ 1]: bank= 0, row=     0, col=  10, dq=0xfe
+[0 ps] [DEBUG] P_READ[ 2]: bank= 0, row=     0, col=  10, dq=0xba
+[0 ps] [DEBUG] N_READ[ 3]: bank= 0, row=     0, col=  10, dq=0xba
+[0 ps] [DEBUG] P_READ[ 2]: bank= 0, row=     0, col=  10, dq=0xba
+[0 ps] [DEBUG] N_READ[ 3]: bank= 0, row=     0, col=  10, dq=0xba
+[0 ps] [DEBUG] P_READ[ 2]: bank= 0, row=     0, col=  10, dq=0xdc
+[0 ps] [DEBUG] N_READ[ 3]: bank= 0, row=     0, col=  10, dq=0xdc
+[0 ps] [DEBUG] P_READ[ 4]: bank= 0, row=     0, col=  12, dq=0x98
+[0 ps] [DEBUG] N_READ[ 3]: bank= 0, row=     0, col=  12, dq=0x98
+[0 ps] [DEBUG] P_READ[ 4]: bank= 0, row=     0, col=  12, dq=0x98
+[0 ps] [DEBUG] N_READ[ 3]: bank= 0, row=     0, col=  12, dq=0x98
+[0 ps] [DEBUG] P_READ[ 4]: bank= 0, row=     0, col=  12, dq=0xba
+[0 ps] [DEBUG] N_READ[ 3]: bank= 0, row=     0, col=  12, dq=0xba
+[0 ps] [DEBUG] P_READ[ 4]: bank= 0, row=     0, col=  12, dq=0x76
+[0 ps] [DEBUG] N_READ[ 5]: bank= 0, row=     0, col=  12, dq=0x76
+[0 ps] [DEBUG] P_READ[ 4]: bank= 0, row=     0, col=  12, dq=0x76
+[0 ps] [DEBUG] N_READ[ 5]: bank= 0, row=     0, col=  12, dq=0x76
+[0 ps] [DEBUG] P_READ[ 4]: bank= 0, row=     0, col=  12, dq=0x98
+[0 ps] [DEBUG] N_READ[ 5]: bank= 0, row=     0, col=  12, dq=0x98
+[0 ps] [DEBUG] P_READ[ 6]: bank= 0, row=     0, col=  14, dq=0x54
+[0 ps] [DEBUG] N_READ[ 5]: bank= 0, row=     0, col=  14, dq=0x54
+[0 ps] [DEBUG] P_READ[ 6]: bank= 0, row=     0, col=  14, dq=0x54
+[0 ps] [DEBUG] N_READ[ 5]: bank= 0, row=     0, col=  14, dq=0x54
+[0 ps] [DEBUG] P_READ[ 6]: bank= 0, row=     0, col=  14, dq=0x76
+[0 ps] [DEBUG] N_READ[ 5]: bank= 0, row=     0, col=  14, dq=0x76
+[0 ps] [DEBUG] P_READ[ 6]: bank= 0, row=     0, col=  14, dq=0x32
+[0 ps] [DEBUG] N_READ[ 7]: bank= 0, row=     0, col=  14, dq=0x32
+[0 ps] [DEBUG] P_READ[ 6]: bank= 0, row=     0, col=  14, dq=0x32
+[0 ps] [DEBUG] N_READ[ 7]: bank= 0, row=     0, col=  14, dq=0x32
+[0 ps] [DEBUG] P_READ[ 6]: bank= 0, row=     0, col=  14, dq=0x54
+[0 ps] [DEBUG] N_READ[ 7]: bank= 0, row=     0, col=  14, dq=0x54
+[0 ps] [DEBUG] N_READ[ 7]: bank= 0, row=     0, col=  16, dq=0x00
+[0 ps] [DEBUG] N_READ[ 7]: bank= 0, row=     0, col=  16, dq=0x00
+[0 ps] [DEBUG] N_READ[ 7]: bank= 0, row=     0, col=  16, dq=0x32
+FAIL addr=1 expected=1032547698badcfe actual=0032547698badcfe
+[         2304000 ps] [DEBUG] READ: bank= 0 row=     0, col=  16
+[         2304000 ps] [DEBUG] READ
+[         1161500 ps] [DEBUG] Read Sync: bl_width= 8
+[0 ps] [DEBUG] P_READ[ 0]: bank= 0, row=     0, col=  16, dq=0x00
+[0 ps] [DEBUG] P_READ[ 0]: bank= 0, row=     0, col=  16, dq=0x00
+[0 ps] [DEBUG] P_READ[ 0]: bank= 0, row=     0, col=  16, dq=0x00
+[0 ps] [DEBUG] P_READ[ 0]: bank= 0, row=     0, col=  16, dq=0xcd
+[0 ps] [DEBUG] N_READ[ 1]: bank= 0, row=     0, col=  16, dq=0xcd
+[0 ps] [DEBUG] P_READ[ 0]: bank= 0, row=     0, col=  16, dq=0xcd
+[0 ps] [DEBUG] N_READ[ 1]: bank= 0, row=     0, col=  16, dq=0xcd
+[0 ps] [DEBUG] P_READ[ 0]: bank= 0, row=     0, col=  16, dq=0x00
+[0 ps] [DEBUG] N_READ[ 1]: bank= 0, row=     0, col=  16, dq=0x00
+[0 ps] [DEBUG] P_READ[ 2]: bank= 0, row=     0, col=  18, dq=0xef
+[0 ps] [DEBUG] N_READ[ 1]: bank= 0, row=     0, col=  18, dq=0xef
+[0 ps] [DEBUG] P_READ[ 2]: bank= 0, row=     0, col=  18, dq=0xef
+[0 ps] [DEBUG] N_READ[ 1]: bank= 0, row=     0, col=  18, dq=0xef
+[0 ps] [DEBUG] P_READ[ 2]: bank= 0, row=     0, col=  18, dq=0xcd
+[0 ps] [DEBUG] N_READ[ 1]: bank= 0, row=     0, col=  18, dq=0xcd
+[0 ps] [DEBUG] P_READ[ 2]: bank= 0, row=     0, col=  18, dq=0x89
+[0 ps] [DEBUG] N_READ[ 3]: bank= 0, row=     0, col=  18, dq=0x89
+[0 ps] [DEBUG] P_READ[ 2]: bank= 0, row=     0, col=  18, dq=0x89
+[0 ps] [DEBUG] N_READ[ 3]: bank= 0, row=     0, col=  18, dq=0x89
+[0 ps] [DEBUG] P_READ[ 2]: bank= 0, row=     0, col=  18, dq=0xef
+[0 ps] [DEBUG] N_READ[ 3]: bank= 0, row=     0, col=  18, dq=0xef
+[0 ps] [DEBUG] P_READ[ 4]: bank= 0, row=     0, col=  20, dq=0xab
+[0 ps] [DEBUG] N_READ[ 3]: bank= 0, row=     0, col=  20, dq=0xab
+[0 ps] [DEBUG] P_READ[ 4]: bank= 0, row=     0, col=  20, dq=0xab
+[0 ps] [DEBUG] N_READ[ 3]: bank= 0, row=     0, col=  20, dq=0xab
+[0 ps] [DEBUG] P_READ[ 4]: bank= 0, row=     0, col=  20, dq=0x89
+[0 ps] [DEBUG] N_READ[ 3]: bank= 0, row=     0, col=  20, dq=0x89
+[0 ps] [DEBUG] P_READ[ 4]: bank= 0, row=     0, col=  20, dq=0x45
+[0 ps] [DEBUG] N_READ[ 5]: bank= 0, row=     0, col=  20, dq=0x45
+[0 ps] [DEBUG] P_READ[ 4]: bank= 0, row=     0, col=  20, dq=0x45
+[0 ps] [DEBUG] N_READ[ 5]: bank= 0, row=     0, col=  20, dq=0x45
+[0 ps] [DEBUG] P_READ[ 4]: bank= 0, row=     0, col=  20, dq=0xab
+[0 ps] [DEBUG] N_READ[ 5]: bank= 0, row=     0, col=  20, dq=0xab
+[0 ps] [DEBUG] P_READ[ 6]: bank= 0, row=     0, col=  22, dq=0x67
+[0 ps] [DEBUG] N_READ[ 5]: bank= 0, row=     0, col=  22, dq=0x67
+[0 ps] [DEBUG] P_READ[ 6]: bank= 0, row=     0, col=  22, dq=0x67
+[0 ps] [DEBUG] N_READ[ 5]: bank= 0, row=     0, col=  22, dq=0x67
+[0 ps] [DEBUG] P_READ[ 6]: bank= 0, row=     0, col=  22, dq=0x45
+[0 ps] [DEBUG] N_READ[ 5]: bank= 0, row=     0, col=  22, dq=0x45
+[0 ps] [DEBUG] P_READ[ 6]: bank= 0, row=     0, col=  22, dq=0x01
+[0 ps] [DEBUG] N_READ[ 7]: bank= 0, row=     0, col=  22, dq=0x01
+[0 ps] [DEBUG] P_READ[ 6]: bank= 0, row=     0, col=  22, dq=0x01
+[0 ps] [DEBUG] N_READ[ 7]: bank= 0, row=     0, col=  22, dq=0x01
+[0 ps] [DEBUG] P_READ[ 6]: bank= 0, row=     0, col=  22, dq=0x67
+[0 ps] [DEBUG] N_READ[ 7]: bank= 0, row=     0, col=  22, dq=0x67
+[0 ps] [DEBUG] N_READ[ 7]: bank= 0, row=     0, col=  24, dq=0x00
+[0 ps] [DEBUG] N_READ[ 7]: bank= 0, row=     0, col=  24, dq=0x00
+[0 ps] [DEBUG] N_READ[ 7]: bank= 0, row=     0, col=  24, dq=0x01
+FAIL addr=2 expected=23016745ab89efcd actual=00016745ab89efcd
+[         2436000 ps] [DEBUG] READ: bank= 0 row=     0, col=  24
+[         2436000 ps] [DEBUG] READ
+[         1227500 ps] [DEBUG] Read Sync: bl_width= 8
+[0 ps] [DEBUG] P_READ[ 0]: bank= 0, row=     0, col=  24, dq=0x00
+[0 ps] [DEBUG] P_READ[ 0]: bank= 0, row=     0, col=  24, dq=0x00
+[0 ps] [DEBUG] P_READ[ 0]: bank= 0, row=     0, col=  24, dq=0x00
+[0 ps] [DEBUG] P_READ[ 0]: bank= 0, row=     0, col=  24, dq=0xdc
+[0 ps] [DEBUG] N_READ[ 1]: bank= 0, row=     0, col=  24, dq=0xdc
+[0 ps] [DEBUG] P_READ[ 0]: bank= 0, row=     0, col=  24, dq=0xdc
+[0 ps] [DEBUG] N_READ[ 1]: bank= 0, row=     0, col=  24, dq=0xdc
+[0 ps] [DEBUG] P_READ[ 0]: bank= 0, row=     0, col=  24, dq=0x00
+[0 ps] [DEBUG] N_READ[ 1]: bank= 0, row=     0, col=  24, dq=0x00
+[0 ps] [DEBUG] P_READ[ 2]: bank= 0, row=     0, col=  26, dq=0xfe
+[0 ps] [DEBUG] N_READ[ 1]: bank= 0, row=     0, col=  26, dq=0xfe
+[0 ps] [DEBUG] P_READ[ 2]: bank= 0, row=     0, col=  26, dq=0xfe
+[0 ps] [DEBUG] N_READ[ 1]: bank= 0, row=     0, col=  26, dq=0xfe
+[0 ps] [DEBUG] P_READ[ 2]: bank= 0, row=     0, col=  26, dq=0xdc
+[0 ps] [DEBUG] N_READ[ 1]: bank= 0, row=     0, col=  26, dq=0xdc
+[0 ps] [DEBUG] P_READ[ 2]: bank= 0, row=     0, col=  26, dq=0x98
+[0 ps] [DEBUG] N_READ[ 3]: bank= 0, row=     0, col=  26, dq=0x98
+[0 ps] [DEBUG] P_READ[ 2]: bank= 0, row=     0, col=  26, dq=0x98
+[0 ps] [DEBUG] N_READ[ 3]: bank= 0, row=     0, col=  26, dq=0x98
+[0 ps] [DEBUG] P_READ[ 2]: bank= 0, row=     0, col=  26, dq=0xfe
+[0 ps] [DEBUG] N_READ[ 3]: bank= 0, row=     0, col=  26, dq=0xfe
+[0 ps] [DEBUG] P_READ[ 4]: bank= 0, row=     0, col=  28, dq=0xba
+[0 ps] [DEBUG] N_READ[ 3]: bank= 0, row=     0, col=  28, dq=0xba
+[0 ps] [DEBUG] P_READ[ 4]: bank= 0, row=     0, col=  28, dq=0xba
+[0 ps] [DEBUG] N_READ[ 3]: bank= 0, row=     0, col=  28, dq=0xba
+[0 ps] [DEBUG] P_READ[ 4]: bank= 0, row=     0, col=  28, dq=0x98
+[0 ps] [DEBUG] N_READ[ 3]: bank= 0, row=     0, col=  28, dq=0x98
+[0 ps] [DEBUG] P_READ[ 4]: bank= 0, row=     0, col=  28, dq=0x54
+[0 ps] [DEBUG] N_READ[ 5]: bank= 0, row=     0, col=  28, dq=0x54
+[0 ps] [DEBUG] P_READ[ 4]: bank= 0, row=     0, col=  28, dq=0x54
+[0 ps] [DEBUG] N_READ[ 5]: bank= 0, row=     0, col=  28, dq=0x54
+[0 ps] [DEBUG] P_READ[ 4]: bank= 0, row=     0, col=  28, dq=0xba
+[0 ps] [DEBUG] N_READ[ 5]: bank= 0, row=     0, col=  28, dq=0xba
+[0 ps] [DEBUG] P_READ[ 6]: bank= 0, row=     0, col=  30, dq=0x76
+[0 ps] [DEBUG] N_READ[ 5]: bank= 0, row=     0, col=  30, dq=0x76
+[0 ps] [DEBUG] P_READ[ 6]: bank= 0, row=     0, col=  30, dq=0x76
+[0 ps] [DEBUG] N_READ[ 5]: bank= 0, row=     0, col=  30, dq=0x76
+[0 ps] [DEBUG] P_READ[ 6]: bank= 0, row=     0, col=  30, dq=0x54
+[0 ps] [DEBUG] N_READ[ 5]: bank= 0, row=     0, col=  30, dq=0x54
+[0 ps] [DEBUG] P_READ[ 6]: bank= 0, row=     0, col=  30, dq=0x10
+[0 ps] [DEBUG] N_READ[ 7]: bank= 0, row=     0, col=  30, dq=0x10
+[0 ps] [DEBUG] P_READ[ 6]: bank= 0, row=     0, col=  30, dq=0x10
+[0 ps] [DEBUG] N_READ[ 7]: bank= 0, row=     0, col=  30, dq=0x10
+[0 ps] [DEBUG] P_READ[ 6]: bank= 0, row=     0, col=  30, dq=0x76
+[0 ps] [DEBUG] N_READ[ 7]: bank= 0, row=     0, col=  30, dq=0x76
+[0 ps] [DEBUG] N_READ[ 7]: bank= 0, row=     0, col=  32, dq=0x00
+[0 ps] [DEBUG] N_READ[ 7]: bank= 0, row=     0, col=  32, dq=0x00
+[0 ps] [DEBUG] N_READ[ 7]: bank= 0, row=     0, col=  32, dq=0x10
+FAIL addr=3 expected=32107654ba98fedc actual=00107654ba98fedc
+[         2568000 ps] [DEBUG] READ: bank= 0 row=     0, col=  32
+[         2568000 ps] [DEBUG] READ
+[         1293500 ps] [DEBUG] Read Sync: bl_width= 8
+[0 ps] [DEBUG] P_READ[ 0]: bank= 0, row=     0, col=  32, dq=0x00
+[0 ps] [DEBUG] P_READ[ 0]: bank= 0, row=     0, col=  32, dq=0x00
+[0 ps] [DEBUG] P_READ[ 0]: bank= 0, row=     0, col=  32, dq=0x00
+[0 ps] [DEBUG] P_READ[ 0]: bank= 0, row=     0, col=  32, dq=0xab
+[0 ps] [DEBUG] N_READ[ 1]: bank= 0, row=     0, col=  32, dq=0xab
+[0 ps] [DEBUG] P_READ[ 0]: bank= 0, row=     0, col=  32, dq=0xab
+[0 ps] [DEBUG] N_READ[ 1]: bank= 0, row=     0, col=  32, dq=0xab
+[0 ps] [DEBUG] P_READ[ 0]: bank= 0, row=     0, col=  32, dq=0x00
+[0 ps] [DEBUG] N_READ[ 1]: bank= 0, row=     0, col=  32, dq=0x00
+[0 ps] [DEBUG] P_READ[ 2]: bank= 0, row=     0, col=  34, dq=0x89
+[0 ps] [DEBUG] N_READ[ 1]: bank= 0, row=     0, col=  34, dq=0x89
+[0 ps] [DEBUG] P_READ[ 2]: bank= 0, row=     0, col=  34, dq=0x89
+[0 ps] [DEBUG] N_READ[ 1]: bank= 0, row=     0, col=  34, dq=0x89
+[0 ps] [DEBUG] P_READ[ 2]: bank= 0, row=     0, col=  34, dq=0xab
+[0 ps] [DEBUG] N_READ[ 1]: bank= 0, row=     0, col=  34, dq=0xab
+[0 ps] [DEBUG] P_READ[ 2]: bank= 0, row=     0, col=  34, dq=0xef
+[0 ps] [DEBUG] N_READ[ 3]: bank= 0, row=     0, col=  34, dq=0xef
+[0 ps] [DEBUG] P_READ[ 2]: bank= 0, row=     0, col=  34, dq=0xef
+[0 ps] [DEBUG] N_READ[ 3]: bank= 0, row=     0, col=  34, dq=0xef
+[0 ps] [DEBUG] P_READ[ 2]: bank= 0, row=     0, col=  34, dq=0x89
+[0 ps] [DEBUG] N_READ[ 3]: bank= 0, row=     0, col=  34, dq=0x89
+[0 ps] [DEBUG] P_READ[ 4]: bank= 0, row=     0, col=  36, dq=0xcd
+[0 ps] [DEBUG] N_READ[ 3]: bank= 0, row=     0, col=  36, dq=0xcd
+[0 ps] [DEBUG] P_READ[ 4]: bank= 0, row=     0, col=  36, dq=0xcd
+[0 ps] [DEBUG] N_READ[ 3]: bank= 0, row=     0, col=  36, dq=0xcd
+[0 ps] [DEBUG] P_READ[ 4]: bank= 0, row=     0, col=  36, dq=0xef
+[0 ps] [DEBUG] N_READ[ 3]: bank= 0, row=     0, col=  36, dq=0xef
+[0 ps] [DEBUG] P_READ[ 4]: bank= 0, row=     0, col=  36, dq=0x23
+[0 ps] [DEBUG] N_READ[ 5]: bank= 0, row=     0, col=  36, dq=0x23
+[0 ps] [DEBUG] P_READ[ 4]: bank= 0, row=     0, col=  36, dq=0x23
+[0 ps] [DEBUG] N_READ[ 5]: bank= 0, row=     0, col=  36, dq=0x23
+[0 ps] [DEBUG] P_READ[ 4]: bank= 0, row=     0, col=  36, dq=0xcd
+[0 ps] [DEBUG] N_READ[ 5]: bank= 0, row=     0, col=  36, dq=0xcd
+[0 ps] [DEBUG] P_READ[ 6]: bank= 0, row=     0, col=  38, dq=0x01
+[0 ps] [DEBUG] N_READ[ 5]: bank= 0, row=     0, col=  38, dq=0x01
+[0 ps] [DEBUG] P_READ[ 6]: bank= 0, row=     0, col=  38, dq=0x01
+[0 ps] [DEBUG] N_READ[ 5]: bank= 0, row=     0, col=  38, dq=0x01
+[0 ps] [DEBUG] P_READ[ 6]: bank= 0, row=     0, col=  38, dq=0x23
+[0 ps] [DEBUG] N_READ[ 5]: bank= 0, row=     0, col=  38, dq=0x23
+[0 ps] [DEBUG] P_READ[ 6]: bank= 0, row=     0, col=  38, dq=0x67
+[0 ps] [DEBUG] N_READ[ 7]: bank= 0, row=     0, col=  38, dq=0x67
+[0 ps] [DEBUG] P_READ[ 6]: bank= 0, row=     0, col=  38, dq=0x67
+[0 ps] [DEBUG] N_READ[ 7]: bank= 0, row=     0, col=  38, dq=0x67
+[0 ps] [DEBUG] P_READ[ 6]: bank= 0, row=     0, col=  38, dq=0x01
+[0 ps] [DEBUG] N_READ[ 7]: bank= 0, row=     0, col=  38, dq=0x01
+[0 ps] [DEBUG] N_READ[ 7]: bank= 0, row=     0, col=  40, dq=0x00
+[0 ps] [DEBUG] N_READ[ 7]: bank= 0, row=     0, col=  40, dq=0x00
+[0 ps] [DEBUG] N_READ[ 7]: bank= 0, row=     0, col=  40, dq=0x67
+FAIL addr=4 expected=45670123cdef89ab actual=00670123cdef89ab
+[         2700000 ps] [DEBUG] READ: bank= 0 row=     0, col=  40
+[         2700000 ps] [DEBUG] READ
+[         1359500 ps] [DEBUG] Read Sync: bl_width= 8
+[0 ps] [DEBUG] P_READ[ 0]: bank= 0, row=     0, col=  40, dq=0x00
+[0 ps] [DEBUG] P_READ[ 0]: bank= 0, row=     0, col=  40, dq=0x00
+[0 ps] [DEBUG] P_READ[ 0]: bank= 0, row=     0, col=  40, dq=0x00
+[0 ps] [DEBUG] P_READ[ 0]: bank= 0, row=     0, col=  40, dq=0xba
+[0 ps] [DEBUG] N_READ[ 1]: bank= 0, row=     0, col=  40, dq=0xba
+[0 ps] [DEBUG] P_READ[ 0]: bank= 0, row=     0, col=  40, dq=0xba
+[0 ps] [DEBUG] N_READ[ 1]: bank= 0, row=     0, col=  40, dq=0xba
+[0 ps] [DEBUG] P_READ[ 0]: bank= 0, row=     0, col=  40, dq=0x00
+[0 ps] [DEBUG] N_READ[ 1]: bank= 0, row=     0, col=  40, dq=0x00
+[0 ps] [DEBUG] P_READ[ 2]: bank= 0, row=     0, col=  42, dq=0x98
+[0 ps] [DEBUG] N_READ[ 1]: bank= 0, row=     0, col=  42, dq=0x98
+[0 ps] [DEBUG] P_READ[ 2]: bank= 0, row=     0, col=  42, dq=0x98
+[0 ps] [DEBUG] N_READ[ 1]: bank= 0, row=     0, col=  42, dq=0x98
+[0 ps] [DEBUG] P_READ[ 2]: bank= 0, row=     0, col=  42, dq=0xba
+[0 ps] [DEBUG] N_READ[ 1]: bank= 0, row=     0, col=  42, dq=0xba
+[0 ps] [DEBUG] P_READ[ 2]: bank= 0, row=     0, col=  42, dq=0xfe
+[0 ps] [DEBUG] N_READ[ 3]: bank= 0, row=     0, col=  42, dq=0xfe
+[0 ps] [DEBUG] P_READ[ 2]: bank= 0, row=     0, col=  42, dq=0xfe
+[0 ps] [DEBUG] N_READ[ 3]: bank= 0, row=     0, col=  42, dq=0xfe
+[0 ps] [DEBUG] P_READ[ 2]: bank= 0, row=     0, col=  42, dq=0x98
+[0 ps] [DEBUG] N_READ[ 3]: bank= 0, row=     0, col=  42, dq=0x98
+[0 ps] [DEBUG] P_READ[ 4]: bank= 0, row=     0, col=  44, dq=0xdc
+[0 ps] [DEBUG] N_READ[ 3]: bank= 0, row=     0, col=  44, dq=0xdc
+[0 ps] [DEBUG] P_READ[ 4]: bank= 0, row=     0, col=  44, dq=0xdc
+[0 ps] [DEBUG] N_READ[ 3]: bank= 0, row=     0, col=  44, dq=0xdc
+[0 ps] [DEBUG] P_READ[ 4]: bank= 0, row=     0, col=  44, dq=0xfe
+[0 ps] [DEBUG] N_READ[ 3]: bank= 0, row=     0, col=  44, dq=0xfe
+[0 ps] [DEBUG] P_READ[ 4]: bank= 0, row=     0, col=  44, dq=0x32
+[0 ps] [DEBUG] N_READ[ 5]: bank= 0, row=     0, col=  44, dq=0x32
+[0 ps] [DEBUG] P_READ[ 4]: bank= 0, row=     0, col=  44, dq=0x32
+[0 ps] [DEBUG] N_READ[ 5]: bank= 0, row=     0, col=  44, dq=0x32
+[0 ps] [DEBUG] P_READ[ 4]: bank= 0, row=     0, col=  44, dq=0xdc
+[0 ps] [DEBUG] N_READ[ 5]: bank= 0, row=     0, col=  44, dq=0xdc
+[0 ps] [DEBUG] P_READ[ 6]: bank= 0, row=     0, col=  46, dq=0x10
+[0 ps] [DEBUG] N_READ[ 5]: bank= 0, row=     0, col=  46, dq=0x10
+[0 ps] [DEBUG] P_READ[ 6]: bank= 0, row=     0, col=  46, dq=0x10
+[0 ps] [DEBUG] N_READ[ 5]: bank= 0, row=     0, col=  46, dq=0x10
+[0 ps] [DEBUG] P_READ[ 6]: bank= 0, row=     0, col=  46, dq=0x32
+[0 ps] [DEBUG] N_READ[ 5]: bank= 0, row=     0, col=  46, dq=0x32
+[0 ps] [DEBUG] P_READ[ 6]: bank= 0, row=     0, col=  46, dq=0x76
+[0 ps] [DEBUG] N_READ[ 7]: bank= 0, row=     0, col=  46, dq=0x76
+[0 ps] [DEBUG] P_READ[ 6]: bank= 0, row=     0, col=  46, dq=0x76
+[0 ps] [DEBUG] N_READ[ 7]: bank= 0, row=     0, col=  46, dq=0x76
+[0 ps] [DEBUG] P_READ[ 6]: bank= 0, row=     0, col=  46, dq=0x10
+[0 ps] [DEBUG] N_READ[ 7]: bank= 0, row=     0, col=  46, dq=0x10
+[0 ps] [DEBUG] N_READ[ 7]: bank= 0, row=     0, col=  48, dq=0x00
+[0 ps] [DEBUG] N_READ[ 7]: bank= 0, row=     0, col=  48, dq=0x00
+[0 ps] [DEBUG] N_READ[ 7]: bank= 0, row=     0, col=  48, dq=0x76
+FAIL addr=5 expected=54761032dcfe98ba actual=00761032dcfe98ba
+[         2832000 ps] [DEBUG] READ: bank= 0 row=     0, col=  48
+[         2832000 ps] [DEBUG] READ
+[         1425500 ps] [DEBUG] Read Sync: bl_width= 8
+[0 ps] [DEBUG] P_READ[ 0]: bank= 0, row=     0, col=  48, dq=0x00
+[0 ps] [DEBUG] P_READ[ 0]: bank= 0, row=     0, col=  48, dq=0x00
+[0 ps] [DEBUG] P_READ[ 0]: bank= 0, row=     0, col=  48, dq=0x00
+[0 ps] [DEBUG] P_READ[ 0]: bank= 0, row=     0, col=  48, dq=0x89
+[0 ps] [DEBUG] N_READ[ 1]: bank= 0, row=     0, col=  48, dq=0x89
+[0 ps] [DEBUG] P_READ[ 0]: bank= 0, row=     0, col=  48, dq=0x89
+[0 ps] [DEBUG] N_READ[ 1]: bank= 0, row=     0, col=  48, dq=0x89
+[0 ps] [DEBUG] P_READ[ 0]: bank= 0, row=     0, col=  48, dq=0x00
+[0 ps] [DEBUG] N_READ[ 1]: bank= 0, row=     0, col=  48, dq=0x00
+[0 ps] [DEBUG] P_READ[ 2]: bank= 0, row=     0, col=  50, dq=0xab
+[0 ps] [DEBUG] N_READ[ 1]: bank= 0, row=     0, col=  50, dq=0xab
+[0 ps] [DEBUG] P_READ[ 2]: bank= 0, row=     0, col=  50, dq=0xab
+[0 ps] [DEBUG] N_READ[ 1]: bank= 0, row=     0, col=  50, dq=0xab
+[0 ps] [DEBUG] P_READ[ 2]: bank= 0, row=     0, col=  50, dq=0x89
+[0 ps] [DEBUG] N_READ[ 1]: bank= 0, row=     0, col=  50, dq=0x89
+[0 ps] [DEBUG] P_READ[ 2]: bank= 0, row=     0, col=  50, dq=0xcd
+[0 ps] [DEBUG] N_READ[ 3]: bank= 0, row=     0, col=  50, dq=0xcd
+[0 ps] [DEBUG] P_READ[ 2]: bank= 0, row=     0, col=  50, dq=0xcd
+[0 ps] [DEBUG] N_READ[ 3]: bank= 0, row=     0, col=  50, dq=0xcd
+[0 ps] [DEBUG] P_READ[ 2]: bank= 0, row=     0, col=  50, dq=0xab
+[0 ps] [DEBUG] N_READ[ 3]: bank= 0, row=     0, col=  50, dq=0xab
+[0 ps] [DEBUG] P_READ[ 4]: bank= 0, row=     0, col=  52, dq=0xef
+[0 ps] [DEBUG] N_READ[ 3]: bank= 0, row=     0, col=  52, dq=0xef
+[0 ps] [DEBUG] P_READ[ 4]: bank= 0, row=     0, col=  52, dq=0xef
+[0 ps] [DEBUG] N_READ[ 3]: bank= 0, row=     0, col=  52, dq=0xef
+[0 ps] [DEBUG] P_READ[ 4]: bank= 0, row=     0, col=  52, dq=0xcd
+[0 ps] [DEBUG] N_READ[ 3]: bank= 0, row=     0, col=  52, dq=0xcd
+[0 ps] [DEBUG] P_READ[ 4]: bank= 0, row=     0, col=  52, dq=0x01
+[0 ps] [DEBUG] N_READ[ 5]: bank= 0, row=     0, col=  52, dq=0x01
+[0 ps] [DEBUG] P_READ[ 4]: bank= 0, row=     0, col=  52, dq=0x01
+[0 ps] [DEBUG] N_READ[ 5]: bank= 0, row=     0, col=  52, dq=0x01
+[0 ps] [DEBUG] P_READ[ 4]: bank= 0, row=     0, col=  52, dq=0xef
+[0 ps] [DEBUG] N_READ[ 5]: bank= 0, row=     0, col=  52, dq=0xef
+[0 ps] [DEBUG] P_READ[ 6]: bank= 0, row=     0, col=  54, dq=0x23
+[0 ps] [DEBUG] N_READ[ 5]: bank= 0, row=     0, col=  54, dq=0x23
+[0 ps] [DEBUG] P_READ[ 6]: bank= 0, row=     0, col=  54, dq=0x23
+[0 ps] [DEBUG] N_READ[ 5]: bank= 0, row=     0, col=  54, dq=0x23
+[0 ps] [DEBUG] P_READ[ 6]: bank= 0, row=     0, col=  54, dq=0x01
+[0 ps] [DEBUG] N_READ[ 5]: bank= 0, row=     0, col=  54, dq=0x01
+[0 ps] [DEBUG] P_READ[ 6]: bank= 0, row=     0, col=  54, dq=0x45
+[0 ps] [DEBUG] N_READ[ 7]: bank= 0, row=     0, col=  54, dq=0x45
+[0 ps] [DEBUG] P_READ[ 6]: bank= 0, row=     0, col=  54, dq=0x45
+[0 ps] [DEBUG] N_READ[ 7]: bank= 0, row=     0, col=  54, dq=0x45
+[0 ps] [DEBUG] P_READ[ 6]: bank= 0, row=     0, col=  54, dq=0x23
+[0 ps] [DEBUG] N_READ[ 7]: bank= 0, row=     0, col=  54, dq=0x23
+[0 ps] [DEBUG] N_READ[ 7]: bank= 0, row=     0, col=  56, dq=0x00
+[0 ps] [DEBUG] N_READ[ 7]: bank= 0, row=     0, col=  56, dq=0x00
+[0 ps] [DEBUG] N_READ[ 7]: bank= 0, row=     0, col=  56, dq=0x45
+FAIL addr=6 expected=67452301efcdab89 actual=00452301efcdab89
+[         2964000 ps] [DEBUG] READ: bank= 0 row=     0, col=  56
+[         2964000 ps] [DEBUG] READ
+[         1491500 ps] [DEBUG] Read Sync: bl_width= 8
+[0 ps] [DEBUG] P_READ[ 0]: bank= 0, row=     0, col=  56, dq=0x00
+[0 ps] [DEBUG] P_READ[ 0]: bank= 0, row=     0, col=  56, dq=0x00
+[0 ps] [DEBUG] P_READ[ 0]: bank= 0, row=     0, col=  56, dq=0x00
+[0 ps] [DEBUG] P_READ[ 0]: bank= 0, row=     0, col=  56, dq=0x98
+[0 ps] [DEBUG] N_READ[ 1]: bank= 0, row=     0, col=  56, dq=0x98
+[0 ps] [DEBUG] P_READ[ 0]: bank= 0, row=     0, col=  56, dq=0x98
+[0 ps] [DEBUG] N_READ[ 1]: bank= 0, row=     0, col=  56, dq=0x98
+[0 ps] [DEBUG] P_READ[ 0]: bank= 0, row=     0, col=  56, dq=0x00
+[0 ps] [DEBUG] N_READ[ 1]: bank= 0, row=     0, col=  56, dq=0x00
+[0 ps] [DEBUG] P_READ[ 2]: bank= 0, row=     0, col=  58, dq=0xba
+[0 ps] [DEBUG] N_READ[ 1]: bank= 0, row=     0, col=  58, dq=0xba
+[0 ps] [DEBUG] P_READ[ 2]: bank= 0, row=     0, col=  58, dq=0xba
+[0 ps] [DEBUG] N_READ[ 1]: bank= 0, row=     0, col=  58, dq=0xba
+[0 ps] [DEBUG] P_READ[ 2]: bank= 0, row=     0, col=  58, dq=0x98
+[0 ps] [DEBUG] N_READ[ 1]: bank= 0, row=     0, col=  58, dq=0x98
+[0 ps] [DEBUG] P_READ[ 2]: bank= 0, row=     0, col=  58, dq=0xdc
+[0 ps] [DEBUG] N_READ[ 3]: bank= 0, row=     0, col=  58, dq=0xdc
+[0 ps] [DEBUG] P_READ[ 2]: bank= 0, row=     0, col=  58, dq=0xdc
+[0 ps] [DEBUG] N_READ[ 3]: bank= 0, row=     0, col=  58, dq=0xdc
+[0 ps] [DEBUG] P_READ[ 2]: bank= 0, row=     0, col=  58, dq=0xba
+[0 ps] [DEBUG] N_READ[ 3]: bank= 0, row=     0, col=  58, dq=0xba
+[0 ps] [DEBUG] P_READ[ 4]: bank= 0, row=     0, col=  60, dq=0xfe
+[0 ps] [DEBUG] N_READ[ 3]: bank= 0, row=     0, col=  60, dq=0xfe
+[0 ps] [DEBUG] P_READ[ 4]: bank= 0, row=     0, col=  60, dq=0xfe
+[0 ps] [DEBUG] N_READ[ 3]: bank= 0, row=     0, col=  60, dq=0xfe
+[0 ps] [DEBUG] P_READ[ 4]: bank= 0, row=     0, col=  60, dq=0xdc
+[0 ps] [DEBUG] N_READ[ 3]: bank= 0, row=     0, col=  60, dq=0xdc
+[0 ps] [DEBUG] P_READ[ 4]: bank= 0, row=     0, col=  60, dq=0x10
+[0 ps] [DEBUG] N_READ[ 5]: bank= 0, row=     0, col=  60, dq=0x10
+[0 ps] [DEBUG] P_READ[ 4]: bank= 0, row=     0, col=  60, dq=0x10
+[0 ps] [DEBUG] N_READ[ 5]: bank= 0, row=     0, col=  60, dq=0x10
+[0 ps] [DEBUG] P_READ[ 4]: bank= 0, row=     0, col=  60, dq=0xfe
+[0 ps] [DEBUG] N_READ[ 5]: bank= 0, row=     0, col=  60, dq=0xfe
+[0 ps] [DEBUG] P_READ[ 6]: bank= 0, row=     0, col=  62, dq=0x32
+[0 ps] [DEBUG] N_READ[ 5]: bank= 0, row=     0, col=  62, dq=0x32
+[0 ps] [DEBUG] P_READ[ 6]: bank= 0, row=     0, col=  62, dq=0x32
+[0 ps] [DEBUG] N_READ[ 5]: bank= 0, row=     0, col=  62, dq=0x32
+[0 ps] [DEBUG] P_READ[ 6]: bank= 0, row=     0, col=  62, dq=0x10
+[0 ps] [DEBUG] N_READ[ 5]: bank= 0, row=     0, col=  62, dq=0x10
+[0 ps] [DEBUG] P_READ[ 6]: bank= 0, row=     0, col=  62, dq=0x54
+[0 ps] [DEBUG] N_READ[ 7]: bank= 0, row=     0, col=  62, dq=0x54
+[0 ps] [DEBUG] P_READ[ 6]: bank= 0, row=     0, col=  62, dq=0x54
+[0 ps] [DEBUG] N_READ[ 7]: bank= 0, row=     0, col=  62, dq=0x54
+[0 ps] [DEBUG] P_READ[ 6]: bank= 0, row=     0, col=  62, dq=0x32
+[0 ps] [DEBUG] N_READ[ 7]: bank= 0, row=     0, col=  62, dq=0x32
+[0 ps] [DEBUG] N_READ[ 7]: bank= 0, row=     0, col=  64, dq=0x00
+[0 ps] [DEBUG] N_READ[ 7]: bank= 0, row=     0, col=  64, dq=0x00
+[0 ps] [DEBUG] N_READ[ 7]: bank= 0, row=     0, col=  64, dq=0x54
+FAIL addr=7 expected=76543210fedcba98 actual=00543210fedcba98
+[         3096000 ps] [DEBUG] READ: bank= 0 row=     0, col=  64
+[         3096000 ps] [DEBUG] READ
+[         1557500 ps] [DEBUG] Read Sync: bl_width= 8
+[0 ps] [DEBUG] P_READ[ 0]: bank= 0, row=     0, col=  64, dq=0x00
+[0 ps] [DEBUG] P_READ[ 0]: bank= 0, row=     0, col=  64, dq=0x00
+[0 ps] [DEBUG] P_READ[ 0]: bank= 0, row=     0, col=  64, dq=0x00
+[0 ps] [DEBUG] P_READ[ 0]: bank= 0, row=     0, col=  64, dq=0x67
+[0 ps] [DEBUG] N_READ[ 1]: bank= 0, row=     0, col=  64, dq=0x67
+[0 ps] [DEBUG] P_READ[ 0]: bank= 0, row=     0, col=  64, dq=0x67
+[0 ps] [DEBUG] N_READ[ 1]: bank= 0, row=     0, col=  64, dq=0x67
+[0 ps] [DEBUG] P_READ[ 0]: bank= 0, row=     0, col=  64, dq=0x00
+[0 ps] [DEBUG] N_READ[ 1]: bank= 0, row=     0, col=  64, dq=0x00
+[0 ps] [DEBUG] P_READ[ 2]: bank= 0, row=     0, col=  66, dq=0x45
+[0 ps] [DEBUG] N_READ[ 1]: bank= 0, row=     0, col=  66, dq=0x45
+[0 ps] [DEBUG] P_READ[ 2]: bank= 0, row=     0, col=  66, dq=0x45
+[0 ps] [DEBUG] N_READ[ 1]: bank= 0, row=     0, col=  66, dq=0x45
+[0 ps] [DEBUG] P_READ[ 2]: bank= 0, row=     0, col=  66, dq=0x67
+[0 ps] [DEBUG] N_READ[ 1]: bank= 0, row=     0, col=  66, dq=0x67
+[0 ps] [DEBUG] P_READ[ 2]: bank= 0, row=     0, col=  66, dq=0x23
+[0 ps] [DEBUG] N_READ[ 3]: bank= 0, row=     0, col=  66, dq=0x23
+[0 ps] [DEBUG] P_READ[ 2]: bank= 0, row=     0, col=  66, dq=0x23
+[0 ps] [DEBUG] N_READ[ 3]: bank= 0, row=     0, col=  66, dq=0x23
+[0 ps] [DEBUG] P_READ[ 2]: bank= 0, row=     0, col=  66, dq=0x45
+[0 ps] [DEBUG] N_READ[ 3]: bank= 0, row=     0, col=  66, dq=0x45
+[0 ps] [DEBUG] P_READ[ 4]: bank= 0, row=     0, col=  68, dq=0x01
+[0 ps] [DEBUG] N_READ[ 3]: bank= 0, row=     0, col=  68, dq=0x01
+[0 ps] [DEBUG] P_READ[ 4]: bank= 0, row=     0, col=  68, dq=0x01
+[0 ps] [DEBUG] N_READ[ 3]: bank= 0, row=     0, col=  68, dq=0x01
+[0 ps] [DEBUG] P_READ[ 4]: bank= 0, row=     0, col=  68, dq=0x23
+[0 ps] [DEBUG] N_READ[ 3]: bank= 0, row=     0, col=  68, dq=0x23
+[0 ps] [DEBUG] P_READ[ 4]: bank= 0, row=     0, col=  68, dq=0xef
+[0 ps] [DEBUG] N_READ[ 5]: bank= 0, row=     0, col=  68, dq=0xef
+[0 ps] [DEBUG] P_READ[ 4]: bank= 0, row=     0, col=  68, dq=0xef
+[0 ps] [DEBUG] N_READ[ 5]: bank= 0, row=     0, col=  68, dq=0xef
+[0 ps] [DEBUG] P_READ[ 4]: bank= 0, row=     0, col=  68, dq=0x01
+[0 ps] [DEBUG] N_READ[ 5]: bank= 0, row=     0, col=  68, dq=0x01
+[0 ps] [DEBUG] P_READ[ 6]: bank= 0, row=     0, col=  70, dq=0xcd
+[0 ps] [DEBUG] N_READ[ 5]: bank= 0, row=     0, col=  70, dq=0xcd
+[0 ps] [DEBUG] P_READ[ 6]: bank= 0, row=     0, col=  70, dq=0xcd
+[0 ps] [DEBUG] N_READ[ 5]: bank= 0, row=     0, col=  70, dq=0xcd
+[0 ps] [DEBUG] P_READ[ 6]: bank= 0, row=     0, col=  70, dq=0xef
+[0 ps] [DEBUG] N_READ[ 5]: bank= 0, row=     0, col=  70, dq=0xef
+[0 ps] [DEBUG] P_READ[ 6]: bank= 0, row=     0, col=  70, dq=0xab
+[0 ps] [DEBUG] N_READ[ 7]: bank= 0, row=     0, col=  70, dq=0xab
+[0 ps] [DEBUG] P_READ[ 6]: bank= 0, row=     0, col=  70, dq=0xab
+[0 ps] [DEBUG] N_READ[ 7]: bank= 0, row=     0, col=  70, dq=0xab
+[0 ps] [DEBUG] P_READ[ 6]: bank= 0, row=     0, col=  70, dq=0xcd
+[0 ps] [DEBUG] N_READ[ 7]: bank= 0, row=     0, col=  70, dq=0xcd
+[0 ps] [DEBUG] N_READ[ 7]: bank= 0, row=     0, col=  72, dq=0x00
+[0 ps] [DEBUG] N_READ[ 7]: bank= 0, row=     0, col=  72, dq=0x00
+[0 ps] [DEBUG] N_READ[ 7]: bank= 0, row=     0, col=  72, dq=0xab
+FAIL addr=8 expected=89abcdef01234567 actual=00abcdef01234567
+[         3228000 ps] [DEBUG] READ: bank= 0 row=     0, col=  72
+[         3228000 ps] [DEBUG] READ
+[         1623500 ps] [DEBUG] Read Sync: bl_width= 8
+[0 ps] [DEBUG] P_READ[ 0]: bank= 0, row=     0, col=  72, dq=0x00
+[0 ps] [DEBUG] P_READ[ 0]: bank= 0, row=     0, col=  72, dq=0x00
+[0 ps] [DEBUG] P_READ[ 0]: bank= 0, row=     0, col=  72, dq=0x00
+[0 ps] [DEBUG] P_READ[ 0]: bank= 0, row=     0, col=  72, dq=0x76
+[0 ps] [DEBUG] N_READ[ 1]: bank= 0, row=     0, col=  72, dq=0x76
+[0 ps] [DEBUG] P_READ[ 0]: bank= 0, row=     0, col=  72, dq=0x76
+[0 ps] [DEBUG] N_READ[ 1]: bank= 0, row=     0, col=  72, dq=0x76
+[0 ps] [DEBUG] P_READ[ 0]: bank= 0, row=     0, col=  72, dq=0x00
+[0 ps] [DEBUG] N_READ[ 1]: bank= 0, row=     0, col=  72, dq=0x00
+[0 ps] [DEBUG] P_READ[ 2]: bank= 0, row=     0, col=  74, dq=0x54
+[0 ps] [DEBUG] N_READ[ 1]: bank= 0, row=     0, col=  74, dq=0x54
+[0 ps] [DEBUG] P_READ[ 2]: bank= 0, row=     0, col=  74, dq=0x54
+[0 ps] [DEBUG] N_READ[ 1]: bank= 0, row=     0, col=  74, dq=0x54
+[0 ps] [DEBUG] P_READ[ 2]: bank= 0, row=     0, col=  74, dq=0x76
+[0 ps] [DEBUG] N_READ[ 1]: bank= 0, row=     0, col=  74, dq=0x76
+[0 ps] [DEBUG] P_READ[ 2]: bank= 0, row=     0, col=  74, dq=0x32
+[0 ps] [DEBUG] N_READ[ 3]: bank= 0, row=     0, col=  74, dq=0x32
+[0 ps] [DEBUG] P_READ[ 2]: bank= 0, row=     0, col=  74, dq=0x32
+[0 ps] [DEBUG] N_READ[ 3]: bank= 0, row=     0, col=  74, dq=0x32
+[0 ps] [DEBUG] P_READ[ 2]: bank= 0, row=     0, col=  74, dq=0x54
+[0 ps] [DEBUG] N_READ[ 3]: bank= 0, row=     0, col=  74, dq=0x54
+[0 ps] [DEBUG] P_READ[ 4]: bank= 0, row=     0, col=  76, dq=0x10
+[0 ps] [DEBUG] N_READ[ 3]: bank= 0, row=     0, col=  76, dq=0x10
+[0 ps] [DEBUG] P_READ[ 4]: bank= 0, row=     0, col=  76, dq=0x10
+[0 ps] [DEBUG] N_READ[ 3]: bank= 0, row=     0, col=  76, dq=0x10
+[0 ps] [DEBUG] P_READ[ 4]: bank= 0, row=     0, col=  76, dq=0x32
+[0 ps] [DEBUG] N_READ[ 3]: bank= 0, row=     0, col=  76, dq=0x32
+[0 ps] [DEBUG] P_READ[ 4]: bank= 0, row=     0, col=  76, dq=0xfe
+[0 ps] [DEBUG] N_READ[ 5]: bank= 0, row=     0, col=  76, dq=0xfe
+[0 ps] [DEBUG] P_READ[ 4]: bank= 0, row=     0, col=  76, dq=0xfe
+[0 ps] [DEBUG] N_READ[ 5]: bank= 0, row=     0, col=  76, dq=0xfe
+[0 ps] [DEBUG] P_READ[ 4]: bank= 0, row=     0, col=  76, dq=0x10
+[0 ps] [DEBUG] N_READ[ 5]: bank= 0, row=     0, col=  76, dq=0x10
+[0 ps] [DEBUG] P_READ[ 6]: bank= 0, row=     0, col=  78, dq=0xdc
+[0 ps] [DEBUG] N_READ[ 5]: bank= 0, row=     0, col=  78, dq=0xdc
+[0 ps] [DEBUG] P_READ[ 6]: bank= 0, row=     0, col=  78, dq=0xdc
+[0 ps] [DEBUG] N_READ[ 5]: bank= 0, row=     0, col=  78, dq=0xdc
+[0 ps] [DEBUG] P_READ[ 6]: bank= 0, row=     0, col=  78, dq=0xfe
+[0 ps] [DEBUG] N_READ[ 5]: bank= 0, row=     0, col=  78, dq=0xfe
+[0 ps] [DEBUG] P_READ[ 6]: bank= 0, row=     0, col=  78, dq=0xba
+[0 ps] [DEBUG] N_READ[ 7]: bank= 0, row=     0, col=  78, dq=0xba
+[0 ps] [DEBUG] P_READ[ 6]: bank= 0, row=     0, col=  78, dq=0xba
+[0 ps] [DEBUG] N_READ[ 7]: bank= 0, row=     0, col=  78, dq=0xba
+[0 ps] [DEBUG] P_READ[ 6]: bank= 0, row=     0, col=  78, dq=0xdc
+[0 ps] [DEBUG] N_READ[ 7]: bank= 0, row=     0, col=  78, dq=0xdc
+[0 ps] [DEBUG] N_READ[ 7]: bank= 0, row=     0, col=  80, dq=0x00
+[0 ps] [DEBUG] N_READ[ 7]: bank= 0, row=     0, col=  80, dq=0x00
+[0 ps] [DEBUG] N_READ[ 7]: bank= 0, row=     0, col=  80, dq=0xba
+FAIL addr=9 expected=98badcfe10325476 actual=00badcfe10325476
+[         3360000 ps] [DEBUG] READ: bank= 0 row=     0, col=  80
+[         3360000 ps] [DEBUG] READ
+[         1689500 ps] [DEBUG] Read Sync: bl_width= 8
+[0 ps] [DEBUG] P_READ[ 0]: bank= 0, row=     0, col=  80, dq=0x00
+[0 ps] [DEBUG] P_READ[ 0]: bank= 0, row=     0, col=  80, dq=0x00
+[0 ps] [DEBUG] P_READ[ 0]: bank= 0, row=     0, col=  80, dq=0x00
+[0 ps] [DEBUG] P_READ[ 0]: bank= 0, row=     0, col=  80, dq=0x45
+[0 ps] [DEBUG] N_READ[ 1]: bank= 0, row=     0, col=  80, dq=0x45
+[0 ps] [DEBUG] P_READ[ 0]: bank= 0, row=     0, col=  80, dq=0x45
+[0 ps] [DEBUG] N_READ[ 1]: bank= 0, row=     0, col=  80, dq=0x45
+[0 ps] [DEBUG] P_READ[ 0]: bank= 0, row=     0, col=  80, dq=0x00
+[0 ps] [DEBUG] N_READ[ 1]: bank= 0, row=     0, col=  80, dq=0x00
+[0 ps] [DEBUG] P_READ[ 2]: bank= 0, row=     0, col=  82, dq=0x67
+[0 ps] [DEBUG] N_READ[ 1]: bank= 0, row=     0, col=  82, dq=0x67
+[0 ps] [DEBUG] P_READ[ 2]: bank= 0, row=     0, col=  82, dq=0x67
+[0 ps] [DEBUG] N_READ[ 1]: bank= 0, row=     0, col=  82, dq=0x67
+[0 ps] [DEBUG] P_READ[ 2]: bank= 0, row=     0, col=  82, dq=0x45
+[0 ps] [DEBUG] N_READ[ 1]: bank= 0, row=     0, col=  82, dq=0x45
+[0 ps] [DEBUG] P_READ[ 2]: bank= 0, row=     0, col=  82, dq=0x01
+[0 ps] [DEBUG] N_READ[ 3]: bank= 0, row=     0, col=  82, dq=0x01
+[0 ps] [DEBUG] P_READ[ 2]: bank= 0, row=     0, col=  82, dq=0x01
+[0 ps] [DEBUG] N_READ[ 3]: bank= 0, row=     0, col=  82, dq=0x01
+[0 ps] [DEBUG] P_READ[ 2]: bank= 0, row=     0, col=  82, dq=0x67
+[0 ps] [DEBUG] N_READ[ 3]: bank= 0, row=     0, col=  82, dq=0x67
+[0 ps] [DEBUG] P_READ[ 4]: bank= 0, row=     0, col=  84, dq=0x23
+[0 ps] [DEBUG] N_READ[ 3]: bank= 0, row=     0, col=  84, dq=0x23
+[0 ps] [DEBUG] P_READ[ 4]: bank= 0, row=     0, col=  84, dq=0x23
+[0 ps] [DEBUG] N_READ[ 3]: bank= 0, row=     0, col=  84, dq=0x23
+[0 ps] [DEBUG] P_READ[ 4]: bank= 0, row=     0, col=  84, dq=0x01
+[0 ps] [DEBUG] N_READ[ 3]: bank= 0, row=     0, col=  84, dq=0x01
+[0 ps] [DEBUG] P_READ[ 4]: bank= 0, row=     0, col=  84, dq=0xcd
+[0 ps] [DEBUG] N_READ[ 5]: bank= 0, row=     0, col=  84, dq=0xcd
+[0 ps] [DEBUG] P_READ[ 4]: bank= 0, row=     0, col=  84, dq=0xcd
+[0 ps] [DEBUG] N_READ[ 5]: bank= 0, row=     0, col=  84, dq=0xcd
+[0 ps] [DEBUG] P_READ[ 4]: bank= 0, row=     0, col=  84, dq=0x23
+[0 ps] [DEBUG] N_READ[ 5]: bank= 0, row=     0, col=  84, dq=0x23
+[0 ps] [DEBUG] P_READ[ 6]: bank= 0, row=     0, col=  86, dq=0xef
+[0 ps] [DEBUG] N_READ[ 5]: bank= 0, row=     0, col=  86, dq=0xef
+[0 ps] [DEBUG] P_READ[ 6]: bank= 0, row=     0, col=  86, dq=0xef
+[0 ps] [DEBUG] N_READ[ 5]: bank= 0, row=     0, col=  86, dq=0xef
+[0 ps] [DEBUG] P_READ[ 6]: bank= 0, row=     0, col=  86, dq=0xcd
+[0 ps] [DEBUG] N_READ[ 5]: bank= 0, row=     0, col=  86, dq=0xcd
+[0 ps] [DEBUG] P_READ[ 6]: bank= 0, row=     0, col=  86, dq=0x89
+[0 ps] [DEBUG] N_READ[ 7]: bank= 0, row=     0, col=  86, dq=0x89
+[0 ps] [DEBUG] P_READ[ 6]: bank= 0, row=     0, col=  86, dq=0x89
+[0 ps] [DEBUG] N_READ[ 7]: bank= 0, row=     0, col=  86, dq=0x89
+[0 ps] [DEBUG] P_READ[ 6]: bank= 0, row=     0, col=  86, dq=0xef
+[0 ps] [DEBUG] N_READ[ 7]: bank= 0, row=     0, col=  86, dq=0xef
+[0 ps] [DEBUG] N_READ[ 7]: bank= 0, row=     0, col=  88, dq=0x00
+[0 ps] [DEBUG] N_READ[ 7]: bank= 0, row=     0, col=  88, dq=0x00
+[0 ps] [DEBUG] N_READ[ 7]: bank= 0, row=     0, col=  88, dq=0x89
+FAIL addr=10 expected=ab89efcd23016745 actual=0089efcd23016745
+[         3492000 ps] [DEBUG] READ: bank= 0 row=     0, col=  88
+[         3492000 ps] [DEBUG] READ
+[         1755500 ps] [DEBUG] Read Sync: bl_width= 8
+[0 ps] [DEBUG] P_READ[ 0]: bank= 0, row=     0, col=  88, dq=0x00
+[0 ps] [DEBUG] P_READ[ 0]: bank= 0, row=     0, col=  88, dq=0x00
+[0 ps] [DEBUG] P_READ[ 0]: bank= 0, row=     0, col=  88, dq=0x00
+[0 ps] [DEBUG] P_READ[ 0]: bank= 0, row=     0, col=  88, dq=0x54
+[0 ps] [DEBUG] N_READ[ 1]: bank= 0, row=     0, col=  88, dq=0x54
+[0 ps] [DEBUG] P_READ[ 0]: bank= 0, row=     0, col=  88, dq=0x54
+[0 ps] [DEBUG] N_READ[ 1]: bank= 0, row=     0, col=  88, dq=0x54
+[0 ps] [DEBUG] P_READ[ 0]: bank= 0, row=     0, col=  88, dq=0x00
+[0 ps] [DEBUG] N_READ[ 1]: bank= 0, row=     0, col=  88, dq=0x00
+[0 ps] [DEBUG] P_READ[ 2]: bank= 0, row=     0, col=  90, dq=0x76
+[0 ps] [DEBUG] N_READ[ 1]: bank= 0, row=     0, col=  90, dq=0x76
+[0 ps] [DEBUG] P_READ[ 2]: bank= 0, row=     0, col=  90, dq=0x76
+[0 ps] [DEBUG] N_READ[ 1]: bank= 0, row=     0, col=  90, dq=0x76
+[0 ps] [DEBUG] P_READ[ 2]: bank= 0, row=     0, col=  90, dq=0x54
+[0 ps] [DEBUG] N_READ[ 1]: bank= 0, row=     0, col=  90, dq=0x54
+[0 ps] [DEBUG] P_READ[ 2]: bank= 0, row=     0, col=  90, dq=0x10
+[0 ps] [DEBUG] N_READ[ 3]: bank= 0, row=     0, col=  90, dq=0x10
+[0 ps] [DEBUG] P_READ[ 2]: bank= 0, row=     0, col=  90, dq=0x10
+[0 ps] [DEBUG] N_READ[ 3]: bank= 0, row=     0, col=  90, dq=0x10
+[0 ps] [DEBUG] P_READ[ 2]: bank= 0, row=     0, col=  90, dq=0x76
+[0 ps] [DEBUG] N_READ[ 3]: bank= 0, row=     0, col=  90, dq=0x76
+[0 ps] [DEBUG] P_READ[ 4]: bank= 0, row=     0, col=  92, dq=0x32
+[0 ps] [DEBUG] N_READ[ 3]: bank= 0, row=     0, col=  92, dq=0x32
+[0 ps] [DEBUG] P_READ[ 4]: bank= 0, row=     0, col=  92, dq=0x32
+[0 ps] [DEBUG] N_READ[ 3]: bank= 0, row=     0, col=  92, dq=0x32
+[0 ps] [DEBUG] P_READ[ 4]: bank= 0, row=     0, col=  92, dq=0x10
+[0 ps] [DEBUG] N_READ[ 3]: bank= 0, row=     0, col=  92, dq=0x10
+[0 ps] [DEBUG] P_READ[ 4]: bank= 0, row=     0, col=  92, dq=0xdc
+[0 ps] [DEBUG] N_READ[ 5]: bank= 0, row=     0, col=  92, dq=0xdc
+[0 ps] [DEBUG] P_READ[ 4]: bank= 0, row=     0, col=  92, dq=0xdc
+[0 ps] [DEBUG] N_READ[ 5]: bank= 0, row=     0, col=  92, dq=0xdc
+[0 ps] [DEBUG] P_READ[ 4]: bank= 0, row=     0, col=  92, dq=0x32
+[0 ps] [DEBUG] N_READ[ 5]: bank= 0, row=     0, col=  92, dq=0x32
+[0 ps] [DEBUG] P_READ[ 6]: bank= 0, row=     0, col=  94, dq=0xfe
+[0 ps] [DEBUG] N_READ[ 5]: bank= 0, row=     0, col=  94, dq=0xfe
+[0 ps] [DEBUG] P_READ[ 6]: bank= 0, row=     0, col=  94, dq=0xfe
+[0 ps] [DEBUG] N_READ[ 5]: bank= 0, row=     0, col=  94, dq=0xfe
+[0 ps] [DEBUG] P_READ[ 6]: bank= 0, row=     0, col=  94, dq=0xdc
+[0 ps] [DEBUG] N_READ[ 5]: bank= 0, row=     0, col=  94, dq=0xdc
+[0 ps] [DEBUG] P_READ[ 6]: bank= 0, row=     0, col=  94, dq=0x98
+[0 ps] [DEBUG] N_READ[ 7]: bank= 0, row=     0, col=  94, dq=0x98
+[0 ps] [DEBUG] P_READ[ 6]: bank= 0, row=     0, col=  94, dq=0x98
+[0 ps] [DEBUG] N_READ[ 7]: bank= 0, row=     0, col=  94, dq=0x98
+[0 ps] [DEBUG] P_READ[ 6]: bank= 0, row=     0, col=  94, dq=0xfe
+[0 ps] [DEBUG] N_READ[ 7]: bank= 0, row=     0, col=  94, dq=0xfe
+[0 ps] [DEBUG] N_READ[ 7]: bank= 0, row=     0, col=  96, dq=0x00
+[0 ps] [DEBUG] N_READ[ 7]: bank= 0, row=     0, col=  96, dq=0x00
+[0 ps] [DEBUG] N_READ[ 7]: bank= 0, row=     0, col=  96, dq=0x98
+FAIL addr=11 expected=ba98fedc32107654 actual=0098fedc32107654
+[         3624000 ps] [DEBUG] READ: bank= 0 row=     0, col=  96
+[         3624000 ps] [DEBUG] READ
+[         1821500 ps] [DEBUG] Read Sync: bl_width= 8
+[0 ps] [DEBUG] P_READ[ 0]: bank= 0, row=     0, col=  96, dq=0x00
+[0 ps] [DEBUG] P_READ[ 0]: bank= 0, row=     0, col=  96, dq=0x00
+[0 ps] [DEBUG] P_READ[ 0]: bank= 0, row=     0, col=  96, dq=0x00
+[0 ps] [DEBUG] P_READ[ 0]: bank= 0, row=     0, col=  96, dq=0x23
+[0 ps] [DEBUG] N_READ[ 1]: bank= 0, row=     0, col=  96, dq=0x23
+[0 ps] [DEBUG] P_READ[ 0]: bank= 0, row=     0, col=  96, dq=0x23
+[0 ps] [DEBUG] N_READ[ 1]: bank= 0, row=     0, col=  96, dq=0x23
+[0 ps] [DEBUG] P_READ[ 0]: bank= 0, row=     0, col=  96, dq=0x00
+[0 ps] [DEBUG] N_READ[ 1]: bank= 0, row=     0, col=  96, dq=0x00
+[0 ps] [DEBUG] P_READ[ 2]: bank= 0, row=     0, col=  98, dq=0x01
+[0 ps] [DEBUG] N_READ[ 1]: bank= 0, row=     0, col=  98, dq=0x01
+[0 ps] [DEBUG] P_READ[ 2]: bank= 0, row=     0, col=  98, dq=0x01
+[0 ps] [DEBUG] N_READ[ 1]: bank= 0, row=     0, col=  98, dq=0x01
+[0 ps] [DEBUG] P_READ[ 2]: bank= 0, row=     0, col=  98, dq=0x23
+[0 ps] [DEBUG] N_READ[ 1]: bank= 0, row=     0, col=  98, dq=0x23
+[0 ps] [DEBUG] P_READ[ 2]: bank= 0, row=     0, col=  98, dq=0x67
+[0 ps] [DEBUG] N_READ[ 3]: bank= 0, row=     0, col=  98, dq=0x67
+[0 ps] [DEBUG] P_READ[ 2]: bank= 0, row=     0, col=  98, dq=0x67
+[0 ps] [DEBUG] N_READ[ 3]: bank= 0, row=     0, col=  98, dq=0x67
+[0 ps] [DEBUG] P_READ[ 2]: bank= 0, row=     0, col=  98, dq=0x01
+[0 ps] [DEBUG] N_READ[ 3]: bank= 0, row=     0, col=  98, dq=0x01
+[0 ps] [DEBUG] P_READ[ 4]: bank= 0, row=     0, col= 100, dq=0x45
+[0 ps] [DEBUG] N_READ[ 3]: bank= 0, row=     0, col= 100, dq=0x45
+[0 ps] [DEBUG] P_READ[ 4]: bank= 0, row=     0, col= 100, dq=0x45
+[0 ps] [DEBUG] N_READ[ 3]: bank= 0, row=     0, col= 100, dq=0x45
+[0 ps] [DEBUG] P_READ[ 4]: bank= 0, row=     0, col= 100, dq=0x67
+[0 ps] [DEBUG] N_READ[ 3]: bank= 0, row=     0, col= 100, dq=0x67
+[0 ps] [DEBUG] P_READ[ 4]: bank= 0, row=     0, col= 100, dq=0xab
+[0 ps] [DEBUG] N_READ[ 5]: bank= 0, row=     0, col= 100, dq=0xab
+[0 ps] [DEBUG] P_READ[ 4]: bank= 0, row=     0, col= 100, dq=0xab
+[0 ps] [DEBUG] N_READ[ 5]: bank= 0, row=     0, col= 100, dq=0xab
+[0 ps] [DEBUG] P_READ[ 4]: bank= 0, row=     0, col= 100, dq=0x45
+[0 ps] [DEBUG] N_READ[ 5]: bank= 0, row=     0, col= 100, dq=0x45
+[0 ps] [DEBUG] P_READ[ 6]: bank= 0, row=     0, col= 102, dq=0x89
+[0 ps] [DEBUG] N_READ[ 5]: bank= 0, row=     0, col= 102, dq=0x89
+[0 ps] [DEBUG] P_READ[ 6]: bank= 0, row=     0, col= 102, dq=0x89
+[0 ps] [DEBUG] N_READ[ 5]: bank= 0, row=     0, col= 102, dq=0x89
+[0 ps] [DEBUG] P_READ[ 6]: bank= 0, row=     0, col= 102, dq=0xab
+[0 ps] [DEBUG] N_READ[ 5]: bank= 0, row=     0, col= 102, dq=0xab
+[0 ps] [DEBUG] P_READ[ 6]: bank= 0, row=     0, col= 102, dq=0xef
+[0 ps] [DEBUG] N_READ[ 7]: bank= 0, row=     0, col= 102, dq=0xef
+[0 ps] [DEBUG] P_READ[ 6]: bank= 0, row=     0, col= 102, dq=0xef
+[0 ps] [DEBUG] N_READ[ 7]: bank= 0, row=     0, col= 102, dq=0xef
+[0 ps] [DEBUG] P_READ[ 6]: bank= 0, row=     0, col= 102, dq=0x89
+[0 ps] [DEBUG] N_READ[ 7]: bank= 0, row=     0, col= 102, dq=0x89
+[0 ps] [DEBUG] N_READ[ 7]: bank= 0, row=     0, col= 104, dq=0x00
+[0 ps] [DEBUG] N_READ[ 7]: bank= 0, row=     0, col= 104, dq=0x00
+[0 ps] [DEBUG] N_READ[ 7]: bank= 0, row=     0, col= 104, dq=0xef
+FAIL addr=12 expected=cdef89ab45670123 actual=00ef89ab45670123
+[         3756000 ps] [DEBUG] READ: bank= 0 row=     0, col= 104
+[         3756000 ps] [DEBUG] READ
+[         1887500 ps] [DEBUG] Read Sync: bl_width= 8
+[0 ps] [DEBUG] P_READ[ 0]: bank= 0, row=     0, col= 104, dq=0x00
+[0 ps] [DEBUG] P_READ[ 0]: bank= 0, row=     0, col= 104, dq=0x00
+[0 ps] [DEBUG] P_READ[ 0]: bank= 0, row=     0, col= 104, dq=0x00
+[0 ps] [DEBUG] P_READ[ 0]: bank= 0, row=     0, col= 104, dq=0x32
+[0 ps] [DEBUG] N_READ[ 1]: bank= 0, row=     0, col= 104, dq=0x32
+[0 ps] [DEBUG] P_READ[ 0]: bank= 0, row=     0, col= 104, dq=0x32
+[0 ps] [DEBUG] N_READ[ 1]: bank= 0, row=     0, col= 104, dq=0x32
+[0 ps] [DEBUG] P_READ[ 0]: bank= 0, row=     0, col= 104, dq=0x00
+[0 ps] [DEBUG] N_READ[ 1]: bank= 0, row=     0, col= 104, dq=0x00
+[0 ps] [DEBUG] P_READ[ 2]: bank= 0, row=     0, col= 106, dq=0x10
+[0 ps] [DEBUG] N_READ[ 1]: bank= 0, row=     0, col= 106, dq=0x10
+[0 ps] [DEBUG] P_READ[ 2]: bank= 0, row=     0, col= 106, dq=0x10
+[0 ps] [DEBUG] N_READ[ 1]: bank= 0, row=     0, col= 106, dq=0x10
+[0 ps] [DEBUG] P_READ[ 2]: bank= 0, row=     0, col= 106, dq=0x32
+[0 ps] [DEBUG] N_READ[ 1]: bank= 0, row=     0, col= 106, dq=0x32
+[0 ps] [DEBUG] P_READ[ 2]: bank= 0, row=     0, col= 106, dq=0x76
+[0 ps] [DEBUG] N_READ[ 3]: bank= 0, row=     0, col= 106, dq=0x76
+[0 ps] [DEBUG] P_READ[ 2]: bank= 0, row=     0, col= 106, dq=0x76
+[0 ps] [DEBUG] N_READ[ 3]: bank= 0, row=     0, col= 106, dq=0x76
+[0 ps] [DEBUG] P_READ[ 2]: bank= 0, row=     0, col= 106, dq=0x10
+[0 ps] [DEBUG] N_READ[ 3]: bank= 0, row=     0, col= 106, dq=0x10
+[0 ps] [DEBUG] P_READ[ 4]: bank= 0, row=     0, col= 108, dq=0x54
+[0 ps] [DEBUG] N_READ[ 3]: bank= 0, row=     0, col= 108, dq=0x54
+[0 ps] [DEBUG] P_READ[ 4]: bank= 0, row=     0, col= 108, dq=0x54
+[0 ps] [DEBUG] N_READ[ 3]: bank= 0, row=     0, col= 108, dq=0x54
+[0 ps] [DEBUG] P_READ[ 4]: bank= 0, row=     0, col= 108, dq=0x76
+[0 ps] [DEBUG] N_READ[ 3]: bank= 0, row=     0, col= 108, dq=0x76
+[0 ps] [DEBUG] P_READ[ 4]: bank= 0, row=     0, col= 108, dq=0xba
+[0 ps] [DEBUG] N_READ[ 5]: bank= 0, row=     0, col= 108, dq=0xba
+[0 ps] [DEBUG] P_READ[ 4]: bank= 0, row=     0, col= 108, dq=0xba
+[0 ps] [DEBUG] N_READ[ 5]: bank= 0, row=     0, col= 108, dq=0xba
+[0 ps] [DEBUG] P_READ[ 4]: bank= 0, row=     0, col= 108, dq=0x54
+[0 ps] [DEBUG] N_READ[ 5]: bank= 0, row=     0, col= 108, dq=0x54
+[0 ps] [DEBUG] P_READ[ 6]: bank= 0, row=     0, col= 110, dq=0x98
+[0 ps] [DEBUG] N_READ[ 5]: bank= 0, row=     0, col= 110, dq=0x98
+[0 ps] [DEBUG] P_READ[ 6]: bank= 0, row=     0, col= 110, dq=0x98
+[0 ps] [DEBUG] N_READ[ 5]: bank= 0, row=     0, col= 110, dq=0x98
+[0 ps] [DEBUG] P_READ[ 6]: bank= 0, row=     0, col= 110, dq=0xba
+[0 ps] [DEBUG] N_READ[ 5]: bank= 0, row=     0, col= 110, dq=0xba
+[0 ps] [DEBUG] P_READ[ 6]: bank= 0, row=     0, col= 110, dq=0xfe
+[0 ps] [DEBUG] N_READ[ 7]: bank= 0, row=     0, col= 110, dq=0xfe
+[0 ps] [DEBUG] P_READ[ 6]: bank= 0, row=     0, col= 110, dq=0xfe
+[0 ps] [DEBUG] N_READ[ 7]: bank= 0, row=     0, col= 110, dq=0xfe
+[0 ps] [DEBUG] P_READ[ 6]: bank= 0, row=     0, col= 110, dq=0x98
+[0 ps] [DEBUG] N_READ[ 7]: bank= 0, row=     0, col= 110, dq=0x98
+[0 ps] [DEBUG] N_READ[ 7]: bank= 0, row=     0, col= 112, dq=0x00
+[0 ps] [DEBUG] N_READ[ 7]: bank= 0, row=     0, col= 112, dq=0x00
+[0 ps] [DEBUG] N_READ[ 7]: bank= 0, row=     0, col= 112, dq=0xfe
+FAIL addr=13 expected=dcfe98ba54761032 actual=00fe98ba54761032
+[         3888000 ps] [DEBUG] READ: bank= 0 row=     0, col= 112
+[         3888000 ps] [DEBUG] READ
+[         1953500 ps] [DEBUG] Read Sync: bl_width= 8
+[0 ps] [DEBUG] P_READ[ 0]: bank= 0, row=     0, col= 112, dq=0x00
+[0 ps] [DEBUG] P_READ[ 0]: bank= 0, row=     0, col= 112, dq=0x00
+[0 ps] [DEBUG] P_READ[ 0]: bank= 0, row=     0, col= 112, dq=0x00
+[0 ps] [DEBUG] P_READ[ 0]: bank= 0, row=     0, col= 112, dq=0x01
+[0 ps] [DEBUG] N_READ[ 1]: bank= 0, row=     0, col= 112, dq=0x01
+[0 ps] [DEBUG] P_READ[ 0]: bank= 0, row=     0, col= 112, dq=0x01
+[0 ps] [DEBUG] N_READ[ 1]: bank= 0, row=     0, col= 112, dq=0x01
+[0 ps] [DEBUG] P_READ[ 0]: bank= 0, row=     0, col= 112, dq=0x00
+[0 ps] [DEBUG] N_READ[ 1]: bank= 0, row=     0, col= 112, dq=0x00
+[0 ps] [DEBUG] P_READ[ 2]: bank= 0, row=     0, col= 114, dq=0x23
+[0 ps] [DEBUG] N_READ[ 1]: bank= 0, row=     0, col= 114, dq=0x23
+[0 ps] [DEBUG] P_READ[ 2]: bank= 0, row=     0, col= 114, dq=0x23
+[0 ps] [DEBUG] N_READ[ 1]: bank= 0, row=     0, col= 114, dq=0x23
+[0 ps] [DEBUG] P_READ[ 2]: bank= 0, row=     0, col= 114, dq=0x01
+[0 ps] [DEBUG] N_READ[ 1]: bank= 0, row=     0, col= 114, dq=0x01
+[0 ps] [DEBUG] P_READ[ 2]: bank= 0, row=     0, col= 114, dq=0x45
+[0 ps] [DEBUG] N_READ[ 3]: bank= 0, row=     0, col= 114, dq=0x45
+[0 ps] [DEBUG] P_READ[ 2]: bank= 0, row=     0, col= 114, dq=0x45
+[0 ps] [DEBUG] N_READ[ 3]: bank= 0, row=     0, col= 114, dq=0x45
+[0 ps] [DEBUG] P_READ[ 2]: bank= 0, row=     0, col= 114, dq=0x23
+[0 ps] [DEBUG] N_READ[ 3]: bank= 0, row=     0, col= 114, dq=0x23
+[0 ps] [DEBUG] P_READ[ 4]: bank= 0, row=     0, col= 116, dq=0x67
+[0 ps] [DEBUG] N_READ[ 3]: bank= 0, row=     0, col= 116, dq=0x67
+[0 ps] [DEBUG] P_READ[ 4]: bank= 0, row=     0, col= 116, dq=0x67
+[0 ps] [DEBUG] N_READ[ 3]: bank= 0, row=     0, col= 116, dq=0x67
+[0 ps] [DEBUG] P_READ[ 4]: bank= 0, row=     0, col= 116, dq=0x45
+[0 ps] [DEBUG] N_READ[ 3]: bank= 0, row=     0, col= 116, dq=0x45
+[0 ps] [DEBUG] P_READ[ 4]: bank= 0, row=     0, col= 116, dq=0x89
+[0 ps] [DEBUG] N_READ[ 5]: bank= 0, row=     0, col= 116, dq=0x89
+[0 ps] [DEBUG] P_READ[ 4]: bank= 0, row=     0, col= 116, dq=0x89
+[0 ps] [DEBUG] N_READ[ 5]: bank= 0, row=     0, col= 116, dq=0x89
+[0 ps] [DEBUG] P_READ[ 4]: bank= 0, row=     0, col= 116, dq=0x67
+[0 ps] [DEBUG] N_READ[ 5]: bank= 0, row=     0, col= 116, dq=0x67
+[0 ps] [DEBUG] P_READ[ 6]: bank= 0, row=     0, col= 118, dq=0xab
+[0 ps] [DEBUG] N_READ[ 5]: bank= 0, row=     0, col= 118, dq=0xab
+[0 ps] [DEBUG] P_READ[ 6]: bank= 0, row=     0, col= 118, dq=0xab
+[0 ps] [DEBUG] N_READ[ 5]: bank= 0, row=     0, col= 118, dq=0xab
+[0 ps] [DEBUG] P_READ[ 6]: bank= 0, row=     0, col= 118, dq=0x89
+[0 ps] [DEBUG] N_READ[ 5]: bank= 0, row=     0, col= 118, dq=0x89
+[0 ps] [DEBUG] P_READ[ 6]: bank= 0, row=     0, col= 118, dq=0xcd
+[0 ps] [DEBUG] N_READ[ 7]: bank= 0, row=     0, col= 118, dq=0xcd
+[0 ps] [DEBUG] P_READ[ 6]: bank= 0, row=     0, col= 118, dq=0xcd
+[0 ps] [DEBUG] N_READ[ 7]: bank= 0, row=     0, col= 118, dq=0xcd
+[0 ps] [DEBUG] P_READ[ 6]: bank= 0, row=     0, col= 118, dq=0xab
+[0 ps] [DEBUG] N_READ[ 7]: bank= 0, row=     0, col= 118, dq=0xab
+[0 ps] [DEBUG] N_READ[ 7]: bank= 0, row=     0, col= 120, dq=0x00
+[0 ps] [DEBUG] N_READ[ 7]: bank= 0, row=     0, col= 120, dq=0x00
+[0 ps] [DEBUG] N_READ[ 7]: bank= 0, row=     0, col= 120, dq=0xcd
+[         3955000 ps] [INFO] PRE: all banks
+[         3955000 ps] [DEBUG] PRECHARGE
+[         3975000 ps] [INFO] REF: all banks
+[         3975000 ps] [DEBUG] REFRESH
+FAIL addr=14 expected=efcdab8967452301 actual=00cdab8967452301
+[         4295000 ps] [INFO] ACT: bank= 0 row=     0
+[         4295000 ps] [DEBUG] ACTIVATE
+[         4316000 ps] [DEBUG] READ: bank= 0 row=     0, col= 120
+[         4316000 ps] [DEBUG] READ
+[         2167500 ps] [DEBUG] Read Sync: bl_width= 8
+[0 ps] [DEBUG] P_READ[ 0]: bank= 0, row=     0, col= 120, dq=0x00
+[0 ps] [DEBUG] P_READ[ 0]: bank= 0, row=     0, col= 120, dq=0x00
+[0 ps] [DEBUG] P_READ[ 0]: bank= 0, row=     0, col= 120, dq=0x00
+[0 ps] [DEBUG] P_READ[ 0]: bank= 0, row=     0, col= 120, dq=0x10
+[0 ps] [DEBUG] N_READ[ 1]: bank= 0, row=     0, col= 120, dq=0x10
+[0 ps] [DEBUG] P_READ[ 0]: bank= 0, row=     0, col= 120, dq=0x10
+[0 ps] [DEBUG] N_READ[ 1]: bank= 0, row=     0, col= 120, dq=0x10
+[0 ps] [DEBUG] P_READ[ 0]: bank= 0, row=     0, col= 120, dq=0x00
+[0 ps] [DEBUG] N_READ[ 1]: bank= 0, row=     0, col= 120, dq=0x00
+[0 ps] [DEBUG] P_READ[ 2]: bank= 0, row=     0, col= 122, dq=0x32
+[0 ps] [DEBUG] N_READ[ 1]: bank= 0, row=     0, col= 122, dq=0x32
+[0 ps] [DEBUG] P_READ[ 2]: bank= 0, row=     0, col= 122, dq=0x32
+[0 ps] [DEBUG] N_READ[ 1]: bank= 0, row=     0, col= 122, dq=0x32
+[0 ps] [DEBUG] P_READ[ 2]: bank= 0, row=     0, col= 122, dq=0x10
+[0 ps] [DEBUG] N_READ[ 1]: bank= 0, row=     0, col= 122, dq=0x10
+[0 ps] [DEBUG] P_READ[ 2]: bank= 0, row=     0, col= 122, dq=0x54
+[0 ps] [DEBUG] N_READ[ 3]: bank= 0, row=     0, col= 122, dq=0x54
+[0 ps] [DEBUG] P_READ[ 2]: bank= 0, row=     0, col= 122, dq=0x54
+[0 ps] [DEBUG] N_READ[ 3]: bank= 0, row=     0, col= 122, dq=0x54
+[0 ps] [DEBUG] P_READ[ 2]: bank= 0, row=     0, col= 122, dq=0x32
+[0 ps] [DEBUG] N_READ[ 3]: bank= 0, row=     0, col= 122, dq=0x32
+[0 ps] [DEBUG] P_READ[ 4]: bank= 0, row=     0, col= 124, dq=0x76
+[0 ps] [DEBUG] N_READ[ 3]: bank= 0, row=     0, col= 124, dq=0x76
+[0 ps] [DEBUG] P_READ[ 4]: bank= 0, row=     0, col= 124, dq=0x76
+[0 ps] [DEBUG] N_READ[ 3]: bank= 0, row=     0, col= 124, dq=0x76
+[0 ps] [DEBUG] P_READ[ 4]: bank= 0, row=     0, col= 124, dq=0x54
+[0 ps] [DEBUG] N_READ[ 3]: bank= 0, row=     0, col= 124, dq=0x54
+[0 ps] [DEBUG] P_READ[ 4]: bank= 0, row=     0, col= 124, dq=0x98
+[0 ps] [DEBUG] N_READ[ 5]: bank= 0, row=     0, col= 124, dq=0x98
+[0 ps] [DEBUG] P_READ[ 4]: bank= 0, row=     0, col= 124, dq=0x98
+[0 ps] [DEBUG] N_READ[ 5]: bank= 0, row=     0, col= 124, dq=0x98
+[0 ps] [DEBUG] P_READ[ 4]: bank= 0, row=     0, col= 124, dq=0x76
+[0 ps] [DEBUG] N_READ[ 5]: bank= 0, row=     0, col= 124, dq=0x76
+[0 ps] [DEBUG] P_READ[ 6]: bank= 0, row=     0, col= 126, dq=0xba
+[0 ps] [DEBUG] N_READ[ 5]: bank= 0, row=     0, col= 126, dq=0xba
+[0 ps] [DEBUG] P_READ[ 6]: bank= 0, row=     0, col= 126, dq=0xba
+[0 ps] [DEBUG] N_READ[ 5]: bank= 0, row=     0, col= 126, dq=0xba
+[0 ps] [DEBUG] P_READ[ 6]: bank= 0, row=     0, col= 126, dq=0x98
+[0 ps] [DEBUG] N_READ[ 5]: bank= 0, row=     0, col= 126, dq=0x98
+[0 ps] [DEBUG] P_READ[ 6]: bank= 0, row=     0, col= 126, dq=0xdc
+[0 ps] [DEBUG] N_READ[ 7]: bank= 0, row=     0, col= 126, dq=0xdc
+[0 ps] [DEBUG] P_READ[ 6]: bank= 0, row=     0, col= 126, dq=0xdc
+[0 ps] [DEBUG] N_READ[ 7]: bank= 0, row=     0, col= 126, dq=0xdc
+[0 ps] [DEBUG] P_READ[ 6]: bank= 0, row=     0, col= 126, dq=0xba
+[0 ps] [DEBUG] N_READ[ 7]: bank= 0, row=     0, col= 126, dq=0xba
+[0 ps] [DEBUG] N_READ[ 7]: bank= 0, row=     0, col= 128, dq=0x00
+[0 ps] [DEBUG] N_READ[ 7]: bank= 0, row=     0, col= 128, dq=0x00
+[0 ps] [DEBUG] N_READ[ 7]: bank= 0, row=     0, col= 128, dq=0xdc
+FAIL addr=15 expected=fedcba9876543210 actual=00dcba9876543210
+MISMATCHES 16/16
