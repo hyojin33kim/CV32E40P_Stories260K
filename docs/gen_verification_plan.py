@@ -14,6 +14,8 @@ COLS = ['ID', '단계', '분류', '점검 항목', '방법 / 자극(stimulus)', 
 
 # (id, level, area, item, method, criterion, where, status, evidence, note)
 ROWS = [
+ ('V-DP49', 'L0 도구 점검', 'Profile SRAM 선택 역할', 'E43 수명에서 현행 E80/weight 역할 분리·선택 용량 재산정', '독립 live-pair overlap·단위·span·소스변이', '62역할/446960B·용량8안·handoff40안·변이10종·overlap거부', 'prof/check_deepseek_sram_foundation.py; docs/DEEPSEEK_SRAM_FOUNDATION.md', '부분', 'E81 attention72576B·weight33024B,중복/단위guard. h100us/B89.6GBs가정 named18469360B;실h unknown/source6hash', '선택 장부이며 실제model schedule/전체chip peak/제품SRAM용량/macro/ECC/처리율 미확정'),
+ ('V-DP50', 'L2 통합', 'DeepSeek generic SRAM', '5-bank native SRAM·기존AXI bridge 실제연결·정지/응답보류', 'strict lint·native latency1/3/8×4seed·AXI latency1/3×4seed·RTL변이', 'native12×836거래·AXI8×116read·functional변이4종 검출', 'acc/deepseek_mem/tb/run.py; docs/DEEPSEEK_SRAM_FOUNDATION.md', '부분', 'E82 byteenable·scaleguard·heldresponse·parallelbanks·reset내용보존·burst16/SIZE0..4·DECERR/SLVERR·STOP. source7hash·기존productionquick50/50 OK exit0 delta0', 'generic array/동일clock·macro/ECC/CDC/R0전체frontend/R1/CPU/합성/timing/보드/전체모델 미검증. preliminary lint failure는변이검출제외'),
  # ---- L0 tool check
  ('V-T1', 'L0 도구 점검', '도구', 'xsim 신뢰도 점검(FPU)', '3,896 벡터(정상 범위 + SUB/F2I/비교 + 경계값, numpy IEEE와 RISC-V 규칙 기준)를 FPU RTL과 합성 네트리스트에 입력', '3,896/3,896 일치', 'fpga/xsim/run_fpu_test.sh, run_fpu_verilator.sh', '통과',
   '우회 패치 후 xsim RTL 3896/3896, 네트리스트 3896/3896, Verilator RTL 3896/3896 (11-22의 1,402개 벡터는 패치 전 671/1402)', 'xsim 결과를 믿기 전에 매번 먼저 실행(LESSONS_LEARNED C단계)'),
@@ -55,7 +57,7 @@ ROWS = [
  ('V-I6', 'L2 통합', 'RTL', 'DDR top vs 온칩 top', '같은 이미지를 두 top에서 실행', '덤프 바이트 동일', 'sim_axi_ddr.cpp (chip_axi_ddr_top)', '통과', '8/64 토큰 동일', '지연 모델과 row/bank 모델 포함'),
  ('V-I7', 'L2 통합', '보드 흐름', 'PS 역할 시뮬레이션', 'AXI4-Lite 레지스터 + AXI4 메모리 모델로 보드 흐름 재현', '결과와 CYCLES 일치', 'sim_axi.cpp, sim_axi_ddr.cpp', '통과', '시뮬레이션 일치', '실제 PS/PYNQ는 아님'),
  ('V-I8', 'L2 통합', 'RTL', 'xsim 전체 칩 vs Verilator', 'XPM URAM과 UNISIM 모델로 전체 칩을 xsim에서 실행', '2 MiB 덤프 일치, DONE 도달', 'fpga/xsim/run_xsim.sh', '통과', 'run_cycles 157,433 (sim.cpp 157,437), 덤프 일치', '작업 복사본 우회 패치 2건 필요(docs/XSIM_VS_VERILATOR.md)'),
- ('V-I9', 'L2 통합', '전체', '빠른 회귀 reproduce.sh quick', '50개 비교 항목과 선행 HOLD/host 기준 검사', '50/50 OK', 'reproduce.sh quick', '통과', '2026-12-09 E51: CCACHE_DISABLE=1 기존 production quick50/50 OK, 종료0, 보고된 cycle delta0. 새 DM board top은 별도 P2 시험에서 logits/KV bit-exact. E50/E48/E31 기존 근거 유지', '11-26: acc/chip_axi_top.sv에 DBG_PROBE(기본 0) 추가 후 42/42 OK(약 36분, raw/repro_dbgprobe.out); 이어서 soc_top, soc_chip, chip_axi_top에 디버그 모듈 연결(DM_EN 기본 0, DM_BUILD 없음) 후 42/42 OK(약 28분, 실패 0건, raw/repro_dm.out). 11-25 병합 상태에서도 42/42'),
+ ('V-I9', 'L2 통합', '전체', '빠른 회귀 reproduce.sh quick', '50개 비교 항목과 선행 HOLD/host 기준 검사', '50/50 OK', 'reproduce.sh quick', '통과', '2026-12-15 E82: CCACHE_DISABLE=1 기존 production quick50/50 OK, 종료0, 보고된 cycle delta0. 신규 SRAM subsystem은 별도 native/AXI 시험이며 production 미통합. E80/E51 과거 근거 유지', '11-26: acc/chip_axi_top.sv에 DBG_PROBE(기본 0) 추가 후 42/42 OK(약 36분, raw/repro_dbgprobe.out); 이어서 soc_top, soc_chip, chip_axi_top에 디버그 모듈 연결(DM_EN 기본 0, DM_BUILD 없음) 후 42/42 OK(약 28분, 실패 0건, raw/repro_dm.out). 11-25 병합 상태에서도 42/42'),
  # ---- numerics
  ('V-N1', 'L2 통합', '수치', 'int8 정확도', 'fp32 대비 nll과 argmax 일치율 측정', '제안: nll_delta ≤0.01, argmax ≥0.97', 'w8/eval_w8.py, quant/', '미정', '측정 nll_delta +0.0023, argmax 0.987', '합격 기준은 사용자 결정 대기'),
  # ---- performance

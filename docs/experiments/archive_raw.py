@@ -27,6 +27,11 @@ MAX = 200_000
 
 # exact file name or prefix (ending with *) -> description. Only what is known for sure; everything else is listed without one.
 DESC = {
+    'deepseek_sram_roles_e81.out': 'E81 selected SRAM role review:62 roles446960B,8 MB/MiB options,40 conditional handoff/prefetch cases,10 semantic source mutations and overlap rejection; not full-chip/PHY/macro proof',
+    'deepseek_native_sram_e82.out': 'E82 generic native SRAM RTL:12 latency/seed runs836transactions each,8 actual AXI bridge+SRAM joint runs116reads each,4 functional RTL mutations; no macro/ECC/SoC/timing proof',
+    'deepseek_native_sram_mutation_lint_e82.out': 'E82 preliminary BE/GUARD/legacy ADDR32 mutation compile/lint failures, excluded from functional detection counts; final variants use semantic output failures',
+    'deepseek_native_sram_define_lint_e82.out': 'E82 strict Verilator lint with SYNTHESIS define for generic AXI SRAM subsystem; elaboration only, no synthesis/macro/timing proof',
+    'deepseek_sram_quick_e82.out': 'E82 existing-production reproduce.sh quick regression; new SRAM subsystem remains standalone',
     'deepseek_dense_e79.out': 'E79 actual FP8/shared32x32 scale, BF16 and FP32/BF16 router RTL:65matrix77tile275rowtile C O0/O2/Fraction;4seed native308/R0joint308,11 semantic RTL mutations; CPU candidates, not GPU or physical timing proof',
     'deepseek_attention_e80.out': 'E80 actual per-head QK/online64/BF16 probability/AV/sink/divide RTL:21cases1233BF16,4seed84head,9semantic RTL mutations; fdlibm CPU candidate, host den differences retained, no GPU/DDR/SoC/timing proof',
     'deepseek_extended_quick_e80.out': 'E79/E80 existing-production reproduce.sh quick50/50 OK exit0 reported cycle delta0; new standalone dense/attention tops not production-integrated',

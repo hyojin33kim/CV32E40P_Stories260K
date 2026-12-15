@@ -6,13 +6,13 @@
 
 ## 1. 요약
 
-전체 113개: 통과 55, 부분 48, 미실행 8, 미정 1, 제외 1
+전체 115개: 통과 55, 부분 50, 미실행 8, 미정 1, 제외 1
 
 | 단계 | 통과 | 부분 | 미실행 | 미정 | 제외 |
 |---|---|---|---|---|---|
-| L0 도구 점검 | 3 | 40 | 0 | 0 | 0 |
+| L0 도구 점검 | 3 | 41 | 0 | 0 | 0 |
+| L2 통합 | 23 | 1 | 0 | 1 | 0 |
 | L1 단위 | 6 | 3 | 0 | 0 | 0 |
-| L2 통합 | 23 | 0 | 0 | 1 | 0 |
 | L3 타이밍 | 6 | 1 | 0 | 0 | 1 |
 | L4 합성 후 | 0 | 0 | 1 | 0 | 0 |
 | L5 보드 | 0 | 2 | 5 | 0 | 0 |
@@ -32,6 +32,7 @@
 
 | ID | 분류 | 점검 항목 | 방법 / 자극 | 합격 기준 | 실행 위치 | 상태 | 근거 | 비고 |
 |---|---|---|---|---|---|---|---|---|
+| V-DP49 | Profile SRAM 선택 역할 | E43 수명에서 현행 E80/weight 역할 분리·선택 용량 재산정 | 독립 live-pair overlap·단위·span·소스변이 | 62역할/446960B·용량8안·handoff40안·변이10종·overlap거부 | prof/check_deepseek_sram_foundation.py; docs/DEEPSEEK_SRAM_FOUNDATION.md | 부분 | E81 attention72576B·weight33024B,중복/단위guard. h100us/B89.6GBs가정 named18469360B;실h unknown/source6hash | 선택 장부이며 실제model schedule/전체chip peak/제품SRAM용량/macro/ECC/처리율 미확정 |
 | V-T1 | 도구 | xsim 신뢰도 점검(FPU) | 3,896 벡터(정상 범위 + SUB/F2I/비교 + 경계값, numpy IEEE와 RISC-V 규칙 기준)를 FPU RTL과 합성 네트리스트에 입력 | 3,896/3,896 일치 | fpga/xsim/run_fpu_test.sh, run_fpu_verilator.sh | 통과 | 우회 패치 후 xsim RTL 3896/3896, 네트리스트 3896/3896, Verilator RTL 3896/3896 (11-22의 1,402개 벡터는 패치 전 671/1402) | xsim 결과를 믿기 전에 매번 먼저 실행(LESSONS_LEARNED C단계) |
 | V-T2 | 도구 | 시뮬레이션 환경 빌드 | CPU, CPU 프로파일러, SoC 시뮬레이터 빌드 | 빌드 성공 | reproduce.sh 첫 단계 | 통과 | reproduce.sh quick 42/42 | Ubuntu 24.04, verilator 5.038, riscv64 gcc + picolibc |
 | V-T3 | 도구 | 시험이 틀림을 잡는지(변이 시험) | 기대값 또는 RTL을 일부러 훼손한 뒤 단위 시험 실행 | 불일치가 검출됨 | w8/test_w8_gemv.c, w8/run_test_w8.py | 통과 | 불일치 1,019건 검출 | 새 단위 시험을 추가할 때마다 반복 |
@@ -76,24 +77,11 @@
 | V-DP6 | Profile C 수치 기준 | global softmax·순차 AV carry의 chunk별 상태 보존 | python3 prof/check_deepseek_attention_contract.py; 비분할/분할 C O2/O0, 640행64-head 및 odd chunk, E33 host/dump 교차 | 정상35+host 교차9 bit-exact, 소스 변이9종 검출, 잘못된 입력10종 거부 | prof/deepseek_attention_reference.c, deepseek_attention_chunked.c, check_deepseek_attention_contract.py | 부분 | E35: 정상35/35, E33 host9/9, 보관 E33 dump1건 일치(새 RTL 아님), 변이9/9, 입력거부10종. output/SUM 전 비트 일치 | host C 합성 FP32 Option A만 확인. 실제모델·저정밀도·RTL carry/global softmax·SRAM group 배치·성능·면적/전력/보드 미검증. quick이번미실행(E31 이전근거) |
 | V-DP5 | Profile 계산 | 512/640행·64-head SRAM 및 공급/분할 비용 산정 | python3 prof/check_deepseek_attention_sizing.py; dtype/group/buffer/score spill sweep, E29/E33 교차, 분할 수치 반례 | 용량288·cycle 기본항486조합, 소스 변이5종 검출, 집계·scale·spill·carry 검사 | prof/deepseek_attention_sizing.py, check_deepseek_attention_sizing.py | 부분 | E34 계산 검증 완료. 640행 group8 단일112.69 KiB, group16 이중196.88 KiB. 512+128 AV 부분합 재결합의 FP32 반례7 vs0 | 산술 검사만 수행. 실제640행·64-head·dtype 정확도·carry/global softmax·gather/decode/overlap·면적/전력/보드 미검증. cycle은 비용 누락을 명시한 하한/기본항이며 전체 token/s가 아님 |
 
-### L1 단위
-
-| ID | 분류 | 점검 항목 | 방법 / 자극 | 합격 기준 | 실행 위치 | 상태 | 근거 | 비고 |
-|---|---|---|---|---|---|---|---|---|
-| V-DP48 | DeepSeek attention RTL 후보 | per-head latentKV QK·online64 softmax·BF16 probability·AV·sink/divide | fdlibm C O0/O2·host/Python독립비교·실제RTL4stall seeds·RTL변이 | 21head/1233BF16·4seed84head·stop9/invalid10/fault3·변이9검출 | acc/deepseek_attention/tb/run.sh; docs/DEEPSEEK_DENSE_ATTENTION_RTL.md | 부분 | E80 dim512/localKV640·empty/mask/dupe/tileboundary·sourcehashJSON. 선택BF16 host/Python차이0, FP32den host상대차max1.0084e-7·새허용오차승인아님 | fdlibm/직렬CPU후보·R02/GPU/전체모델/멀티head dispatch/globalKV주소lowering/실SRAM/DDR/SoC/합성/timing/tps미검증. vector native응답은실DDRBW아님. productionquick50/50 별도 |
-| V-DP47 | DeepSeek dense multi-format RTL 후보 | FP8 shared32x32scale·BF16matrix·FP32/BF16router 및 R0연결 | 기존C O0/O2·Fraction·77tile4seed native/R0연결·RTL변이 | 65matrix/77tile/275rowtile·native308/R0joint308·변이11검출 | acc/deepseek_r1/tb_dense/run.sh; docs/DEEPSEEK_DENSE_ATTENTION_RTL.md | 부분 | E79 fullN scale stride·row32block·BF16bank512page·routerFP32보존·K512partial/lineage·snapshot·hold/stop/epoch2·header축소전guard 검증. productionquick50/50 OK exit0 delta0 | scalarCPU후보이며R02/GPU/최종정책/전체모델/SoC/실SRAM/DDR/CDC/합성/timing/tps미검증. MATRIX_JOB ABI/activationquantizer/DMA 미구현. 기존FP4/production불변 |
-| V-DP46 | DeepSeek 산술 RTL 후보 | FP8×expanded-FP4 K32 FP32 MUL/ADD·두scale·partial·최종BF16 RNE | C O0/O2·독립Fraction·실제RTL/loader연결·stall4seed·semantic RTL변이 | 단독279/4234행·product4064·stop48/invalid8·joint128/tile128·변이9검출 | acc/deepseek_r1/tb_math/run.sh; docs/DEEPSEEK_MATRIX_ARITHMETIC_RTL.md | 부분 | E78 실제FPnew FP32 unit공유·FMA없음·scale0subnormal/overflow/underflow·K512checkpoint·hold/stop/fault검증·source42hash·productionquick50/50 OK exit0 delta0 | E72 CPU후보의RTL화이며R02/원본GPU/정책채택/전체모델/다른matrix·attention/물리SRAM/DDR/SoC/합성/timing/성능은미검증. NaN분류만일치·payload제외. productionquick별도·새top통합아님 |
-| V-U1 | RTL | VFU(expf, softmax, SiLU, 나눗셈, 나눗셈+softmax) | RISC-V 소프트웨어 결과와 비교. 7개 명령 전부, softmax 계열 벡터 길이 1, 2, 8, 512와 무작위 1~512 포함. 규모는 quick/standard/full로 선택 | 비트 단위 일치 | vfu/run_test.py (reproduce.sh) | 통과 | PR #3 기록: 1.31M 벡터 불일치 0 | quick은 작은 규모만 재실행. 이번 세션에서 1.31M을 다시 돌리지는 않음 |
-| V-U2 | RTL | exp2 RTL vs C 모델 (입력 전체 2^32) | vfu_exp2의 32비트 입력 패턴 전부(inf, NaN 포함, 4,294,967,296개)를 한 cycle에 하나씩 넣고 5 cycle 뒤 출력을 C 모델 exp2q_bits와 비트 비교 | 불일치 0 | acc/tb_exp2/run.sh (Verilator), opta/exp2q.h | 통과 | 4개 구간(0x00000000~0x3fffffff, 0x40000000~0x7fffffff, 0x80000000~0xbfffffff, 0xc0000000~0xffffffff) 모두 1,073,741,824개 불일치 0, 합계 4,294,967,296개(구간당 약 1분 15초) | C 모델과의 일치이며, 모델이 수학적 2^y에 얼마나 가까운지(정확도)는 별개(opta/test_exp2q.c, reproduce.sh의 exp2_accuracy.txt). 입력을 연속으로 넣는 경우만 시험(정지, 리셋 중간은 아님). vfu_exp2 단독이며 VFU 안에서 앞단과 연결된 경우는 V-U1이 확인. 실험 E12 |
-| V-U3 | RTL | GEMV 모드 D(int8 가중치, 행별 scale) 무작위 시험 | 무작위 행렬과 scale, 모드 D 실행 후 C 기준과 비교 | 불일치 0 | w8/test_w8_gemv.c, w8/run_test_w8.py | 통과 | 366건 불일치 0 (이어서 355건, 14건 추가 시험) | fmul+fadd, FMA 미사용 기준 |
-| V-U4 | RTL | 15M 크기 GEMV(버퍼 1024) | 15M 모델 행렬 크기로 GEMV 실행 | 일치 | w8/test_w8_gemv.c (BIGLAYOUT) | 통과 | 기록된 세션 결과 | 15M 전체 모델이 아니라 GEMV 한 형태만 확인 |
-| V-U5 | RTL | pre-tiled 가중치 모드(CTRL bit2) | w8/pretile.py로 재배열한 가중치로 모드 A, D 실행 | 일치 | w8/test_w8_gemv.c (tiled run), w8/pretile.py | 통과 | 기록된 세션 결과 | DDR top에서의 버스트 효과는 V-P3 |
-| V-U6 | RTL | AXI 외부 읽기 master(axi_ext_rd) | DDR top 시뮬레이션으로 가중치를 DDR에서 읽음(지연 있는 메모리 모델) | 온칩 결과와 바이트 동일 | sim_axi_ddr.cpp, acc/S5B_DDR_AXI.md | 통과 | 8/64 토큰 동일 | 단독 단위 시험이 아니라 DDR top 통합 시험으로 확인 |
-
 ### L2 통합
 
 | ID | 분류 | 점검 항목 | 방법 / 자극 | 합격 기준 | 실행 위치 | 상태 | 근거 | 비고 |
 |---|---|---|---|---|---|---|---|---|
+| V-DP50 | DeepSeek generic SRAM | 5-bank native SRAM·기존AXI bridge 실제연결·정지/응답보류 | strict lint·native latency1/3/8×4seed·AXI latency1/3×4seed·RTL변이 | native12×836거래·AXI8×116read·functional변이4종 검출 | acc/deepseek_mem/tb/run.py; docs/DEEPSEEK_SRAM_FOUNDATION.md | 부분 | E82 byteenable·scaleguard·heldresponse·parallelbanks·reset내용보존·burst16/SIZE0..4·DECERR/SLVERR·STOP. source7hash·기존productionquick50/50 OK exit0 delta0 | generic array/동일clock·macro/ECC/CDC/R0전체frontend/R1/CPU/합성/timing/보드/전체모델 미검증. preliminary lint failure는변이검출제외 |
 | V-I1 | RISC-V | G0 HOLD 회귀 | 저장된 ELF를 ctx 1/128/512로 CPU sim, SoC sim, chip sim 3곳에서 실행 | 덤프가 기준과 바이트 동일(cycle 워드 제외) | reproduce.sh G0 단계 | 통과 | 9건 OK (quick 42/42에 포함) | RTL을 바꿀 때마다 실행 |
 | V-I2 | RISC-V | 호스트 기준 C vs llama2.c | llama2.c와 512 step 정확도 비교 | 정확도 일치 | reproduce.sh Option A | 통과 | reproduce.sh quick 42/42에 포함 | 이번 세션에서 개별 수치 재확인은 안 함 |
 | V-I3 | RISC-V | 단일 step 프로파일 | SW 기준과 오프로딩 단계별 cycle 및 결과 | 결과 일치 | reproduce.sh 프로파일 단계 | 통과 | quick 42/42에 포함 |  |
@@ -102,7 +90,7 @@
 | V-I6 | RTL | DDR top vs 온칩 top | 같은 이미지를 두 top에서 실행 | 덤프 바이트 동일 | sim_axi_ddr.cpp (chip_axi_ddr_top) | 통과 | 8/64 토큰 동일 | 지연 모델과 row/bank 모델 포함 |
 | V-I7 | 보드 흐름 | PS 역할 시뮬레이션 | AXI4-Lite 레지스터 + AXI4 메모리 모델로 보드 흐름 재현 | 결과와 CYCLES 일치 | sim_axi.cpp, sim_axi_ddr.cpp | 통과 | 시뮬레이션 일치 | 실제 PS/PYNQ는 아님 |
 | V-I8 | RTL | xsim 전체 칩 vs Verilator | XPM URAM과 UNISIM 모델로 전체 칩을 xsim에서 실행 | 2 MiB 덤프 일치, DONE 도달 | fpga/xsim/run_xsim.sh | 통과 | run_cycles 157,433 (sim.cpp 157,437), 덤프 일치 | 작업 복사본 우회 패치 2건 필요(docs/XSIM_VS_VERILATOR.md) |
-| V-I9 | 전체 | 빠른 회귀 reproduce.sh quick | 50개 비교 항목과 선행 HOLD/host 기준 검사 | 50/50 OK | reproduce.sh quick | 통과 | 2026-12-09 E51: CCACHE_DISABLE=1 기존 production quick50/50 OK, 종료0, 보고된 cycle delta0. 새 DM board top은 별도 P2 시험에서 logits/KV bit-exact. E50/E48/E31 기존 근거 유지 | 11-26: acc/chip_axi_top.sv에 DBG_PROBE(기본 0) 추가 후 42/42 OK(약 36분, raw/repro_dbgprobe.out); 이어서 soc_top, soc_chip, chip_axi_top에 디버그 모듈 연결(DM_EN 기본 0, DM_BUILD 없음) 후 42/42 OK(약 28분, 실패 0건, raw/repro_dm.out). 11-25 병합 상태에서도 42/42 |
+| V-I9 | 전체 | 빠른 회귀 reproduce.sh quick | 50개 비교 항목과 선행 HOLD/host 기준 검사 | 50/50 OK | reproduce.sh quick | 통과 | 2026-12-15 E82: CCACHE_DISABLE=1 기존 production quick50/50 OK, 종료0, 보고된 cycle delta0. 신규 SRAM subsystem은 별도 native/AXI 시험이며 production 미통합. E80/E51 과거 근거 유지 | 11-26: acc/chip_axi_top.sv에 DBG_PROBE(기본 0) 추가 후 42/42 OK(약 36분, raw/repro_dbgprobe.out); 이어서 soc_top, soc_chip, chip_axi_top에 디버그 모듈 연결(DM_EN 기본 0, DM_BUILD 없음) 후 42/42 OK(약 28분, 실패 0건, raw/repro_dm.out). 11-25 병합 상태에서도 42/42 |
 | V-N1 | 수치 | int8 정확도 | fp32 대비 nll과 argmax 일치율 측정 | 제안: nll_delta ≤0.01, argmax ≥0.97 | w8/eval_w8.py, quant/ | 미정 | 측정 nll_delta +0.0023, argmax 0.987 | 합격 기준은 사용자 결정 대기 |
 | V-P1 | 성능 | 성능 카운터(gemv busy, vfu busy, acc stall, 읽은 line, tq_full, eq_max) | 카운터 레지스터 읽기 | 값이 시뮬레이션 모델과 일치 | acc/chip_axi_top.sv (0x200_0020..0x34) | 통과 | 구현과 시뮬레이션 확인 | 보드에서의 읽기는 미실행 |
 | V-P2 | 성능 | DRAM 지연과 row/bank 영향 | SIM_ROWBANK=1 (page, map, core MHz 환경변수) | 영향을 정량화 | sim_axi_ddr.cpp | 통과 | 단일 타일 영향 2% 이하 | 두 master가 동시에 접근하는 경우는 미시험 |
@@ -118,6 +106,20 @@
 | V-N4 | 수치 | 15M의 Option A 수치(exp2q softmax/SiLU)와 숨은 260K 상수 OPTA_K | python3 m15/eval15.py stories15M.bin 255 k48 (대조: 인자 없이) | Option A가 fp32와 같음(nll_delta 약 0) | m15/make_opta15.py, opta/exp2q.h | 통과 | OPTA_K가 260K 값이면 nll_delta +0.7718, argmax 0.644(실패). head_size 48 값이면 +0.0000, 1.000, 로짓 상대 L2 약 0(통과). 하드웨어 구성(Option A + int8, K48): +0.0008, 0.995 | 펌웨어 상수만 바꾸면 되고 RTL 변경은 없음(OPTA_K는 VFU의 런타임 스칼라). vfu_exp2 RTL의 [-8, -0.5] 밖 범위 동작과 15M의 softmax 인자 범위는 미확인. 호스트 모델 결과이며 RISC-V나 RTL 실행은 아님 |
 | V-P4 | DDR | 로짓을 DDR 배열에 남기는 청크 분류기(-DLOGITS_DDR), 260K | P2_LOGITS=1 python3 acc/tb_p2/run_p2.py 1 128 512 | 로짓과 KV가 기존 결과와 비트 일치, 변이에서 실패 | gen/firmware_gen.c, acc/tb_p2/run_p2.py | 통과 | 세 컨텍스트 로짓 일치, KV 차이 0/10, 변이(LOGB 어긋남)는 실패, 사이클 +4.8 %(ctx 1) ~ +2.0 %(ctx 512) | W8 청크 매크로는 실행하지 않음. 15M 비용은 외삽(어휘 32000: 토큰당 약 52만 사이클, 미측정) |
 | V-P5 | DDR | int8(W8) 청크 분류기와 DDR 로짓 배열, 260K | python3 acc/tb_p2/run_p5_w8.py 1 128 | 한 번 호출 결과와 로짓 비트 일치, 변이에서 실패 | gen/firmware_gen.c, acc/tb_p2/run_p5_w8.py | 통과 | ctx 1과 128 로짓 일치, LCH=96(나머지 청크)도 일치, 변이는 실패, 사이클 +3.7~5.1 % | 기준은 같은 펌웨어의 한 번 호출 결과(호스트 모델 아님). ctx 512와 15M은 미실행 |
+
+### L1 단위
+
+| ID | 분류 | 점검 항목 | 방법 / 자극 | 합격 기준 | 실행 위치 | 상태 | 근거 | 비고 |
+|---|---|---|---|---|---|---|---|---|
+| V-DP48 | DeepSeek attention RTL 후보 | per-head latentKV QK·online64 softmax·BF16 probability·AV·sink/divide | fdlibm C O0/O2·host/Python독립비교·실제RTL4stall seeds·RTL변이 | 21head/1233BF16·4seed84head·stop9/invalid10/fault3·변이9검출 | acc/deepseek_attention/tb/run.sh; docs/DEEPSEEK_DENSE_ATTENTION_RTL.md | 부분 | E80 dim512/localKV640·empty/mask/dupe/tileboundary·sourcehashJSON. 선택BF16 host/Python차이0, FP32den host상대차max1.0084e-7·새허용오차승인아님 | fdlibm/직렬CPU후보·R02/GPU/전체모델/멀티head dispatch/globalKV주소lowering/실SRAM/DDR/SoC/합성/timing/tps미검증. vector native응답은실DDRBW아님. productionquick50/50 별도 |
+| V-DP47 | DeepSeek dense multi-format RTL 후보 | FP8 shared32x32scale·BF16matrix·FP32/BF16router 및 R0연결 | 기존C O0/O2·Fraction·77tile4seed native/R0연결·RTL변이 | 65matrix/77tile/275rowtile·native308/R0joint308·변이11검출 | acc/deepseek_r1/tb_dense/run.sh; docs/DEEPSEEK_DENSE_ATTENTION_RTL.md | 부분 | E79 fullN scale stride·row32block·BF16bank512page·routerFP32보존·K512partial/lineage·snapshot·hold/stop/epoch2·header축소전guard 검증. productionquick50/50 OK exit0 delta0 | scalarCPU후보이며R02/GPU/최종정책/전체모델/SoC/실SRAM/DDR/CDC/합성/timing/tps미검증. MATRIX_JOB ABI/activationquantizer/DMA 미구현. 기존FP4/production불변 |
+| V-DP46 | DeepSeek 산술 RTL 후보 | FP8×expanded-FP4 K32 FP32 MUL/ADD·두scale·partial·최종BF16 RNE | C O0/O2·독립Fraction·실제RTL/loader연결·stall4seed·semantic RTL변이 | 단독279/4234행·product4064·stop48/invalid8·joint128/tile128·변이9검출 | acc/deepseek_r1/tb_math/run.sh; docs/DEEPSEEK_MATRIX_ARITHMETIC_RTL.md | 부분 | E78 실제FPnew FP32 unit공유·FMA없음·scale0subnormal/overflow/underflow·K512checkpoint·hold/stop/fault검증·source42hash·productionquick50/50 OK exit0 delta0 | E72 CPU후보의RTL화이며R02/원본GPU/정책채택/전체모델/다른matrix·attention/물리SRAM/DDR/SoC/합성/timing/성능은미검증. NaN분류만일치·payload제외. productionquick별도·새top통합아님 |
+| V-U1 | RTL | VFU(expf, softmax, SiLU, 나눗셈, 나눗셈+softmax) | RISC-V 소프트웨어 결과와 비교. 7개 명령 전부, softmax 계열 벡터 길이 1, 2, 8, 512와 무작위 1~512 포함. 규모는 quick/standard/full로 선택 | 비트 단위 일치 | vfu/run_test.py (reproduce.sh) | 통과 | PR #3 기록: 1.31M 벡터 불일치 0 | quick은 작은 규모만 재실행. 이번 세션에서 1.31M을 다시 돌리지는 않음 |
+| V-U2 | RTL | exp2 RTL vs C 모델 (입력 전체 2^32) | vfu_exp2의 32비트 입력 패턴 전부(inf, NaN 포함, 4,294,967,296개)를 한 cycle에 하나씩 넣고 5 cycle 뒤 출력을 C 모델 exp2q_bits와 비트 비교 | 불일치 0 | acc/tb_exp2/run.sh (Verilator), opta/exp2q.h | 통과 | 4개 구간(0x00000000~0x3fffffff, 0x40000000~0x7fffffff, 0x80000000~0xbfffffff, 0xc0000000~0xffffffff) 모두 1,073,741,824개 불일치 0, 합계 4,294,967,296개(구간당 약 1분 15초) | C 모델과의 일치이며, 모델이 수학적 2^y에 얼마나 가까운지(정확도)는 별개(opta/test_exp2q.c, reproduce.sh의 exp2_accuracy.txt). 입력을 연속으로 넣는 경우만 시험(정지, 리셋 중간은 아님). vfu_exp2 단독이며 VFU 안에서 앞단과 연결된 경우는 V-U1이 확인. 실험 E12 |
+| V-U3 | RTL | GEMV 모드 D(int8 가중치, 행별 scale) 무작위 시험 | 무작위 행렬과 scale, 모드 D 실행 후 C 기준과 비교 | 불일치 0 | w8/test_w8_gemv.c, w8/run_test_w8.py | 통과 | 366건 불일치 0 (이어서 355건, 14건 추가 시험) | fmul+fadd, FMA 미사용 기준 |
+| V-U4 | RTL | 15M 크기 GEMV(버퍼 1024) | 15M 모델 행렬 크기로 GEMV 실행 | 일치 | w8/test_w8_gemv.c (BIGLAYOUT) | 통과 | 기록된 세션 결과 | 15M 전체 모델이 아니라 GEMV 한 형태만 확인 |
+| V-U5 | RTL | pre-tiled 가중치 모드(CTRL bit2) | w8/pretile.py로 재배열한 가중치로 모드 A, D 실행 | 일치 | w8/test_w8_gemv.c (tiled run), w8/pretile.py | 통과 | 기록된 세션 결과 | DDR top에서의 버스트 효과는 V-P3 |
+| V-U6 | RTL | AXI 외부 읽기 master(axi_ext_rd) | DDR top 시뮬레이션으로 가중치를 DDR에서 읽음(지연 있는 메모리 모델) | 온칩 결과와 바이트 동일 | sim_axi_ddr.cpp, acc/S5B_DDR_AXI.md | 통과 | 8/64 토큰 동일 | 단독 단위 시험이 아니라 DDR top 통합 시험으로 확인 |
 
 ### L3 타이밍
 

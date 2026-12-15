@@ -1,0 +1,56 @@
+{
+  "summary": {
+    "kind": "selected_role_review_not_full_chip",
+    "pools": {
+      "attention": 72576,
+      "code": 65536,
+      "control": 8192,
+      "matrix": 2560,
+      "shared": 224112,
+      "tp": 40960,
+      "weight": 33024
+    },
+    "selected_bytes": 446960,
+    "attention_named_bytes": 72576,
+    "removed_legacy_names": [
+      "attention_continuation",
+      "attention_scores_fp32",
+      "attention_sum",
+      "engine_av",
+      "engine_query",
+      "kv_expanded_fp32",
+      "kv_ingress",
+      "matrix_partial_fp32",
+      "weight_bf16",
+      "weight_fp32",
+      "weight_fp4_raw",
+      "weight_fp8"
+    ],
+    "capacity_selected": false,
+    "full_chip_verified": false
+  },
+  "role_count": 62,
+  "capacity_options": 8,
+  "handoff_sensitivity_rows": 40,
+  "mutations": [
+    "KV_ARRAY",
+    "SCALE_BANK",
+    "UNITS",
+    "FIT_CLAIM",
+    "POOL_SUM",
+    "LEGACY_ALIAS",
+    "BLACKOUT",
+    "TP_DOUBLECOUNT",
+    "ACTUAL_H",
+    "PHY_CLAIM"
+  ],
+  "source_hashes": {
+    "prof/deepseek_sram_foundation.py": "224e9c73c6dbaa08cba9cdffe65a4ab5e1daf9f145aba2d4040a57f7b9275f39",
+    "prof/check_deepseek_sram_foundation.py": "3a9d77e931fcb6f7fc04aae3ab4fe32a8f0d521298312d2c6cdb97d3369f5977",
+    "prof/deepseek_buffer_map.py": "ed734014f0d6f03e219c90450a0c1b4414f4912b455adfc6c6be74564d1c5a2f",
+    "prof/deepseek_budget.py": "9fed5befcac8f4809ccb9e5d61d7fac7da53afdbf8cf986a9043612783abe374",
+    "prof/deepseek_attention_sizing.py": "30af10571d264bb9dd627d0a741bb032a6217f48b573c41f6d81cf5423462cc9",
+    "prof/deepseek_source_audit.py": "355cbc716acf13eacf4d4fa56f87c3f0a29fcfaac7369c862169aa939fc39e11"
+  },
+  "actual_sram_or_model_verified": false
+}

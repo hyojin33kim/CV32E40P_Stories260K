@@ -873,6 +873,27 @@ EXPERIMENTS.append(dict(
  impact='V-DP48부분·attentionRTL/fixture/semanticmutation/JSON·raw·문서/검증표/엑셀/인계. R02/정책채택/P5/V-G6·공유DDR물리gate유지. 기존production불변·quick은새attention top통합회귀아님.',
  raw='deepseek_attention_e80.out; deepseek_extended_quick_e80.out'))
 
+EXPERIMENTS.append(dict(
+ id='E81',date='2026-12-15',topic='SRAM 수명·선택 역할 재산정과 MB/MiB 후보 검토',
+ purpose='로드맵3: 과거 group8 two-pass 장부와 현재 online64 저장체를 중복 없이 분리하고 SRAM port/macro 검토 기반을 만든다.',
+ setup='기준1a1aa09, feature/deepseek-sram-foundation. E43 qo_logits_external/group8/M16/1buffer/1copy/aux의 비weight 수명 재사용, 과거attention역할 제거·현행 named arrays/weight/제안code·queue·TP 별도pool.',
+ result='62역할·poolspan합446960B(shared224112/attention72576/weight33024/matrix2560/code65536/control8192/TP40960).16/32/64/128 MB/MiB8안·handoff민감도40안. h100us/B89.6GBs가정 named18469360B로16MB/MiB초과. live-overlap거부·semantic source변이10종·source6hash.',
+ observation='alias는같은pool·수명비중첩시에만허용. 다른pool은별도저장. 과거weight/2passattention을제거후실E80 namedarrays로대체. code64KiB/queue32개/TPpayload2벌은제안예약. E75민감도에서는2벌을먼저빼고6P+blackoutprefetch로교체하여중복방지;실제h min/max null·PHY false.',
+ opinion='선택장부가작다는이유로16MB제품안을확정하지않는다. 아직전체FW/consumer/control/lookup/TP workspace/macro packing·ECC를닫지못했다. MB와MiB·selected-fit과whole-chip-fit을분리하는것이핵심.',
+ caveat='runtime/model trace·전체chip peak·제품용량선택·SRAMmacro/port/ECC/STA/area/power/성능미검증. 기존 E43schedule은제안이며현재RTL이실행한다는뜻아님.',
+ impact='V-DP49부분. role/options CSV·summary/run JSON·SRAM문서와4번자사PHY자료gate정리. GPU/R02·SRAM용량/단위·PHY실제지원미정유지. 새다운로드/외부게시없음.',
+ raw='deepseek_sram_roles_e81.out'))
+EXPERIMENTS.append(dict(
+ id='E82',date='2026-12-15',topic='공통 native SRAM backend와 AXI bridge 실제저장체 연결 RTL',
+ purpose='로드맵3의 SRAM기능기준을 실제byte commit/held response/bounds와 기존AXI bridge에 연결해 검증한다.',
+ setup='기준1a1aa09, feature/deepseek-sram-foundation. 신규 sram_word_port/native_weight_sram/native_weight_store, 기존E69 bridge불변.32bit 4x8KiB+256B·reset없는array·param latency·ECC없음. strict -Wall Verilator 및 SYNTHESIS define lint(elaboration만, 실제합성아님).',
+ result='native latency1/3/8×4seed=12runs 각836거래. 실제AXI bridge+SRAM latency1/3×4seed=8runs 각116read. BE/GUARD/HOLD/AXI_QUIET functional RTL변이4종 검출·source7hash. 기존production quick50/50 OK·exit0·보고cycle delta0, 새SRAM의production통합시험은아님.',
+ observation='byteenable/BE0·경계word·scale64..2047거부·5bank동시pending/역순response·heldresponse중동일bank재수락금지·drainedreset후내용보존·multihotfault. AXISIZE0..4/burst16/W-before-AW·heldB/R·permission·64bitlowalias/extent guard·STOP. 저장체는실RTL이며C++는입력/독립byteoracle만수행.',
+ opinion='FPGAprimitive없는공통저장체기능경계를마련했다. 기존sram_dp는합성시XPM을사용하므로그대로ASIC공통macro로보지않는다. macro/ECC와전체chip통합은별도다.',
+ caveat='최초BE/GUARD/기존ADDR32변이는unused-input lint로중단되어검출로세지않음; 최종semantic변이로대체·preliminaryraw보존. 동일clockgenericarray이며ASICmacro/ECC/CDC/STA/timing/면적/전력/보드/전체모델·R0전체frontend/R1/CPU연결미검증.',
+ impact='V-DP50부분. RTL3+TB/runner·JSON·raw·검증표/엑셀/인계. 기존production/firmware/DM/FPGA경로불변. 4번은자사IP top/version/filelist·DRAM/CK자료가필요하며자료없이physicalbinding구현/5~10완료선언금지.',
+ raw='deepseek_native_sram_e82.out; deepseek_native_sram_mutation_lint_e82.out; deepseek_native_sram_define_lint_e82.out; deepseek_sram_quick_e82.out'))
+
 # experiments before 11-22: details are in these documents / raw files, not re-summarized here
 EARLIER = [
  ('P1: 보드 통합, 타이밍 마진, 성능 측정', 'docs/P1_REPORT.md'),
