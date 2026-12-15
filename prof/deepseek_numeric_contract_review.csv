@@ -1,0 +1,15 @@
+id,operation_inputs,multiply_accumulation_order,scale_output_conversion,implementation_and_open_gates,GPU_verified,policy_adopted
+N01,"FP8×FP4: X=E4M3, W=E2M1-expanded E4M3",row마다 K 증가 순서. K32 raw +0에서 separate FP32 MUL→ADD,raw→activation E8M0→row/K32 weight E8M0→FP32 outer partial. 최종 K에서만 BF16,E78 RTL/CPU 후보. GPU reduction/scale 재결합·FTZ 미대조,false,false
+N02,FP8×FP8: X/W=E4M3,"K32마다 raw +0, separate FP32 MUL→ADD",activation K32 scale→weight 32행×32K 공유 scale→FP32 outer partial→최종 BF16,E79 fmt0. FP4 row scale과 호환 불가. GPU GEMM 미대조,false,false
+N03,BF16×BF16 matrix,FP32로 확장한 뒤 K 증가 순서 MUL→ADD. K32에서도 total 유지,"quant scale 없음. K512 checkpoint FP32 유지, 최종 K에서 BF16",E79 fmt1. GPU BF16 GEMM reduction/FMA 미대조,false,false
+N04,router FP32×BF16,"X FP32 유지, W만 FP32 확장. 전체 K 순서 MUL→ADD","scale 없음, FP32 output/partial 유지. BF16 output 경로 사용 안 함",E79 fmt2. router TopK/tie·원본 matmul 정책 별도,false,false
+N05,attention QK: BF16 Q·latent KV,dimension 증가 순서 FP32 MUL→ADD 후 supplied scale 곱,scale은 caller가 제공하는 finite positive FP32 `1/sqrt(dim)` 후보. score FP32,E80. sqrt 회로 없음. GPU QK/reduction/scale 계산 미대조,false,false
+N06,online64 max·probability·denominator,"64행마다 max 갱신, alpha rescale, probability FP32 합",denominator는 FP32 probability 사용. AV용 probability만 BF16 RNE,E80. block32로 교체 금지; exp/reduce/FTZ 원본 미대조,false,false
+N07,attention AV,"이전 FP32 accumulator×alpha 후, 행 증가 순서 BF16 probability×BF16 latent KV를 FP32 MUL→ADD",QK와 같은 latent KV 사용. output accumulator FP32,E80. 별도 K/V tensor를 받는 범용 attention API 아님,false,false
+N08,sink·divide·attention output,마지막에 `exp(sink−max)`를 denominator에 더함. FP32 divide,sink는 numerator에 기여하지 않음. divide 후 BF16 RNE,기존 `vfu_lane` 실제 exp/subexp/divide 재사용. reciprocal multiply로 대체한 것 아님,false,false
+N09,BF16→FP8 activation quantizer,"group32 absmax, floor1e-4, ceil-power-of-two E8M0 후보",clamp±448/RNE 후보,E40 CPU만 있음. activation quantizer RTL·backend cast 미완료,false,false
+N10,indexer FP4 quantizer,"BF16 group32, floor `6×2^-126`, E8M0 scale 후보",clamp±6/RNE·pack 후보,E40 CPU만 있음. sparse index RTL/FW·원본 cast 미완료,false,false
+N11,compressed KV FP4 quant/dequant,"BF16 group16, floor `6×2^-9`, E4M3 scale 후보",clamp±6/RNE·BF16 dequant; scale overflow 거부,E40 CPU만 있음. E80은 BF16 KV 입력이므로 packed KV decoder 경로 아님,false,false
+N12,norm/RoPE/SiLU/residual/HC,모델별 연산 순서·축·epsilon·cast 경계를 별도 확정해야 함,primitive 존재만으로 전체 tensor 수치 계약을 대신하지 않음,기존 VFU 재사용 후보. DeepSeek graph 연결/원본 동등성 미완료,false,false
+N13,TopK/sparse index/lookup,mask·tie·NaN·ordering·hash와 선택 index를 검증해야 함,값의 오차뿐 아니라 선택 ID·순서의 변경을 관찰,chip 내부 FW/RTL 신규. 후보-only score와 source full-index 차이 미확정,false,false
+N14,tensor-parallel collective,실제 FP32/BF16 reduction·tile 순서·cast/publication 위치 결정 필요,reduce/broadcast 중간 rounding은 local GEMM과 별도 계약,E75 opaque u32 소프트웨어 모델은 floating-point collective 검증 아님,false,false
