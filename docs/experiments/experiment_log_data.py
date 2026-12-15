@@ -894,6 +894,17 @@ EXPERIMENTS.append(dict(
  impact='V-DP50부분. RTL3+TB/runner·JSON·raw·검증표/엑셀/인계. 기존production/firmware/DM/FPGA경로불변. 4번은자사IP top/version/filelist·DRAM/CK자료가필요하며자료없이physicalbinding구현/5~10완료선언금지.',
  raw='deepseek_native_sram_e82.out; deepseek_native_sram_mutation_lint_e82.out; deepseek_native_sram_define_lint_e82.out; deepseek_sram_quick_e82.out'))
 
+EXPERIMENTS.append(dict(
+ id='E83',date='2026-12-15',topic='DDR5 고정 소스 취득·격리 실행과 미통과 smoke 재현',
+ purpose='DDR5 chip-level simulation 우선 결정의 A1 소스경계/도구를 확인하고 A2 최소 controller read/write를 실행한다.',
+ setup='기준9e7daa9, feature/deepseek-ddr5-smoke. 사용자승인100MB cap·저장소밖새tmp/venv. Migen0fb9173/LiteXeadfa2f/LiteDRAM0f1592b, wheel12·Python3.12·기존Verilator5.038. 실제Core/DFII/crossbar→SimPHY→pin DRAM model. x8/native64/32bank/row12/col10, accelerated stage7/1N·CL22/CWL20.',
+ result='네트워크12081477B(JSON포함), source3/wheel12 digest15·설치된주요source4hash확인. offline pip check/RTL생성/빌드 성공. smoke exit1, read16/16불일치(최상위byte0), tINIT2 ERROR1·WARN0. DDR5_functional_verified=false, mutation_proof=false, chip_level_verified=false.',
+ observation='CSR자동이름Python3.12/unsignedreset8d-1/CSRBank없는fielddecode/축소geometryAPbit11잘림을하네스에서보정. 지연21/19+DQSinc1에서는최하위byte불일치, DQSinc2는preambleERROR/Finish. fresh-run runner가단계실패·modelERROR/WARN/Finish·readback불일치를거부. 일부이전셸시도는생성실패후stale executable실행되어최종근거제외.',
+ opinion='A1후보경계와실행환경마련. A2인수미통과이므로 chip AXI/DMA/CPU연결전 CA→model저장byte→DQ→native word를분리해소실위치와초기화순서를확정한다. 현재불일치의직접원인을controller결함으로단정하지않는다.',
+ caveat='reset/MR/training생략fixture이며제대로실행된training검증아님. upstream DFITimingsChecker실제인스턴스없음·독립vendor모델아님·BL32없음. -Wno-fatal warning존재/strictlint미통과. semantic mutation은baseline실패로증명없음. ASICPHY/JEDEC전체timing/AXI128주소64/CPU/FW/DMA/SRAM/chip/보드미검증.',
+ impact='V-DP51부분·A2미통과를정직하게기록. 자체acquire/generate/C++/runner·source/wheel lock·resultJSON·raw·문서추가. 취득원본/생성RTL/binary는Git밖. productionRTL/FW/DM/FPGA불변, 새quick없음(E82직전50/50 exit0 delta0근거유지). 외부게시/push없음.',
+ raw='deepseek_ddr5_e83.out; deepseek_ddr5_smoke_e83.out; deepseek_ddr5_diagnostics_e83.out'))
+
 # experiments before 11-22: details are in these documents / raw files, not re-summarized here
 EARLIER = [
  ('P1: 보드 통합, 타이밍 마진, 성능 측정', 'docs/P1_REPORT.md'),

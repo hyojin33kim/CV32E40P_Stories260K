@@ -6,13 +6,13 @@
 
 ## 1. 요약
 
-전체 115개: 통과 55, 부분 50, 미실행 8, 미정 1, 제외 1
+전체 116개: 통과 55, 부분 51, 미실행 8, 미정 1, 제외 1
 
 | 단계 | 통과 | 부분 | 미실행 | 미정 | 제외 |
 |---|---|---|---|---|---|
 | L0 도구 점검 | 3 | 41 | 0 | 0 | 0 |
 | L2 통합 | 23 | 1 | 0 | 1 | 0 |
-| L1 단위 | 6 | 3 | 0 | 0 | 0 |
+| L1 단위 | 6 | 4 | 0 | 0 | 0 |
 | L3 타이밍 | 6 | 1 | 0 | 0 | 1 |
 | L4 합성 후 | 0 | 0 | 1 | 0 | 0 |
 | L5 보드 | 0 | 2 | 5 | 0 | 0 |
@@ -111,6 +111,7 @@
 
 | ID | 분류 | 점검 항목 | 방법 / 자극 | 합격 기준 | 실행 위치 | 상태 | 근거 | 비고 |
 |---|---|---|---|---|---|---|---|---|
+| V-DP51 | DDR5 controller/model bring-up | 고정 소스 취득·격리 설치·실제 controller/SimPHY/DRAM model 실행 | 100MB cap·archive/wheel SHA256·offline pip check·Verilator·독립 readback | read/write bit-exact·model ERROR/WARN 없음·semantic mutation 검출 | prof/deepseek_ddr5_run.py; docs/DEEPSEEK_DDR5_BRINGUP.md | 부분 | E83 취득12081477B·3revision/12wheel·15digest·설치/생성/빌드 성공. smoke exit1:16/16 최상위byte 불일치·tINIT2 ERROR1. 기능 인수 미통과 | accelerated init·native64·128MiB fixture. 원인 분리 중·mutation 증명 없음·byte mask/AXI128/CPU/FW/chip/JEDEC timing/ASIC PHY/FPGA 미검증. production 불변/E82 quick 근거 유지 |
 | V-DP48 | DeepSeek attention RTL 후보 | per-head latentKV QK·online64 softmax·BF16 probability·AV·sink/divide | fdlibm C O0/O2·host/Python독립비교·실제RTL4stall seeds·RTL변이 | 21head/1233BF16·4seed84head·stop9/invalid10/fault3·변이9검출 | acc/deepseek_attention/tb/run.sh; docs/DEEPSEEK_DENSE_ATTENTION_RTL.md | 부분 | E80 dim512/localKV640·empty/mask/dupe/tileboundary·sourcehashJSON. 선택BF16 host/Python차이0, FP32den host상대차max1.0084e-7·새허용오차승인아님 | fdlibm/직렬CPU후보·R02/GPU/전체모델/멀티head dispatch/globalKV주소lowering/실SRAM/DDR/SoC/합성/timing/tps미검증. vector native응답은실DDRBW아님. productionquick50/50 별도 |
 | V-DP47 | DeepSeek dense multi-format RTL 후보 | FP8 shared32x32scale·BF16matrix·FP32/BF16router 및 R0연결 | 기존C O0/O2·Fraction·77tile4seed native/R0연결·RTL변이 | 65matrix/77tile/275rowtile·native308/R0joint308·변이11검출 | acc/deepseek_r1/tb_dense/run.sh; docs/DEEPSEEK_DENSE_ATTENTION_RTL.md | 부분 | E79 fullN scale stride·row32block·BF16bank512page·routerFP32보존·K512partial/lineage·snapshot·hold/stop/epoch2·header축소전guard 검증. productionquick50/50 OK exit0 delta0 | scalarCPU후보이며R02/GPU/최종정책/전체모델/SoC/실SRAM/DDR/CDC/합성/timing/tps미검증. MATRIX_JOB ABI/activationquantizer/DMA 미구현. 기존FP4/production불변 |
 | V-DP46 | DeepSeek 산술 RTL 후보 | FP8×expanded-FP4 K32 FP32 MUL/ADD·두scale·partial·최종BF16 RNE | C O0/O2·독립Fraction·실제RTL/loader연결·stall4seed·semantic RTL변이 | 단독279/4234행·product4064·stop48/invalid8·joint128/tile128·변이9검출 | acc/deepseek_r1/tb_math/run.sh; docs/DEEPSEEK_MATRIX_ARITHMETIC_RTL.md | 부분 | E78 실제FPnew FP32 unit공유·FMA없음·scale0subnormal/overflow/underflow·K512checkpoint·hold/stop/fault검증·source42hash·productionquick50/50 OK exit0 delta0 | E72 CPU후보의RTL화이며R02/원본GPU/정책채택/전체모델/다른matrix·attention/물리SRAM/DDR/SoC/합성/timing/성능은미검증. NaN분류만일치·payload제외. productionquick별도·새top통합아님 |

@@ -27,6 +27,9 @@ MAX = 200_000
 
 # exact file name or prefix (ending with *) -> description. Only what is known for sure; everything else is listed without one.
 DESC = {
+    'deepseek_ddr5_e83.out': 'E83 pinned DDR5 source acquisition/offline venv/export/build execution; smoke FAILED 16/16 readback, tINIT2 ERROR1; no DDR5/chip/mutation proof',
+    'deepseek_ddr5_smoke_e83.out': 'E83 raw controller/SimPHY/pin DRAM model smoke; 16/16 high-byte mismatch and tINIT2 error; accelerated init, not a passed test',
+    'deepseek_ddr5_diagnostics_e83.out': 'E83 diagnostic excerpts: latency/phase settings change missing-byte location, DQS preamble may Finish; failed baselines, not semantic mutation proof',
     'deepseek_sram_roles_e81.out': 'E81 selected SRAM role review:62 roles446960B,8 MB/MiB options,40 conditional handoff/prefetch cases,10 semantic source mutations and overlap rejection; not full-chip/PHY/macro proof',
     'deepseek_native_sram_e82.out': 'E82 generic native SRAM RTL:12 latency/seed runs836transactions each,8 actual AXI bridge+SRAM joint runs116reads each,4 functional RTL mutations; no macro/ECC/SoC/timing proof',
     'deepseek_native_sram_mutation_lint_e82.out': 'E82 preliminary BE/GUARD/legacy ADDR32 mutation compile/lint failures, excluded from functional detection counts; final variants use semantic output failures',

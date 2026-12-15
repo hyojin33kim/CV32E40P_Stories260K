@@ -88,6 +88,7 @@
 | E80 | 2026-12-14 | per-head BF16 latentKV QK/online64/AV/sink/divide 실제RTL 후보 | 21head/1233BF16 C O0/O2일치·host/PythonBF16차이0·hostden최대상대차1.0083987515e-7(새GPU허용오차승인아님). 실제RTL4seed84head·각stop9phase/invalid10/native비유한KV·scoreoverfl | deepseek_attention_e80.out; deepseek_extended_quick_e80.out |
 | E81 | 2026-12-15 | SRAM 수명·선택 역할 재산정과 MB/MiB 후보 검토 | 62역할·poolspan합446960B(shared224112/attention72576/weight33024/matrix2560/code65536/control8192/TP40960).16/32/64/128 MB/MiB8안·handoff민감도40안. h100us/B8 | deepseek_sram_roles_e81.out |
 | E82 | 2026-12-15 | 공통 native SRAM backend와 AXI bridge 실제저장체 연결 RTL | native latency1/3/8×4seed=12runs 각836거래. 실제AXI bridge+SRAM latency1/3×4seed=8runs 각116read. BE/GUARD/HOLD/AXI_QUIET functional RTL변이4종 검출·source7hash. | deepseek_native_sram_e82.out; deepseek_native_sram_mutation_lint_e82.out; deepseek_native_sram_define_lint_e82.out; deepseek_sram_quick_e82.out |
+| E83 | 2026-12-15 | DDR5 고정 소스 취득·격리 실행과 미통과 smoke 재현 | 네트워크12081477B(JSON포함), source3/wheel12 digest15·설치된주요source4hash확인. offline pip check/RTL생성/빌드 성공. smoke exit1, read16/16불일치(최상위byte0), tINIT2 ERROR1· | deepseek_ddr5_e83.out; deepseek_ddr5_smoke_e83.out; deepseek_ddr5_diagnostics_e83.out |
 
 ## 2. 실험별 기록
 
@@ -1004,6 +1005,17 @@
 - **정정 · 한계**: 최초BE/GUARD/기존ADDR32변이는unused-input lint로중단되어검출로세지않음; 최종semantic변이로대체·preliminaryraw보존. 동일clockgenericarray이며ASICmacro/ECC/CDC/STA/timing/면적/전력/보드/전체모델·R0전체frontend/R1/CPU연결미검증.
 - **영향 · 후속**: V-DP50부분. RTL3+TB/runner·JSON·raw·검증표/엑셀/인계. 기존production/firmware/DM/FPGA경로불변. 4번은자사IP top/version/filelist·DRAM/CK자료가필요하며자료없이physicalbinding구현/5~10완료선언금지.
 - **원본 데이터 (docs/experiments/raw/)**: deepseek_native_sram_e82.out; deepseek_native_sram_mutation_lint_e82.out; deepseek_native_sram_define_lint_e82.out; deepseek_sram_quick_e82.out
+
+### E83 DDR5 고정 소스 취득·격리 실행과 미통과 smoke 재현 (2026-12-15)
+
+- **목적**: DDR5 chip-level simulation 우선 결정의 A1 소스경계/도구를 확인하고 A2 최소 controller read/write를 실행한다.
+- **구성 / 명령**: 기준9e7daa9, feature/deepseek-ddr5-smoke. 사용자승인100MB cap·저장소밖새tmp/venv. Migen0fb9173/LiteXeadfa2f/LiteDRAM0f1592b, wheel12·Python3.12·기존Verilator5.038. 실제Core/DFII/crossbar→SimPHY→pin DRAM model. x8/native64/32bank/row12/col10, accelerated stage7/1N·CL22/CWL20.
+- **결과 (측정값)**: 네트워크12081477B(JSON포함), source3/wheel12 digest15·설치된주요source4hash확인. offline pip check/RTL생성/빌드 성공. smoke exit1, read16/16불일치(최상위byte0), tINIT2 ERROR1·WARN0. DDR5_functional_verified=false, mutation_proof=false, chip_level_verified=false.
+- **관찰**: CSR자동이름Python3.12/unsignedreset8d-1/CSRBank없는fielddecode/축소geometryAPbit11잘림을하네스에서보정. 지연21/19+DQSinc1에서는최하위byte불일치, DQSinc2는preambleERROR/Finish. fresh-run runner가단계실패·modelERROR/WARN/Finish·readback불일치를거부. 일부이전셸시도는생성실패후stale executable실행되어최종근거제외.
+- **의견 / 해석 (확신도)**: A1후보경계와실행환경마련. A2인수미통과이므로 chip AXI/DMA/CPU연결전 CA→model저장byte→DQ→native word를분리해소실위치와초기화순서를확정한다. 현재불일치의직접원인을controller결함으로단정하지않는다.
+- **정정 · 한계**: reset/MR/training생략fixture이며제대로실행된training검증아님. upstream DFITimingsChecker실제인스턴스없음·독립vendor모델아님·BL32없음. -Wno-fatal warning존재/strictlint미통과. semantic mutation은baseline실패로증명없음. ASICPHY/JEDEC전체timing/AXI128주소64/CPU/FW/DMA/SRAM/chip/보드미검증.
+- **영향 · 후속**: V-DP51부분·A2미통과를정직하게기록. 자체acquire/generate/C++/runner·source/wheel lock·resultJSON·raw·문서추가. 취득원본/생성RTL/binary는Git밖. productionRTL/FW/DM/FPGA불변, 새quick없음(E82직전50/50 exit0 delta0근거유지). 외부게시/push없음.
+- **원본 데이터 (docs/experiments/raw/)**: deepseek_ddr5_e83.out; deepseek_ddr5_smoke_e83.out; deepseek_ddr5_diagnostics_e83.out
 
 ## 3. 판단 이력 (제가 드린 의견의 정정)
 

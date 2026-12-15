@@ -15,8 +15,9 @@
 
 A의 "ASIC 목표 검증"은 chip-level RTL 기능/프로토콜 검증을 뜻한다. ASIC PHY/PVT·SI·STA·DFT·signoff 완료가 아니다.
 DDR5 오픈 구현이 존재한다는 사실과 ASIC용 controller로 재사용 가능한지는 별도 판단한다.
-controller RTL·PHY simulation 경계·DRAM model·초기화 코드의 실제 범위/의존성/라이선스·revision은 아직 선정/검증하지 않았다.
-이번 결정으로 소스 다운로드·설치·실행이 완료된 것으로 표시하지 않는다.
+E83에서 Antmicro 고정 revision 후보의 controller·PHY simulation·DRAM model 경계를 검토하고 로컬 실행했다.
+소스 취득·격리 설치·생성·빌드는 완료했지만 **read/write smoke는 16/16 불일치와 tINIT2 오류로 미통과**다.
+controller 최종 채택·초기화/training 검증 완료가 아니다. [실제 범위/revision/재현/미해결](DEEPSEEK_DDR5_BRINGUP.md).
 
 ## 2. 공통 기능과 바뀌는 backend
 
@@ -78,7 +79,7 @@ AXI 메모리 responder가 controller를 우회하면 A2/A3의 DDR5 검증으로
 
 ## 5. 현재 상태와 다음 행동
 
-완료: 소유자 결정과 검증 분담·chip-level 실행 순서 문서화.
-미완료: DDR5 controller/model 실제 선정·취득·실행, chip top/CPU/FW 통합, DDR4 FPGA 및 DDR5 daughterboard 실행.
+완료: 소유자 결정과 검증 분담·chip-level 실행 순서 문서화, E83 후보 취득·격리 설치·실제 controller/model 생성·실행.
+미완료: A2 read/write 오류 해결과 인수, controller 최종 채택, chip top/CPU/FW 통합, DDR4 FPGA 및 DDR5 daughterboard 실행.
 현재 E81/E82 SRAM subsystem은 A3에 연결할 수 있는 구성요소이며 chip 전체 실행 완료가 아니다.
-**다음 작업은 A1: 공개 DDR5 controller와 PHY/DRAM model의 실제 연결 경계를 확인하는 것이다.**
+**다음 작업은 A2: 모델 저장 byte와 PHY 반환을 분리해 바이트 소실 및 tINIT2 오류를 해결하는 것이다.**
