@@ -152,5 +152,6 @@ python3 acc/deepseek_mem/tb/run.py
 
 3번의 기능 기준과 선택 장부를 마련했으며 SRAM 제품 용량/macro/port/ECC 최종 동결은 남겨 둔다.
 다음 순서는 [4번 DDRC/PHY 자료·지원 gate](DEEPSEEK_DDR_PHY_READINESS.md)다.
-실 IP 자료가 없으면 physical sharing 지원·clock/refresh/context·h를 임의로 채워 5번 physical binding으로 넘어가지 않는다.
+후속 소유자 결정에 따라 [DDR5 controller/model chip simulation](DEEPSEEK_DDR_VALIDATION_STRATEGY.md)을 우선하고 DDR4 FPGA로 공통 core를 검증한다.
+실 IP 자료가 없으면 physical sharing 지원·clock/refresh/context·h를 임의로 채우지 않지만, 기능 통합을 중단하지 않는다.
 공통 SRAM backend가 있다고 chip 전체 RTL이 통합된 것은 아니다.

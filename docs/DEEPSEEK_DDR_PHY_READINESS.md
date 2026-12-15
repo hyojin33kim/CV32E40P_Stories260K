@@ -1,5 +1,9 @@
 # DeepSeek DDRC/PHY — 로드맵 4번 착수 조건
 
+> **후속 소유자 결정(2026-12-15):** [DDR5 chip-level simulation 우선·DDR4 FPGA 검증](DEEPSEEK_DDR_VALIDATION_STRATEGY.md).
+> 아래 자사 IP 자료 요구와 Q01~Q09는 물리 sharing/최종 binding gate로 유지한다.
+> 공개 DDR5 controller/model을 통한 chip 기능 통합의 선행 중단 조건으로 쓰지 않는다.
+
 2026-12-15. 3번 SRAM foundation 다음에 필요한 실제 자료와 판단 범위를 정리한다.
 E75의 공유 DDR 입력과 별도 로컬 E76(`9064b71`)의 자사 IP 자료 요청을 재확인했다.
 **실제 자사 IP RTL/top·버전·file list·DRAM/CK 자료는 이번 작업에서 확보하지 못했다.**
@@ -44,7 +48,7 @@ E75의 공유 DDR 입력과 별도 로컬 E76(`9064b71`)의 자사 IP 자료 요
 DFI 호환·AXI B·queue empty·FPGA PS DDR 성공만으로 두 PHY의 공유를 증명하지 않는다.
 timeout은 release/isolation 증거가 아니다. data를 파괴하는 cold init은 steady-state TP handoff로 채택할 수 없다.
 
-## 4. 실행 순서와 현재 멈추는 경계
+## 4. 물리 sharing 검토 순서와 기능 통합의 분리
 
 자사 IP 자료 없이 가능한 budget 검토는 [3번의 handoff 민감도](DEEPSEEK_SRAM_FOUNDATION.md)에 반영했다.
 선택 역할446960B에서 중복 TP 예약을 교체해40개 사례를 계산했다. h100µs/소비율89.6GB/s라는 조건에서는
@@ -55,10 +59,10 @@ named 역할18469360B가 되어16MB/MiB를 초과한다. 이것은 실제 h나32
 2. RTL 명시, 문서 규약, 조건부 추론, 미확인을 구분하여 Q01~Q09 근거를 채운다.
 3. 지원이 확인된 sequence로 pair 양방향 drain→park→release→guard→context→resume test를 구성한다.
 4. 비파괴 데이터 보존·refresh·fault recovery와 pin-safe ACK를 확인하고 실제 h min/max를 측정한다.
-5. 그 결과로 5번 공통 chip core의 DDR binding/clock/reset 및 ownership 제어를 통합한다.
+5. 그 결과로 실제 ASIC PHY binding/clock/reset 및 ownership 물리 ACK를 최종 연결·검증한다.
 
 지금 완료한 것은 자료 요구·확인 절차와 중단 조건 정리다. 실제 h min/max는 unknown이며 0으로 채우지 않는다.
-GPU 부재와 별개로 진행 가능한 확인이지만 자사 IP 자료가 반드시 필요하다.
+실 자사 IP의 물리 지원을 판단하려면 자료가 필요하다. 공개 DDR5 controller/model의 기능 검증은 별도로 진행한다.
 자료 없이 dummy PHY ACK를 넣어 전체 chip 기능이 검증됐다고 선언하지 않는다.
 
 5~10번은 미완료다. SRAM backend 단위 검증·수치 후보·260K FPGA 동작을 DeepSeek 전체 chip/ASIC signoff 증거로 사용하지 않는다.
