@@ -27,6 +27,14 @@ MAX = 200_000
 
 # exact file name or prefix (ending with *) -> description. Only what is known for sure; everything else is listed without one.
 DESC = {
+    'deepseek_reset_e88.out': 'E88 final actual CPU/DM/R0/DDR5/SRAM warm reset: four seeds,14cases each/52warm resets;4semantic RTL mutants; bounded warm scope only',
+    'deepseek_reset_diagnostics_e88.out': 'E88 labeled actual CASE/counter/property failure excerpts and model ERROR/WARN/REF',
+    'deepseek_reset_cpu_regression_e88.out': 'E88 shared E87 CPU/DM/FW four-seed regression with current source hashes',
+    'deepseek_reset_unit_e88.out': 'E88 real warm reset RTL unit90 checks: quiet/fault/epoch/pulse/cause/late fault hold',
+    'deepseek_reset_unit_mut_e88.out': 'E88 unit real early-flush RTL mutation: compiled then unsafe drain assertion exit1; not compile/timeout credit',
+    'deepseek_reset_lint_e88.out': 'E88 new warm reset module strict -Wall lint exit0; not whole core/backend or synthesis',
+    'deepseek_reset_redundant_mut_e88.out': 'E88 rejected equivalent mutation: removing bridge quiet alone stayed protected by fabric quiet, exit0; not counted as detected; replaced by pulse loss',
+
     'deepseek_cpu_e87.out': 'E87 actual CPU/DM/FW control + E86 DMA/SRAM + E85 DDR5: final four baseline seeds/five semantic RTL mutants; bounded A4, no whole-chip signoff',
     'deepseek_cpu_diagnostics_e87.out': 'E87 labeled raw FW counts and semantic failures; independent model ERROR/WARN/REF',
     'deepseek_cpu_doorbell_prefx_e87.out': 'E87 pre-fix seed7: admission ready changed between FW polling and doorbell; request lost, FW watchdog fail; fixed pending VALID',

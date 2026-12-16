@@ -153,3 +153,24 @@ python3 prof/deepseek_ddr5_cpu_run.py --work "$DDR5_WORK" --mutations
 ```
 
 4seed baseline exit0와 IRQ/주소/CQ/descriptor/doorbell 5변이 detected=true가 기준이다. 실제 FW 완료 서명, CQ/IRQ 각4, epoch2, 독립 SRAM/DRAM 저장체 비교, model ERROR/WARN0를 확인한다. FW READY 조회와 doorbell 사이 ready가 떨어지는 seed7이 반드시 포함돼야 한다. 컴파일 실패·실행 timeout은 변이 검출로 세지 않는다. 결과는 새 외부 cpu_runs 폴더와 last_cpu_run.json에 기록한다. [범위/CSR](DEEPSEEK_CPU_CONTROL_VALIDATION.md). 이 시험은 production quick/DDR training/전체 chip signoff의 대체 근거가 아니다.
+
+## E88: 비행 중 DM/global warm reset
+
+기존 승인된 외부 DDR5 source/venv에서 추가 다운로드 없이 실행:
+
+```sh
+python3 prof/deepseek_ddr5_reset_run.py --work "$DDR5_WORK" --mutations
+python3 prof/deepseek_ddr5_cpu_run.py --work "$DDR5_WORK"
+```
+
+reset baseline4seed×14case와 조기flush/pulse유실/bridge즉시reset/flush생략 4변이의 실제 property failure가 기준이다. E87 CPU4seed 회귀도 통과해야 한다. `last_reset_run.json`은 새 시도 전에 제거되고 새 timestamp 폴더에 PID와 로그가 남는다. 이 검증은 cold reset 시 bus isolation, 실제 training, 전체 chip signoff의 대체 근거가 아니다. [계약/시나리오/실측](DEEPSEEK_WARM_RESET_VALIDATION.md).
+
+제어부 단독 시험은 아래처럼 실행한다(`RESET_WORK`는 별도 scratch 폴더):
+
+```sh
+verilator --lint-only -Wall acc/deepseek_control/r0_warm_reset.sv
+CCACHE_DISABLE=1 verilator --cc --exe --build -j 4 -Wall --top-module r0_warm_reset acc/deepseek_control/r0_warm_reset.sv "$PWD/acc/deepseek_control/tb/reset_control.cpp" --Mdir "$RESET_WORK/unit"
+"$RESET_WORK/unit/Vr0_warm_reset"
+```
+
+90조건 PASS를 확인하고, 별도 build 폴더에 `-DMUT_WARM_EARLY`로 다시 빌드해 unit이 `unsafe drain acknowledged`로 exit1하는지 확인한다. compile 실패나 tool timeout은 검출 근거가 아니다.

@@ -6,6 +6,9 @@ input logic boot_load_i,
 input logic [11:0] boot_word_i,
 input logic [31:0] boot_data_i,
 input logic dm_rst_ni,
+input logic warm_hold_i,warm_flush_i,
+input logic [31:0] warm_count_i,warm_cause_i,
+output logic ndmreset_o,bridge_quiet_o,
 input logic jtag_tck_i, input logic jtag_tms_i, input logic jtag_trst_ni, input logic jtag_tdi_i,
 output logic jtag_tdo_o, output logic debug_halted_o,
 output logic [31:0] fw_done_o, output logic [31:0] fw_progress_o, output logic [31:0] cpu_pc_o,
@@ -84,7 +87,7 @@ logic irq_enable_q, cfg_read_q,cfg_write_q,bus_error_q;
 logic [2:0] slot_q;
 logic [63:0] base_q,size_q;
 logic [31:0] irq_vector;
-logic core_rst_n,ndmreset,debug_req,ir,ig,iv,dr,dg,dv,dw;
+logic core_rst_n,debug_req,ir,ig,iv,dr,dg,dv,dw;
 logic [31:0] ia,idata,da,wd,rd;
 logic [3:0] be;
 logic [31:0] dm_addr,dm_wdata,dm_rdata;
@@ -95,9 +98,10 @@ logic [31:0] address_q,write_q;
 logic [3:0] be_q;
 typedef enum logic[2:0] {IDLE,AW,W,B,AR,R} state_t;
 state_t state_q;
-assign core_rst_n=rst_ni&&!ndmreset;
+assign core_rst_n=rst_ni&&!warm_hold_i;
+assign bridge_quiet_o=state_q==IDLE;
 assign cpu_pc_o=ia;
-assign irq_o=irq_enable_q&&cpl_valid_o;
+assign irq_o=irq_enable_q&&cpl_valid_o&&!warm_hold_i;
 `ifdef MUT_CPU_IRQ
 assign irq_vector=0;
 `else
@@ -115,13 +119,13 @@ cv32e40p_top #(.FPU(1),.FPU_ADDMUL_LAT(4),.FPU_OTHERS_LAT(4)) cpu(
  .fetch_enable_i,.core_sleep_o());
 assign i_dm=ia[31:12]==DM[31:12];
 assign d_dm=da[31:12]==DM[31:12];
-assign dm_req=!dm_pending_q&&((dr&&!d_busy_q&&d_dm)||(ir&&!iv&&i_dm));
+assign dm_req=!warm_hold_i&&!dm_pending_q&&((dr&&!d_busy_q&&d_dm)||(ir&&!iv&&i_dm));
 assign dm_addr=(dr&&!d_busy_q&&d_dm)?da:ia;
 assign dm_we=dr&&!d_busy_q&&d_dm&&dw;
 assign dm_be=(dr&&!d_busy_q&&d_dm)?be:4'hf;
 assign dm_wdata=wd;
-assign ig=ir&&!iv&&(i_dm ? (dm_req&&dm_gnt&&!(dr&&!d_busy_q&&d_dm)) : 1'b1);
-assign dg=dr&&!d_busy_q&&(d_dm ? dm_req&&dm_gnt : state_q==IDLE);
+assign ig=!warm_hold_i&&ir&&!iv&&(i_dm ? (dm_req&&dm_gnt&&!(dr&&!d_busy_q&&d_dm)) : 1'b1);
+assign dg=!warm_hold_i&&dr&&!d_busy_q&&(d_dm ? dm_req&&dm_gnt : state_q==IDLE);
 logic [31:0] local_rdata;
 logic local_req,memory_req,csr_req;
 assign memory_req=(da[31:20]==12'h100)||(da[31:20]==12'h200);
@@ -136,6 +140,7 @@ always_comb begin
    10'h001:local_rdata={22'd0,bus_error_q,cfg_error_o,epoch_exhausted_o,protocol_fault_o,fabric_fault_o,sram_fault_o,mem_ready_i,dma_owned_o,cpl_valid_o,cmd_ready_o};
    10'h002:local_rdata=epoch_o;
    10'h003:local_rdata={31'd0,irq_enable_q};
+   10'h004:local_rdata=warm_count_i;10'h005:local_rdata=warm_cause_i;
    10'h008:local_rdata={26'd0,cfg_write_q,cfg_read_q,slot_q,1'b0};
    10'h009:local_rdata=base_q[31:0];10'h00a:local_rdata=base_q[63:32];
    10'h00b:local_rdata=size_q[31:0];10'h00c:local_rdata=size_q[63:32];
@@ -174,8 +179,8 @@ assign h_w_strb={12'd0,be_q}<<address_q[3:0];
 always_ff @(posedge clk_i) begin
  if(boot_load_i&&!fetch_enable_i)imem[boot_word_i]<=boot_data_i;
 end
-always_ff @(posedge clk_i or negedge core_rst_n) begin
- if(!core_rst_n) begin
+always_ff @(posedge clk_i or negedge rst_ni) begin
+ if(!rst_ni) begin
   iv<=0;idata<=0;dv<=0;rd<=0;d_busy_q<=0;state_q<=IDLE;
   dm_pending_q<=0;dm_from_data_q<=0;
   desc_q<=0;irq_enable_q<=0;cfg_read_q<=0;cfg_write_q<=0;slot_q<=0;base_q<=0;size_q<=0;
@@ -186,7 +191,7 @@ always_ff @(posedge clk_i or negedge core_rst_n) begin
 `ifdef MUT_CPU_DOORBELL
   cmd_valid_i<=0;
 `else
-  if(cmd_valid_i&&cmd_ready_o)cmd_valid_i<=0;
+  if((cmd_valid_i&&cmd_ready_o)||warm_hold_i)cmd_valid_i<=0;
 `endif
   if(dv)d_busy_q<=0;
   if(ir&&ig&&!i_dm)begin
@@ -231,6 +236,13 @@ always_ff @(posedge clk_i or negedge core_rst_n) begin
     end
    end
   end
+  if(warm_hold_i)begin
+   iv<=0;dv<=0;cmd_valid_i<=0;cfg_valid_i<=0;cpl_ready_i<=0;soft_reset_i<=0;
+   irq_enable_q<=0;dm_pending_q<=0;
+  end
+`ifdef MUT_WARM_BRIDGE_RESET
+  if(warm_hold_i)state_q<=IDLE;
+`endif
   case(state_q)
    AW:if(h_aw_ready)state_q<=W;
    W:if(h_w_ready)state_q<=B;
@@ -239,6 +251,12 @@ always_ff @(posedge clk_i or negedge core_rst_n) begin
    R:if(h_r_valid)begin state_q<=IDLE;dv<=1;rd<=h_r_data[32*int'(address_q[3:2])+:32];if(h_r_resp!=0)bus_error_q<=1;end
    default:;
   endcase
+  if(warm_flush_i)begin
+   iv<=0;dv<=0;rd<=0;d_busy_q<=0;state_q<=IDLE;dm_pending_q<=0;dm_from_data_q<=0;
+   desc_q<=0;irq_enable_q<=0;cfg_read_q<=0;cfg_write_q<=0;slot_q<=0;base_q<=0;size_q<=0;
+   cmd_valid_i<=0;cpl_ready_i<=0;cfg_valid_i<=0;soft_reset_i<=0;
+   fw_done_o<=0;fw_progress_o<=0;bus_error_q<=0;address_q<=0;write_q<=0;be_q<=0;
+  end
  end
 end
   // system bus access of the Debug Module: not connected to a memory; every access ends with a bus error (sberror), so a debugger that
@@ -256,7 +274,7 @@ end
 
   dm_obi_top #(.IdWidth(1), .NrHarts(1), .BusWidth(32), .DmBaseAddress(DM)) debug_module (
       .clk_i, .rst_ni(dm_rst_ni), .testmode_i(1'b0),
-      .ndmreset_o(ndmreset), .dmactive_o(dm_active), .debug_req_o(dbg_req_v),
+      .ndmreset_o, .dmactive_o(dm_active), .debug_req_o(dbg_req_v),
       .unavailable_i(!core_rst_n), .hartinfo_i(HARTINFO),
       .slave_req_i(dm_req), .slave_gnt_o(dm_gnt), .slave_we_i(dm_we), .slave_addr_i(dm_addr), .slave_be_i(dm_be), .slave_wdata_i(dm_wdata),
       .slave_aid_i(1'b0), .slave_rvalid_o(dm_rvalid), .slave_rdata_o(dm_rdata), .slave_rid_o(),

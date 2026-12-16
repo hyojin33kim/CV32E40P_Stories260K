@@ -11,7 +11,7 @@
 | 2 수치 계약 | N01~N14 입력/누적/scale/rounding·예외·GPU gate7개 | 원본 대조·adapter 확장·정책 채택(R02 open) |
 | 3 SRAM | 선택62역할446960B·용량8안·handoff40안, native SRAM+AXI bridge 실제 저장체 subsystem | whole-chip 저장 역할·실제 macro/port/ECC·제품용량/MB-MiB 선택·CPU/R1 연결 |
 | 4 DDRC/PHY | E83 취득/실행, E84 native64·변이4, E85 한정AXI128/주소64guard·backpressure4seed/변이6·E86 DMA/SRAM 연결 통과 | init-training·chip연결·controller최종채택. Q01~Q09 물리 sharing/h 별도gate |
-| 5 공통 core 통합 | E86 실제R0 frontend/DMA↔DDR5↔SRAM 통합4seed·변이8 통과. E87 실제 CPU/DM/boot/CSR/IRQ/FW smoke 통과 | 비행중reset복구·실lease/decoder/consumer·R1/attention·memory/DDR binding 전체 연결 |
+| 5 공통 core 통합 | E86 실제R0 frontend/DMA↔DDR5↔SRAM 통합4seed·변이8 통과. E87 CPU/DM/FW smoke·E88 warm reset56case/52회 통과 | cold isolation·실lease/decoder/consumer·R1/attention·memory/DDR binding 전체 연결 |
 | 6 ABI/FW | E87 FW descriptor 제출·CQ/IRQ·DECERR/reset·재실행 확인 | 복수queue·제품driver·초기화/training·MATRIX_JOB·비행렬 연산·image/fence 구현 |
 | 7 scheduler/KV/TP | E75 소프트웨어 계약·E78~80 local job 후보 존재 | 실제 layer/expert/head/global KV/lookup/index/collective 구현 |
 | 8 FPGA 전체 검증 | DDR4 backend 사용, DDR5 daughterboard는 향후 확장으로 방향 확정 | 같은 공통 core RTL/FW로 실동작 검증. DDR5 controller 검증 근거는 우선 simulation |

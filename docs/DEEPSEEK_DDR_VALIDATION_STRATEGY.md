@@ -82,8 +82,9 @@ AXI 메모리 responder가 controller를 우회하면 A2/A3의 DDR5 검증으로
 ## 5. 현재 상태와 다음 행동
 
 완료: 소유자 결정·실행 순서 문서화, E83 후보 취득/실행, E84 native 기능, E85 한정AXI128/주소64guard·burst·backpressure·변이 시험, E86 실제 R0 DMA/SRAM 왕복, E87 한정 CPU/DM/FW 제어 smoke.
-미완료: 초기화/training 범위 확대, A4 비행중 reset 복구/완전한 chip top 통합, controller 최종 채택, DDR4 FPGA 및 DDR5 daughterboard 실행.
+미완료: 초기화/training 범위 확대, A4 완전한 chip top 통합/cold isolation, controller 최종 채택, DDR4 FPGA 및 DDR5 daughterboard 실행.
 E86은 E81/E82의 generic SRAM 저장체를 A3에 연결한 결과이며 CPU 포함 chip 전체 실행 완료가 아니다.
 **E86에서 A3 실제 R0 DMA→DDR5→SRAM 왕복을4seed/변이8종으로 통과했다. E87에서 실제 CPU/DM·boot·CSR·IRQ·FW smoke를 통과했다.**
 [구성과 범위](DEEPSEEK_DDR5_DMA_VALIDATION.md). E87은 descriptor/CQ/region을 실제 FW로 구동한다. ready/permit·DDR training은 아직 시험 환경 경계다. [CPU 범위/결과](DEEPSEEK_CPU_CONTROL_VALIDATION.md).
-다음은 비행 중 reset 복구와 실제 lease/decoder/consumer·연산 연결이다.
+E88에서 비행 중 DM/global warm reset을56case/52reset으로 검증했다. cold reset/isolation은 별도다. [reset 범위](DEEPSEEK_WARM_RESET_VALIDATION.md).
+다음은 실제 lease/decoder/consumer·연산 연결이다.

@@ -2,6 +2,9 @@
 module r0_cpu_memory_subsystem(
 input logic  clk_i,
 input logic  rst_ni,
+input logic warm_reset_req_i,
+output logic warm_reset_busy_o,output logic warm_reset_ack_o,
+output logic [31:0] warm_reset_count_o,output logic [31:0] warm_reset_cause_o,
 input logic  bus_isolated_i,
 input logic  mem_ready_i,
 input logic  dma_permit_i,
@@ -117,16 +120,27 @@ logic [127:0] h_r_data;
 logic  h_r_last;
 logic [3:0] h_r_id;
 logic [1:0] h_r_resp;
+logic dm_reset_req,bridge_quiet,warm_block,warm_flush,warm_soft;
+logic control_soft;
+r0_warm_reset warm_reset(
+ .clk_i,.rst_ni,.dm_req_i(dm_reset_req),.global_req_i(warm_reset_req_i),
+ .reset_ready_i(reset_ready_o),.epoch_i(epoch_o),.r0_quiet_i(quiescent_o),
+ .fabric_quiet_i(fabric_quiet_o),.sram_quiet_i(sram_quiet_o),.bridge_quiet_i(bridge_quiet),
+ .dma_owned_i(dma_owned_o),.protocol_fault_i(protocol_fault_o),.fabric_fault_i(fabric_fault_o),
+ .sram_fault_i(sram_fault_o),.epoch_exhausted_i(epoch_exhausted_o),
+ .block_o(warm_block),.flush_o(warm_flush),.soft_reset_o(warm_soft),
+ .busy_o(warm_reset_busy_o),.ack_o(warm_reset_ack_o),.count_o(warm_reset_count_o),.cause_o(warm_reset_cause_o));
+assign soft_reset_i=warm_soft||(control_soft&&!warm_block);
 r0_ddr_sram_subsystem memory(
 .clk_i(clk_i),
 .rst_ni(rst_ni),
-.cmd_valid_i(cmd_valid_i),
+.cmd_valid_i(cmd_valid_i&&!warm_block),
 .cmd_ready_o(cmd_ready_o),
 .cmd_data_i(cmd_data_i),
 .cpl_valid_o(cpl_valid_o),
-.cpl_ready_i(cpl_ready_i),
+.cpl_ready_i(cpl_ready_i&&!warm_block),
 .cpl_data_o(cpl_data_o),
-.cfg_valid_i(cfg_valid_i),
+.cfg_valid_i(cfg_valid_i&&!warm_block),
 .cfg_ready_o(cfg_ready_o),
 .cfg_error_o(cfg_error_o),
 .cfg_slot_i(cfg_slot_i),
@@ -221,6 +235,8 @@ r0_ddr_sram_subsystem memory(
 .d_r_resp(d_r_resp)
 );
 r0_cpu_control control(
+.warm_hold_i(warm_block),.warm_flush_i(warm_flush),.warm_count_i(warm_reset_count_o),.warm_cause_i(warm_reset_cause_o),
+.ndmreset_o(dm_reset_req),.bridge_quiet_o(bridge_quiet),
 .clk_i(clk_i),
 .rst_ni(rst_ni),
 .fetch_enable_i(fetch_enable_i),
@@ -252,7 +268,7 @@ r0_cpu_control control(
 .cfg_size_i(cfg_size_i),
 .cfg_read_i(cfg_read_i),
 .cfg_write_i(cfg_write_i),
-.soft_reset_i(soft_reset_i),
+.soft_reset_i(control_soft),
 .reset_ready_o(reset_ready_o),
 .quiesce_o(quiesce_o),
 .epoch_o(epoch_o),

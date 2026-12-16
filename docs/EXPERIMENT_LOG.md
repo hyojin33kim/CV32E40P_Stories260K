@@ -93,6 +93,7 @@
 | E85 | 2026-12-16 | DDR5 AXI128·64bit 주소 guard·backpressure 실제 RTL 검증 | AXI4seed(1/7/23/101) 모두exit0:각132write/130read/negative31,총write528/read520·negative124포함,모델byte580560비교·불일치0·ERROR/WARN0. 각AW/AR/Wstall8/89/8·backend | deepseek_ddr5_axi_e85.out; deepseek_ddr5_axi_diagnostics_e85.out; deepseek_ddr5_axi_native_regression_e85.out; deepseek_ddr5_guard_lint_e85.out; deepseek_ddr5_guard_define_lint_e85.out |
 | E86 | 2026-12-16 | 실제 R0 DMA와 DDR5 controller/model 및 SRAM 통합 | 4seed 각CQ271/의도오류5/reset7/CQheld4607cycle/hostwrite196/read667/byte595968비교. 합계CQ1084/byte2383872·불일치0·모델ERROR/WARN0. 실제RTL변이8/8컴파일후exit1 의미오류검출. stri | deepseek_ddr5_dma_e86.out; deepseek_ddr5_dma_diagnostics_e86.out; deepseek_ddr5_dma_axi_regression_e86.out; deepseek_ddr5_dma_lint_e86.out; deepseek_ddr5_dma_define_lint_e86.out |
 | E87 | 2026-12-16 | 실제 CV32E40P/DM/FW 제어와 DDR5 memory subsystem 통합 | 4seed CQ/IRQ각4(총16)·실제DECERR각1/reset각1·독립DRAM257byte각비교·SRAMword각1·ERROR/WARN0·JTAGhalt/DPC/resume각1·변이5/5검출 | deepseek_cpu_e87.out; deepseek_cpu_diagnostics_e87.out; deepseek_cpu_doorbell_prefx_e87.out; deepseek_cpu_tag_prefx_e87.out |
+| E88 | 2026-12-16 | DMA 비행 중 DM/global warm reset drain과 실제 CPU 재부팅 | 4seed×14case=56실행·warmreset52회·저장byte71456비교·ACKproperty2848회·모델ERROR/WARN0·제어부unit90조건·실RTL변이4/4+unit조기flush변이검출·E87CPU4seed회귀통과 | deepseek_reset_e88.out; deepseek_reset_diagnostics_e88.out; deepseek_reset_cpu_regression_e88.out; deepseek_reset_unit_e88.out; deepseek_reset_unit_mut_e88.out; deepseek_reset_lint_e88.out; deepseek_reset_redundant_mut_e88.out |
 
 ## 2. 실험별 기록
 
@@ -1064,6 +1065,17 @@
 - **정정 · 한계**: 단일staging/CPUalignedLW-SW계약. ready/permit하네스·실trainingdriver없음. 비행중ndmreset/globalreset원자복구·consumer/lease/R1attention/scheduler/모델/ASICPHY/CDC/STA/FPGA/성능미검증. 새controlbuild경고0이나전체core/DM/backend Wno-fatal경고유지;strictlint/합성아님.
 - **영향 · 후속**: V-DP55부분,소스187/주요설치11hash·15archive/wheel확인·신규취득0/누적12081477B. E86image/prompt,raw/JSON/검증표xlsx/인계갱신. 기존production불변·새quick없음(E82과거50/50근거),로컬커밋/push없음.
 - **원본 데이터 (docs/experiments/raw/)**: deepseek_cpu_e87.out; deepseek_cpu_diagnostics_e87.out; deepseek_cpu_doorbell_prefx_e87.out; deepseek_cpu_tag_prefx_e87.out
+
+### E88 DMA 비행 중 DM/global warm reset drain과 실제 CPU 재부팅 (2026-12-16)
+
+- **목적**: ndmreset으로CPU bridge를즉시reset하는E87경계를분리해수락/제시거래의drain과epoch/cause/소유권재사용을검증한다.
+- **구성 / 명령**: 기준f48552c/feature-deepseek-warm-reset. 새warmseq+CPUcontrol cold/warm분리·공통topgate. E85 controller/SimPHY/pinmodel·E86actualR0/SRAM·E87CPU/DM/JTAG/FW. 투명B/Rgate로실제응답보류,모의dataresponder없음. 추가다운로드0.
+- **결과 (측정값)**: 4seed×14case=56실행·warmreset52회·저장byte71456비교·ACKproperty2848회·모델ERROR/WARN0·제어부unit90조건·실RTL변이4/4+unit조기flush변이검출·E87CPU4seed회귀통과
+- **관찰**: idle/pendingdescriptor/DMAAR-R-SRAMW-DDRB-CQ/CPUAW-B-AR/실DM/겹침/pulse14case. accepted256Bprefix완료와다음256B보존,실bank/arraybyteoracle,epoch/count/cause,oldCQ/IRQ/staging폐기후FW재실행및JTAGhalt/DPC/resume. bridgequiet삭제변이는fabricquiet의중복보호로통과해검출실적에서제외하고pulse유실로교체했다. 초기staticDUTcontext종료abort는성공에서제외하고명시적context/model수명·threads1수정후최종exit0.
+- **의견 / 해석 (확신도)**: 한정A4warmreset복구경계통과. 다음공통memory에실lease/decoder/consumer·R1attention연결. coldreset은livebus drain과다르므로externalisolationgate유지.
+- **정정 · 한계**: 동기globalwarm입력·coldrst는외부bus/DDR격리전제. protocolfault등CPUhold는unit90근거이고실isolation복구아님. trainingFW/clockloss/physicalpinquiet/ASICPHY/CDC/RDC/STA/FPGA/wholemodel미검증. strictlint는새reset모듈만,전체core/DM/generatedbackend Wno-fatal경고.
+- **영향 · 후속**: V-DP56부분·소스191/주요설치11hash·15archive/wheel확인·추가취득0/누적12081477B. CPU4seed회귀hash일치. production불변/새quick없음(E82과거50/50근거). raw/JSON/검증표xlsx/인계동시기록·로컬커밋/push없음.
+- **원본 데이터 (docs/experiments/raw/)**: deepseek_reset_e88.out; deepseek_reset_diagnostics_e88.out; deepseek_reset_cpu_regression_e88.out; deepseek_reset_unit_e88.out; deepseek_reset_unit_mut_e88.out; deepseek_reset_lint_e88.out; deepseek_reset_redundant_mut_e88.out
 
 ## 3. 판단 이력 (제가 드린 의견의 정정)
 

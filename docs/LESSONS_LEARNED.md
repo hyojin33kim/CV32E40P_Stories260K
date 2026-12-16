@@ -145,3 +145,11 @@
 FW가 READY를 읽고 MMIO doorbell을 쓸 때까지 admission 조건은 바뀔 수 있다. seed7에서 명령이 유실돼 FW watchdog이 실패했다. doorbell을 pending VALID로 저장하고 실제 ready/valid handshake까지 유지하도록 수정했다. pending 동안 descriptor staging을 잠그고 같은 seed 및 결함 복원 변이로 재확인했다.
 
 주소32bit 축소 변이는 잘못된 CPU aperture의 write/read 양쪽이 같은 방식으로 실패하면 FW 자체 왕복 비교로 놓칠 수 있었다. 독립 actual SRAM array 관측이 검출했다. bus 반환값과 독립 저장체 oracle을 함께 유지한다. [실측/원시 기록](DEEPSEEK_CPU_CONTROL_VALIDATION.md).
+
+## E88: warm reset에서는 bridge의 미완료 거래를 먼저 보존한다
+
+CPU reset과 AXI bridge state 초기화를 함께 묶으면 이미 제시한 AW/AR과 수락된 write/read 응답이 사라질 수 있다. CPU는 먼저 정지하되 bridge는 live로 남겨 drain하고, R0 epoch 변경과 모든 quiet를 확인한 뒤 staging을 지운다. accepted write는 rollback하지 않는다. cold reset은 이 drain 경로와 다르며 외부 bus/DDR 격리가 전제다.
+
+bridge quiet만 삭제한 초기 변이는 현재 fabric quiet가 offered/active host 거래까지 막아 baseline처럼 통과했다. 이를 검출된 결함으로 세지 않고 pulse 요청 유실 변이로 교체했다. 등가·중복 조건 제거와 실제 의미 결함을 구분한다. 독립 unit에서는 각 quiet/fault 입력을 따로 내려 제어부 계약을 확인한다.
+
+반복 simulation에서 논리 PASS 뒤 static DUT/context destructor 순서 때문에 abort한 실행은 성공으로 세지 않았다. 명시적인 context/model 수명과 종료 전에 model 파괴를 적용한 뒤 정상 process exit0를 확인한다. lease/decoder/consumer를 추가할 때는 그들의 outstanding/quiet를 reset 합의에 포함해야 하며 현재 consumer quiet1 가정을 그대로 사용하면 안 된다. [근거](DEEPSEEK_WARM_RESET_VALIDATION.md).

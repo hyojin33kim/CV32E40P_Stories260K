@@ -1,5 +1,7 @@
 # A4 CPU/DM/FW 제어 경로 — E87
 
+후속: [E88 비행 중 DM/global warm reset 검증](DEEPSEEK_WARM_RESET_VALIDATION.md). 아래 E87의 reset 미검증 표시는 당시 범위이며 cold reset/isolation은 여전히 별도다.
+
 기준 `21f00cb`(E86), `feature/deepseek-cpu-control`. E86 메모리 subsystem 앞에 실제 CV32E40P(FPU latency4), 기존 RISC-V Debug Module과 실제 JTAG TAP, boot/data generic memory, CSR와 CPU OBI→AXI128 연결부를 추가한다. 기존 production CPU/FPU/DM/FW 파일은 수정하지 않는다.
 
 E86 진행 이미지: [PNG](figures/deepseek_e86_a3_progress.png), [생성 prompt](figures/deepseek_e86_a3_progress.prompt.txt). built-in image_gen 사용. 이미지 수치는 E86 결과이며 E87 완료를 나타내지 않는다.
