@@ -27,6 +27,12 @@ MAX = 200_000
 
 # exact file name or prefix (ending with *) -> description. Only what is known for sure; everything else is listed without one.
 DESC = {
+    'deepseek_ddr5_dma_e86.out': 'E86 real R0 frontend/DMA + DDR5 controller/pin model + actual SRAM: four seeds and eight semantic RTL mutants; bounded A3, no CPU/FW/chip signoff',
+    'deepseek_ddr5_dma_diagnostics_e86.out': 'E86 raw counts, PASS/FAIL excerpts and independent model ERROR/WARN/REF counts',
+    'deepseek_ddr5_dma_axi_regression_e86.out': 'E86 shared AXI generator regression, four seeds; E85 semantic mutation proof remains separate',
+    'deepseek_ddr5_dma_lint_e86.out': 'E86 standalone common DMA/SRAM subsystem strict lint; unused-signal/empty-pin waivers; not generated DDR backend',
+    'deepseek_ddr5_dma_define_lint_e86.out': 'E86 subsystem SYNTHESIS define lint, not actual synthesis or STA',
+
     'deepseek_ddr5_axi_e85.out': 'E85 actual AXI128 guard/FIFO4/native128-64/DDRC/SimPHY/pinmodel:4seeds write528/read520 incl124expectederrors;580560modelbytechecks;6semantic RTLmutations; no CPU/DMA/chip/ASIC PHY proof',
     'deepseek_ddr5_axi_diagnostics_e85.out': 'E85 labeled raw excerpts of AXI baseline counts, actual bad-response/held-valid/data mutation failures, and independent model ERROR/WARN counts',
     'deepseek_ddr5_axi_native_regression_e85.out': 'E85 shared-generator native64 regression:4seeds each1703write/read/modelchecks passed; E84 mutation proof remains separate',

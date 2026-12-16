@@ -1,5 +1,7 @@
 # DDR5 AXI128·주소64 guard·backpressure — E85
 
+후속: [E86 실제 R0 DMA·SRAM 연결 결과](DEEPSEEK_DDR5_DMA_VALIDATION.md). 아래 E85의 DMA 미연결 표시는 당시 범위다.
+
 2026-12-16 정리/회귀 확인. 기준 `d6e041b`, 로컬 `feature/deepseek-ddr5-axi`.
 
 **실제 DDR5 controller/model 경로에 AXI128 frontend와 주소64 guard를 연결하고 4seed·RTL 변이6종을 통과했다.**

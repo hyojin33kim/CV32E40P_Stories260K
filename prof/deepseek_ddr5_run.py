@@ -25,7 +25,10 @@ def main():
     p.add_argument('--seeds', nargs='+', type=int, default=[1,7,23,101])
     p.add_argument('--mutations', action='store_true')
     p.add_argument('--axi', action='store_true')
+    p.add_argument('--dma', action='store_true')
     a = p.parse_args()
+    if a.dma:
+        a.axi=True
     work = a.work.resolve()
     if work == ROOT or ROOT in work.parents:
         raise ValueError('external sources/builds/venv must stay outside repository')
@@ -95,15 +98,31 @@ def main():
         own_files = ['deepseek_ddr5_generate.py','deepseek_ddr5_sim_phy.py','deepseek_ddr5_compat.py',
                      'deepseek_ddr5_axi.cpp','deepseek_ddr5_axi_wrap.py','deepseek_ddr5_run.py',
                      '../acc/deepseek_mem/axi_ddr_guard.sv']
+    dma_rtl = [ROOT/'acc/deepseek_r0'/name for name in [
+        'r0_contract_pkg.sv','r0_desc_frontend.sv','r0_region_guard.sv','r0_transfer_planner.sv',
+        'r0_retire_epoch.sv','r0_top.sv','r0_axi_backend.sv','r0_axi_span_plan.sv',
+        'r0_axi_read.sv','r0_axi_write.sv','r0_axi_bytebuf.sv','r0_axi_drain.sv','r0_transfer_axi_top.sv']]
+    dma_common = [ROOT/'acc/deepseek_mem'/name for name in [
+        'r0_ddr_sram_subsystem.sv','native_weight_store.sv','native_weight_sram.sv','sram_word_port.sv']]
+    dma_common.append(ROOT/'acc/deepseek_r0/r0_native_bank_bridge.sv')
+    if a.dma:
+        own_files = [name for name in own_files if name!='deepseek_ddr5_axi.cpp']
+        own_files += ['deepseek_ddr5_dma.cpp','deepseek_ddr5_dma_wrap.py']
+        own_files += ['../'+str(path.relative_to(ROOT)) for path in dma_rtl+dma_common]
     own_hashes = {name:hashlib.sha256((ROOT/'prof'/name).read_bytes()).hexdigest() for name in own_files}
     guard_path = ROOT/'acc/deepseek_mem/axi_ddr_guard.sv'
     if a.axi:
         if execute('guard_lint',['verilator','--lint-only','-Wall','-Wno-DECLFILENAME',guard_path]):
             raise RuntimeError('strict guard lint failed')
-    top_name = 'ddr5_axi_fixture' if a.axi else 'ddr5_fixture'
-    def build_variant(name, flags, guard_source=None):
+    if a.dma:
+        lint=['verilator','--lint-only','-Wall','-Wno-UNUSEDSIGNAL','-Wno-PINCONNECTEMPTY',
+              '--top-module','r0_ddr_sram_subsystem',*dma_rtl,*dma_common]
+        if execute('dma_lint',lint) or execute('dma_define_lint',lint+['-DSYNTHESIS']):
+            raise RuntimeError('DMA subsystem lint failed')
+    top_name = 'ddr5_dma_fixture' if a.dma else ('ddr5_axi_fixture' if a.axi else 'ddr5_fixture')
+    def build_variant(name, flags, guard_source=None, fabric_source=None):
         folder = run/name
-        gen_flags = ['--axi'] if a.axi else flags
+        gen_flags = ['--dma'] if a.dma else (['--axi'] if a.axi else flags)
         if execute('generate_'+name, [python,ROOT/'prof/deepseek_ddr5_generate.py','--out',folder/'rtl',*gen_flags]):
             raise RuntimeError('RTL generation failed: '+name)
         sources = [folder/'rtl/ddr5_fixture.v', ROOT/'prof/deepseek_ddr5_smoke.cpp']
@@ -113,8 +132,14 @@ def main():
                 actual_guard=folder/'mutant_guard.sv'; actual_guard.write_text(guard_source)
             sources = [folder/'rtl/ddr5_backend.v',folder/'rtl/ddr5_axi_fixture.sv',
                        actual_guard,ROOT/'prof/deepseek_ddr5_axi.cpp']
+        if a.dma:
+            actual_common=list(dma_common)
+            if fabric_source is not None:
+                mutant=folder/'mutant_subsystem.sv';mutant.write_text(fabric_source);actual_common[0]=mutant
+            sources=[*dma_rtl,*actual_common,actual_guard,folder/'rtl/ddr5_backend.v',
+                     folder/'rtl/ddr5_axi_fixture.sv',folder/'rtl/ddr5_dma_fixture.sv',ROOT/'prof/deepseek_ddr5_dma.cpp']
         if execute('build_'+name, ['verilator','--cc','--exe','--build','-j','4','-Wno-fatal',
-                      '--top-module',top_name,'--Mdir',folder/'obj',*sources]):
+                      '--top-module',top_name,'--Mdir',folder/'obj',*(flags if a.dma else []),*sources]):
             raise RuntimeError('Verilator build failed: '+name)
         return folder/'obj'/('V'+top_name)
     def smoke(name, binary, seed):
@@ -126,7 +151,7 @@ def main():
         if a.axi:
             line=next((line for line in output.splitlines() if line.startswith('COUNTS ')),'')
             counts={key:int(value) for key,value in re.findall(r'(\w+)=(\d+)',line)} or None
-        banner='PASS DDR5 AXI128' if a.axi else 'PASS DDR5 native'
+        banner='PASS R0 DMA DDR5 SRAM joint' if a.dma else ('PASS DDR5 AXI128' if a.axi else 'PASS DDR5 native')
         return dict(smoke_exit=status,model_error_count=output.count('[ERROR]'),
                     model_warning_count=output.count('[WARN]'), counts=counts,
                     refresh_count=output.count('REF: all banks'), issues=issues,
@@ -137,7 +162,30 @@ def main():
     passed = all(b['passed'] for b in baselines)
     mutants = []
     if passed and a.mutations:
-        if a.axi:
+        if a.dma:
+            original=(ROOT/'acc/deepseek_mem/r0_ddr_sram_subsystem.sv').read_text()
+            variants=[
+                ('addr32',['-DR0_MUT_ADDR32'],None,['FAIL DMA CQ status/bytes']),
+                ('strobe',['-DMUT_AXI_STROBE'],None,['FAIL DMA DMA protocol fault']),
+                ('sram_be',['-DMUT_SRAM_BE'],None,['FAIL DMA R data mismatch','FAIL DMA model stored byte mismatch']),
+                ('cq',['-DR0_MUT_CQ'],None,['FAIL DMA CQ hold or ownership']),
+                ('b_error',['-DMUT_AXI_BERROR'],None,['FAIL DMA CQ status/bytes']),
+                ('epoch',['-DR0_MUT_QUIESCE'],None,['FAIL DMA early reset/drain ACK']),
+                ('ownership',[],('((cpl_valid_o&&cpl_ready_i)||epoch_o!=accepted_epoch)',
+                                  '(cpl_valid_o||epoch_o!=accepted_epoch)'),['FAIL DMA CQ hold or ownership']),
+                ('route',[],("==32'd4;", "==(active_q ? 32'd1 : 32'd4);"),['FAIL DMA CQ status/bytes']),
+            ]
+            for name,flags,change,markers in variants:
+                mutated=None
+                if change:
+                    old,new=change
+                    if original.count(old)!=1:raise RuntimeError('DMA mutation anchor changed: '+name)
+                    mutated=original.replace(old,new)
+                binary=build_variant(name,flags,fabric_source=mutated)
+                observed=smoke('mutant_'+name,binary,a.seeds[0])
+                detected=observed['smoke_exit']==1 and any(marker in observed['issues'] for marker in markers)
+                mutants.append(dict(name=name,detected=detected,**observed))
+        elif a.axi:
             original=guard_path.read_text()
             changes=[
                 ('addr32', "last_byte[64] || a < BASE || last_byte >= ({1'b0,BASE}+{1'b0,CAPACITY})",
@@ -166,7 +214,7 @@ def main():
     for name,digest in own_hashes.items():
         if hashlib.sha256((ROOT/'prof'/name).read_bytes()).hexdigest()!=digest:
             raise RuntimeError('fixture source changed during run: '+name)
-    mutation_proof = len(mutants)==(6 if a.axi else 4) and all(m['detected'] for m in mutants)
+    mutation_proof = len(mutants)==(8 if a.dma else (6 if a.axi else 4)) and all(m['detected'] for m in mutants)
     result = dict(download_bytes=acquired['received_bytes'],budget_bytes=acquired['limit_bytes'],
         verified_archives_and_wheels=checked,imported_source_sha256=source_hashes,
         fixture_source_sha256=own_hashes,isolated_venv=True,offline_pip_check=True,
@@ -174,10 +222,10 @@ def main():
         native_functional_verified=passed and not a.axi,DDR5_functional_verified=passed,
         accelerated_init=True,reset_cs_sequence_verified=passed,reset_training_verified=False,
         native_read_backpressure_verified=False,AXI_verified=passed and a.axi,chip_level_verified=False,
-        mutation_proof=mutation_proof,production_changes=False,
-        scope=('AXI128/address64 guard + real DDR5; single global burst; INCR1..16/SIZE0..4/128MiB at4GiB; FIFO4' if a.axi else 'native64 128MiB')+'; accelerated simulation PHY; no ASIC PHY/chip claim')
+        mutation_proof=mutation_proof,production_changes=False,DMA_verified=passed and a.dma,
+        scope=('R0 frontend/DMA + DDR5 + generic SRAM' if a.dma else 'AXI128/address64 guard + real DDR5; single global burst; INCR1..16/SIZE0..4/128MiB at4GiB; FIFO4' if a.axi else 'native64 128MiB')+'; accelerated simulation PHY; no ASIC PHY/chip claim')
     (run/'result.json').write_text(json.dumps(result,indent=2)+'\n')
-    (work/('last_axi_run.json' if a.axi else 'last_run.json')).write_text(json.dumps(dict(run_directory=str(run),result=result),indent=2)+'\n')
+    (work/('last_dma_run.json' if a.dma else ('last_axi_run.json' if a.axi else 'last_run.json'))).write_text(json.dumps(dict(run_directory=str(run),result=result),indent=2)+'\n')
     print(json.dumps(result,indent=2))
     return 0 if passed and (not a.mutations or mutation_proof) else 1
 

@@ -19,7 +19,10 @@ def main():
     parser.add_argument('--fault-mask-fifo', action='store_true')
     parser.add_argument('--fault-mask-width', action='store_true')
     parser.add_argument('--axi', action='store_true')
+    parser.add_argument('--dma', action='store_true')
     args = parser.parse_args()
+    if args.dma:
+        args.axi=True
     # This historical LiteX tracer predates Python 3.12 bytecode. CSR names
     # are irrelevant here: storage inputs are explicitly named below, no CSR map.
     import litex.soc.interconnect.csr as csr
@@ -178,6 +181,9 @@ def main():
     if args.axi:
         from deepseek_ddr5_axi_wrap import write_wrapper
         write_wrapper(str(result),args.out/'ddr5_axi_fixture.sv')
+        if args.dma:
+            from deepseek_ddr5_dma_wrap import write_dma_wrapper
+            write_dma_wrapper(args.out)
     (args.out / 'fixture.json').write_text(json.dumps(dict(
         clocks=names, controls=controls, cl=phy.settings.cl, cwl=phy.settings.cwl,
         read_latency=phy.settings.read_latency, mr=regs,
@@ -187,6 +193,7 @@ def main():
         fixture_bytes=134217728, unsigned_reset_normalizations=normalized,
         axi128=args.axi, address_width=64 if args.axi else 24,
         axi_fifo_depth=4 if args.axi else None,
+        dma_sram=args.dma,
         accelerated_init=True, reset_training_verified=False), indent=2)+'\n')
     print('GENERATED DDR5 controller + simulation PHY + pin-level DRAM model')
 

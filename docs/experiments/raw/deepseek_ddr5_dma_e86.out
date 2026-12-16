@@ -1,0 +1,292 @@
+pip_check exit=0
+guard_lint exit=0
+dma_lint exit=0
+dma_define_lint exit=0
+generate_baseline exit=0
+build_baseline exit=0
+smoke_1 exit=0
+smoke_7 exit=0
+smoke_23 exit=0
+smoke_101 exit=0
+generate_addr32 exit=0
+build_addr32 exit=0
+mutant_addr32 exit=1
+generate_strobe exit=0
+build_strobe exit=0
+mutant_strobe exit=1
+generate_sram_be exit=0
+build_sram_be exit=0
+mutant_sram_be exit=1
+generate_cq exit=0
+build_cq exit=0
+mutant_cq exit=1
+generate_b_error exit=0
+build_b_error exit=0
+mutant_b_error exit=1
+generate_epoch exit=0
+build_epoch exit=0
+mutant_epoch exit=1
+generate_ownership exit=0
+build_ownership exit=0
+mutant_ownership exit=1
+generate_route exit=0
+build_route exit=0
+mutant_route exit=1
+{
+  "download_bytes": 12081477,
+  "budget_bytes": 100000000,
+  "verified_archives_and_wheels": 15,
+  "imported_source_sha256": {
+    "litedram/core/controller.py": "1222ceb71ed08b2bc71a85e4d2aaa9ac8a9d9618ef9c437010d18bb8fa713edb",
+    "litedram/dfii.py": "c0766a1025db1422ed0f0a5a3b3a513ccb836dd3063d14861b644415f0eaf32d",
+    "litedram/phy/ddr5/simphy.py": "60d71703b78fe1010ff2551103c134a8fcbb2d3a1f5b3c286d6edb701cb72519",
+    "litedram/phy/ddr5/sdram_simulation_model.py": "694dd61619d3d6794d41123c122f2e2fa7a34faecb9bf2dbdfc3a9321aeaa355",
+    "litedram/phy/ddr5/BasePHYDMPath.py": "b742e802ea72bbffcbdb791f6e2e2da648bef38c3aa76242e5692f79e6f02dbc",
+    "litedram/phy/ddr5/BasePHYDQInterfaces.py": "af7676e3e32a83a5e4cafa85104e86006a4b55569c7a4392f657641706e127e0",
+    "litedram/phy/ddr5/basephy.py": "63be8ee56eb82c7b55c20515e04e854ca94ca7077be23c7644129f5c2f160ca8",
+    "litedram/frontend/axi.py": "34516a155a3ba9f51fb87d94f87442d42fc715defcb302d7df506e5309f66dcf",
+    "litedram/frontend/adapter.py": "97461e06888fc12885b38450445d45f329c30483bdb9d3e7e70d008091961d46",
+    "litedram/core/crossbar.py": "0f5612ea6d26a305fbf768e8f10ec6f8fa17e40480af4c331c3ff846ee3cd79c",
+    "litex/soc/interconnect/axi/axi_full.py": "95daafe80b02b1d7df3d7409b8da3e1b44b151edc4e3cba6e4b5a68a94acc6c7"
+  },
+  "fixture_source_sha256": {
+    "deepseek_ddr5_generate.py": "8f2e72fa387b34beac402841a6b7cdb4d0288e43942d58aa315340dcfb3cfc22",
+    "deepseek_ddr5_sim_phy.py": "fce0080137eb8be0f3a106fdac3a750ed7c6b1ad19c5db49849ff31b7687ecea",
+    "deepseek_ddr5_compat.py": "6c54a9e0a48df2940ef74de983ac338f69b83488fdfa405df35d1b0bb8d4152e",
+    "deepseek_ddr5_axi_wrap.py": "1f47c9b30ea04c41876219329f9daa0ea66903520961b1364cb481825598e166",
+    "deepseek_ddr5_run.py": "f010e47acb3b4ca4c47677ec3a86e091b0c2dc21ba2ab7b7f3944f103c828330",
+    "../acc/deepseek_mem/axi_ddr_guard.sv": "4772c8178c9ce2e8ed94902cc9503560b0af64ca0f0f251204cab583ca1d8f7e",
+    "deepseek_ddr5_dma.cpp": "91dc0dc713c94a2a8547b0afb0fed853b3bdc6be3ff8ee93465edc50e38abf09",
+    "deepseek_ddr5_dma_wrap.py": "8fe3ec7d7c49101058ad1687377b82ab4faa5098e2f37d722104c311151ff8b8",
+    "../acc/deepseek_r0/r0_contract_pkg.sv": "5f159233c0ef8de18ef25490a27a08eaaf21fc689a672a04f366d21a2600f67e",
+    "../acc/deepseek_r0/r0_desc_frontend.sv": "748a96672b255ecb93e43a02fd362dcd8309c8eb09f4b7f24e16c0eb7da29678",
+    "../acc/deepseek_r0/r0_region_guard.sv": "94d45223ed5b26981db80ff51b0afba738537010148f0b776ba66b729f2668d8",
+    "../acc/deepseek_r0/r0_transfer_planner.sv": "413604efb04f3fdd3d735f184d1f18e863166aaf4f177cd078a0df84d7b9160b",
+    "../acc/deepseek_r0/r0_retire_epoch.sv": "6226e7ff0df7e1e618765444be5786cc079277de5ab4172a4e0a99c759b7ca7b",
+    "../acc/deepseek_r0/r0_top.sv": "60789eaadb50ad3829dfff882a45e52a7d504394e49cb535b4740d92109dc6d6",
+    "../acc/deepseek_r0/r0_axi_backend.sv": "1c9a965b467d2de8bc149e2fe7b7798584b1dad5ae4cf0ba50aa84277960da6c",
+    "../acc/deepseek_r0/r0_axi_span_plan.sv": "7501379b85198fdc0c404185683d795c37e0d68ac348bfa1cb3ccd34e9179aa1",
+    "../acc/deepseek_r0/r0_axi_read.sv": "c98639471a466af3a577db44efe2c9f1e4b24920044fe37b4d4026b60e37e4a4",
+    "../acc/deepseek_r0/r0_axi_write.sv": "5b323a3183d26856341aef39a9ed01db2d141b1b317616d1b7c3f8840e83e230",
+    "../acc/deepseek_r0/r0_axi_bytebuf.sv": "60a6bff1d1e361cff46e5706de2c374d6a9cf8dbf142cbe7ab1431db2c3dc415",
+    "../acc/deepseek_r0/r0_axi_drain.sv": "3f45be010a68cca87643a449240fb995fd6ca05e5324cd13806cdf636c0892a5",
+    "../acc/deepseek_r0/r0_transfer_axi_top.sv": "e88e7c63fc74fc8485df2a4cd6eb790b3913f8afd0dbe803e292c3a7c6d0171d",
+    "../acc/deepseek_mem/r0_ddr_sram_subsystem.sv": "758926da64caea24efcdbff4a3befc7263a396e80fa72d2ec3c7eca3a8c2c7bf",
+    "../acc/deepseek_mem/native_weight_store.sv": "c5c11c259fa55c9598dbe7391b139e23a2541ead95a45df35fbd19ab79ad6389",
+    "../acc/deepseek_mem/native_weight_sram.sv": "9c02bef57e1d56a014aff38246e9a78bf3de3d43c2bbcb3c1399e378c0e947db",
+    "../acc/deepseek_mem/sram_word_port.sv": "636ce5e76ba802b152516d5d09e693b41dfd0f0e3a327fe1f712f7bd6a1fe831",
+    "../acc/deepseek_r0/r0_native_bank_bridge.sv": "43ccb4c7e46a207fcf8100c1018f5e086963f86d77ccc2d1b73b7429ab593074"
+  },
+  "isolated_venv": true,
+  "offline_pip_check": true,
+  "rtl_generated": true,
+  "rtl_executed": true,
+  "baselines": [
+    {
+      "smoke_exit": 0,
+      "model_error_count": 0,
+      "model_warning_count": 0,
+      "counts": {
+        "seed": 1,
+        "jobs": 271,
+        "errors": 5,
+        "resets": 7,
+        "cqholds": 4607,
+        "hostwrites": 196,
+        "hostreads": 667,
+        "stores": 595968,
+        "dma_ddrr": 643,
+        "dma_ddrw": 631,
+        "dma_sramr": 627,
+        "dma_sramw": 638
+      },
+      "refresh_count": 393,
+      "issues": [],
+      "passed": true
+    },
+    {
+      "smoke_exit": 0,
+      "model_error_count": 0,
+      "model_warning_count": 0,
+      "counts": {
+        "seed": 7,
+        "jobs": 271,
+        "errors": 5,
+        "resets": 7,
+        "cqholds": 4607,
+        "hostwrites": 196,
+        "hostreads": 667,
+        "stores": 595968,
+        "dma_ddrr": 643,
+        "dma_ddrw": 631,
+        "dma_sramr": 627,
+        "dma_sramw": 638
+      },
+      "refresh_count": 393,
+      "issues": [],
+      "passed": true
+    },
+    {
+      "smoke_exit": 0,
+      "model_error_count": 0,
+      "model_warning_count": 0,
+      "counts": {
+        "seed": 23,
+        "jobs": 271,
+        "errors": 5,
+        "resets": 7,
+        "cqholds": 4607,
+        "hostwrites": 196,
+        "hostreads": 667,
+        "stores": 595968,
+        "dma_ddrr": 643,
+        "dma_ddrw": 631,
+        "dma_sramr": 627,
+        "dma_sramw": 638
+      },
+      "refresh_count": 392,
+      "issues": [],
+      "passed": true
+    },
+    {
+      "smoke_exit": 0,
+      "model_error_count": 0,
+      "model_warning_count": 0,
+      "counts": {
+        "seed": 101,
+        "jobs": 271,
+        "errors": 5,
+        "resets": 7,
+        "cqholds": 4607,
+        "hostwrites": 196,
+        "hostreads": 667,
+        "stores": 595968,
+        "dma_ddrr": 643,
+        "dma_ddrw": 631,
+        "dma_sramr": 627,
+        "dma_sramw": 638
+      },
+      "refresh_count": 393,
+      "issues": [],
+      "passed": true
+    }
+  ],
+  "mutants": [
+    {
+      "name": "addr32",
+      "detected": true,
+      "smoke_exit": 1,
+      "model_error_count": 0,
+      "model_warning_count": 0,
+      "counts": null,
+      "refresh_count": 78,
+      "issues": [
+        "FAIL DMA CQ status/bytes"
+      ],
+      "passed": false
+    },
+    {
+      "name": "strobe",
+      "detected": true,
+      "smoke_exit": 1,
+      "model_error_count": 0,
+      "model_warning_count": 0,
+      "counts": null,
+      "refresh_count": 78,
+      "issues": [
+        "FAIL DMA DMA protocol fault"
+      ],
+      "passed": false
+    },
+    {
+      "name": "sram_be",
+      "detected": true,
+      "smoke_exit": 1,
+      "model_error_count": 0,
+      "model_warning_count": 0,
+      "counts": null,
+      "refresh_count": 78,
+      "issues": [
+        "FAIL DMA R data mismatch"
+      ],
+      "passed": false
+    },
+    {
+      "name": "cq",
+      "detected": true,
+      "smoke_exit": 1,
+      "model_error_count": 0,
+      "model_warning_count": 0,
+      "counts": null,
+      "refresh_count": 78,
+      "issues": [
+        "FAIL DMA CQ hold or ownership"
+      ],
+      "passed": false
+    },
+    {
+      "name": "b_error",
+      "detected": true,
+      "smoke_exit": 1,
+      "model_error_count": 0,
+      "model_warning_count": 0,
+      "counts": null,
+      "refresh_count": 389,
+      "issues": [
+        "FAIL DMA CQ status/bytes"
+      ],
+      "passed": false
+    },
+    {
+      "name": "epoch",
+      "detected": true,
+      "smoke_exit": 1,
+      "model_error_count": 0,
+      "model_warning_count": 0,
+      "counts": null,
+      "refresh_count": 391,
+      "issues": [
+        "FAIL DMA early reset/drain ACK"
+      ],
+      "passed": false
+    },
+    {
+      "name": "ownership",
+      "detected": true,
+      "smoke_exit": 1,
+      "model_error_count": 0,
+      "model_warning_count": 0,
+      "counts": null,
+      "refresh_count": 78,
+      "issues": [
+        "FAIL DMA CQ hold or ownership"
+      ],
+      "passed": false
+    },
+    {
+      "name": "route",
+      "detected": true,
+      "smoke_exit": 1,
+      "model_error_count": 0,
+      "model_warning_count": 0,
+      "counts": null,
+      "refresh_count": 78,
+      "issues": [
+        "FAIL DMA CQ status/bytes"
+      ],
+      "passed": false
+    }
+  ],
+  "native_functional_verified": false,
+  "DDR5_functional_verified": true,
+  "accelerated_init": true,
+  "reset_cs_sequence_verified": true,
+  "reset_training_verified": false,
+  "native_read_backpressure_verified": false,
+  "AXI_verified": true,
+  "chip_level_verified": false,
+  "mutation_proof": true,
+  "production_changes": false,
+  "DMA_verified": true,
+  "scope": "R0 frontend/DMA + DDR5 + generic SRAM; accelerated simulation PHY; no ASIC PHY/chip claim"
+}
