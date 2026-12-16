@@ -139,3 +139,9 @@
 
 ## 관련 파일
 `docs/PLAYBOOK.md`(함정 목록에 R1~R10 반영 예정, 미반영), `docs/PROGRESS.md`, `fpga/xsim/compare_trace.py`, `fpga/xsim/xsim_workaround.py`, `fpga/xsim/tb_chip.sv`.
+
+## E87: FW READY 조회는 doorbell 수락을 보장하지 않는다
+
+FW가 READY를 읽고 MMIO doorbell을 쓸 때까지 admission 조건은 바뀔 수 있다. seed7에서 명령이 유실돼 FW watchdog이 실패했다. doorbell을 pending VALID로 저장하고 실제 ready/valid handshake까지 유지하도록 수정했다. pending 동안 descriptor staging을 잠그고 같은 seed 및 결함 복원 변이로 재확인했다.
+
+주소32bit 축소 변이는 잘못된 CPU aperture의 write/read 양쪽이 같은 방식으로 실패하면 FW 자체 왕복 비교로 놓칠 수 있었다. 독립 actual SRAM array 관측이 검출했다. bus 반환값과 독립 저장체 oracle을 함께 유지한다. [실측/원시 기록](DEEPSEEK_CPU_CONTROL_VALIDATION.md).

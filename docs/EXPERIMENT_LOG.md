@@ -92,6 +92,7 @@
 | E84 | 2026-12-15 | DDR5 native64 정렬·초기화 오류 해결과 x8 mask 기능 검증 | 4seed(1/7/23/101) 모두exit0. 각131주소/1703write/1703read/1703모델저장check·REF101·불일치0·ERROR/WARN0,합계write/read/check각6812건. TX/RX UI제거·maskFIFOread제거·mask폭축소 | deepseek_ddr5_native_e84.out; deepseek_ddr5_native_diagnostics_e84.out |
 | E85 | 2026-12-16 | DDR5 AXI128·64bit 주소 guard·backpressure 실제 RTL 검증 | AXI4seed(1/7/23/101) 모두exit0:각132write/130read/negative31,총write528/read520·negative124포함,모델byte580560비교·불일치0·ERROR/WARN0. 각AW/AR/Wstall8/89/8·backend | deepseek_ddr5_axi_e85.out; deepseek_ddr5_axi_diagnostics_e85.out; deepseek_ddr5_axi_native_regression_e85.out; deepseek_ddr5_guard_lint_e85.out; deepseek_ddr5_guard_define_lint_e85.out |
 | E86 | 2026-12-16 | 실제 R0 DMA와 DDR5 controller/model 및 SRAM 통합 | 4seed 각CQ271/의도오류5/reset7/CQheld4607cycle/hostwrite196/read667/byte595968비교. 합계CQ1084/byte2383872·불일치0·모델ERROR/WARN0. 실제RTL변이8/8컴파일후exit1 의미오류검출. stri | deepseek_ddr5_dma_e86.out; deepseek_ddr5_dma_diagnostics_e86.out; deepseek_ddr5_dma_axi_regression_e86.out; deepseek_ddr5_dma_lint_e86.out; deepseek_ddr5_dma_define_lint_e86.out |
+| E87 | 2026-12-16 | 실제 CV32E40P/DM/FW 제어와 DDR5 memory subsystem 통합 | 4seed CQ/IRQ각4(총16)·실제DECERR각1/reset각1·독립DRAM257byte각비교·SRAMword각1·ERROR/WARN0·JTAGhalt/DPC/resume각1·변이5/5검출 | deepseek_cpu_e87.out; deepseek_cpu_diagnostics_e87.out; deepseek_cpu_doorbell_prefx_e87.out; deepseek_cpu_tag_prefx_e87.out |
 
 ## 2. 실험별 기록
 
@@ -1052,6 +1053,17 @@
 - **정정 · 한계**: mem_ready는hostSRAM도gate,ready/permit하네스입력·consumer/decoderquiet1. 실제lease/연산/CPU/FW/chip/훈련/ASICPHY/CDC/물리격리/pinquiet/합성/STA/FPGA미검증. 전체Migenbackend Wno-fatal경고유지,strictlint는새subsystem범위.
 - **영향 · 후속**: V-DP54부분. source11/26hash·추가취득0/누적12081477B. production불변·새quick없음(E82과거50/50근거). raw/JSON/문서/검증표xlsx동시기록. 로컬커밋만,push/merge없음.
 - **원본 데이터 (docs/experiments/raw/)**: deepseek_ddr5_dma_e86.out; deepseek_ddr5_dma_diagnostics_e86.out; deepseek_ddr5_dma_axi_regression_e86.out; deepseek_ddr5_dma_lint_e86.out; deepseek_ddr5_dma_define_lint_e86.out
+
+### E87 실제 CV32E40P/DM/FW 제어와 DDR5 memory subsystem 통합 (2026-12-16)
+
+- **목적**: A4에서 FW가 실제 R0 descriptor 제출/CQ IRQ처리/오류복구를 수행하는지 확인한다.
+- **구성 / 명령**: 기준21f00cb/feature-deepseek-cpu-control. 새control/staticCPU-memorytop,기존CV32E40P FPUlat4/DM-JTAG·E86DMA/SRAM+E85DDRC/SimPHY/pinmodel. loader는fetch전RTLbootarray만적재. CPU32wordaperture가64bitDDR/SRAM으로변환. readyadmission random4seed.
+- **결과 (측정값)**: 4seed CQ/IRQ각4(총16)·실제DECERR각1/reset각1·독립DRAM257byte각비교·SRAMword각1·ERROR/WARN0·JTAGhalt/DPC/resume각1·변이5/5검출
+- **관찰**: bootready전progress·DMhalt/abstractDPC/resume·CPU DDR512B적재·unaligned257B왕복·CPUreadback·실DECERR/CQ·softresetepoch2/tag1COPY32. CQ/IRQ실handshake독립계수. READY조회와doorbell사이유실 seed7 prefail을pendingVALID유지로수정,동일seed7과복원변이검출. 초기FWtag4오류는기존tag1계약에맞춰수정. 주소변이는FW자체왕복비교만으로놓치나독립SRAMarrayoracle가검출.
+- **의견 / 해석 (확신도)**: A4의한정실제CPU/FW제어경로통과. 다음은비행중DM/globalreset복구gate후실lease/decoder/consumer및연산연결.
+- **정정 · 한계**: 단일staging/CPUalignedLW-SW계약. ready/permit하네스·실trainingdriver없음. 비행중ndmreset/globalreset원자복구·consumer/lease/R1attention/scheduler/모델/ASICPHY/CDC/STA/FPGA/성능미검증. 새controlbuild경고0이나전체core/DM/backend Wno-fatal경고유지;strictlint/합성아님.
+- **영향 · 후속**: V-DP55부분,소스187/주요설치11hash·15archive/wheel확인·신규취득0/누적12081477B. E86image/prompt,raw/JSON/검증표xlsx/인계갱신. 기존production불변·새quick없음(E82과거50/50근거),로컬커밋/push없음.
+- **원본 데이터 (docs/experiments/raw/)**: deepseek_cpu_e87.out; deepseek_cpu_diagnostics_e87.out; deepseek_cpu_doorbell_prefx_e87.out; deepseek_cpu_tag_prefx_e87.out
 
 ## 3. 판단 이력 (제가 드린 의견의 정정)
 

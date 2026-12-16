@@ -27,6 +27,11 @@ MAX = 200_000
 
 # exact file name or prefix (ending with *) -> description. Only what is known for sure; everything else is listed without one.
 DESC = {
+    'deepseek_cpu_e87.out': 'E87 actual CPU/DM/FW control + E86 DMA/SRAM + E85 DDR5: final four baseline seeds/five semantic RTL mutants; bounded A4, no whole-chip signoff',
+    'deepseek_cpu_diagnostics_e87.out': 'E87 labeled raw FW counts and semantic failures; independent model ERROR/WARN/REF',
+    'deepseek_cpu_doorbell_prefx_e87.out': 'E87 pre-fix seed7: admission ready changed between FW polling and doorbell; request lost, FW watchdog fail; fixed pending VALID',
+    'deepseek_cpu_tag_prefx_e87.out': 'E87 initial FW failure: reset epoch requires tag1; old tag4 rejected by unchanged R0 contract',
+
     'deepseek_ddr5_dma_e86.out': 'E86 real R0 frontend/DMA + DDR5 controller/pin model + actual SRAM: four seeds and eight semantic RTL mutants; bounded A3, no CPU/FW/chip signoff',
     'deepseek_ddr5_dma_diagnostics_e86.out': 'E86 raw counts, PASS/FAIL excerpts and independent model ERROR/WARN/REF counts',
     'deepseek_ddr5_dma_axi_regression_e86.out': 'E86 shared AXI generator regression, four seeds; E85 semantic mutation proof remains separate',
