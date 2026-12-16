@@ -94,6 +94,7 @@
 | E86 | 2026-12-16 | 실제 R0 DMA와 DDR5 controller/model 및 SRAM 통합 | 4seed 각CQ271/의도오류5/reset7/CQheld4607cycle/hostwrite196/read667/byte595968비교. 합계CQ1084/byte2383872·불일치0·모델ERROR/WARN0. 실제RTL변이8/8컴파일후exit1 의미오류검출. stri | deepseek_ddr5_dma_e86.out; deepseek_ddr5_dma_diagnostics_e86.out; deepseek_ddr5_dma_axi_regression_e86.out; deepseek_ddr5_dma_lint_e86.out; deepseek_ddr5_dma_define_lint_e86.out |
 | E87 | 2026-12-16 | 실제 CV32E40P/DM/FW 제어와 DDR5 memory subsystem 통합 | 4seed CQ/IRQ각4(총16)·실제DECERR각1/reset각1·독립DRAM257byte각비교·SRAMword각1·ERROR/WARN0·JTAGhalt/DPC/resume각1·변이5/5검출 | deepseek_cpu_e87.out; deepseek_cpu_diagnostics_e87.out; deepseek_cpu_doorbell_prefx_e87.out; deepseek_cpu_tag_prefx_e87.out |
 | E88 | 2026-12-16 | DMA 비행 중 DM/global warm reset drain과 실제 CPU 재부팅 | 4seed×14case=56실행·warmreset52회·저장byte71456비교·ACKproperty2848회·모델ERROR/WARN0·제어부unit90조건·실RTL변이4/4+unit조기flush변이검출·E87CPU4seed회귀통과 | deepseek_reset_e88.out; deepseek_reset_diagnostics_e88.out; deepseek_reset_cpu_regression_e88.out; deepseek_reset_unit_e88.out; deepseek_reset_unit_mut_e88.out; deepseek_reset_lint_e88.out; deepseek_reset_redundant_mut_e88.out |
+| E89 | 2026-12-16 | 공통 SRAM native port를 DMA bridge·decoder·consumer가 arbiter로 공유 | latency1/3/8×seed4=12실행전부통과. 실행당decode6(K32/64/96/512 및 동시scale읽기·permit0 write)·AXI약381burst·consumer260접근·STOP4회. strict -Wall/SYNTHESIS define lint | deepseek_shared_store_e89.out |
 
 ## 2. 실험별 기록
 
@@ -1076,6 +1077,17 @@
 - **정정 · 한계**: 동기globalwarm입력·coldrst는외부bus/DDR격리전제. protocolfault등CPUhold는unit90근거이고실isolation복구아님. trainingFW/clockloss/physicalpinquiet/ASICPHY/CDC/RDC/STA/FPGA/wholemodel미검증. strictlint는새reset모듈만,전체core/DM/generatedbackend Wno-fatal경고.
 - **영향 · 후속**: V-DP56부분·소스191/주요설치11hash·15archive/wheel확인·추가취득0/누적12081477B. CPU4seed회귀hash일치. production불변/새quick없음(E82과거50/50근거). raw/JSON/검증표xlsx/인계동시기록·로컬커밋/push없음.
 - **원본 데이터 (docs/experiments/raw/)**: deepseek_reset_e88.out; deepseek_reset_diagnostics_e88.out; deepseek_reset_cpu_regression_e88.out; deepseek_reset_unit_e88.out; deepseek_reset_unit_mut_e88.out; deepseek_reset_lint_e88.out; deepseek_reset_redundant_mut_e88.out
+
+### E89 공통 SRAM native port를 DMA bridge·decoder·consumer가 arbiter로 공유 (2026-12-16)
+
+- **목적**: E86 shell에서 quiet 1로 묶인 decoder/consumer 자리를 실제 arbiter+client halted로 바꾸기 전, 새 공유 store를 실제 decoder와 실제 SRAM으로 단위 검증한다.
+- **구성 / 명령**: 기준b15eb5b/feature-deepseek-datapath-integration. 신규native_weight_store_shared(기존E69bridge+E70arbiter+E68SRAM)와 시험top. 기존native_weight_store·E86-E88소스불변. 실r0_fp4_decoder가x client, AXI는DMA, consumer client는TB구동. C++는자극과독립E4M3 oracle(float값→부호화)뿐. 추가다운로드0.
+- **결과 (측정값)**: latency1/3/8×seed4=12실행전부통과. 실행당decode6(K32/64/96/512 및 동시scale읽기·permit0 write)·AXI약381burst·consumer260접근·STOP4회. strict -Wall/SYNTHESIS define lint경고0. RTL변이14/14검출. 미검출2종 기록.
+- **관찰**: 1차는변이4종(CTRL_PENDING,CTRL_NATIVE_FAULT,DEC_GENERATION,DEC_STOP_VALID)을놓쳤다. 시작후dec_generation_i변경자극과응답보류중arb non-quiet검사를추가해CTRL_PENDING·DEC_GENERATION을검출했다. 남은CTRL_NATIVE_FAULT는응답주입, DEC_STOP_VALID는요청ready보류가필요해이시험으로는검출불가하여실적에서제외(DEC_STOP_VALID는E71 decoder unit변이목록에는있음, 이번에재확인안함). decoder in-place역순확장은실SRAM에서bank0-3 byte일치, scale bank불변.
+- **의견 / 해석 (확신도)**: 한정단위통과. 다음은E86 shell의 native_weight_store를 shared로 교체하고 lease permit/generation을 연결해 E86-E88회귀를 재실행한다.
+- **정정 · 한계**: E86 shell미연결. consumer는TB구동이며실r1_consumer/산술/결과저장경로없음. lease는시험입력으로대체. DDR→DMA→SRAM→decoder결합·warm reset합의·CDC/합성/timing/FPGA/전체모델미검증. generic SRAM, ECC/macro없음.
+- **영향 · 후속**: V-DP57부분. production불변·새quick없음(E82과거50/50근거). 로컬커밋만,push/merge없음.
+- **원본 데이터 (docs/experiments/raw/)**: deepseek_shared_store_e89.out
 
 ## 3. 판단 이력 (제가 드린 의견의 정정)
 

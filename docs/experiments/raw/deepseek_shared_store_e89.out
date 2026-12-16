@@ -1,0 +1,41 @@
+SOURCE SHA256
+b508ccdaa98b5147  acc/deepseek_mem/tb_shared/shared_decode_top.sv
+664e64af207ab7cb  acc/deepseek_mem/native_weight_store_shared.sv
+9c02bef57e1d56a0  acc/deepseek_mem/native_weight_sram.sv
+636ce5e76ba802b1  acc/deepseek_mem/sram_word_port.sv
+43ccb4c7e46a207f  acc/deepseek_r0/r0_native_bank_bridge.sv
+b7df0fd02a09c9eb  acc/deepseek_r0/r0_native_port_arb.sv
+33f47ca479795511  acc/deepseek_r0/r0_fp4_decoder.sv
+81fb1564a6acb8c3  acc/deepseek_mem/tb_shared/test.cpp
+59cd7b09ff1f68a1  acc/deepseek_mem/tb_shared/run.sh
+LINT strict -Wall plain rc=0 warnings=0
+LINT strict -Wall -DSYNTHESIS rc=0 warnings=0
+latency=1 PASS shared SRAM decode seed=1 decodes=6 decoder_words=3072 axi_bursts=380 consumer_ops=260 concurrent_scale_reads=23 stops=4 cycles=152418
+latency=1 PASS shared SRAM decode seed=2 decodes=6 decoder_words=3072 axi_bursts=380 consumer_ops=260 concurrent_scale_reads=23 stops=4 cycles=152414
+latency=1 PASS shared SRAM decode seed=3 decodes=6 decoder_words=3072 axi_bursts=380 consumer_ops=260 concurrent_scale_reads=23 stops=4 cycles=152711
+latency=1 PASS shared SRAM decode seed=4 decodes=6 decoder_words=3072 axi_bursts=380 consumer_ops=260 concurrent_scale_reads=23 stops=4 cycles=152024
+latency=3 PASS shared SRAM decode seed=1 decodes=6 decoder_words=3072 axi_bursts=381 consumer_ops=260 concurrent_scale_reads=24 stops=4 cycles=208279
+latency=3 PASS shared SRAM decode seed=2 decodes=6 decoder_words=3072 axi_bursts=381 consumer_ops=260 concurrent_scale_reads=24 stops=4 cycles=208281
+latency=3 PASS shared SRAM decode seed=3 decodes=6 decoder_words=3072 axi_bursts=381 consumer_ops=260 concurrent_scale_reads=24 stops=4 cycles=208584
+latency=3 PASS shared SRAM decode seed=4 decodes=6 decoder_words=3072 axi_bursts=381 consumer_ops=260 concurrent_scale_reads=24 stops=4 cycles=207891
+latency=8 PASS shared SRAM decode seed=1 decodes=6 decoder_words=3072 axi_bursts=381 consumer_ops=260 concurrent_scale_reads=24 stops=4 cycles=347832
+latency=8 PASS shared SRAM decode seed=2 decodes=6 decoder_words=3072 axi_bursts=381 consumer_ops=260 concurrent_scale_reads=24 stops=4 cycles=347817
+latency=8 PASS shared SRAM decode seed=3 decodes=6 decoder_words=3072 axi_bursts=381 consumer_ops=260 concurrent_scale_reads=24 stops=4 cycles=348114
+latency=8 PASS shared SRAM decode seed=4 decodes=6 decoder_words=3072 axi_bursts=381 consumer_ops=260 concurrent_scale_reads=24 stops=4 cycles=347427
+MUTATION SHARED_QUIET detected: FAIL shared SRAM decode stop ACK before decoder halted/arbiter quiet
+MUTATION SHARED_ARBQ detected: FAIL shared SRAM decode store quiet while arbiter busy
+MUTATION SHARED_ALLOW detected: FAIL shared SRAM decode decoder done error flag
+MUTATION CTRL_TOKEN detected: FAIL shared SRAM decode decoder done error flag
+MUTATION CTRL_OWNER detected: FAIL shared SRAM decode consumer response
+MUTATION CTRL_READONLY detected: FAIL shared SRAM decode consumer write not rejected
+MUTATION CTRL_HOLD detected: FAIL shared SRAM decode consumer response held
+MUTATION CTRL_PENDING detected: FAIL shared SRAM decode held consumer response must not be quiet
+MUTATION DEC_NIBBLE detected: FAIL shared SRAM decode SRAM content vs oracle
+MUTATION DEC_FORWARD detected: FAIL shared SRAM decode SRAM content vs oracle
+MUTATION DEC_SCALE detected: FAIL shared SRAM decode decoder done error flag
+MUTATION DEC_SIGN detected: FAIL shared SRAM decode SRAM content vs oracle
+MUTATION DEC_GENERATION detected: FAIL shared SRAM decode decoder done error flag
+MUTATION DEC_ERROR detected: FAIL shared SRAM decode decoder done error flag
+MUTATION CTRL_NATIVE_FAULT not detected by this test (rc=0), not credited: needs injected native response / held request-ready
+MUTATION DEC_STOP_VALID not detected by this test (rc=0), not credited: needs injected native response / held request-ready
+E89 shared-store suite exit=0
