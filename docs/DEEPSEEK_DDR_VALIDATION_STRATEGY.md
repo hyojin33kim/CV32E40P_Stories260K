@@ -18,6 +18,7 @@ DDR5 오픈 구현이 존재한다는 사실과 ASIC용 controller로 재사용 
 E83에서 Antmicro 고정 revision 후보의 controller·PHY simulation·DRAM model 경계를 검토하고 로컬 실행했다.
 E83의16/16 불일치·tINIT2 오류는 E84의 simulation PHY adapter/reset 순서 보정으로 해결했다.
 E84 native64는4seed 각1703write/read·모델저장값 비교 및 변이4종 검출을 통과했다. [범위와 보정](DEEPSEEK_DDR5_NATIVE_VALIDATION.md).
+E85는 guard RTL과 실제 AXI128 frontend를 연결해 주소64/overflow/alias·byte lane·burst·backpressure를4seed/변이6종으로 검증했다. [AXI 범위/결과](DEEPSEEK_DDR5_AXI_VALIDATION.md).
 controller 최종 채택·초기화/training 검증 완료가 아니다. [실제 범위/revision/재현/미해결](DEEPSEEK_DDR5_BRINGUP.md).
 
 ## 2. 공통 기능과 바뀌는 backend
@@ -80,7 +81,7 @@ AXI 메모리 responder가 controller를 우회하면 A2/A3의 DDR5 검증으로
 
 ## 5. 현재 상태와 다음 행동
 
-완료: 소유자 결정과 검증 분담·실행 순서 문서화, E83 후보 취득·격리 설치·실행, E84 native64 read/write/mask/bank/row·상한유효주소·변이 시험.
-미완료: A2 AXI128/주소64 guard·backpressure와 초기화/training 범위 확대, controller 최종 채택, chip top/CPU/FW 통합, DDR4 FPGA 및 DDR5 daughterboard 실행.
+완료: 소유자 결정·실행 순서 문서화, E83 후보 취득/실행, E84 native 기능, E85 한정AXI128/주소64guard·burst·backpressure·변이 시험.
+미완료: 초기화/training 범위 확대, A3 실제DMA/SRAM 및 chip top/CPU/FW 통합, controller 최종 채택, DDR4 FPGA 및 DDR5 daughterboard 실행.
 현재 E81/E82 SRAM subsystem은 A3에 연결할 수 있는 구성요소이며 chip 전체 실행 완료가 아니다.
-**다음 작업은 A2 AXI128/주소64 memory-service 경계를 검증한 뒤 A3 DMA→SRAM 왕복에 연결하는 것이다.**
+**다음 작업은 A3: 실제 DMA→DDR5→SRAM 왕복을 같은 controller/model 경로에서 실행하는 것이다.**

@@ -10,7 +10,7 @@
 | 1 chip 경계 | 기능19개 책임·기존 파일·공통구조·port·주소/clock/reset 검토본 | chip/tile 수·실제 binding·주소맵 최종 동결 |
 | 2 수치 계약 | N01~N14 입력/누적/scale/rounding·예외·GPU gate7개 | 원본 대조·adapter 확장·정책 채택(R02 open) |
 | 3 SRAM | 선택62역할446960B·용량8안·handoff40안, native SRAM+AXI bridge 실제 저장체 subsystem | whole-chip 저장 역할·실제 macro/port/ECC·제품용량/MB-MiB 선택·CPU/R1 연결 |
-| 4 DDRC/PHY | E83 고정후보 취득/실행, E84 simulation PHY deskew/mask 보정 후 native64 4seed·6812write/read·변이4종 통과 | AXI128/주소64guard·backpressure/실제init-training·chip연결·controller최종채택. Q01~Q09 물리 sharing/h 별도gate |
+| 4 DDRC/PHY | E83 취득/실행, E84 native64·변이4, E85 한정AXI128/주소64guard·backpressure4seed/변이6 통과 | 실제DMA/SRAM·init-training·chip연결·controller최종채택. Q01~Q09 물리 sharing/h 별도gate |
 | 5 공통 core 통합 | SRAM subsystem만 별도 기능 검증. chip top은 아직 없음 | CPU/DM/boot/CSR/IRQ·R0/R1/attention·memory/DDR binding 전체 연결 |
 | 6 ABI/FW | 내부 FW/외부 host 책임을 1번에서 지정 | boot/queue/CQ·driver·MATRIX_JOB·비행렬 연산·image/fence 구현 |
 | 7 scheduler/KV/TP | E75 소프트웨어 계약·E78~80 local job 후보 존재 | 실제 layer/expert/head/global KV/lookup/index/collective 구현 |

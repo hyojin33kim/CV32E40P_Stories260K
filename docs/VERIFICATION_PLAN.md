@@ -6,12 +6,12 @@
 
 ## 1. 요약
 
-전체 117개: 통과 55, 부분 52, 미실행 8, 미정 1, 제외 1
+전체 118개: 통과 55, 부분 53, 미실행 8, 미정 1, 제외 1
 
 | 단계 | 통과 | 부분 | 미실행 | 미정 | 제외 |
 |---|---|---|---|---|---|
 | L0 도구 점검 | 3 | 41 | 0 | 0 | 0 |
-| L2 통합 | 23 | 1 | 0 | 1 | 0 |
+| L2 통합 | 23 | 2 | 0 | 1 | 0 |
 | L1 단위 | 6 | 5 | 0 | 0 | 0 |
 | L3 타이밍 | 6 | 1 | 0 | 0 | 1 |
 | L4 합성 후 | 0 | 0 | 1 | 0 | 0 |
@@ -82,6 +82,7 @@
 | ID | 분류 | 점검 항목 | 방법 / 자극 | 합격 기준 | 실행 위치 | 상태 | 근거 | 비고 |
 |---|---|---|---|---|---|---|---|---|
 | V-DP50 | DeepSeek generic SRAM | 5-bank native SRAM·기존AXI bridge 실제연결·정지/응답보류 | strict lint·native latency1/3/8×4seed·AXI latency1/3×4seed·RTL변이 | native12×836거래·AXI8×116read·functional변이4종 검출 | acc/deepseek_mem/tb/run.py; docs/DEEPSEEK_SRAM_FOUNDATION.md | 부분 | E82 byteenable·scaleguard·heldresponse·parallelbanks·reset내용보존·burst16/SIZE0..4·DECERR/SLVERR·STOP. source7hash·기존productionquick50/50 OK exit0 delta0 | generic array/동일clock·macro/ECC/CDC/R0전체frontend/R1/CPU/합성/timing/보드/전체모델 미검증. preliminary lint failure는변이검출제외 |
+| V-DP53 | DDR5 AXI128/주소64 | 실제guard→AXI FIFO4/native128/64→DDR5 controller/model·주소/byte/burst/stall | 4seed·독립byte/model oracle·범위/overflow/alias·held B/R·RTL변이6 | bit-exact·DECERR/SLVERR·invalid downstream0·credit<=4·hold·변이검출 | prof/deepseek_ddr5_run.py --axi --mutations; docs/DEEPSEEK_DDR5_AXI_VALIDATION.md | 부분 | E85 write528/read520거래·negative124포함·모델byte580560비교·ERROR/WARN0. backendWstall8176..10353·Rpeak4. 변이6실response/property실패검출·guard strict/SYNTHESISlint·native4seed 회귀통과 | 한정INCR1..16/SIZE0..4·ID4·자연정렬·global1burst·4GiB부터128MiB. 실제DMA/SRAM/CPU/FW·fulltraining·ASICPHY/합성/STA/FPGA/chip미검증·production불변/E82quick과거근거 |
 | V-I1 | RISC-V | G0 HOLD 회귀 | 저장된 ELF를 ctx 1/128/512로 CPU sim, SoC sim, chip sim 3곳에서 실행 | 덤프가 기준과 바이트 동일(cycle 워드 제외) | reproduce.sh G0 단계 | 통과 | 9건 OK (quick 42/42에 포함) | RTL을 바꿀 때마다 실행 |
 | V-I2 | RISC-V | 호스트 기준 C vs llama2.c | llama2.c와 512 step 정확도 비교 | 정확도 일치 | reproduce.sh Option A | 통과 | reproduce.sh quick 42/42에 포함 | 이번 세션에서 개별 수치 재확인은 안 함 |
 | V-I3 | RISC-V | 단일 step 프로파일 | SW 기준과 오프로딩 단계별 cycle 및 결과 | 결과 일치 | reproduce.sh 프로파일 단계 | 통과 | quick 42/42에 포함 |  |

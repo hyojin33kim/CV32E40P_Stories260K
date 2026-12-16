@@ -90,6 +90,7 @@
 | E82 | 2026-12-15 | 공통 native SRAM backend와 AXI bridge 실제저장체 연결 RTL | native latency1/3/8×4seed=12runs 각836거래. 실제AXI bridge+SRAM latency1/3×4seed=8runs 각116read. BE/GUARD/HOLD/AXI_QUIET functional RTL변이4종 검출·source7hash. | deepseek_native_sram_e82.out; deepseek_native_sram_mutation_lint_e82.out; deepseek_native_sram_define_lint_e82.out; deepseek_sram_quick_e82.out |
 | E83 | 2026-12-15 | DDR5 고정 소스 취득·격리 실행과 미통과 smoke 재현 | 네트워크12081477B(JSON포함), source3/wheel12 digest15·설치된주요source4hash확인. offline pip check/RTL생성/빌드 성공. smoke exit1, read16/16불일치(최상위byte0), tINIT2 ERROR1· | deepseek_ddr5_e83.out; deepseek_ddr5_smoke_e83.out; deepseek_ddr5_diagnostics_e83.out |
 | E84 | 2026-12-15 | DDR5 native64 정렬·초기화 오류 해결과 x8 mask 기능 검증 | 4seed(1/7/23/101) 모두exit0. 각131주소/1703write/1703read/1703모델저장check·REF101·불일치0·ERROR/WARN0,합계write/read/check각6812건. TX/RX UI제거·maskFIFOread제거·mask폭축소 | deepseek_ddr5_native_e84.out; deepseek_ddr5_native_diagnostics_e84.out |
+| E85 | 2026-12-16 | DDR5 AXI128·64bit 주소 guard·backpressure 실제 RTL 검증 | AXI4seed(1/7/23/101) 모두exit0:각132write/130read/negative31,총write528/read520·negative124포함,모델byte580560비교·불일치0·ERROR/WARN0. 각AW/AR/Wstall8/89/8·backend | deepseek_ddr5_axi_e85.out; deepseek_ddr5_axi_diagnostics_e85.out; deepseek_ddr5_axi_native_regression_e85.out; deepseek_ddr5_guard_lint_e85.out; deepseek_ddr5_guard_define_lint_e85.out |
 
 ## 2. 실험별 기록
 
@@ -1028,6 +1029,17 @@
 - **정정 · 한계**: nativecrossbar RREADY/WVALID소비제어없어TB는scheduleddata공급/항상read수락. 범위밖64주소DECERR·AXI/STOP/drain/CPU/FW/chip은없다. stage7/MR preset이므로fullinit/training아님. 모델checker전체JEDEC아님·-Wno-fatal경고존재/strictlint·합성·ASICPHY·FPGA미검증. 변이도commandERROR/WARN0으로데이터oracle필수.
 - **영향 · 후속**: V-DP52부분(한정native기능통과), E83실패raw보존. generator/TB/runner·compat2·JSON·문서/검증표/엑셀/인계갱신. 추가네트워크0/누적12081477B. productionRTL/FW/DM/FPGA불변·새quick없음(E82직전50/50근거유지), push/게시없음.
 - **원본 데이터 (docs/experiments/raw/)**: deepseek_ddr5_native_e84.out; deepseek_ddr5_native_diagnostics_e84.out
+
+### E85 DDR5 AXI128·64bit 주소 guard·backpressure 실제 RTL 검증 (2026-12-16)
+
+- **목적**: A2의AXI memory-service경계에서주소축소전64bit범위/overflow/alias와byte/burst·ready/valid보류를실제DDR5경로로검증한다.
+- **구성 / 명령**: 기준d6e041b/feature-deepseek-ddr5-axi. 신규axi_ddr_guard→고정LiteDRAMAXI128 FIFO4→native128/64변환/controller→E84SimPHY→pinmodel,128MiB@4GiB·ID4·INCR1..16/SIZE0..4자연정렬/global1burst. writepreload16검사후backend발행. 12-15AXIsuite/12-16동일hash확인및native회귀. 추가취득0.
+- **결과 (측정값)**: AXI4seed(1/7/23/101) 모두exit0:각132write/130read/negative31,총write528/read520·negative124포함,모델byte580560비교·불일치0·ERROR/WARN0. 각AW/AR/Wstall8/89/8·backendWstall10264/8459/8176/10353·Rcreditpeak4/drain0·B/Rhold. 실제guard변이6모두컴파일후response/property failure·exit1검출,timeout/Finish공로없음.
+- **관찰**: 정상4GiB·SIZE0..4·partialstrobes/32bank/seeded32영역/최상단256B와1byte,동시AW/AR및W-before-AW/AW-before-W와입력poison을검사. window하단/상단/extent·64overflow/lowalias는DECERR,4KiB/정렬/길이/size/FIXED/WRAP/LOCK/WLAST/strobe는SLVERR. invalidAW/W/ARforward증가0·기존저장값불변. LEN255도256Wdrain/256errorR. guard단독strictlint/SYNTHESISdefine lint exit0.
+- **의견 / 해석 (확신도)**: 한정AXI계약의A2기능경계통과로판단한다. 다음A3 실제R0 DMA→DDR5→SRAM왕복후CPU/DM/FW통합. frontend는원래alwaysOKAY/native주소축소이므로외부guard를chip공통경계에유지해야한다.
+- **정정 · 한계**: C++가AXImaster/시험ready를구동하며실DMA/CPU/FWchip통합아님. nativeRREADY반환정지는없고AXIFIFOcredit로보호. singleglobalburst/INCR자연정렬제한·outstanding/reordering/coherency없음. MRpreset/stage7·fullinit/training/JEDEC전체timing/ASICPHY/합성·STA/FPGA미검증. 전체backend는-Wno-fatal,guard만strictlint통과. 발행후hardreset rollback/pinquiet보장없음.
+- **영향 · 후속**: V-DP53부분(한정AXI경로통과). 원본source11/자체7hash/15archive-wheel확인·suite간소스불변. 공유generator native4seed각1703write/read/modelcheck도통과. production기존RTL/FW/DM/FPGA불변·새quick없음(E82직전50/50 exit0 delta0과거근거유지). E85raw/JSON·문서/검증표xlsx/인계동시기록. push/merge/외부게시없음.
+- **원본 데이터 (docs/experiments/raw/)**: deepseek_ddr5_axi_e85.out; deepseek_ddr5_axi_diagnostics_e85.out; deepseek_ddr5_axi_native_regression_e85.out; deepseek_ddr5_guard_lint_e85.out; deepseek_ddr5_guard_define_lint_e85.out
 
 ## 3. 판단 이력 (제가 드린 의견의 정정)
 

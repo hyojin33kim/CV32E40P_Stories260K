@@ -24,6 +24,7 @@ def main():
     p.add_argument('--install', action='store_true', help='offline only, dedicated venv')
     p.add_argument('--seeds', nargs='+', type=int, default=[1,7,23,101])
     p.add_argument('--mutations', action='store_true')
+    p.add_argument('--axi', action='store_true')
     a = p.parse_args()
     work = a.work.resolve()
     if work == ROOT or ROOT in work.parents:
@@ -76,66 +77,107 @@ def main():
              'print(json.dumps({n:importlib.util.find_spec(n).origin for n in '
              '["litedram.core.controller","litedram.dfii","litedram.phy.ddr5.simphy",'
              '"litedram.phy.ddr5.sdram_simulation_model","litedram.phy.ddr5.BasePHYDMPath",'
-             '"litedram.phy.ddr5.BasePHYDQInterfaces","litedram.phy.ddr5.basephy"]}))')
+             '"litedram.phy.ddr5.BasePHYDQInterfaces","litedram.phy.ddr5.basephy",'
+             '"litedram.frontend.axi","litedram.frontend.adapter","litedram.core.crossbar",'
+             '"litex.soc.interconnect.axi.axi_full"]}))')
     imported = json.loads(subprocess.check_output([python,'-c',probe], env=env))
     source_hashes = {}
     for module, path in imported.items():
         relative = Path(*module.split('.')).with_suffix('.py')
-        expected = work/'sources/litedram'/relative
+        expected = work/'sources'/module.split('.')[0]/relative
         digest = hashlib.sha256(Path(path).read_bytes()).hexdigest()
         if digest != hashlib.sha256(expected.read_bytes()).hexdigest():
             raise ValueError('installed source differs: '+module)
         source_hashes[str(relative)] = digest
     own_files = ['deepseek_ddr5_generate.py','deepseek_ddr5_sim_phy.py',
                  'deepseek_ddr5_compat.py','deepseek_ddr5_smoke.cpp','deepseek_ddr5_run.py']
+    if a.axi:
+        own_files = ['deepseek_ddr5_generate.py','deepseek_ddr5_sim_phy.py','deepseek_ddr5_compat.py',
+                     'deepseek_ddr5_axi.cpp','deepseek_ddr5_axi_wrap.py','deepseek_ddr5_run.py',
+                     '../acc/deepseek_mem/axi_ddr_guard.sv']
     own_hashes = {name:hashlib.sha256((ROOT/'prof'/name).read_bytes()).hexdigest() for name in own_files}
-    def build_variant(name, flags):
+    guard_path = ROOT/'acc/deepseek_mem/axi_ddr_guard.sv'
+    if a.axi:
+        if execute('guard_lint',['verilator','--lint-only','-Wall','-Wno-DECLFILENAME',guard_path]):
+            raise RuntimeError('strict guard lint failed')
+    top_name = 'ddr5_axi_fixture' if a.axi else 'ddr5_fixture'
+    def build_variant(name, flags, guard_source=None):
         folder = run/name
-        if execute('generate_'+name, [python,ROOT/'prof/deepseek_ddr5_generate.py','--out',folder/'rtl',*flags]):
+        gen_flags = ['--axi'] if a.axi else flags
+        if execute('generate_'+name, [python,ROOT/'prof/deepseek_ddr5_generate.py','--out',folder/'rtl',*gen_flags]):
             raise RuntimeError('RTL generation failed: '+name)
+        sources = [folder/'rtl/ddr5_fixture.v', ROOT/'prof/deepseek_ddr5_smoke.cpp']
+        if a.axi:
+            actual_guard = guard_path
+            if guard_source is not None:
+                actual_guard=folder/'mutant_guard.sv'; actual_guard.write_text(guard_source)
+            sources = [folder/'rtl/ddr5_backend.v',folder/'rtl/ddr5_axi_fixture.sv',
+                       actual_guard,ROOT/'prof/deepseek_ddr5_axi.cpp']
         if execute('build_'+name, ['verilator','--cc','--exe','--build','-j','4','-Wno-fatal',
-                      '--top-module','ddr5_fixture','--Mdir',folder/'obj',
-                      folder/'rtl/ddr5_fixture.v',ROOT/'prof/deepseek_ddr5_smoke.cpp']):
+                      '--top-module',top_name,'--Mdir',folder/'obj',*sources]):
             raise RuntimeError('Verilator build failed: '+name)
-        return folder/'obj/Vddr5_fixture'
+        return folder/'obj'/('V'+top_name)
     def smoke(name, binary, seed):
-        status = execute(name, [binary,'0','0','1',str(seed)], timeout=120)
+        status = execute(name, [binary,*([str(seed)] if a.axi else ['0','0','1',str(seed)])], timeout=120)
         output = (run/(name+'.out')).read_text()
         issues = [x for x in output.splitlines() if '[ERROR]' in x or '[WARN]' in x or 'FAIL' in x]
         match = re.search(r'COUNTS seed=(\d+) addresses=(\d+) writes=(\d+) reads=(\d+) model_checks=(\d+) failures=(\d+)',output)
         counts = dict(zip(['seed','addresses','writes','reads','model_checks','failures'],map(int,match.groups()))) if match else None
+        if a.axi:
+            line=next((line for line in output.splitlines() if line.startswith('COUNTS ')),'')
+            counts={key:int(value) for key,value in re.findall(r'(\w+)=(\d+)',line)} or None
+        banner='PASS DDR5 AXI128' if a.axi else 'PASS DDR5 native'
         return dict(smoke_exit=status,model_error_count=output.count('[ERROR]'),
                     model_warning_count=output.count('[WARN]'), counts=counts,
                     refresh_count=output.count('REF: all banks'), issues=issues,
-                    passed=status==0 and not issues and bool(counts) and counts['failures']==0 and
-                           'PASS DDR5 native' in output and 'REF: all banks' in output)
+                    passed=status==0 and not issues and bool(counts) and counts.get('failures',0)==0 and
+                           banner in output and 'REF: all banks' in output)
     binary = build_variant('baseline',[])
     baselines = [smoke('smoke_'+str(seed),binary,seed) for seed in a.seeds]
     passed = all(b['passed'] for b in baselines)
     mutants = []
     if passed and a.mutations:
-        for name, flags in [('tx_no_ui',['--tx-delay-ui','0']),('rx_no_ui',['--rx-delay-ui','0']),
-                            ('mask_no_fifo_read',['--fault-mask-fifo']),('mask_narrow',['--fault-mask-width'])]:
-            binary = build_variant(name,flags)
-            observed = smoke('mutant_'+name,binary,a.seeds[0])
-            # Require completed numeric mismatches; no compile/timeout/Finish credit.
-            detected = observed['smoke_exit']==1 and observed['counts'] is not None and observed['counts']['failures']>0
-            mutants.append(dict(name=name,detected=detected,**observed))
+        if a.axi:
+            original=guard_path.read_text()
+            changes=[
+                ('addr32', "last_byte[64] || a < BASE || last_byte >= ({1'b0,BASE}+{1'b0,CAPACITY})",
+                 "last_byte[64] || a[31:0] < BASE[31:0] || {1'b0,last_byte[31:0]} >= ({1'b0,BASE[31:0]}+{1'b0,CAPACITY[31:0]})",['FAIL B response']),
+                ('b_hold','RESP_B: if(s_b_ready)',"RESP_B: if(1'b1)",['FAIL BVALID withdrawn']),
+                ('r_ready','b_r_ready=s_r_ready','b_r_ready=1', ['FAIL RVALID withdrawn','FAIL held R changed']),
+                ('w_hold','WRITE_D: if(b_w_valid && b_w_ready)','WRITE_D: if(b_w_valid)', ['FAIL backend W held changed']),
+                ('wlast', "if(last_mem[i] != (i == {24'd0,length})) payload_bad = 1;",
+                 "if(1'b0) payload_bad = 1;", ['FAIL B response']),
+                ('strobe', "if((strb_mem[i] & ~lanes(4'(addr)+(4'(i) << size),size)) != 0) payload_bad = 1;",
+                 "if(1'b0) payload_bad = 1;", ['FAIL B response']),
+            ]
+            for name,old,new,markers in changes:
+                if original.count(old)!=1:raise RuntimeError('mutation anchor changed: '+name)
+                binary=build_variant(name,[],original.replace(old,new))
+                observed=smoke('mutant_'+name,binary,a.seeds[0])
+                detected=observed['smoke_exit']==1 and any(marker in observed['issues'] for marker in markers)
+                mutants.append(dict(name=name,detected=detected,**observed))
+        else:
+            for name, flags in [('tx_no_ui',['--tx-delay-ui','0']),('rx_no_ui',['--rx-delay-ui','0']),
+                                ('mask_no_fifo_read',['--fault-mask-fifo']),('mask_narrow',['--fault-mask-width'])]:
+                binary = build_variant(name,flags)
+                observed = smoke('mutant_'+name,binary,a.seeds[0])
+                detected = observed['smoke_exit']==1 and observed['counts'] is not None and observed['counts']['failures']>0
+                mutants.append(dict(name=name,detected=detected,**observed))
     for name,digest in own_hashes.items():
         if hashlib.sha256((ROOT/'prof'/name).read_bytes()).hexdigest()!=digest:
             raise RuntimeError('fixture source changed during run: '+name)
-    mutation_proof = len(mutants)==4 and all(m['detected'] for m in mutants)
+    mutation_proof = len(mutants)==(6 if a.axi else 4) and all(m['detected'] for m in mutants)
     result = dict(download_bytes=acquired['received_bytes'],budget_bytes=acquired['limit_bytes'],
         verified_archives_and_wheels=checked,imported_source_sha256=source_hashes,
         fixture_source_sha256=own_hashes,isolated_venv=True,offline_pip_check=True,
         rtl_generated=True,rtl_executed=True,baselines=baselines,mutants=mutants,
-        native_functional_verified=passed,DDR5_functional_verified=passed,
+        native_functional_verified=passed and not a.axi,DDR5_functional_verified=passed,
         accelerated_init=True,reset_cs_sequence_verified=passed,reset_training_verified=False,
-        native_read_backpressure_verified=False,AXI_verified=False,chip_level_verified=False,
+        native_read_backpressure_verified=False,AXI_verified=passed and a.axi,chip_level_verified=False,
         mutation_proof=mutation_proof,production_changes=False,
-        scope='x8 one-rank native64 128MiB fixture; simulation PHY deskew+mask compatibility; no ASIC PHY claim')
+        scope=('AXI128/address64 guard + real DDR5; single global burst; INCR1..16/SIZE0..4/128MiB at4GiB; FIFO4' if a.axi else 'native64 128MiB')+'; accelerated simulation PHY; no ASIC PHY/chip claim')
     (run/'result.json').write_text(json.dumps(result,indent=2)+'\n')
-    (work/'last_run.json').write_text(json.dumps(dict(run_directory=str(run),result=result),indent=2)+'\n')
+    (work/('last_axi_run.json' if a.axi else 'last_run.json')).write_text(json.dumps(dict(run_directory=str(run),result=result),indent=2)+'\n')
     print(json.dumps(result,indent=2))
     return 0 if passed and (not a.mutations or mutation_proof) else 1
 

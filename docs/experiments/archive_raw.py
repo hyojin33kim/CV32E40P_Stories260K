@@ -27,6 +27,11 @@ MAX = 200_000
 
 # exact file name or prefix (ending with *) -> description. Only what is known for sure; everything else is listed without one.
 DESC = {
+    'deepseek_ddr5_axi_e85.out': 'E85 actual AXI128 guard/FIFO4/native128-64/DDRC/SimPHY/pinmodel:4seeds write528/read520 incl124expectederrors;580560modelbytechecks;6semantic RTLmutations; no CPU/DMA/chip/ASIC PHY proof',
+    'deepseek_ddr5_axi_diagnostics_e85.out': 'E85 labeled raw excerpts of AXI baseline counts, actual bad-response/held-valid/data mutation failures, and independent model ERROR/WARN counts',
+    'deepseek_ddr5_axi_native_regression_e85.out': 'E85 shared-generator native64 regression:4seeds each1703write/read/modelchecks passed; E84 mutation proof remains separate',
+    'deepseek_ddr5_guard_lint_e85.out': 'E85 standalone axi_ddr_guard strict -Wall lint exit0; not whole generated DDR backend or synthesis',
+    'deepseek_ddr5_guard_define_lint_e85.out': 'E85 standalone guard strict lint with SYNTHESIS define exit0; elaboration only, not actual synthesis/STA',
     'deepseek_ddr5_native_e84.out': 'E84 actual controller/SimPHY/pin DRAM native64: 4 seeds each1703write/read/storecheck and REF101, ERROR/WARN0;4 completed numeric RTL mutations; simulation PHY corrections, no AXI/chip/ASIC PHY proof',
     'deepseek_ddr5_native_diagnostics_e84.out': 'E84 labeled diagnostic excerpts: independent model storage exposes E83 TX/RX shifts; zero-mask DFIff/DMI1; fixed 16word/reset and final multi-seed/model/mutation counts',
     'deepseek_ddr5_e83.out': 'E83 pinned DDR5 source acquisition/offline venv/export/build execution; smoke FAILED 16/16 readback, tINIT2 ERROR1; no DDR5/chip/mutation proof',

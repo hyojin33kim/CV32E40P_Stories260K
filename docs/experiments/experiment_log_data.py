@@ -916,6 +916,17 @@ EXPERIMENTS.append(dict(
  impact='V-DP52부분(한정native기능통과), E83실패raw보존. generator/TB/runner·compat2·JSON·문서/검증표/엑셀/인계갱신. 추가네트워크0/누적12081477B. productionRTL/FW/DM/FPGA불변·새quick없음(E82직전50/50근거유지), push/게시없음.',
  raw='deepseek_ddr5_native_e84.out; deepseek_ddr5_native_diagnostics_e84.out'))
 
+EXPERIMENTS.append(dict(
+ id='E85',date='2026-12-16',topic='DDR5 AXI128·64bit 주소 guard·backpressure 실제 RTL 검증',
+ purpose='A2의AXI memory-service경계에서주소축소전64bit범위/overflow/alias와byte/burst·ready/valid보류를실제DDR5경로로검증한다.',
+ setup='기준d6e041b/feature-deepseek-ddr5-axi. 신규axi_ddr_guard→고정LiteDRAMAXI128 FIFO4→native128/64변환/controller→E84SimPHY→pinmodel,128MiB@4GiB·ID4·INCR1..16/SIZE0..4자연정렬/global1burst. writepreload16검사후backend발행. 12-15AXIsuite/12-16동일hash확인및native회귀. 추가취득0.',
+ result='AXI4seed(1/7/23/101) 모두exit0:각132write/130read/negative31,총write528/read520·negative124포함,모델byte580560비교·불일치0·ERROR/WARN0. 각AW/AR/Wstall8/89/8·backendWstall10264/8459/8176/10353·Rcreditpeak4/drain0·B/Rhold. 실제guard변이6모두컴파일후response/property failure·exit1검출,timeout/Finish공로없음.',
+ observation='정상4GiB·SIZE0..4·partialstrobes/32bank/seeded32영역/최상단256B와1byte,동시AW/AR및W-before-AW/AW-before-W와입력poison을검사. window하단/상단/extent·64overflow/lowalias는DECERR,4KiB/정렬/길이/size/FIXED/WRAP/LOCK/WLAST/strobe는SLVERR. invalidAW/W/ARforward증가0·기존저장값불변. LEN255도256Wdrain/256errorR. guard단독strictlint/SYNTHESISdefine lint exit0.',
+ opinion='한정AXI계약의A2기능경계통과로판단한다. 다음A3 실제R0 DMA→DDR5→SRAM왕복후CPU/DM/FW통합. frontend는원래alwaysOKAY/native주소축소이므로외부guard를chip공통경계에유지해야한다.',
+ caveat='C++가AXImaster/시험ready를구동하며실DMA/CPU/FWchip통합아님. nativeRREADY반환정지는없고AXIFIFOcredit로보호. singleglobalburst/INCR자연정렬제한·outstanding/reordering/coherency없음. MRpreset/stage7·fullinit/training/JEDEC전체timing/ASICPHY/합성·STA/FPGA미검증. 전체backend는-Wno-fatal,guard만strictlint통과. 발행후hardreset rollback/pinquiet보장없음.',
+ impact='V-DP53부분(한정AXI경로통과). 원본source11/자체7hash/15archive-wheel확인·suite간소스불변. 공유generator native4seed각1703write/read/modelcheck도통과. production기존RTL/FW/DM/FPGA불변·새quick없음(E82직전50/50 exit0 delta0과거근거유지). E85raw/JSON·문서/검증표xlsx/인계동시기록. push/merge/외부게시없음.',
+ raw='deepseek_ddr5_axi_e85.out; deepseek_ddr5_axi_diagnostics_e85.out; deepseek_ddr5_axi_native_regression_e85.out; deepseek_ddr5_guard_lint_e85.out; deepseek_ddr5_guard_define_lint_e85.out'))
+
 # experiments before 11-22: details are in these documents / raw files, not re-summarized here
 EARLIER = [
  ('P1: 보드 통합, 타이밍 마진, 성능 측정', 'docs/P1_REPORT.md'),
