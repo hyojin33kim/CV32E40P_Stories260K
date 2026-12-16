@@ -1,0 +1,39 @@
+E85 diagnostic EXCERPTS. Full simulator/build logs remain in the external approved work folder.
+Baseline response errors are intentional negative stimuli; functional/property mutations must fail with exit1.
+EXCERPT mutant_addr32.out
+DETAIL B addr=0000000000000000 got=0 expected=3
+FAIL B response
+model ERROR=0 WARN=0 REF=55
+EXCERPT mutant_b_hold.out
+FAIL BVALID withdrawn
+model ERROR=0 WARN=0 REF=0
+EXCERPT mutant_r_ready.out
+FAIL RVALID withdrawn
+model ERROR=0 WARN=0 REF=0
+EXCERPT mutant_strobe.out
+DETAIL B addr=0000000100006000 got=0 expected=2
+FAIL B response
+model ERROR=0 WARN=0 REF=65
+EXCERPT mutant_w_hold.out
+FAIL backend W held changed
+model ERROR=0 WARN=0 REF=1
+EXCERPT mutant_wlast.out
+DETAIL B addr=0000000100005000 got=0 expected=2
+FAIL B response
+model ERROR=0 WARN=0 REF=64
+EXCERPT smoke_1.out
+COUNTS seed=1 writes=132 reads=130 rejects=31 stores=152816 heldB=2244 heldR=21741 awstall=8 arstall=89 wstall=8 backend_wstall=10264 peak_reads=4
+PASS DDR5 AXI128 guard and backpressure
+model ERROR=0 WARN=0 REF=65
+EXCERPT smoke_101.out
+COUNTS seed=101 writes=132 reads=130 rejects=31 stores=153424 heldB=2244 heldR=21746 awstall=8 arstall=89 wstall=8 backend_wstall=10353 peak_reads=4
+PASS DDR5 AXI128 guard and backpressure
+model ERROR=0 WARN=0 REF=65
+EXCERPT smoke_23.out
+COUNTS seed=23 writes=132 reads=130 rejects=31 stores=136096 heldB=2244 heldR=19998 awstall=8 arstall=89 wstall=8 backend_wstall=8176 peak_reads=4
+PASS DDR5 AXI128 guard and backpressure
+model ERROR=0 WARN=0 REF=60
+EXCERPT smoke_7.out
+COUNTS seed=7 writes=132 reads=130 rejects=31 stores=138224 heldB=2244 heldR=20363 awstall=8 arstall=89 wstall=8 backend_wstall=8459 peak_reads=4
+PASS DDR5 AXI128 guard and backpressure
+model ERROR=0 WARN=0 REF=61

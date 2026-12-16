@@ -1,0 +1,84 @@
+FILE smoke_baseline_1.out
+CASE name=baseline warm=0 cause=0 epoch=2 cq=4 irq=4
+CASE name=idle warm=1 cause=2 epoch=3 cq=4 irq=4
+CASE name=pending_cmd warm=1 cause=2 epoch=3 cq=4 irq=4
+CASE name=read_ar warm=1 cause=2 epoch=3 cq=4 irq=4
+CASE name=read_r warm=1 cause=2 epoch=3 cq=4 irq=4
+CASE name=sram_w warm=1 cause=2 epoch=3 cq=4 irq=4
+CASE name=ddr_b warm=1 cause=2 epoch=3 cq=5 irq=5
+CASE name=cq warm=1 cause=2 epoch=3 cq=4 irq=4
+CASE name=cpu_aw warm=1 cause=2 epoch=3 cq=4 irq=4
+CASE name=cpu_b warm=1 cause=2 epoch=3 cq=4 irq=4
+CASE name=cpu_ar warm=1 cause=2 epoch=3 cq=6 irq=6
+CASE name=dm_read warm=1 cause=1 epoch=3 cq=4 irq=4
+CASE name=combined warm=1 cause=3 epoch=3 cq=4 irq=4
+CASE name=pulse warm=1 cause=2 epoch=3 cq=4 irq=4
+COUNTS seed=1 cases=14 warm_resets=13 byte_checks=17864 ack_checks=712
+PASS warm reset DDR5 CPU DMA joint
+MODEL ERROR=0 WARN=0 REF=656
+FILE smoke_baseline_101.out
+CASE name=baseline warm=0 cause=0 epoch=2 cq=4 irq=4
+CASE name=idle warm=1 cause=2 epoch=3 cq=4 irq=4
+CASE name=pending_cmd warm=1 cause=2 epoch=3 cq=4 irq=4
+CASE name=read_ar warm=1 cause=2 epoch=3 cq=4 irq=4
+CASE name=read_r warm=1 cause=2 epoch=3 cq=4 irq=4
+CASE name=sram_w warm=1 cause=2 epoch=3 cq=4 irq=4
+CASE name=ddr_b warm=1 cause=2 epoch=3 cq=5 irq=5
+CASE name=cq warm=1 cause=2 epoch=3 cq=4 irq=4
+CASE name=cpu_aw warm=1 cause=2 epoch=3 cq=4 irq=4
+CASE name=cpu_b warm=1 cause=2 epoch=3 cq=4 irq=4
+CASE name=cpu_ar warm=1 cause=2 epoch=3 cq=6 irq=6
+CASE name=dm_read warm=1 cause=1 epoch=3 cq=4 irq=4
+CASE name=combined warm=1 cause=3 epoch=3 cq=4 irq=4
+CASE name=pulse warm=1 cause=2 epoch=3 cq=4 irq=4
+COUNTS seed=101 cases=14 warm_resets=13 byte_checks=17864 ack_checks=712
+PASS warm reset DDR5 CPU DMA joint
+MODEL ERROR=0 WARN=0 REF=656
+FILE smoke_baseline_23.out
+CASE name=baseline warm=0 cause=0 epoch=2 cq=4 irq=4
+CASE name=idle warm=1 cause=2 epoch=3 cq=4 irq=4
+CASE name=pending_cmd warm=1 cause=2 epoch=3 cq=4 irq=4
+CASE name=read_ar warm=1 cause=2 epoch=3 cq=4 irq=4
+CASE name=read_r warm=1 cause=2 epoch=3 cq=4 irq=4
+CASE name=sram_w warm=1 cause=2 epoch=3 cq=4 irq=4
+CASE name=ddr_b warm=1 cause=2 epoch=3 cq=5 irq=5
+CASE name=cq warm=1 cause=2 epoch=3 cq=4 irq=4
+CASE name=cpu_aw warm=1 cause=2 epoch=3 cq=4 irq=4
+CASE name=cpu_b warm=1 cause=2 epoch=3 cq=4 irq=4
+CASE name=cpu_ar warm=1 cause=2 epoch=3 cq=6 irq=6
+CASE name=dm_read warm=1 cause=1 epoch=3 cq=4 irq=4
+CASE name=combined warm=1 cause=3 epoch=3 cq=4 irq=4
+CASE name=pulse warm=1 cause=2 epoch=3 cq=4 irq=4
+COUNTS seed=23 cases=14 warm_resets=13 byte_checks=17864 ack_checks=712
+PASS warm reset DDR5 CPU DMA joint
+MODEL ERROR=0 WARN=0 REF=656
+FILE smoke_baseline_7.out
+CASE name=baseline warm=0 cause=0 epoch=2 cq=4 irq=4
+CASE name=idle warm=1 cause=2 epoch=3 cq=4 irq=4
+CASE name=pending_cmd warm=1 cause=2 epoch=3 cq=4 irq=4
+CASE name=read_ar warm=1 cause=2 epoch=3 cq=4 irq=4
+CASE name=read_r warm=1 cause=2 epoch=3 cq=4 irq=4
+CASE name=sram_w warm=1 cause=2 epoch=3 cq=4 irq=4
+CASE name=ddr_b warm=1 cause=2 epoch=3 cq=5 irq=5
+CASE name=cq warm=1 cause=2 epoch=3 cq=4 irq=4
+CASE name=cpu_aw warm=1 cause=2 epoch=3 cq=4 irq=4
+CASE name=cpu_b warm=1 cause=2 epoch=3 cq=4 irq=4
+CASE name=cpu_ar warm=1 cause=2 epoch=3 cq=6 irq=6
+CASE name=dm_read warm=1 cause=1 epoch=3 cq=4 irq=4
+CASE name=combined warm=1 cause=3 epoch=3 cq=4 irq=4
+CASE name=pulse warm=1 cause=2 epoch=3 cq=4 irq=4
+COUNTS seed=7 cases=14 warm_resets=13 byte_checks=17864 ack_checks=712
+PASS warm reset DDR5 CPU DMA joint
+MODEL ERROR=0 WARN=0 REF=656
+FILE smoke_bridge_reset_1.out
+FAIL RESET CPU AW withdrawn across warm reset
+MODEL ERROR=0 WARN=0 REF=1
+FILE smoke_early_1.out
+FAIL RESET ACK before blocked obligation drained
+MODEL ERROR=0 WARN=0 REF=1
+FILE smoke_no_flush_1.out
+FAIL RESET control staging not cleared
+MODEL ERROR=0 WARN=0 REF=14
+FILE smoke_pulse_1.out
+FAIL RESET pulse reset was lost
+MODEL ERROR=0 WARN=0 REF=14

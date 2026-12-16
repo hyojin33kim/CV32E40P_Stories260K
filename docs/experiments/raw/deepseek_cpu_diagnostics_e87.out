@@ -1,0 +1,35 @@
+FILE smoke_addr32_1.out
+FAIL CPU SRAM independent array check
+MODEL ERROR=0 WARN=0 REF=13
+FILE smoke_baseline_1.out
+COUNTS seed=1 fw_cycles=16784 cq=4 irq=4 errors=1 resets=1 model_bytes=257 boot_before_ready=1 dm_halt_resume=1 dma_ddrr=9 dma_ddrw=7 dma_sramr=7 dma_sramw=8
+PASS CPU FW DDR5 SRAM joint
+MODEL ERROR=0 WARN=0 REF=22
+FILE smoke_baseline_101.out
+COUNTS seed=101 fw_cycles=16784 cq=4 irq=4 errors=1 resets=1 model_bytes=257 boot_before_ready=1 dm_halt_resume=1 dma_ddrr=9 dma_ddrw=7 dma_sramr=7 dma_sramw=8
+PASS CPU FW DDR5 SRAM joint
+MODEL ERROR=0 WARN=0 REF=22
+FILE smoke_baseline_23.out
+COUNTS seed=23 fw_cycles=16785 cq=4 irq=4 errors=1 resets=1 model_bytes=257 boot_before_ready=1 dm_halt_resume=1 dma_ddrr=9 dma_ddrw=7 dma_sramr=7 dma_sramw=8
+PASS CPU FW DDR5 SRAM joint
+MODEL ERROR=0 WARN=0 REF=22
+FILE smoke_baseline_7.out
+COUNTS seed=7 fw_cycles=16785 cq=4 irq=4 errors=1 resets=1 model_bytes=257 boot_before_ready=1 dm_halt_resume=1 dma_ddrr=9 dma_ddrw=7 dma_sramr=7 dma_sramw=8
+PASS CPU FW DDR5 SRAM joint
+MODEL ERROR=0 WARN=0 REF=22
+FILE smoke_cq_1.out
+DETAIL FW done=bad00004 progress=1 pc=010003dc epoch=1
+FAIL CPU firmware completion
+MODEL ERROR=0 WARN=0 REF=12
+FILE smoke_desc_1.out
+DETAIL FW done=bad00004 progress=1 pc=010003dc epoch=1
+FAIL CPU firmware completion
+MODEL ERROR=0 WARN=0 REF=11
+FILE smoke_doorbell_7.out
+DETAIL FW done=bad0000a progress=1 pc=01000210 epoch=1
+FAIL CPU firmware completion
+MODEL ERROR=0 WARN=0 REF=61
+FILE smoke_irq_1.out
+DETAIL FW done=bad0000a progress=1 pc=01000210 epoch=1
+FAIL CPU firmware completion
+MODEL ERROR=0 WARN=0 REF=61

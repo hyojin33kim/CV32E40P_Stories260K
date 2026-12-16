@@ -18,7 +18,11 @@ def main():
     parser.add_argument('--rx-delay-ui', type=int, choices=[0, 1], default=1)
     parser.add_argument('--fault-mask-fifo', action='store_true')
     parser.add_argument('--fault-mask-width', action='store_true')
+    parser.add_argument('--axi', action='store_true')
+    parser.add_argument('--dma', action='store_true')
     args = parser.parse_args()
+    if args.dma:
+        args.axi=True
     # This historical LiteX tracer predates Python 3.12 bytecode. CSR names
     # are irrelevant here: storage inputs are explicitly named below, no CSR map.
     import litex.soc.interconnect.csr as csr
@@ -66,10 +70,33 @@ def main():
     settings.with_refresh = True
     core = LiteDRAMCore(phy, module, freq, controller_settings=settings)
     top.submodules.core = core
-    port = core.crossbar.get_port(data_width=64)
-    for label, endpoint, fields in [('cmd', port.cmd, ['valid', 'ready', 'we', 'addr']),
-            ('wdata', port.wdata, ['valid', 'ready', 'data', 'we']),
-            ('rdata', port.rdata, ['valid', 'ready', 'data'])]:
+    port = core.crossbar.get_port(data_width=128 if args.axi else 64)
+    endpoints = [('cmd',port.cmd,['valid','ready','we','addr']),
+                 ('wdata',port.wdata,['valid','ready','data','we']),
+                 ('rdata',port.rdata,['valid','ready','data'])]
+    if args.axi:
+        from litedram.frontend.axi import LiteDRAMAXIPort, LiteDRAMAXI2Native
+        axi = LiteDRAMAXIPort(data_width=128,address_width=64,id_width=4)
+        top.submodules.axi_frontend = LiteDRAMAXI2Native(axi,port,
+            w_buffer_depth=4,r_buffer_depth=4,base_address=0x100000000)
+        from migen import If
+        reserved = Signal(8,name='mon_reserved_reads')
+        peak = Signal(8,name='mon_peak_reads')
+        read_issue = port.cmd.valid & port.cmd.ready & ~port.cmd.we
+        read_finish = axi.r.valid & axi.r.ready
+        top.sync += If(read_issue & ~read_finish,
+            reserved.eq(reserved+1), If(reserved>=peak,peak.eq(reserved+1))
+        ).Elif(read_finish & ~read_issue,reserved.eq(reserved-1))
+        ios.update([reserved,peak])
+        endpoints = []
+        for channel in ['aw','ar','w','b','r']:
+            fields = ['valid','ready'] + {
+                'aw':['addr','len','size','burst','id','lock'],
+                'ar':['addr','len','size','burst','id','lock'],
+                'w':['data','strb','last'],'b':['id','resp'],
+                'r':['data','last','id','resp']}[channel]
+            endpoints.append(('b_'+channel,getattr(axi,channel),fields))
+    for label, endpoint, fields in endpoints:
         for field in fields:
             sig = getattr(endpoint, field)
             sig.name_override = label + '_' + field
@@ -148,8 +175,15 @@ def main():
         if not signal.signed and signal.reset.value < 0:
             signal.reset.value &= (1 << len(signal)) - 1
             normalized += 1
-    result = verilog.convert(fragment, ios=ios, name='ddr5_fixture')
-    result.write(str(args.out / 'ddr5_fixture.v'))
+    module_name = 'ddr5_backend' if args.axi else 'ddr5_fixture'
+    result = verilog.convert(fragment, ios=ios, name=module_name)
+    result.write(str(args.out / (module_name+'.v')))
+    if args.axi:
+        from deepseek_ddr5_axi_wrap import write_wrapper
+        write_wrapper(str(result),args.out/'ddr5_axi_fixture.sv')
+        if args.dma:
+            from deepseek_ddr5_dma_wrap import write_dma_wrapper
+            write_dma_wrapper(args.out)
     (args.out / 'fixture.json').write_text(json.dumps(dict(
         clocks=names, controls=controls, cl=phy.settings.cl, cwl=phy.settings.cwl,
         read_latency=phy.settings.read_latency, mr=regs,
@@ -157,6 +191,9 @@ def main():
         tx_delay_ui=args.tx_delay_ui, rx_delay_ui=args.rx_delay_ui,
         mask_fifo_read_fix=not args.fault_mask_fifo, mask_width_fix=not args.fault_mask_width,
         fixture_bytes=134217728, unsigned_reset_normalizations=normalized,
+        axi128=args.axi, address_width=64 if args.axi else 24,
+        axi_fifo_depth=4 if args.axi else None,
+        dma_sram=args.dma,
         accelerated_init=True, reset_training_verified=False), indent=2)+'\n')
     print('GENERATED DDR5 controller + simulation PHY + pin-level DRAM model')
 

@@ -18,6 +18,7 @@ DDR5 오픈 구현이 존재한다는 사실과 ASIC용 controller로 재사용 
 E83에서 Antmicro 고정 revision 후보의 controller·PHY simulation·DRAM model 경계를 검토하고 로컬 실행했다.
 E83의16/16 불일치·tINIT2 오류는 E84의 simulation PHY adapter/reset 순서 보정으로 해결했다.
 E84 native64는4seed 각1703write/read·모델저장값 비교 및 변이4종 검출을 통과했다. [범위와 보정](DEEPSEEK_DDR5_NATIVE_VALIDATION.md).
+E85는 guard RTL과 실제 AXI128 frontend를 연결해 주소64/overflow/alias·byte lane·burst·backpressure를4seed/변이6종으로 검증했다. [AXI 범위/결과](DEEPSEEK_DDR5_AXI_VALIDATION.md).
 controller 최종 채택·초기화/training 검증 완료가 아니다. [실제 범위/revision/재현/미해결](DEEPSEEK_DDR5_BRINGUP.md).
 
 ## 2. 공통 기능과 바뀌는 backend
@@ -54,8 +55,8 @@ backend별 주소 폭·용량·폭 변환·clock/reset·초기화 상태 차이�
 |---|---|---|
 | A1 | 공개 DDR5 controller·PHY model/adapter·DRAM model 후보의 경계와 file list 검토 | 실제 controller RTL 경로, model 추상화 수준, reset/init/refresh 지원 및 tool 의존성 명시 |
 | A2 | controller 단독 최소 구성 | 초기화 후 read/write·byte mask·주소 경계·backpressure 동작, DRAM model의 합법적 명령/타이밍 확인 |
-| A3 | chip memory service에 연결 | AXI 폭/주소/clock/reset·error·ready·STOP/drain 연결, DMA→SRAM 왕복을 실제 RTL로 실행 |
-| A4 | chip control plane 연결 | CPU/DM·boot·CSR/queue/CQ·IRQ·FW로 명령 제출/완료/오류 복구. 외부 mock이 내부 제어를 대신하지 않음 |
+| A3 | 한정 memory subsystem 통과(E86) | AXI 폭/주소/clock/reset·error·ready·STOP/drain 연결, DMA→SRAM 왕복을 실제 RTL로 실행 |
+| A4 | 한정 CPU 제어 경로 통과(E87) | CPU/DM·boot·CSR/queue/CQ·IRQ·FW로 명령 제출/완료/오류 복구. 외부 mock이 내부 제어를 대신하지 않음 |
 | A5 | 연산 경로 통합 | DDR5 weight/KV→SRAM→matrix/attention→결과 저장을 현재 CPU 수치 후보와 비교. GPU 수치 정책 미확정은 별도 유지 |
 | A6 | chip-level 회귀 | reset/init·DMA/연산·memory pressure·stall·fault·stop/drain 및 FW 실행을 같은 top에서 검증 |
 
@@ -80,7 +81,10 @@ AXI 메모리 responder가 controller를 우회하면 A2/A3의 DDR5 검증으로
 
 ## 5. 현재 상태와 다음 행동
 
-완료: 소유자 결정과 검증 분담·실행 순서 문서화, E83 후보 취득·격리 설치·실행, E84 native64 read/write/mask/bank/row·상한유효주소·변이 시험.
-미완료: A2 AXI128/주소64 guard·backpressure와 초기화/training 범위 확대, controller 최종 채택, chip top/CPU/FW 통합, DDR4 FPGA 및 DDR5 daughterboard 실행.
-현재 E81/E82 SRAM subsystem은 A3에 연결할 수 있는 구성요소이며 chip 전체 실행 완료가 아니다.
-**다음 작업은 A2 AXI128/주소64 memory-service 경계를 검증한 뒤 A3 DMA→SRAM 왕복에 연결하는 것이다.**
+완료: 소유자 결정·실행 순서 문서화, E83 후보 취득/실행, E84 native 기능, E85 한정AXI128/주소64guard·burst·backpressure·변이 시험, E86 실제 R0 DMA/SRAM 왕복, E87 한정 CPU/DM/FW 제어 smoke.
+미완료: 초기화/training 범위 확대, A4 완전한 chip top 통합/cold isolation, controller 최종 채택, DDR4 FPGA 및 DDR5 daughterboard 실행.
+E86은 E81/E82의 generic SRAM 저장체를 A3에 연결한 결과이며 CPU 포함 chip 전체 실행 완료가 아니다.
+**E86에서 A3 실제 R0 DMA→DDR5→SRAM 왕복을4seed/변이8종으로 통과했다. E87에서 실제 CPU/DM·boot·CSR·IRQ·FW smoke를 통과했다.**
+[구성과 범위](DEEPSEEK_DDR5_DMA_VALIDATION.md). E87은 descriptor/CQ/region을 실제 FW로 구동한다. ready/permit·DDR training은 아직 시험 환경 경계다. [CPU 범위/결과](DEEPSEEK_CPU_CONTROL_VALIDATION.md).
+E88에서 비행 중 DM/global warm reset을56case/52reset으로 검증했다. cold reset/isolation은 별도다. [reset 범위](DEEPSEEK_WARM_RESET_VALIDATION.md).
+다음은 실제 lease/decoder/consumer·연산 연결이다.

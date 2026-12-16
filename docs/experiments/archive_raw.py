@@ -27,6 +27,30 @@ MAX = 200_000
 
 # exact file name or prefix (ending with *) -> description. Only what is known for sure; everything else is listed without one.
 DESC = {
+    'deepseek_reset_e88.out': 'E88 final actual CPU/DM/R0/DDR5/SRAM warm reset: four seeds,14cases each/52warm resets;4semantic RTL mutants; bounded warm scope only',
+    'deepseek_reset_diagnostics_e88.out': 'E88 labeled actual CASE/counter/property failure excerpts and model ERROR/WARN/REF',
+    'deepseek_reset_cpu_regression_e88.out': 'E88 shared E87 CPU/DM/FW four-seed regression with current source hashes',
+    'deepseek_reset_unit_e88.out': 'E88 real warm reset RTL unit90 checks: quiet/fault/epoch/pulse/cause/late fault hold',
+    'deepseek_reset_unit_mut_e88.out': 'E88 unit real early-flush RTL mutation: compiled then unsafe drain assertion exit1; not compile/timeout credit',
+    'deepseek_reset_lint_e88.out': 'E88 new warm reset module strict -Wall lint exit0; not whole core/backend or synthesis',
+    'deepseek_reset_redundant_mut_e88.out': 'E88 rejected equivalent mutation: removing bridge quiet alone stayed protected by fabric quiet, exit0; not counted as detected; replaced by pulse loss',
+
+    'deepseek_cpu_e87.out': 'E87 actual CPU/DM/FW control + E86 DMA/SRAM + E85 DDR5: final four baseline seeds/five semantic RTL mutants; bounded A4, no whole-chip signoff',
+    'deepseek_cpu_diagnostics_e87.out': 'E87 labeled raw FW counts and semantic failures; independent model ERROR/WARN/REF',
+    'deepseek_cpu_doorbell_prefx_e87.out': 'E87 pre-fix seed7: admission ready changed between FW polling and doorbell; request lost, FW watchdog fail; fixed pending VALID',
+    'deepseek_cpu_tag_prefx_e87.out': 'E87 initial FW failure: reset epoch requires tag1; old tag4 rejected by unchanged R0 contract',
+
+    'deepseek_ddr5_dma_e86.out': 'E86 real R0 frontend/DMA + DDR5 controller/pin model + actual SRAM: four seeds and eight semantic RTL mutants; bounded A3, no CPU/FW/chip signoff',
+    'deepseek_ddr5_dma_diagnostics_e86.out': 'E86 raw counts, PASS/FAIL excerpts and independent model ERROR/WARN/REF counts',
+    'deepseek_ddr5_dma_axi_regression_e86.out': 'E86 shared AXI generator regression, four seeds; E85 semantic mutation proof remains separate',
+    'deepseek_ddr5_dma_lint_e86.out': 'E86 standalone common DMA/SRAM subsystem strict lint; unused-signal/empty-pin waivers; not generated DDR backend',
+    'deepseek_ddr5_dma_define_lint_e86.out': 'E86 subsystem SYNTHESIS define lint, not actual synthesis or STA',
+
+    'deepseek_ddr5_axi_e85.out': 'E85 actual AXI128 guard/FIFO4/native128-64/DDRC/SimPHY/pinmodel:4seeds write528/read520 incl124expectederrors;580560modelbytechecks;6semantic RTLmutations; no CPU/DMA/chip/ASIC PHY proof',
+    'deepseek_ddr5_axi_diagnostics_e85.out': 'E85 labeled raw excerpts of AXI baseline counts, actual bad-response/held-valid/data mutation failures, and independent model ERROR/WARN counts',
+    'deepseek_ddr5_axi_native_regression_e85.out': 'E85 shared-generator native64 regression:4seeds each1703write/read/modelchecks passed; E84 mutation proof remains separate',
+    'deepseek_ddr5_guard_lint_e85.out': 'E85 standalone axi_ddr_guard strict -Wall lint exit0; not whole generated DDR backend or synthesis',
+    'deepseek_ddr5_guard_define_lint_e85.out': 'E85 standalone guard strict lint with SYNTHESIS define exit0; elaboration only, not actual synthesis/STA',
     'deepseek_ddr5_native_e84.out': 'E84 actual controller/SimPHY/pin DRAM native64: 4 seeds each1703write/read/storecheck and REF101, ERROR/WARN0;4 completed numeric RTL mutations; simulation PHY corrections, no AXI/chip/ASIC PHY proof',
     'deepseek_ddr5_native_diagnostics_e84.out': 'E84 labeled diagnostic excerpts: independent model storage exposes E83 TX/RX shifts; zero-mask DFIff/DMI1; fixed 16word/reset and final multi-seed/model/mutation counts',
     'deepseek_ddr5_e83.out': 'E83 pinned DDR5 source acquisition/offline venv/export/build execution; smoke FAILED 16/16 readback, tINIT2 ERROR1; no DDR5/chip/mutation proof',

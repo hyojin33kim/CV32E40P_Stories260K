@@ -1,5 +1,7 @@
 # DDR5 native64 기능 검증 — E84
 
+후속 E85: [AXI128/주소64guard·backpressure 결과](DEEPSEEK_DDR5_AXI_VALIDATION.md). 아래 AXI 미실행 표기는 E84 당시 상태다.
+
 기준 `26e47b9`, `feature/deepseek-ddr5-smoke`. E83의 readback 불일치와 tINIT2 오류를 후속 추적했다.
 기존 controller와 pin DRAM model은 유지하고 **simulation PHY adapter의 정렬·reset 시작 순서·mask 운반을 보정**했다.
 이 결과는 native64 경로의 기능 시험이며 ASIC PHY나 chip 전체의 검증이 아니다.

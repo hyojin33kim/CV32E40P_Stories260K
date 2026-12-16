@@ -1,0 +1,2 @@
+COUNTS unit_checks=90 unsafe_conditions=10 epoch_exhaustion=1 late_fault=1
+PASS warm reset control unit

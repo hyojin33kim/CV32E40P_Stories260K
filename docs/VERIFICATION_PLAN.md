@@ -6,12 +6,12 @@
 
 ## 1. 요약
 
-전체 117개: 통과 55, 부분 52, 미실행 8, 미정 1, 제외 1
+전체 121개: 통과 55, 부분 56, 미실행 8, 미정 1, 제외 1
 
 | 단계 | 통과 | 부분 | 미실행 | 미정 | 제외 |
 |---|---|---|---|---|---|
 | L0 도구 점검 | 3 | 41 | 0 | 0 | 0 |
-| L2 통합 | 23 | 1 | 0 | 1 | 0 |
+| L2 통합 | 23 | 5 | 0 | 1 | 0 |
 | L1 단위 | 6 | 5 | 0 | 0 | 0 |
 | L3 타이밍 | 6 | 1 | 0 | 0 | 1 |
 | L4 합성 후 | 0 | 0 | 1 | 0 | 0 |
@@ -82,6 +82,10 @@
 | ID | 분류 | 점검 항목 | 방법 / 자극 | 합격 기준 | 실행 위치 | 상태 | 근거 | 비고 |
 |---|---|---|---|---|---|---|---|---|
 | V-DP50 | DeepSeek generic SRAM | 5-bank native SRAM·기존AXI bridge 실제연결·정지/응답보류 | strict lint·native latency1/3/8×4seed·AXI latency1/3×4seed·RTL변이 | native12×836거래·AXI8×116read·functional변이4종 검출 | acc/deepseek_mem/tb/run.py; docs/DEEPSEEK_SRAM_FOUNDATION.md | 부분 | E82 byteenable·scaleguard·heldresponse·parallelbanks·reset내용보존·burst16/SIZE0..4·DECERR/SLVERR·STOP. source7hash·기존productionquick50/50 OK exit0 delta0 | generic array/동일clock·macro/ECC/CDC/R0전체frontend/R1/CPU/합성/timing/보드/전체모델 미검증. preliminary lint failure는변이검출제외 |
+| V-DP56 | DM/global warm reset | CPU bridge와R0 drain·epoch·flush·reboot | 실DDR5/CPU/FW 4seed×14case·독립byteprefix·RTL변이4·unit90·CPU회귀 | ACK전전체quiet·oldCQ/IRQ제거·epoch+1·acceptedwrite완료·변이검출 | prof/deepseek_ddr5_reset_run.py --mutations; docs/DEEPSEEK_WARM_RESET_VALIDATION.md | 부분 | 4seed×14case=56실행·warmreset52회·저장byte71456비교·ACKproperty2848회·모델ERROR/WARN0·제어부unit90조건·실RTL변이4/4+unit조기flush변이검출·E87CPU4seed회귀통과 | 동기warmreset/한정subsystem. cold비행중reset·물리격리/clockloss/실training/lease·연산·ASICPHY/CDC/STA/FPGA/전체모델미검증. unitfaulthold는실fault복구아님. production불변/E82quick과거근거 |
+| V-DP55 | CPU/DM/FW DDR5 제어 | 실제 CPU boot·CSR/descriptor·CQ/IRQ·error/reset 후 재실행 | 4seed admission stall·실제JTAG halt/DPC/resume·byteoracle·RTL변이5 | FW서명·CQ/IRQ각4·epoch2·독립byte일치·변이검출 | prof/deepseek_ddr5_cpu_run.py --mutations; docs/DEEPSEEK_CPU_CONTROL_VALIDATION.md | 부분 | 4seed CQ/IRQ각4(총16)·실제DECERR각1/reset각1·독립DRAM257byte각비교·SRAMword각1·ERROR/WARN0·JTAGhalt/DPC/resume각1·변이5/5검출 | A4 한정 smoke. CPUalignedLW/SW·단일staging. ready/permit하네스·실training/비행중ndmreset/globalreset복구/연산·wholechip/ASICPHY/CDC/STA/FPGA 미검증. production불변/E82quick과거근거 |
+| V-DP54 | R0 DMA/DDR5/SRAM | 실제 descriptor/CQ/epoch DMA와 DDR5 및 SRAM 저장체 연결 | 4seed·COPY/GATHER/ZERO/FENCE·오류/prefix/resetdrain·실제host대기·RTL변이8 | 독립byte 일치·CQhold·drain·오류전파·변이검출 | prof/deepseek_ddr5_run.py --dma --mutations; docs/DEEPSEEK_DDR5_DMA_VALIDATION.md | 부분 | E86 CQ1084건(의도오류20)·byte2383872비교·ERROR/WARN0·reset28·실host대기재개1084회·변이8/8·strict/define lint0·AXI4seed회귀 | 한정A3 memory subsystem. CPU/DM/boot/CSR/IRQ/FW·실consumer/lease·training/ASICPHY/물리isolation/합성/STA/FPGA/chip미검증. production불변·E82 quick과거근거 |
+| V-DP53 | DDR5 AXI128/주소64 | 실제guard→AXI FIFO4/native128/64→DDR5 controller/model·주소/byte/burst/stall | 4seed·독립byte/model oracle·범위/overflow/alias·held B/R·RTL변이6 | bit-exact·DECERR/SLVERR·invalid downstream0·credit<=4·hold·변이검출 | prof/deepseek_ddr5_run.py --axi --mutations; docs/DEEPSEEK_DDR5_AXI_VALIDATION.md | 부분 | E85 write528/read520거래·negative124포함·모델byte580560비교·ERROR/WARN0. backendWstall8176..10353·Rpeak4. 변이6실response/property실패검출·guard strict/SYNTHESISlint·native4seed 회귀통과 | 한정INCR1..16/SIZE0..4·ID4·자연정렬·global1burst·4GiB부터128MiB. 실제DMA/SRAM/CPU/FW·fulltraining·ASICPHY/합성/STA/FPGA/chip미검증·production불변/E82quick과거근거 |
 | V-I1 | RISC-V | G0 HOLD 회귀 | 저장된 ELF를 ctx 1/128/512로 CPU sim, SoC sim, chip sim 3곳에서 실행 | 덤프가 기준과 바이트 동일(cycle 워드 제외) | reproduce.sh G0 단계 | 통과 | 9건 OK (quick 42/42에 포함) | RTL을 바꿀 때마다 실행 |
 | V-I2 | RISC-V | 호스트 기준 C vs llama2.c | llama2.c와 512 step 정확도 비교 | 정확도 일치 | reproduce.sh Option A | 통과 | reproduce.sh quick 42/42에 포함 | 이번 세션에서 개별 수치 재확인은 안 함 |
 | V-I3 | RISC-V | 단일 step 프로파일 | SW 기준과 오프로딩 단계별 cycle 및 결과 | 결과 일치 | reproduce.sh 프로파일 단계 | 통과 | quick 42/42에 포함 |  |
