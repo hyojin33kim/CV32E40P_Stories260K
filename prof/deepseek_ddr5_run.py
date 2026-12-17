@@ -103,8 +103,9 @@ def main():
         'r0_retire_epoch.sv','r0_top.sv','r0_axi_backend.sv','r0_axi_span_plan.sv',
         'r0_axi_read.sv','r0_axi_write.sv','r0_axi_bytebuf.sv','r0_axi_drain.sv','r0_transfer_axi_top.sv']]
     dma_common = [ROOT/'acc/deepseek_mem'/name for name in [
-        'r0_ddr_sram_subsystem.sv','native_weight_store.sv','native_weight_sram.sv','sram_word_port.sv']]
+        'r0_ddr_sram_subsystem.sv','native_weight_store.sv','native_weight_store_shared.sv','native_weight_sram.sv','sram_word_port.sv']]
     dma_common.append(ROOT/'acc/deepseek_r0/r0_native_bank_bridge.sv')
+    dma_common.append(ROOT/'acc/deepseek_r0/r0_native_port_arb.sv')
     if a.dma:
         own_files = [name for name in own_files if name!='deepseek_ddr5_axi.cpp']
         own_files += ['deepseek_ddr5_dma.cpp','deepseek_ddr5_dma_wrap.py']

@@ -94,7 +94,10 @@ module native_weight_store_shared #(parameter int READ_LATENCY=1)(
   .n_rsp_valid_i(d_rsp_valid),.n_rsp_ready_o(d_rsp_ready),.n_rdata_i(d_rdata),.n_error_i(d_error));
  r0_native_port_arb arb(
   .clk_i,.rst_ni,
-  .dma_allow_i(dma_permit_i),
+  // A burst admitted by the bridge (it checked dma_permit_i at AW/AR) runs to completion; the bridge is
+  // not quiet while it is in flight. A denied burst issues no native request, so this cannot open the port.
+  // Tile hand-over is separately gated by bridge/arbiter quiet in the lease/controller (E70).
+  .dma_allow_i(dma_permit_i||!bridge_quiet),
 `ifdef MUT_SHARED_ALLOW
   .decoder_allow_i(1'b1),
 `else

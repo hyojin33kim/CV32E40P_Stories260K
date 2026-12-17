@@ -397,10 +397,16 @@ always_ff @(posedge clk_i or negedge rst_ni) begin
   endcase
  end
 end
-native_weight_store #(.READ_LATENCY(3)) local_store(
+native_weight_store_shared #(.READ_LATENCY(3)) local_store(
  .clk_i,.rst_ni,.dma_permit_i,.stop_i(sram_stop_q),
- .master_quiet_i(master_quiet_q),.decoder_quiet_i(1'b1),.consumer_quiet_i(1'b1),
- .quiet_o(sram_quiet_o),.stop_ack_o(sram_stop_ack_o),.protocol_fault_o(sram_fault_o),
+ .decoder_allow_i(1'b0),.consumer_allow_i(1'b0),.generation_i(32'd0),
+ .master_quiet_i(master_quiet_q),.decoder_halted_i(1'b1),.consumer_halted_i(1'b1),
+ .quiet_o(sram_quiet_o),.stop_ack_o(sram_stop_ack_o),.protocol_fault_o(sram_fault_o),.arb_quiet_o(),
+ // E90: decoder and consumer clients are not connected yet (idle), DMA is the only client.
+ .x_req_valid_i(1'b0),.x_req_ready_o(),.x_generation_i(32'd0),.x_bank_i(3'd0),.x_word_i(11'd0),
+ .x_write_i(1'b0),.x_wdata_i(32'd0),.x_be_i(4'd0),.x_rsp_valid_o(),.x_rsp_ready_i(1'b1),.x_rdata_o(),.x_error_o(),
+ .c_req_valid_i(1'b0),.c_req_ready_o(),.c_generation_i(32'd0),.c_bank_i(3'd0),.c_word_i(11'd0),
+ .c_write_i(1'b0),.c_wdata_i(32'd0),.c_be_i(4'd0),.c_rsp_valid_o(),.c_rsp_ready_i(1'b1),.c_rdata_o(),.c_error_o(),
 .s_awvalid_i(n_aw_valid),
 .s_awready_o(n_aw_ready),
 .s_awaddr_i(n_aw_addr),
