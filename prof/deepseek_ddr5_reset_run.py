@@ -25,8 +25,8 @@ def main():
  assert call('firmware',['riscv64-unknown-elf-gcc','-march=rv32im_zicsr','-mabi=ilp32','-Os','-ffreestanding','-fno-builtin','-msmall-data-limit=0','-nostdlib','-T',ROOT/'acc/deepseek_control/tb/link.ld',ROOT/'acc/deepseek_control/tb/start.S',ROOT/'acc/deepseek_control/tb/firmware_reset.c','-o',run/'fw.elf'])==0
  assert call('objcopy',['riscv64-unknown-elf-objcopy','-O','binary','-j','.vectors','-j','.text',run/'fw.elf',run/'fw.bin'])==0
  rtl=run/'rtl';assert call('generate',[py,ROOT/'prof/deepseek_ddr5_generate.py','--dma','--out',rtl])==0;write_cpu_wrapper(rtl,reset_test=True)
- names=['r0_contract_pkg.sv','r0_desc_frontend.sv','r0_region_guard.sv','r0_transfer_planner.sv','r0_retire_epoch.sv','r0_top.sv','r0_axi_backend.sv','r0_axi_span_plan.sv','r0_axi_read.sv','r0_axi_write.sv','r0_axi_bytebuf.sv','r0_axi_drain.sv','r0_transfer_axi_top.sv','r0_native_bank_bridge.sv']
- sources=[ROOT/'acc/deepseek_r0'/n for n in names]+[ROOT/'acc/deepseek_mem'/n for n in ['r0_ddr_sram_subsystem.sv','native_weight_store.sv','native_weight_sram.sv','sram_word_port.sv','axi_ddr_guard.sv']]
+ names=['r0_contract_pkg.sv','r0_desc_frontend.sv','r0_region_guard.sv','r0_transfer_planner.sv','r0_retire_epoch.sv','r0_top.sv','r0_axi_backend.sv','r0_axi_span_plan.sv','r0_axi_read.sv','r0_axi_write.sv','r0_axi_bytebuf.sv','r0_axi_drain.sv','r0_transfer_axi_top.sv','r0_native_bank_bridge.sv','r0_native_port_arb.sv']
+ sources=[ROOT/'acc/deepseek_r0'/n for n in names]+[ROOT/'acc/deepseek_mem'/n for n in ['r0_ddr_sram_subsystem.sv','native_weight_store.sv','native_weight_store_shared.sv','native_weight_sram.sv','sram_word_port.sv','axi_ddr_guard.sv']]
  sources.append(ROOT/'acc/deepseek_control/r0_warm_reset.sv')
  sources += [rtl/n for n in ['ddr5_backend.v','ddr5_axi_fixture.sv','ddr5_dma_fixture.sv','ddr5_cpu_fixture.sv']]
  own=[ROOT/'acc/deepseek_control/r0_cpu_memory_subsystem.sv',ROOT/'acc/deepseek_control/r0_cpu_control.sv',ROOT/'prof/deepseek_ddr5_reset.cpp',ROOT/'prof/deepseek_ddr5_cpu_wrap.py',Path(__file__).resolve(),*sorted((ROOT/'acc/deepseek_control/tb').glob('*'))]

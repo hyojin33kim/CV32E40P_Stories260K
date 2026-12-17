@@ -27,6 +27,7 @@ MAX = 200_000
 
 # exact file name or prefix (ending with *) -> description. Only what is known for sure; everything else is listed without one.
 DESC = {
+    'deepseek_shared_store_e89.out': 'E89 shared bridge+arbiter+SRAM with real FP4 decoder: latency1/3/8 x4 seeds, lint0, 14/14 detected RTL mutants, 2 undetected listed and not credited; unit scope, not wired into E86 shell',
     'deepseek_reset_e88.out': 'E88 final actual CPU/DM/R0/DDR5/SRAM warm reset: four seeds,14cases each/52warm resets;4semantic RTL mutants; bounded warm scope only',
     'deepseek_reset_diagnostics_e88.out': 'E88 labeled actual CASE/counter/property failure excerpts and model ERROR/WARN/REF',
     'deepseek_reset_cpu_regression_e88.out': 'E88 shared E87 CPU/DM/FW four-seed regression with current source hashes',

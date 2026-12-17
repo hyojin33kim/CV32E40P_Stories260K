@@ -85,3 +85,9 @@ E88은 기존 production 코드를 바꾸지 않았고 production quick을 새�
 결과와 같은 commit에 `docs/gen_verification_plan.py`, `docs/experiments/experiment_log_data.py`, raw archive 및 생성 MD/XLSX를 기록한다. 다음 번호는 중복 여부를 확인한 뒤 E89/V-DP57 후보를 사용한다.
 문서 재생성은 기존 `.scratch/reports-venv/bin/python docs/gen_verification_plan.py`를 사용할 수 있다. archive tool은 과거 INDEX 메타데이터까지 바꿀 수 있으므로 불필요한 과거 diff를 보존/복원한다.
 Git add는 파일명별로 한다. generated RTL/binary/Vivado output/dump/model weights는 commit하지 않는다. 공개 commit/PR 본문에 개인 정보·email·home path를 넣지 않는다. push/main merge/외부 기록 게시 권한은 `AGENTS.md`와 현재 소유자 지시를 따른다.
+
+## E89 진행 (브랜치 `feature/deepseek-datapath-integration`, 로컬)
+
+- 계약 대조: `docs/DEEPSEEK_DATAPATH_INTEGRATION_CONTRACT.md`. 방안 A(E86 shell 유지, SRAM 앞에 arbiter 삽입) 선택.
+- 신규 `acc/deepseek_mem/native_weight_store_shared.sv`(bridge+arbiter+SRAM). 시험 `acc/deepseek_mem/tb_shared/run.sh`(실제 decoder, 12실행 통과, 변이 14/14 검출, 미검출 2종은 실적 제외). V-DP57 부분.
+- **아직 E86 shell(`r0_ddr_sram_subsystem`)에 연결하지 않았다.** 다음: shell의 `native_weight_store`를 shared로 교체, lease permit/generation 연결, E86~E88 회귀 재실행. consumer는 TB 구동이며 실제 r1 consumer/산술/결과 저장은 미통합.
