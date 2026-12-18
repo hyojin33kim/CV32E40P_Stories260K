@@ -1,0 +1,44 @@
+FILE smoke_1.out
+COUNTS seed=1 jobs=271 errors=5 resets=7 cqholds=4607 hostwrites=196 hostreads=667 stores=595968 dma_ddrr=643 dma_ddrw=631 dma_sramr=627 dma_sramw=638
+PASS R0 DMA DDR5 SRAM joint
+MODEL ERROR=0 WARN=0 REF=393
+FILE smoke_101.out
+COUNTS seed=101 jobs=271 errors=5 resets=7 cqholds=4607 hostwrites=196 hostreads=667 stores=595968 dma_ddrr=643 dma_ddrw=631 dma_sramr=627 dma_sramw=638
+PASS R0 DMA DDR5 SRAM joint
+MODEL ERROR=0 WARN=0 REF=393
+FILE smoke_23.out
+COUNTS seed=23 jobs=271 errors=5 resets=7 cqholds=4607 hostwrites=196 hostreads=667 stores=595968 dma_ddrr=643 dma_ddrw=631 dma_sramr=627 dma_sramw=638
+PASS R0 DMA DDR5 SRAM joint
+MODEL ERROR=0 WARN=0 REF=392
+FILE smoke_7.out
+COUNTS seed=7 jobs=271 errors=5 resets=7 cqholds=4607 hostwrites=196 hostreads=667 stores=595968 dma_ddrr=643 dma_ddrw=631 dma_sramr=627 dma_sramw=638
+PASS R0 DMA DDR5 SRAM joint
+MODEL ERROR=0 WARN=0 REF=393
+FILE mutant_addr32.out
+DETAIL CQ status=2 bytes=0 expected=0/127
+FAIL DMA CQ status/bytes
+MODEL ERROR=0 WARN=0 REF=78
+FILE mutant_b_error.out
+DETAIL CQ status=0 bytes=16 expected=2/0
+FAIL DMA CQ status/bytes
+MODEL ERROR=0 WARN=0 REF=389
+FILE mutant_cq.out
+FAIL DMA CQ hold or ownership
+MODEL ERROR=0 WARN=0 REF=78
+FILE mutant_epoch.out
+FAIL DMA early reset/drain ACK
+MODEL ERROR=0 WARN=0 REF=391
+FILE mutant_ownership.out
+FAIL DMA CQ hold or ownership
+MODEL ERROR=0 WARN=0 REF=78
+FILE mutant_route.out
+DETAIL CQ status=2 bytes=0 expected=0/127
+FAIL DMA CQ status/bytes
+MODEL ERROR=0 WARN=0 REF=78
+FILE mutant_sram_be.out
+DETAIL R addr=0000000400000300 lane=4 got=00 expected=2a beat=1
+FAIL DMA R data mismatch
+MODEL ERROR=0 WARN=0 REF=78
+FILE mutant_strobe.out
+FAIL DMA DMA protocol fault
+MODEL ERROR=0 WARN=0 REF=78

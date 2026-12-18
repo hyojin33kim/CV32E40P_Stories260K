@@ -1,0 +1,99 @@
+{
+  "sources": [
+    {
+      "name": "migen",
+      "repository": "m-labs/migen",
+      "revision": "0fb91737090fe45fd764ea3f71257a4c53c7a4ae",
+      "archive_sha256": "77d183d977e603033cde59e41dfbe0d171b7e1998d758af7411c2a22c1e11cc1"
+    },
+    {
+      "name": "litex",
+      "repository": "antmicro/litex",
+      "revision": "eadfa2f24ec5a6ab7130d96e3eade73239319452",
+      "archive_sha256": "092bffb70e7e7294c2b3e8fd7461d2d90ede92f832a585633318127dc3c13bc4"
+    },
+    {
+      "name": "litedram",
+      "repository": "antmicro/litedram",
+      "revision": "0f1592b3534dc2b8ae74c9bf3151c777ba24b49a",
+      "archive_sha256": "531912d47c6801bb5ebda39c30a08fce5b1f5152b89a0fc0096e7fb24e9601e4"
+    }
+  ],
+  "wheels": [
+    {
+      "project": "setuptools",
+      "version": "80.10.2",
+      "filename": "setuptools-80.10.2-py3-none-any.whl",
+      "sha256": "95b30ddfb717250edb492926c92b5221f7ef3fbcc2b07579bcd4a27da21d0173"
+    },
+    {
+      "project": "wheel",
+      "version": "0.48.0",
+      "filename": "wheel-0.48.0-py3-none-any.whl",
+      "sha256": "3217dcc807155e45db462d7ef2431f5ddda0d7273b700d05a67b271ceb1287ab"
+    },
+    {
+      "project": "packaging",
+      "version": "25.0",
+      "filename": "packaging-25.0-py3-none-any.whl",
+      "sha256": "29572ef2b1f17581046b3a2227d5c611fb25ec70ca1ba8554b24b0e69331a484"
+    },
+    {
+      "project": "pyserial",
+      "version": "3.5",
+      "filename": "pyserial-3.5-py2.py3-none-any.whl",
+      "sha256": "c4451db6ba391ca6ca299fb3ec7bae67a5c55dde170964c7a14ceefec02f2cf0"
+    },
+    {
+      "project": "requests",
+      "version": "2.34.2",
+      "filename": "requests-2.34.2-py3-none-any.whl",
+      "sha256": "2a0d60c172f83ac6ab31e4554906c0f3b3588d37b5cb939b1c061f4907e278e0"
+    },
+    {
+      "project": "param",
+      "version": "2.5.0",
+      "filename": "param-2.5.0-py3-none-any.whl",
+      "sha256": "c7506c2dddb1490f27be217443d5ddc0e22d2c0636985abae70c457840b7049c"
+    },
+    {
+      "project": "PyYAML",
+      "version": "6.0.5",
+      "filename": "pyyaml-6.0.5-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl",
+      "sha256": "16aa9de7f6e3f71936a4bd131b00fe968a35c5964ae7a2af6395c69686860426"
+    },
+    {
+      "project": "colorama",
+      "version": "0.4.6",
+      "filename": "colorama-0.4.6-py2.py3-none-any.whl",
+      "sha256": "4f1d9991f5acc0ca119f9d443620b77f9d6b33703e51011c16baf57afb285fc6"
+    },
+    {
+      "project": "urllib3",
+      "version": "2.8.1",
+      "filename": "urllib3-2.8.1-py3-none-any.whl",
+      "sha256": "12e17a1ecf5a4b92c85b50e43c624b039033bf0ffadb98f77cd8e53fa57b0435"
+    },
+    {
+      "project": "certifi",
+      "version": "2026.11.20",
+      "filename": "certifi-2026.11.20-py3-none-any.whl",
+      "sha256": "7422df25243767b9877031a2248cb14d09ddac9beee846f4cef3d5c9191d488f"
+    },
+    {
+      "project": "charset-normalizer",
+      "version": "3.5.3",
+      "filename": "charset_normalizer-3.5.3-cp312-cp312-manylinux1_x86_64.manylinux_2_28_x86_64.manylinux_2_5_x86_64.whl",
+      "sha256": "e5e4785d8a0adeadfbdf75f4efc357911842674651cbafd7e97f69b11ec3cbc6"
+    },
+    {
+      "project": "idna",
+      "version": "3.22",
+      "filename": "idna-3.22-py3-none-any.whl",
+      "sha256": "31a31af1332d71003834bba75d6ace36b5c68932a27e803d745d3fb0e78988e4"
+    }
+  ],
+  "received_bytes": 12081477,
+  "limit_bytes": 100000000,
+  "rowhammer_revision": "9e0561b3359c0532e31dc3a3c512214114627a62"
+}

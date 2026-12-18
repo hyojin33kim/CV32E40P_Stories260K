@@ -850,6 +850,98 @@ EXPERIMENTS.append(dict(
  caveat='실제IP명/version/DRAM/process/package/CK조건미제공·공급사답없음·actualPHY지원/실측지연/반복인계/PVT/SI/모델정확도/성능미검증. 구간합은입력산술만·unknown을0대입하지않음. C/r/f/eff는비교가정·추가latency미반영.',
  impact='V-DP44부분. Python계산/checker·CSV2/JSON2·raw·문서/검증표/엑셀/인계. production6subtree불변·quick재실행없음(E73과거50/50). R02/R1-C1/P5/V-G6보류·E76게시미승인.',
  raw='deepseek_phy_handoff_e76.out'))
+EXPERIMENTS.append(dict(
+ id='E78',date='2026-12-14',topic='DeepSeek R1-C1 FP8×FP4 산술RTL 후보·실제consumer연결',
+ purpose='소유자의곱셈/누적/scale/BF16rounding구현지시에따라E73 opaque mock을E72 CPU후보의실제산술RTL로대체한다.',
+ setup='mainb7c66f9 기준 feature/deepseek-matrix-arithmetic 별도worktree. 기존merge충돌보존. 사용자이번지시는후보구현승인이며E74 원본대조후정책채택방침은유지. 기존vendoredFPnew FMA unit의MUL/ADD모드·2pipeline·한unit직렬공유; 실제fusedMAC없음. 새다운로드/GPU/합성/유료/외부게시없음.',
+ result='C O0/O2+독립Fraction279사례4234행·유한FP8×FP4 product4064조합. 단독RTL같은사례/행+stop48/invalid8. 실제R0/CQ/compactdecoder/native/consumer/math연결4seed×32=128case/tile128. strictlint·semanticRTL변이9/9·source42hash일치. 기존productionquick50/50 OK·exit0·보고cycle delta0.',
+ observation='K32 rawFP32직렬MUL후ADD·activationE8M0→rowweightE8M0→FP32partial. K512중간BF16금지·최종RNE. scale0=2^-127/gradualunderflow·재확대/overflow·ties·lane/Ktail·snapshot·heldresult·faultstop/epoch2복구검증. stop의result-valid/busy조합feedback은clockedstate출력으로제거·UNOPTFLAT억제없음. 비활성scale padding변화의정상입력거부를pre-fix실패로재현·활성lane만비교하도록수정하고PADDING변이로재검출.',
+ opinion='데이터공급/제어뿐이던E73에처음실제수치RTL을연결했다. 정확한표현은E72 CPU후보구현이지GPUgolden/최종수치정책채택/전체DeepSeek완료가아니다. 다음은원본backend대조·정책결정과합성/처리율평가.',
+ caveat='FP4-expanded subset만·FP8weight/BF16/FP32/router/attention/nonlinear미구현. NaNsign/payload는계약밖·분류만비교. FPexceptionstatus architectural출력없음. 단일unit직렬이라목표처리율주장없음. GPU/모델정확도/실SRAM/DDR/SoC/CDC/격리/DMA/ASICmacro/DFT/합성/timing/면적/전력/tps미검증.',
+ impact='V-DP46부분·산술RTL+별도통합top·시험/JSON·raw·문서/검증표/엑셀. production/firmware/DM/FPGA기존파일불변, productionquick50/50은별도근거·새top통합회귀아님. R1-C1후보구현만보류해제,R02/정책채택/P5/V-G6는기존gate유지.',
+ raw='deepseek_matrix_math_e78.out; deepseek_matrix_math_padding_prefx_e78.out; deepseek_matrix_math_quick_e78.out'))
+
+EXPERIMENTS.append(dict(
+ id='E79',date='2026-12-14',topic='FP8×FP8·BF16/router 실제산술/native consumer·R0연결 RTL',
+ purpose='소유자1/2/3 go의1·2를실제수치RTL과기존R0데이터공급경로로구현한다.',
+ setup='기준5590324(E78), feature/deepseek-multiformat-attention. shared E4M3/E8M0/BF16함수·FPnew FP32unit·dense math/native consumer/R0 wrapper 신규. 기존E78/production소스불변. CPU후보구현승인이고GPU정책채택아님. 새취득/설치/합성/GPU/유료/외부게시없음.',
+ result='C O0/O2/Fraction65matrix/77tile/275rowtile. 4seed native308tile 및실제AXI COPY/CQ/native/lease/math joint308tile. RTL변이11/11·전체top lint·source전후hash JSON. productionquick50/50 OK exit0·보고cycle delta0.',
+ observation='FP8 weightscale는global32행×32K공유·fullNstride, FP4행scale와분리. BF16/router는전체K직렬FP32누적·routeractivation FP32/출력FP32보존. bank row8..15는word512page·K512checkpoint key/seed·snapshot/hold/drain/epoch2재실행. wideheader축소전rows/K검사·결과수락뒤lease done유지.',
+ opinion='FP4외에공유expert/attention projection/BF16행렬/router를계산할독립수치경로가생겼다. 형식간scale소유권과전체K/K32누적정책을분리한후연산unit을재사용한다. 처리율/전체모델완료주장없음.',
+ caveat='GPU tree/FTZ/정책/R02/전체모델정확도·trace·SoC/실SRAM/DDR/CDC/격리/ASICmacro/합성/timing/면적/전력/tps미검증. nativecanonical이미지는host계약·CPUdriver/globalimage변환/activationquantizer/resultDMA/MATRIX_JOB미구현. NaN분류만비교.',
+ impact='V-DP47부분. 신규RTL/packing/checker/검증JSON·raw/구현문서/검증표/엑셀/인계. E78 FP4/production/DM/FPGA불변·quick은새top통합시험아님. P5/V-G6/DDR물리IP범위불변.',
+ raw='deepseek_dense_e79.out; deepseek_extended_quick_e80.out'))
+
+EXPERIMENTS.append(dict(
+ id='E80',date='2026-12-14',topic='per-head BF16 latentKV QK/online64/AV/sink/divide 실제RTL 후보',
+ purpose='소유자go의3번attention후보를mock없이실제산술및gather/stop인터페이스로구현한다.',
+ setup='기준5590324(E78), E79와동일branch. 기존VFU lane의실제fdlibm exp/subexp와FP32divide·별도FP32 MUL/ADD unit. 기존sf_exp.c를scratchportabilityshim으로C O0/O2빌드하고기존nr_attention의exp만대체·E40본문불변. 새다운로드/설치/GPU/합성/유료없음.',
+ result='21head/1233BF16 C O0/O2일치·host/PythonBF16차이0·hostden최대상대차1.0083987515e-7(새GPU허용오차승인아님). 실제RTL4seed84head·각stop9phase/invalid10/native비유한KV·scoreoverflow fault3/unsolicited1. RTL변이9/9·sourcehashJSON·lint통과. 기존productionquick50/50 OK exit0 delta0.',
+ observation='dim1..512/localpool1..640/count0..640. QK직렬FP32→64행max/alpha→FP32den·BF16probability→AVrescale/누적→sinkden→실FP32divide/BF16RNE. mask/dupe/63·64·65·511·512·513·640경계·empty·snapshot·VFU취소drain검증. cache64KiB는논리배열이며실macro아님.',
+ opinion='기존데이터공급제어뿐이던범위에attention계산경로를추가했다. fdlibm CPU후보와host/glibc/GPU를구분하고den차이를보존한다. 원본GPU대조/정책채택전후속처리율·물리설계를확정하지않는다.',
+ caveat='per-head localKVpool의같은latentvector를K/V로쓰는E40subset. multihead dispatcher·global1Mcontext주소lowering/선별·sqrt회로/실KV DMA/SoC/DDR/CDC/격리/physicalSRAM/ASICmacro/합성/timing/전력/tps/전체모델정확도·GPU golden미검증. vector응답을DDR버스/대역폭증거로보지않음.',
+ impact='V-DP48부분·attentionRTL/fixture/semanticmutation/JSON·raw·문서/검증표/엑셀/인계. R02/정책채택/P5/V-G6·공유DDR물리gate유지. 기존production불변·quick은새attention top통합회귀아님.',
+ raw='deepseek_attention_e80.out; deepseek_extended_quick_e80.out'))
+
+EXPERIMENTS.append(dict(
+ id='E81',date='2026-12-15',topic='SRAM 수명·선택 역할 재산정과 MB/MiB 후보 검토',
+ purpose='로드맵3: 과거 group8 two-pass 장부와 현재 online64 저장체를 중복 없이 분리하고 SRAM port/macro 검토 기반을 만든다.',
+ setup='기준1a1aa09, feature/deepseek-sram-foundation. E43 qo_logits_external/group8/M16/1buffer/1copy/aux의 비weight 수명 재사용, 과거attention역할 제거·현행 named arrays/weight/제안code·queue·TP 별도pool.',
+ result='62역할·poolspan합446960B(shared224112/attention72576/weight33024/matrix2560/code65536/control8192/TP40960).16/32/64/128 MB/MiB8안·handoff민감도40안. h100us/B89.6GBs가정 named18469360B로16MB/MiB초과. live-overlap거부·semantic source변이10종·source6hash.',
+ observation='alias는같은pool·수명비중첩시에만허용. 다른pool은별도저장. 과거weight/2passattention을제거후실E80 namedarrays로대체. code64KiB/queue32개/TPpayload2벌은제안예약. E75민감도에서는2벌을먼저빼고6P+blackoutprefetch로교체하여중복방지;실제h min/max null·PHY false.',
+ opinion='선택장부가작다는이유로16MB제품안을확정하지않는다. 아직전체FW/consumer/control/lookup/TP workspace/macro packing·ECC를닫지못했다. MB와MiB·selected-fit과whole-chip-fit을분리하는것이핵심.',
+ caveat='runtime/model trace·전체chip peak·제품용량선택·SRAMmacro/port/ECC/STA/area/power/성능미검증. 기존 E43schedule은제안이며현재RTL이실행한다는뜻아님.',
+ impact='V-DP49부분. role/options CSV·summary/run JSON·SRAM문서와4번자사PHY자료gate정리. GPU/R02·SRAM용량/단위·PHY실제지원미정유지. 새다운로드/외부게시없음.',
+ raw='deepseek_sram_roles_e81.out'))
+EXPERIMENTS.append(dict(
+ id='E82',date='2026-12-15',topic='공통 native SRAM backend와 AXI bridge 실제저장체 연결 RTL',
+ purpose='로드맵3의 SRAM기능기준을 실제byte commit/held response/bounds와 기존AXI bridge에 연결해 검증한다.',
+ setup='기준1a1aa09, feature/deepseek-sram-foundation. 신규 sram_word_port/native_weight_sram/native_weight_store, 기존E69 bridge불변.32bit 4x8KiB+256B·reset없는array·param latency·ECC없음. strict -Wall Verilator 및 SYNTHESIS define lint(elaboration만, 실제합성아님).',
+ result='native latency1/3/8×4seed=12runs 각836거래. 실제AXI bridge+SRAM latency1/3×4seed=8runs 각116read. BE/GUARD/HOLD/AXI_QUIET functional RTL변이4종 검출·source7hash. 기존production quick50/50 OK·exit0·보고cycle delta0, 새SRAM의production통합시험은아님.',
+ observation='byteenable/BE0·경계word·scale64..2047거부·5bank동시pending/역순response·heldresponse중동일bank재수락금지·drainedreset후내용보존·multihotfault. AXISIZE0..4/burst16/W-before-AW·heldB/R·permission·64bitlowalias/extent guard·STOP. 저장체는실RTL이며C++는입력/독립byteoracle만수행.',
+ opinion='FPGAprimitive없는공통저장체기능경계를마련했다. 기존sram_dp는합성시XPM을사용하므로그대로ASIC공통macro로보지않는다. macro/ECC와전체chip통합은별도다.',
+ caveat='최초BE/GUARD/기존ADDR32변이는unused-input lint로중단되어검출로세지않음; 최종semantic변이로대체·preliminaryraw보존. 동일clockgenericarray이며ASICmacro/ECC/CDC/STA/timing/면적/전력/보드/전체모델·R0전체frontend/R1/CPU연결미검증.',
+ impact='V-DP50부분. RTL3+TB/runner·JSON·raw·검증표/엑셀/인계. 기존production/firmware/DM/FPGA경로불변. 4번은자사IP top/version/filelist·DRAM/CK자료가필요하며자료없이physicalbinding구현/5~10완료선언금지.',
+ raw='deepseek_native_sram_e82.out; deepseek_native_sram_mutation_lint_e82.out; deepseek_native_sram_define_lint_e82.out; deepseek_sram_quick_e82.out'))
+
+EXPERIMENTS.append(dict(
+ id='E83',date='2026-12-15',topic='DDR5 고정 소스 취득·격리 실행과 미통과 smoke 재현',
+ purpose='DDR5 chip-level simulation 우선 결정의 A1 소스경계/도구를 확인하고 A2 최소 controller read/write를 실행한다.',
+ setup='기준9e7daa9, feature/deepseek-ddr5-smoke. 사용자승인100MB cap·저장소밖새tmp/venv. Migen0fb9173/LiteXeadfa2f/LiteDRAM0f1592b, wheel12·Python3.12·기존Verilator5.038. 실제Core/DFII/crossbar→SimPHY→pin DRAM model. x8/native64/32bank/row12/col10, accelerated stage7/1N·CL22/CWL20.',
+ result='네트워크12081477B(JSON포함), source3/wheel12 digest15·설치된주요source4hash확인. offline pip check/RTL생성/빌드 성공. smoke exit1, read16/16불일치(최상위byte0), tINIT2 ERROR1·WARN0. DDR5_functional_verified=false, mutation_proof=false, chip_level_verified=false.',
+ observation='CSR자동이름Python3.12/unsignedreset8d-1/CSRBank없는fielddecode/축소geometryAPbit11잘림을하네스에서보정. 지연21/19+DQSinc1에서는최하위byte불일치, DQSinc2는preambleERROR/Finish. fresh-run runner가단계실패·modelERROR/WARN/Finish·readback불일치를거부. 일부이전셸시도는생성실패후stale executable실행되어최종근거제외.',
+ opinion='A1후보경계와실행환경마련. A2인수미통과이므로 chip AXI/DMA/CPU연결전 CA→model저장byte→DQ→native word를분리해소실위치와초기화순서를확정한다. 현재불일치의직접원인을controller결함으로단정하지않는다.',
+ caveat='reset/MR/training생략fixture이며제대로실행된training검증아님. upstream DFITimingsChecker실제인스턴스없음·독립vendor모델아님·BL32없음. -Wno-fatal warning존재/strictlint미통과. semantic mutation은baseline실패로증명없음. ASICPHY/JEDEC전체timing/AXI128주소64/CPU/FW/DMA/SRAM/chip/보드미검증.',
+ impact='V-DP51부분·A2미통과를정직하게기록. 자체acquire/generate/C++/runner·source/wheel lock·resultJSON·raw·문서추가. 취득원본/생성RTL/binary는Git밖. productionRTL/FW/DM/FPGA불변, 새quick없음(E82직전50/50 exit0 delta0근거유지). 외부게시/push없음.',
+ raw='deepseek_ddr5_e83.out; deepseek_ddr5_smoke_e83.out; deepseek_ddr5_diagnostics_e83.out'))
+
+EXPERIMENTS.append(dict(
+ id='E84',date='2026-12-15',topic='DDR5 native64 정렬·초기화 오류 해결과 x8 mask 기능 검증',
+ purpose='E83의바이트소실/tINIT2를분리해해결하고 실제controller/PHY/pinmodel의native데이터/mask정합성과시험검출력을확인한다.',
+ setup='기준26e47b9/feature-deepseek-ddr5-smoke. 동일고정source/외부venv·추가취득없음. simulation-only TX/RX1UI deskew·write19/DQSinc1/read22·reset warmup gate·실DFII CS/RESET순서. PHY DMFIFO re누락/x8mask폭1→2를별도compat로보정, controller/DRAM원본불변. native64/x8/128MiB·stage7/MR preset 유지.',
+ result='4seed(1/7/23/101) 모두exit0. 각131주소/1703write/1703read/1703모델저장check·REF101·불일치0·ERROR/WARN0,합계write/read/check각6812건. TX/RX UI제거·maskFIFOread제거·mask폭축소 변이4종 모두컴파일후수치3406/1703/2882/2882건불일치·exit1검출. suite exit0, source원본7/자체5hash불변·archive/wheel15 digest.',
+ observation='E83입력0123456789abcdef→모델23456789abcdef00→native0023456789abcdef을관측해송수신손실상쇄위험분리. mask0때DFImaskff이나DMI1,고정소스BasePHYDMPath에FIFO re구동없고중간mask폭1bit임을확인했다. 수정후12mask(0/단일byte8/55/aa/ff)·모든bank·row경계·최상단두유효word와seeded주소를모델저장byte와독립native반환양쪽비교.',
+ opinion='A2 native부분의실제DDR5기능근거확보. physicaltiming의대신이아닌simulation PHYadapter보정이다. 다음AXI128/주소64guard·readFIFO/writepreload·backpressure와burst/error를검증한뒤A3 DMA/SRAM에연결한다.',
+ caveat='nativecrossbar RREADY/WVALID소비제어없어TB는scheduleddata공급/항상read수락. 범위밖64주소DECERR·AXI/STOP/drain/CPU/FW/chip은없다. stage7/MR preset이므로fullinit/training아님. 모델checker전체JEDEC아님·-Wno-fatal경고존재/strictlint·합성·ASICPHY·FPGA미검증. 변이도commandERROR/WARN0으로데이터oracle필수.',
+ impact='V-DP52부분(한정native기능통과), E83실패raw보존. generator/TB/runner·compat2·JSON·문서/검증표/엑셀/인계갱신. 추가네트워크0/누적12081477B. productionRTL/FW/DM/FPGA불변·새quick없음(E82직전50/50근거유지), push/게시없음.',
+ raw='deepseek_ddr5_native_e84.out; deepseek_ddr5_native_diagnostics_e84.out'))
+
+EXPERIMENTS.append(dict(
+ id='E85',date='2026-12-16',topic='DDR5 AXI128·64bit 주소 guard·backpressure 실제 RTL 검증',
+ purpose='A2의AXI memory-service경계에서주소축소전64bit범위/overflow/alias와byte/burst·ready/valid보류를실제DDR5경로로검증한다.',
+ setup='기준d6e041b/feature-deepseek-ddr5-axi. 신규axi_ddr_guard→고정LiteDRAMAXI128 FIFO4→native128/64변환/controller→E84SimPHY→pinmodel,128MiB@4GiB·ID4·INCR1..16/SIZE0..4자연정렬/global1burst. writepreload16검사후backend발행. 12-15AXIsuite/12-16동일hash확인및native회귀. 추가취득0.',
+ result='AXI4seed(1/7/23/101) 모두exit0:각132write/130read/negative31,총write528/read520·negative124포함,모델byte580560비교·불일치0·ERROR/WARN0. 각AW/AR/Wstall8/89/8·backendWstall10264/8459/8176/10353·Rcreditpeak4/drain0·B/Rhold. 실제guard변이6모두컴파일후response/property failure·exit1검출,timeout/Finish공로없음.',
+ observation='정상4GiB·SIZE0..4·partialstrobes/32bank/seeded32영역/최상단256B와1byte,동시AW/AR및W-before-AW/AW-before-W와입력poison을검사. window하단/상단/extent·64overflow/lowalias는DECERR,4KiB/정렬/길이/size/FIXED/WRAP/LOCK/WLAST/strobe는SLVERR. invalidAW/W/ARforward증가0·기존저장값불변. LEN255도256Wdrain/256errorR. guard단독strictlint/SYNTHESISdefine lint exit0.',
+ opinion='한정AXI계약의A2기능경계통과로판단한다. 다음A3 실제R0 DMA→DDR5→SRAM왕복후CPU/DM/FW통합. frontend는원래alwaysOKAY/native주소축소이므로외부guard를chip공통경계에유지해야한다.',
+ caveat='C++가AXImaster/시험ready를구동하며실DMA/CPU/FWchip통합아님. nativeRREADY반환정지는없고AXIFIFOcredit로보호. singleglobalburst/INCR자연정렬제한·outstanding/reordering/coherency없음. MRpreset/stage7·fullinit/training/JEDEC전체timing/ASICPHY/합성·STA/FPGA미검증. 전체backend는-Wno-fatal,guard만strictlint통과. 발행후hardreset rollback/pinquiet보장없음.',
+ impact='V-DP53부분(한정AXI경로통과). 원본source11/자체7hash/15archive-wheel확인·suite간소스불변. 공유generator native4seed각1703write/read/modelcheck도통과. production기존RTL/FW/DM/FPGA불변·새quick없음(E82직전50/50 exit0 delta0과거근거유지). E85raw/JSON·문서/검증표xlsx/인계동시기록. push/merge/외부게시없음.',
+ raw='deepseek_ddr5_axi_e85.out; deepseek_ddr5_axi_diagnostics_e85.out; deepseek_ddr5_axi_native_regression_e85.out; deepseek_ddr5_guard_lint_e85.out; deepseek_ddr5_guard_define_lint_e85.out'))
+
+EXPERIMENTS.append({'id': 'E86', 'date': '2026-12-16', 'topic': '실제 R0 DMA와 DDR5 controller/model 및 SRAM 통합', 'purpose': 'A3 실제 descriptor 실행으로 양방향 memory transfer와 drain/소유권을 검증한다.', 'setup': '기준406251d/feature-deepseek-ddr5-dma. 기존R0frontend/transport와native_weight_store를 새 공통router/master선택RTL로 E85DDR5에 연결. controller/DRAMmodel/R0/SRAM 기존소스불변. C++는초기적재/독립oracle/readback.', 'result': '4seed 각CQ271/의도오류5/reset7/CQheld4607cycle/hostwrite196/read667/byte595968비교. 합계CQ1084/byte2383872·불일치0·모델ERROR/WARN0. 실제RTL변이8/8컴파일후exit1 의미오류검출. strict/SYNTHESISdefine subsystemlint0,공유AXI4seed회귀통과.', 'observation': 'COPY양방향16alignment/8length/4KiB/끝byte/scale,GATHER실DDRindex/ZERO/FENCE,실endpoint DECERR/SLVERR,prefix256,heldAR및acceptedSRAMwrite resetdrain. CQ마다실host ARVALID17cycle차단후재개1084회. DMAaccept burst각DDRR643/DDRW631/SRAMR627/SRAMW638(오류/취소포함). stop/quiet1cycle등록으로조합feedback제거. 강화host시험의관측카운터에추가hostread1반영후재검증.', 'opinion': '한정A3기능통과. 다음A4 CPU/DM/boot/CSR/IRQ/FW로실명령제출/완료/오류복구연결.', 'caveat': 'mem_ready는hostSRAM도gate,ready/permit하네스입력·consumer/decoderquiet1. 실제lease/연산/CPU/FW/chip/훈련/ASICPHY/CDC/물리격리/pinquiet/합성/STA/FPGA미검증. 전체Migenbackend Wno-fatal경고유지,strictlint는새subsystem범위.', 'impact': 'V-DP54부분. source11/26hash·추가취득0/누적12081477B. production불변·새quick없음(E82과거50/50근거). raw/JSON/문서/검증표xlsx동시기록. 로컬커밋만,push/merge없음.', 'raw': 'deepseek_ddr5_dma_e86.out; deepseek_ddr5_dma_diagnostics_e86.out; deepseek_ddr5_dma_axi_regression_e86.out; deepseek_ddr5_dma_lint_e86.out; deepseek_ddr5_dma_define_lint_e86.out'})
+
+EXPERIMENTS.append({'id': 'E87', 'date': '2026-12-16', 'topic': '실제 CV32E40P/DM/FW 제어와 DDR5 memory subsystem 통합', 'purpose': 'A4에서 FW가 실제 R0 descriptor 제출/CQ IRQ처리/오류복구를 수행하는지 확인한다.', 'setup': '기준21f00cb/feature-deepseek-cpu-control. 새control/staticCPU-memorytop,기존CV32E40P FPUlat4/DM-JTAG·E86DMA/SRAM+E85DDRC/SimPHY/pinmodel. loader는fetch전RTLbootarray만적재. CPU32wordaperture가64bitDDR/SRAM으로변환. readyadmission random4seed.', 'result': '4seed CQ/IRQ각4(총16)·실제DECERR각1/reset각1·독립DRAM257byte각비교·SRAMword각1·ERROR/WARN0·JTAGhalt/DPC/resume각1·변이5/5검출', 'observation': 'bootready전progress·DMhalt/abstractDPC/resume·CPU DDR512B적재·unaligned257B왕복·CPUreadback·실DECERR/CQ·softresetepoch2/tag1COPY32. CQ/IRQ실handshake독립계수. READY조회와doorbell사이유실 seed7 prefail을pendingVALID유지로수정,동일seed7과복원변이검출. 초기FWtag4오류는기존tag1계약에맞춰수정. 주소변이는FW자체왕복비교만으로놓치나독립SRAMarrayoracle가검출.', 'opinion': 'A4의한정실제CPU/FW제어경로통과. 다음은비행중DM/globalreset복구gate후실lease/decoder/consumer및연산연결.', 'caveat': '단일staging/CPUalignedLW-SW계약. ready/permit하네스·실trainingdriver없음. 비행중ndmreset/globalreset원자복구·consumer/lease/R1attention/scheduler/모델/ASICPHY/CDC/STA/FPGA/성능미검증. 새controlbuild경고0이나전체core/DM/backend Wno-fatal경고유지;strictlint/합성아님.', 'impact': 'V-DP55부분,소스187/주요설치11hash·15archive/wheel확인·신규취득0/누적12081477B. E86image/prompt,raw/JSON/검증표xlsx/인계갱신. 기존production불변·새quick없음(E82과거50/50근거),로컬커밋/push없음.', 'raw': 'deepseek_cpu_e87.out; deepseek_cpu_diagnostics_e87.out; deepseek_cpu_doorbell_prefx_e87.out; deepseek_cpu_tag_prefx_e87.out'})
+
+EXPERIMENTS.append({'id': 'E88', 'date': '2026-12-16', 'topic': 'DMA 비행 중 DM/global warm reset drain과 실제 CPU 재부팅', 'purpose': 'ndmreset으로CPU bridge를즉시reset하는E87경계를분리해수락/제시거래의drain과epoch/cause/소유권재사용을검증한다.', 'setup': '기준f48552c/feature-deepseek-warm-reset. 새warmseq+CPUcontrol cold/warm분리·공통topgate. E85 controller/SimPHY/pinmodel·E86actualR0/SRAM·E87CPU/DM/JTAG/FW. 투명B/Rgate로실제응답보류,모의dataresponder없음. 추가다운로드0.', 'result': '4seed×14case=56실행·warmreset52회·저장byte71456비교·ACKproperty2848회·모델ERROR/WARN0·제어부unit90조건·실RTL변이4/4+unit조기flush변이검출·E87CPU4seed회귀통과', 'observation': 'idle/pendingdescriptor/DMAAR-R-SRAMW-DDRB-CQ/CPUAW-B-AR/실DM/겹침/pulse14case. accepted256Bprefix완료와다음256B보존,실bank/arraybyteoracle,epoch/count/cause,oldCQ/IRQ/staging폐기후FW재실행및JTAGhalt/DPC/resume. bridgequiet삭제변이는fabricquiet의중복보호로통과해검출실적에서제외하고pulse유실로교체했다. 초기staticDUTcontext종료abort는성공에서제외하고명시적context/model수명·threads1수정후최종exit0.', 'opinion': '한정A4warmreset복구경계통과. 다음공통memory에실lease/decoder/consumer·R1attention연결. coldreset은livebus drain과다르므로externalisolationgate유지.', 'caveat': '동기globalwarm입력·coldrst는외부bus/DDR격리전제. protocolfault등CPUhold는unit90근거이고실isolation복구아님. trainingFW/clockloss/physicalpinquiet/ASICPHY/CDC/RDC/STA/FPGA/wholemodel미검증. strictlint는새reset모듈만,전체core/DM/generatedbackend Wno-fatal경고.', 'impact': 'V-DP56부분·소스191/주요설치11hash·15archive/wheel확인·추가취득0/누적12081477B. CPU4seed회귀hash일치. production불변/새quick없음(E82과거50/50근거). raw/JSON/검증표xlsx/인계동시기록·로컬커밋/push없음.', 'raw': 'deepseek_reset_e88.out; deepseek_reset_diagnostics_e88.out; deepseek_reset_cpu_regression_e88.out; deepseek_reset_unit_e88.out; deepseek_reset_unit_mut_e88.out; deepseek_reset_lint_e88.out; deepseek_reset_redundant_mut_e88.out'})
 
 # experiments before 11-22: details are in these documents / raw files, not re-summarized here
 EARLIER = [
@@ -863,3 +955,5 @@ EARLIER = [
  ('pre-tiled 가중치 GEMV', 'raw/tiled_verify.txt, w8/pretile.py'),
  ('reproduce.sh 회귀', 'raw/reproduce_quick*.out, raw/repro_*.txt'),
 ]
+
+EXPERIMENTS.append({'id': 'E89', 'date': '2026-12-16', 'topic': '공통 SRAM native port를 DMA bridge·decoder·consumer가 arbiter로 공유', 'purpose': 'E86 shell에서 quiet 1로 묶인 decoder/consumer 자리를 실제 arbiter+client halted로 바꾸기 전, 새 공유 store를 실제 decoder와 실제 SRAM으로 단위 검증한다.', 'setup': '기준b15eb5b/feature-deepseek-datapath-integration. 신규native_weight_store_shared(기존E69bridge+E70arbiter+E68SRAM)와 시험top. 기존native_weight_store·E86-E88소스불변. 실r0_fp4_decoder가x client, AXI는DMA, consumer client는TB구동. C++는자극과독립E4M3 oracle(float값→부호화)뿐. 추가다운로드0.', 'result': 'latency1/3/8×seed4=12실행전부통과. 실행당decode6(K32/64/96/512 및 동시scale읽기·permit0 write)·AXI약381burst·consumer260접근·STOP4회. strict -Wall/SYNTHESIS define lint경고0. RTL변이14/14검출. 미검출2종 기록.', 'observation': '1차는변이4종(CTRL_PENDING,CTRL_NATIVE_FAULT,DEC_GENERATION,DEC_STOP_VALID)을놓쳤다. 시작후dec_generation_i변경자극과응답보류중arb non-quiet검사를추가해CTRL_PENDING·DEC_GENERATION을검출했다. 남은CTRL_NATIVE_FAULT는응답주입, DEC_STOP_VALID는요청ready보류가필요해이시험으로는검출불가하여실적에서제외(DEC_STOP_VALID는E71 decoder unit변이목록에는있음, 이번에재확인안함). decoder in-place역순확장은실SRAM에서bank0-3 byte일치, scale bank불변.', 'opinion': '한정단위통과. 다음은E86 shell의 native_weight_store를 shared로 교체하고 lease permit/generation을 연결해 E86-E88회귀를 재실행한다.', 'caveat': 'E86 shell미연결. consumer는TB구동이며실r1_consumer/산술/결과저장경로없음. lease는시험입력으로대체. DDR→DMA→SRAM→decoder결합·warm reset합의·CDC/합성/timing/FPGA/전체모델미검증. generic SRAM, ECC/macro없음.', 'impact': 'V-DP57부분. production불변·새quick없음(E82과거50/50근거). 로컬커밋만,push/merge없음.', 'raw': 'deepseek_shared_store_e89.out'})

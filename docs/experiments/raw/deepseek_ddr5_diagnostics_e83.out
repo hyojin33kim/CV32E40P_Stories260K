@@ -1,0 +1,19 @@
+E83 diagnostic EXCERPTS; full intermediate logs remain in session scratch.
+Failed baseline settings are not semantic mutation evidence.
+EXCERPT tune_r0_w0.out
+[            2000 ps] [ERROR] tINIT2 violated: RESET deasserted too fast
+CONFIG read_increment=0 write_dq_increment=0
+FAIL addr=0 expected=0123456789abcdef actual=0023456789abcdef
+EXCERPT tune_r1_w0.out
+[            2000 ps] [ERROR] tINIT2 violated: RESET deasserted too fast
+CONFIG read_increment=1 write_dq_increment=0
+FAIL addr=0 expected=0123456789abcdef actual=00000023456789ab
+EXCERPT tune2_r0_w0_d1.out
+[            2000 ps] [ERROR] tINIT2 violated: RESET deasserted too fast
+CONFIG read_increment=0 write_dq_increment=0 dqs_increment=1
+FAIL addr=0 expected=0123456789abcdef actual=0123456789abcd00
+EXCERPT tune2_r0_w0_d2.out
+[            2000 ps] [ERROR] tINIT2 violated: RESET deasserted too fast
+CONFIG read_increment=0 write_dq_increment=0 dqs_increment=2
+[0 ps] [ERROR] INCORRECT PREAMBLE: Expected preamble 0100, got 0000, DQS_oe 0000
+FAIL DRAM model $finish

@@ -1,0 +1,17 @@
+PASS attention C O0/O2 and independent host/Python comparison {"bf16_outputs": 1233, "cases": 21, "exp_source": "vfu/ref/sf_exp.c", "host_bf16_mismatches": 0, "host_den_max_relative_error": 1.0083987515216737e-07, "max_count": 640, "max_dim": 512, "policy": "online64_fdlibm_candidate_not_GPU", "python_bf16_mismatches": 0}
+PASS attention lint (existing vendor WIDTHCONCAT/UNOPTFLAT and VFU O_DIV UNUSEDPARAM locally excluded; new RTL unsuppressed)
+PASS attention RTL seed=1 heads=21 stop=9 invalid=10 native_or_score_fault=3 unsolicited=1 cycles=5037478
+PASS attention RTL seed=2 heads=21 stop=9 invalid=10 native_or_score_fault=3 unsolicited=1 cycles=5037449
+PASS attention RTL seed=3 heads=21 stop=9 invalid=10 native_or_score_fault=3 unsolicited=1 cycles=5037211
+PASS attention RTL seed=4 heads=21 stop=9 invalid=10 native_or_score_fault=3 unsolicited=1 cycles=5037456
+PASS attention RTL mutation ALPHA: FAIL attention RTL FP32 denominator dim=8 count=127 got=1092889419 expected=1092047143
+PASS attention RTL mutation PROB: FAIL attention RTL BF16 output dim=8 count=511 j=5 got=48562 expected=48563
+PASS attention RTL mutation SINK: FAIL attention RTL FP32 denominator dim=8 count=0 got=0 expected=2139095040
+PASS attention RTL mutation SCALE: FAIL attention RTL FP32 denominator dim=8 count=1 got=1076888226 expected=1070709736
+PASS attention RTL mutation TILE32: FAIL attention RTL FP32 denominator dim=8 count=64 got=1091548674 expected=1091548675
+PASS attention RTL mutation DEN_BF16: FAIL attention RTL FP32 denominator dim=8 count=63 got=1091958458 expected=1091986572
+PASS attention RTL mutation HOLD: FAIL attention RTL result hold
+PASS attention RTL mutation DRAIN: FAIL attention RTL held request cancelled
+PASS attention RTL mutation MASK: FAIL attention RTL gather index/order
+PASS attention source hashes unchanged=94; mutations=9; R02 open
+E80 PASS real QK/online64/BF16 probability/AV/sink/divide; fdlibm CPU candidate, not GPU golden

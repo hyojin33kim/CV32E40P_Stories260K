@@ -1,0 +1,5 @@
+E88 candidate MUT_WARM_NO_BRIDGE: DRAIN condition omits bridge_quiet only; fabric_quiet still covers offered/active host transactions.
+Observed exit0: NOT counted as detected faulty RTL; replaced by pulse-request-loss mutation.
+CASE name=cpu_aw warm=1 cause=2 epoch=3 cq=4 irq=4
+COUNTS seed=1 cases=1 warm_resets=1 byte_checks=548 ack_checks=20
+PASS warm reset DDR5 CPU DMA joint
