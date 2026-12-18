@@ -83,6 +83,7 @@
 | E73 | 2026-12-13 | DeepSeek R1-C0 consumer 제어·입출력·fault→stop RTL | 단독hold5, 62사례×4seed=248case-runs/정상·tail·복구104tile-runs, RTL변이17/17·source25hash PASS. 기존productionquick50/50 OK·exit0·보고cycle delta0. checkpoint노출·ma | deepseek_consumer_control_e73.out; deepseek_consumer_checkpoint_prefx_e73.out; deepseek_consumer_start_fault_prefx_e73.out; deepseek_consumer_quick_e73.out |
 | E74 | 2026-12-13 | DeepSeek 요구사항1.0-review·수치qualification 준비 | CPU보충17(FP8×FP8 12/FP4반례3/attention2) C O0/O2·독립기준일치, quant52/build 및음성3. invalidguard19·semantic변이14/14검출·요구12/예산12. E41 schema1기존37불변·GPU실행아님. | deepseek_profile_v1_e74.out |
 | E75 | 2026-12-13 | 공유DDR two-PHY 소유권인계·선형TP 소프트웨어계약 | protocol 거부52·opaqueu32 collective36(N2/4/8/16×길이1/17/5120×seed3)/message468/handoff936·semantic변이16/16·source6hash PASS. topology16/capacity8/schedul | deepseek_shared_ddr_e75.out |
+| E76 | 2026-12-13 | DDRC/PHY 인계지원 조사·지연요구 역산 | 공개source4·vendor질문9·구간6template·h요구216행. 실제h상하한null·실제지원미확정유지. 구간/역산/E75forward경계교차·invalid15·semantic변이9/9·source3hash PASS. | deepseek_phy_handoff_e76.out |
 | E78 | 2026-12-14 | DeepSeek R1-C1 FP8×FP4 산술RTL 후보·실제consumer연결 | C O0/O2+독립Fraction279사례4234행·유한FP8×FP4 product4064조합. 단독RTL같은사례/행+stop48/invalid8. 실제R0/CQ/compactdecoder/native/consumer/math연결4seed×32=128case/tile1 | deepseek_matrix_math_e78.out; deepseek_matrix_math_padding_prefx_e78.out; deepseek_matrix_math_quick_e78.out |
 | E79 | 2026-12-14 | FP8×FP8·BF16/router 실제산술/native consumer·R0연결 RTL | C O0/O2/Fraction65matrix/77tile/275rowtile. 4seed native308tile 및실제AXI COPY/CQ/native/lease/math joint308tile. RTL변이11/11·전체top lint·source전후hash JSON | deepseek_dense_e79.out; deepseek_extended_quick_e80.out |
 | E80 | 2026-12-14 | per-head BF16 latentKV QK/online64/AV/sink/divide 실제RTL 후보 | 21head/1233BF16 C O0/O2일치·host/PythonBF16차이0·hostden최대상대차1.0083987515e-7(새GPU허용오차승인아님). 실제RTL4seed84head·각stop9phase/invalid10/native비유한KV·scoreoverfl | deepseek_attention_e80.out; deepseek_extended_quick_e80.out |
@@ -956,6 +957,17 @@
 - **정정 · 한계**: 소프트웨어flag gate/uint32전달만·FP수치정책채택아님. PHY dual-master지원/SI/clock/refresh/training/실handoff·mailbox물리DMA·실제shard/연산/overlap/모델정확도/tps/wholeSRAM미검증. 용량은역사적distinct장부·MB/GiB분리·lookup상주미확정·전체DDR수2(N−1)소유자확인.
 - **영향 · 후속**: V-DP43부분. Pythonmodel/checker·CSV4/JSON·raw·계약/검증표/엑셀/인계. E74기록보존·production6subtree불변·quick재실행없음(E73과거50/50 OK exit0 delta0). R02/R1-C1/P5/V-G6보류.
 - **원본 데이터 (docs/experiments/raw/)**: deepseek_shared_ddr_e75.out
+
+### E76 DDRC/PHY 인계지원 조사·지연요구 역산 (2026-12-13)
+
+- **목적**: 공개feature를실제two-PHY공유지원과구분하고지원확인항목·h구간·허용지연요구를구체화한다.
+- **구성 / 명령**: 소유자E75게시승인/전체DDR2(N−1)확인/다음지원조건지연조사go. E75 PR71 headf08162b에서profile/deepseek-phy-handoff-qualification분리. 공개DFI/Synopsys/Cadence/AMD문서읽기만·실제IP/version질문미응답·새취득/설치/RTL/합성/GPU/유료/공급사연락없음.
+- **결과 (측정값)**: 공개source4·vendor질문9·구간6template·h요구216행. 실제h상하한null·실제지원미확정유지. 구간/역산/E75forward경계교차·invalid15·semantic변이9/9·source3hash PASS.
+- **관찰**: Synopsys trainedstate전환<3us는두PHY소유권h아님. DFI/retention/multiport기능만으로물리two-master지원추론불가. TP8/P20480/C80/통신10%/비교1,10,100tps의h요구상한44.414,4.236,0.218us. 실제h예측이나제품목표아님.
+- **의견 / 해석 (확신도)**: Q01 topology/Q02 pin release/Q03 CK/Q06 context/Q07 data보존부터공급사문서/검증조건을확보한다. actualsupport미확인은미지원판정아니며IP명/version없이h범위확정하지않는다.
+- **정정 · 한계**: 실제IP명/version/DRAM/process/package/CK조건미제공·공급사답없음·actualPHY지원/실측지연/반복인계/PVT/SI/모델정확도/성능미검증. 구간합은입력산술만·unknown을0대입하지않음. C/r/f/eff는비교가정·추가latency미반영.
+- **영향 · 후속**: V-DP44부분. Python계산/checker·CSV2/JSON2·raw·문서/검증표/엑셀/인계. production6subtree불변·quick재실행없음(E73과거50/50). R02/R1-C1/P5/V-G6보류·E76게시미승인.
+- **원본 데이터 (docs/experiments/raw/)**: deepseek_phy_handoff_e76.out
 
 ### E78 DeepSeek R1-C1 FP8×FP4 산술RTL 후보·실제consumer연결 (2026-12-14)
 

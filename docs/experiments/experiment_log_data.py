@@ -841,6 +841,16 @@ EXPERIMENTS.append(dict(
  raw='deepseek_shared_ddr_e75.out'))
 
 EXPERIMENTS.append(dict(
+ id='E76',date='2026-12-13',topic='DDRC/PHY 인계지원 조사·지연요구 역산',
+ purpose='공개feature를실제two-PHY공유지원과구분하고지원확인항목·h구간·허용지연요구를구체화한다.',
+ setup='소유자E75게시승인/전체DDR2(N−1)확인/다음지원조건지연조사go. E75 PR71 headf08162b에서profile/deepseek-phy-handoff-qualification분리. 공개DFI/Synopsys/Cadence/AMD문서읽기만·실제IP/version질문미응답·새취득/설치/RTL/합성/GPU/유료/공급사연락없음.',
+ result='공개source4·vendor질문9·구간6template·h요구216행. 실제h상하한null·실제지원미확정유지. 구간/역산/E75forward경계교차·invalid15·semantic변이9/9·source3hash PASS.',
+ observation='Synopsys trainedstate전환<3us는두PHY소유권h아님. DFI/retention/multiport기능만으로물리two-master지원추론불가. TP8/P20480/C80/통신10%/비교1,10,100tps의h요구상한44.414,4.236,0.218us. 실제h예측이나제품목표아님.',
+ opinion='Q01 topology/Q02 pin release/Q03 CK/Q06 context/Q07 data보존부터공급사문서/검증조건을확보한다. actualsupport미확인은미지원판정아니며IP명/version없이h범위확정하지않는다.',
+ caveat='실제IP명/version/DRAM/process/package/CK조건미제공·공급사답없음·actualPHY지원/실측지연/반복인계/PVT/SI/모델정확도/성능미검증. 구간합은입력산술만·unknown을0대입하지않음. C/r/f/eff는비교가정·추가latency미반영.',
+ impact='V-DP44부분. Python계산/checker·CSV2/JSON2·raw·문서/검증표/엑셀/인계. production6subtree불변·quick재실행없음(E73과거50/50). R02/R1-C1/P5/V-G6보류·E76게시미승인.',
+ raw='deepseek_phy_handoff_e76.out'))
+EXPERIMENTS.append(dict(
  id='E78',date='2026-12-14',topic='DeepSeek R1-C1 FP8×FP4 산술RTL 후보·실제consumer연결',
  purpose='소유자의곱셈/누적/scale/BF16rounding구현지시에따라E73 opaque mock을E72 CPU후보의실제산술RTL로대체한다.',
  setup='mainb7c66f9 기준 feature/deepseek-matrix-arithmetic 별도worktree. 기존merge충돌보존. 사용자이번지시는후보구현승인이며E74 원본대조후정책채택방침은유지. 기존vendoredFPnew FMA unit의MUL/ADD모드·2pipeline·한unit직렬공유; 실제fusedMAC없음. 새다운로드/GPU/합성/유료/외부게시없음.',

@@ -6,11 +6,11 @@
 
 ## 1. 요약
 
-전체 122개: 통과 55, 부분 57, 미실행 8, 미정 1, 제외 1
+전체 123개: 통과 55, 부분 58, 미실행 8, 미정 1, 제외 1
 
 | 단계 | 통과 | 부분 | 미실행 | 미정 | 제외 |
 |---|---|---|---|---|---|
-| L0 도구 점검 | 3 | 41 | 0 | 0 | 0 |
+| L0 도구 점검 | 3 | 42 | 0 | 0 | 0 |
 | L2 통합 | 23 | 6 | 0 | 1 | 0 |
 | L1 단위 | 6 | 5 | 0 | 0 | 0 |
 | L3 타이밍 | 6 | 1 | 0 | 0 | 1 |
@@ -36,6 +36,7 @@
 | V-T1 | 도구 | xsim 신뢰도 점검(FPU) | 3,896 벡터(정상 범위 + SUB/F2I/비교 + 경계값, numpy IEEE와 RISC-V 규칙 기준)를 FPU RTL과 합성 네트리스트에 입력 | 3,896/3,896 일치 | fpga/xsim/run_fpu_test.sh, run_fpu_verilator.sh | 통과 | 우회 패치 후 xsim RTL 3896/3896, 네트리스트 3896/3896, Verilator RTL 3896/3896 (11-22의 1,402개 벡터는 패치 전 671/1402) | xsim 결과를 믿기 전에 매번 먼저 실행(LESSONS_LEARNED C단계) |
 | V-T2 | 도구 | 시뮬레이션 환경 빌드 | CPU, CPU 프로파일러, SoC 시뮬레이터 빌드 | 빌드 성공 | reproduce.sh 첫 단계 | 통과 | reproduce.sh quick 42/42 | Ubuntu 24.04, verilator 5.038, riscv64 gcc + picolibc |
 | V-T3 | 도구 | 시험이 틀림을 잡는지(변이 시험) | 기대값 또는 RTL을 일부러 훼손한 뒤 단위 시험 실행 | 불일치가 검출됨 | w8/test_w8_gemv.c, w8/run_test_w8.py | 통과 | 불일치 1,019건 검출 | 새 단위 시험을 추가할 때마다 반복 |
+| V-DP44 | Profile DDRC/PHY 지원조건·지연요구 | 공개기능/실제twoPHY지원 구분·구간별unknown·역산h 요구값 | source4 조사·질문9·6구간worksheet·E75forward교차/invalid/semantic변이 | invalid15·변이9 검출·h예산216행·source3hash | prof/check_deepseek_phy_handoff.py; docs/DEEPSEEK_PHY_HANDOFF_QUALIFICATION.md | 부분 | E76 IP/version미제공·실제h범위null. <3us trainedstate수치를pair인계로승격하지않음. TP8/C80/10tps/통신10% h요구4.236us는가정 | 실제공급사확인/두PHY지원/실PHY/CK/refresh/context/SI/실측h/전체성능미검증. 새RTL/취득/설치/공급사연락없음·quick재실행없음 |
 | V-DP43 | Profile 공유DDR 소유권·선형TP 계약 | 두PHY 공유pair의drain/park/release/guard/grant·mailbox·linear reduce/broadcast | Python eventmodel·opaqueu32 독립합산·invalidgate·semantic source변이·자원민감도 | 거부52·collective36/message468/handoff936·변이16 검출·source6hash | prof/check_deepseek_shared_ddr.py; docs/DEEPSEEK_SHARED_DDR_TP_CONTRACT.md | 부분 | E75 topology16/capacity8/schedule360/buffer240; 소유자확인 chain N−1pair 중복가산 방지. 기존production불변 | 물리twoPHY/7Gbps SI/CK/refresh/training/실handoff/실제TP수치·compute·trace/tps/wholeSRAM 미검증. boolgate는외부조건·RTL아님, quick재실행없음(E73과거50/50) |
 | V-DP42 | Profile 요구사항 1.0-review·수치 qualification 준비 | P0 자원 장부·미완료 gate 및 CPU 보충17/기존37 보존 | C O0/O2·Fraction/수식·raw-bit 비교 guard·semantic source변이 | CPU17·quant52/build·invalid19·변이14 검출·요구12/예산12 | prof/check_deepseek_profile_v1.py; docs/DEEPSEEK_REQUIREMENTS_V1_REVIEW.md | 부분 | E74 compact P0 조건부15.934759760GB/token·eff80 peak19.918449700GB/s·256B/200ns credits13. source hash 기록·실제 GPU 미실행 | R02/원본backend adapter·실행/trace/제품목표/tier·비용/물리512KiB/성능 미확정. v1.0 release 아님·RTL불변·quick재실행없음(E73 과거50/50) |
 | V-DP41 | Profile R1-C0 consumer 제어 RTL | E71 실제native 경로·입출력/math handshake·partial/result/done·fault→stop 연결 | strict lint/단독hold5/4stallseeds·native byte oracle·opaque math mock/RTL변이 | unit5·joint248/tile104·RTL변이17 검출·source25hash | acc/deepseek_r1/tb_control/run.sh; docs/DEEPSEEK_CONSUMER_CONTROL_RTL.md | 부분 | E73 K32..512전tail·M/Ktail·snapshot·lineage·result/lease·fault→epoch2복구/lateACK race 통과. checkpoint표시/startfaultpulse pre-fix실패보존 | 실제행렬산술/GPU/모델/productionSoC/물리SRAM/DDR/CDC/격리/합성/timing/성능미검증. 기존productionquick50/50 OK exit0 delta0; 새top production통합 아님 |
