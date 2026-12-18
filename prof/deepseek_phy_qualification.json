@@ -1,0 +1,173 @@
+{
+  "scope": "vendor qualification preparation; target IP/version not supplied in this session",
+  "public_sources_reviewed_on": "2026-12-13",
+  "sources": [
+    {
+      "id": "S1",
+      "url": "https://ddr-phy.org/",
+      "fact": "DFI defines the MC-PHY interface; it does not constrain the PHY-memory physical interface.",
+      "limit": "No two-PHY same-DRAM support or handoff bound established."
+    },
+    {
+      "id": "S2",
+      "url": "https://www.synopsys.com/designware-ip/interface-ip/ddr/ddr54-phy.html",
+      "fact": "Public DDR5/4 PHY features include up to8400Mbps, DFI5.0 and up to4 trained states/frequencies with switching below3us.",
+      "limit": "Trained-state switching on the advertised PHY is not cross-tile dual-PHY mastership transfer; no7Gbps two-master qualification."
+    },
+    {
+      "id": "S3",
+      "url": "https://www.cadence.com/en_US/home/tools/silicon-solutions/design-ip/memory-interface-and-storage-ip/ddr-lpddr-phy-and-controller/ddr-lpddr-phy-controller.html",
+      "fact": "Public family features list training, optional clock gating and I/O retention capability.",
+      "limit": "Neither retention nor multi-port host interface establishes two physical PHYs sharing one DRAM."
+    },
+    {
+      "id": "S4",
+      "url": "https://docs.amd.com/r/en-US/pg456-integrated-mc/DRAM-Power-Down-and-Self-Refresh",
+      "fact": "PG456 v1.0 notes no self-refresh for DDR5 RDIMM configurations in DDRMC5C.",
+      "limit": "Configuration-specific FPGA example, not the selected ASIC IP; do not generalize self-refresh support."
+    }
+  ],
+  "questions": [
+    {
+      "id": "Q01",
+      "topic": "two-master physical topology",
+      "acceptance": "Written qualification of same DDR attached to two separate PHYs at7Gbps with exact process/package/DRAM/ranks/PCB, non-owner loading and SI/termination corner results.",
+      "status": "unknown",
+      "vendor_document_reference": "",
+      "physical_support_established": false
+    },
+    {
+      "id": "Q02",
+      "topic": "pin release and non-owner behavior",
+      "acceptance": "Pin-by-pin OE/Hi-Z/termination/control for CA/CS/CK/DQ/DQS/reset; release and enable bounds, powered-off leakage and isolation behavior; ALERT/shared input routing.",
+      "status": "unknown",
+      "vendor_document_reference": "",
+      "physical_support_established": false
+    },
+    {
+      "id": "Q03",
+      "topic": "clock and reset continuity",
+      "acceptance": "Approved CK owner/phase or stop/restart sequence, PHY PLL/DLL dependencies and DRAM state; prevent new owner initialization/reset from destroying shared memory.",
+      "status": "unknown",
+      "vendor_document_reference": "",
+      "physical_support_established": false
+    },
+    {
+      "id": "Q04",
+      "topic": "drain and common DRAM state",
+      "acceptance": "Bound request admission stop, controller plus DFI/PHY/device pipeline drain, writes visible/recovered, bank/timing state parked consistently; no AXI-B-only completion claim.",
+      "status": "unknown",
+      "vendor_document_reference": "",
+      "physical_support_established": false
+    },
+    {
+      "id": "Q05",
+      "topic": "refresh and maintenance",
+      "acceptance": "One refresh authority and residual deadline across handoff and fault, temperature derating, scrub/tracking scheduling, documented self-refresh availability if used.",
+      "status": "unknown",
+      "vendor_document_reference": "",
+      "physical_support_established": false
+    },
+    {
+      "id": "Q06",
+      "topic": "two PHY contexts and shared DRAM settings",
+      "acceptance": "Save/restore both local PHY delays/Vref/equalizer and DRAM-side MR/ODT/training state; prove compatibility or define non-destructive transition and retraining costs.",
+      "status": "unknown",
+      "vendor_document_reference": "",
+      "physical_support_established": false
+    },
+    {
+      "id": "Q07",
+      "topic": "data-preserving resume",
+      "acceptance": "Define reserved scratch for any training, prove Weight/KV/mailbox retained across both directions and tracking/PVT; distinguish warm resume from destructive cold init.",
+      "status": "unknown",
+      "vendor_document_reference": "",
+      "physical_support_established": false
+    },
+    {
+      "id": "Q08",
+      "topic": "fault containment",
+      "acceptance": "Timeout/stale ACK/reset/power loss behavior; independent isolation evidence before peer enable and continued memory maintenance, without automatic unsafe takeover.",
+      "status": "unknown",
+      "vendor_document_reference": "",
+      "physical_support_established": false
+    },
+    {
+      "id": "Q09",
+      "topic": "bounded two-channel pair timing",
+      "acceptance": "Per-stage min/max in both directions at PVT/load/refresh/tracking corners; define pair parallel/serial dependencies, arbitration bound and exact req-to-peer-ready measurement points.",
+      "status": "unknown",
+      "vendor_document_reference": "",
+      "physical_support_established": false
+    }
+  ],
+  "component_template": [
+    {
+      "stage": "DRAIN",
+      "min_us": null,
+      "max_us": null,
+      "basis": "not provided",
+      "scope": "whole two-DDR pair, one-way request-to-peer-ready"
+    },
+    {
+      "stage": "PARK",
+      "min_us": null,
+      "max_us": null,
+      "basis": "not provided",
+      "scope": "whole two-DDR pair, one-way request-to-peer-ready"
+    },
+    {
+      "stage": "RELEASE",
+      "min_us": null,
+      "max_us": null,
+      "basis": "not provided",
+      "scope": "whole two-DDR pair, one-way request-to-peer-ready"
+    },
+    {
+      "stage": "GUARD",
+      "min_us": null,
+      "max_us": null,
+      "basis": "not provided",
+      "scope": "whole two-DDR pair, one-way request-to-peer-ready"
+    },
+    {
+      "stage": "CONTEXT",
+      "min_us": null,
+      "max_us": null,
+      "basis": "not provided",
+      "scope": "whole two-DDR pair, one-way request-to-peer-ready"
+    },
+    {
+      "stage": "RESUME",
+      "min_us": null,
+      "max_us": null,
+      "basis": "not provided",
+      "scope": "whole two-DDR pair, one-way request-to-peer-ready"
+    }
+  ],
+  "actual_pair_handoff_bounds": {
+    "components_complete": false,
+    "unknown_stages": [
+      "DRAIN",
+      "PARK",
+      "RELEASE",
+      "GUARD",
+      "CONTEXT",
+      "RESUME"
+    ],
+    "lower_us": null,
+    "upper_us": null,
+    "known_component_min_sum_us": 0.0,
+    "known_component_max_sum_us": 0.0,
+    "actual_handoff_bound_verified": false,
+    "two_phy_support_established": false,
+    "note": "Arithmetic on supplied intervals only; component maxima must cover the same complete operating envelope and serial boundaries."
+  },
+  "actual_phy_support": "not established, not proven unsupported",
+  "trained_state_switching_is_pair_handoff": false,
+  "DFI_compliance_proves_dual_master": false,
+  "vendor_contacted": false,
+  "ip_code_downloaded": false,
+  "rtl_or_phy_executed": false,
+  "R02_closed": false
+}

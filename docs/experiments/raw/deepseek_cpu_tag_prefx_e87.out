@@ -1,0 +1,34 @@
+pip_check exit=0
+firmware exit=0
+objcopy exit=0
+generate exit=0
+build_baseline exit=0
+smoke_baseline exit=1
+{
+  "run_directory": "/tmp/deepseek-ddr5-smoke-ZF51dimM/cpu_runs/20261216-103613-412444",
+  "source_sha256": {
+    "acc/deepseek_control/r0_cpu_control.sv": "04f080ae0451b2d81fcac015c7f03d575ac5d75e795fa7199004ddf223a84a6a",
+    "prof/deepseek_ddr5_cpu.cpp": "1f47ca97d695d152cabbe0c03a0efad77b3258a7b7f81a902d4ea9608a69abcc",
+    "prof/deepseek_ddr5_cpu_wrap.py": "eec4906bdcaecc29f590f0cf35502aea9f20d528b6c34627a3240434b999a043",
+    "prof/deepseek_ddr5_cpu_run.py": "f3e94f25e6e440036848592368de338a6bda9185df5b1f46f40e2bf1842b97c1",
+    "acc/deepseek_control/tb/firmware.c": "c6c555c36242ee0c2168b548acdc4b28c87a0f7c18d5fe6b1e8a1a01d5b5278a",
+    "acc/deepseek_control/tb/link.ld": "3544a39929bc44a5301a45ec29ca4bc0b24f5d7389161d8ae45c358a2cad80cc",
+    "acc/deepseek_control/tb/start.S": "c448f9e4d19d80bd2da48dab66e7a0eabb62a2f71959baf7efa35c32fb0e4079"
+  },
+  "results": [
+    {
+      "name": "baseline",
+      "exit": 1,
+      "passed": false,
+      "detected": false,
+      "counts": [],
+      "issues": [
+        "DETAIL FW done=bad00008 progress=1 pc=010004f4 epoch=2",
+        "FAIL CPU firmware completion"
+      ]
+    }
+  ],
+  "CPU_FW_verified": false,
+  "chip_level_verified": false,
+  "training_verified": false
+}

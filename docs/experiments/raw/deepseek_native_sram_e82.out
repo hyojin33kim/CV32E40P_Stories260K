@@ -1,0 +1,25 @@
+PASS native SRAM latency=1 seed=1 transactions=836 cycles=3746 byte/hold/guard/parallel/reset/multihot
+PASS native SRAM latency=1 seed=2 transactions=836 cycles=3746 byte/hold/guard/parallel/reset/multihot
+PASS native SRAM latency=1 seed=3 transactions=836 cycles=3746 byte/hold/guard/parallel/reset/multihot
+PASS native SRAM latency=1 seed=4 transactions=836 cycles=3746 byte/hold/guard/parallel/reset/multihot
+PASS native SRAM latency=3 seed=1 transactions=836 cycles=5410 byte/hold/guard/parallel/reset/multihot
+PASS native SRAM latency=3 seed=2 transactions=836 cycles=5410 byte/hold/guard/parallel/reset/multihot
+PASS native SRAM latency=3 seed=3 transactions=836 cycles=5410 byte/hold/guard/parallel/reset/multihot
+PASS native SRAM latency=3 seed=4 transactions=836 cycles=5410 byte/hold/guard/parallel/reset/multihot
+PASS native SRAM latency=8 seed=1 transactions=836 cycles=9570 byte/hold/guard/parallel/reset/multihot
+PASS native SRAM latency=8 seed=2 transactions=836 cycles=9570 byte/hold/guard/parallel/reset/multihot
+PASS native SRAM latency=8 seed=3 transactions=836 cycles=9570 byte/hold/guard/parallel/reset/multihot
+PASS native SRAM latency=8 seed=4 transactions=836 cycles=9570 byte/hold/guard/parallel/reset/multihot
+PASS native SRAM RTL mutation BE: FAIL native SRAM byte enable/read data
+PASS native SRAM RTL mutation GUARD: FAIL native SRAM scale address guard
+PASS native SRAM RTL mutation HOLD: FAIL native SRAM response hold
+PASS native SRAM AXI seed=1 reads=116 cycles=6730 SIZE0..4 burst16 byte/guard/permit/heldR/heldB/STOP
+PASS native SRAM AXI seed=2 reads=116 cycles=6750 SIZE0..4 burst16 byte/guard/permit/heldR/heldB/STOP
+PASS native SRAM AXI seed=3 reads=116 cycles=6740 SIZE0..4 burst16 byte/guard/permit/heldR/heldB/STOP
+PASS native SRAM AXI seed=4 reads=116 cycles=6738 SIZE0..4 burst16 byte/guard/permit/heldR/heldB/STOP
+PASS native SRAM AXI seed=1 reads=116 cycles=8774 SIZE0..4 burst16 byte/guard/permit/heldR/heldB/STOP
+PASS native SRAM AXI seed=2 reads=116 cycles=8814 SIZE0..4 burst16 byte/guard/permit/heldR/heldB/STOP
+PASS native SRAM AXI seed=3 reads=116 cycles=8794 SIZE0..4 burst16 byte/guard/permit/heldR/heldB/STOP
+PASS native SRAM AXI seed=4 reads=116 cycles=8790 SIZE0..4 burst16 byte/guard/permit/heldR/heldB/STOP
+PASS native SRAM AXI RTL mutation QUIET: FAIL native SRAM AXI held B/stop ACK
+PASS native SRAM 12 unit/8 AXI joint runs, 4 RTL mutations; generic backend only, no macro/ECC/timing claim

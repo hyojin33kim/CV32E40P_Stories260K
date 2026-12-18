@@ -1,0 +1,46 @@
+{
+  "kind": "generic_native_sram_functional_RTL",
+  "runs": [
+    "PASS native SRAM latency=1 seed=1 transactions=836 cycles=3746 byte/hold/guard/parallel/reset/multihot",
+    "PASS native SRAM latency=1 seed=2 transactions=836 cycles=3746 byte/hold/guard/parallel/reset/multihot",
+    "PASS native SRAM latency=1 seed=3 transactions=836 cycles=3746 byte/hold/guard/parallel/reset/multihot",
+    "PASS native SRAM latency=1 seed=4 transactions=836 cycles=3746 byte/hold/guard/parallel/reset/multihot",
+    "PASS native SRAM latency=3 seed=1 transactions=836 cycles=5410 byte/hold/guard/parallel/reset/multihot",
+    "PASS native SRAM latency=3 seed=2 transactions=836 cycles=5410 byte/hold/guard/parallel/reset/multihot",
+    "PASS native SRAM latency=3 seed=3 transactions=836 cycles=5410 byte/hold/guard/parallel/reset/multihot",
+    "PASS native SRAM latency=3 seed=4 transactions=836 cycles=5410 byte/hold/guard/parallel/reset/multihot",
+    "PASS native SRAM latency=8 seed=1 transactions=836 cycles=9570 byte/hold/guard/parallel/reset/multihot",
+    "PASS native SRAM latency=8 seed=2 transactions=836 cycles=9570 byte/hold/guard/parallel/reset/multihot",
+    "PASS native SRAM latency=8 seed=3 transactions=836 cycles=9570 byte/hold/guard/parallel/reset/multihot",
+    "PASS native SRAM latency=8 seed=4 transactions=836 cycles=9570 byte/hold/guard/parallel/reset/multihot"
+  ],
+  "joint_runs": [
+    "PASS native SRAM AXI seed=1 reads=116 cycles=6730 SIZE0..4 burst16 byte/guard/permit/heldR/heldB/STOP",
+    "PASS native SRAM AXI seed=2 reads=116 cycles=6750 SIZE0..4 burst16 byte/guard/permit/heldR/heldB/STOP",
+    "PASS native SRAM AXI seed=3 reads=116 cycles=6740 SIZE0..4 burst16 byte/guard/permit/heldR/heldB/STOP",
+    "PASS native SRAM AXI seed=4 reads=116 cycles=6738 SIZE0..4 burst16 byte/guard/permit/heldR/heldB/STOP",
+    "PASS native SRAM AXI seed=1 reads=116 cycles=8774 SIZE0..4 burst16 byte/guard/permit/heldR/heldB/STOP",
+    "PASS native SRAM AXI seed=2 reads=116 cycles=8814 SIZE0..4 burst16 byte/guard/permit/heldR/heldB/STOP",
+    "PASS native SRAM AXI seed=3 reads=116 cycles=8794 SIZE0..4 burst16 byte/guard/permit/heldR/heldB/STOP",
+    "PASS native SRAM AXI seed=4 reads=116 cycles=8790 SIZE0..4 burst16 byte/guard/permit/heldR/heldB/STOP"
+  ],
+  "mutations": [
+    "BE",
+    "GUARD",
+    "HOLD",
+    "AXI_QUIET"
+  ],
+  "source_hashes": {
+    "acc/deepseek_mem/sram_word_port.sv": "636ce5e76ba802b152516d5d09e693b41dfd0f0e3a327fe1f712f7bd6a1fe831",
+    "acc/deepseek_mem/native_weight_sram.sv": "9c02bef57e1d56a014aff38246e9a78bf3de3d43c2bbcb3c1399e378c0e947db",
+    "acc/deepseek_mem/tb/test.cpp": "37443c5d4cf452c36319fd0f1041d9bb40b5e11cb6f69858c8f8e199aea454af",
+    "acc/deepseek_mem/tb/run.py": "fe209d5e873370e32cfca79ca4f3780c7cf6c405640c92a96a7f01f575229fe8",
+    "acc/deepseek_mem/native_weight_store.sv": "c5c11c259fa55c9598dbe7391b139e23a2541ead95a45df35fbd19ab79ad6389",
+    "acc/deepseek_mem/tb/axi.cpp": "85381ce40e4268080571774e9750dc8f737ab21d36b7cb69510c805bbee0dac7",
+    "acc/deepseek_r0/r0_native_bank_bridge.sv": "43ccb4c7e46a207fcf8100c1018f5e086963f86d77ccc2d1b73b7429ab593074"
+  },
+  "macro_verified": false,
+  "ECC_verified": false,
+  "production_soc_integrated": false,
+  "synthesis_timing_verified": false
+}

@@ -1,0 +1,30 @@
+{
+  "kind": "selected_role_review_not_full_chip",
+  "pools": {
+    "attention": 72576,
+    "code": 65536,
+    "control": 8192,
+    "matrix": 2560,
+    "shared": 224112,
+    "tp": 40960,
+    "weight": 33024
+  },
+  "selected_bytes": 446960,
+  "attention_named_bytes": 72576,
+  "removed_legacy_names": [
+    "attention_continuation",
+    "attention_scores_fp32",
+    "attention_sum",
+    "engine_av",
+    "engine_query",
+    "kv_expanded_fp32",
+    "kv_ingress",
+    "matrix_partial_fp32",
+    "weight_bf16",
+    "weight_fp32",
+    "weight_fp4_raw",
+    "weight_fp8"
+  ],
+  "capacity_selected": false,
+  "full_chip_verified": false
+}

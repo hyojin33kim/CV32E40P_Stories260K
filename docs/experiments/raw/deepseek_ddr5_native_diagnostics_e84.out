@@ -1,0 +1,56 @@
+E84 diagnostic EXCERPTS. Full logs/builds remain in external tmp or untracked session scratch.
+No model error filtering was used for final baseline pass.
+EXCERPT peek_runner.out
+    "[            2000 ps] [ERROR] tINIT2 violated: RESET deasserted too fast",
+    "FAIL addr=0 expected=0123456789abcdef actual=0023456789abcdef",
+EXCERPT deskew_smoke.out
+[            2000 ps] [ERROR] tINIT2 violated: RESET deasserted too fast
+STORED addr=0 data=0123456789abcdef
+PASS DDR5 native full-byte read/write 16 words (accelerated init)
+EXCERPT reset2_smoke.out
+STORED addr=0 data=0123456789abcdef
+PASS DDR5 native full-byte read/write 16 words (accelerated init)
+EXCERPT pre-mask-fix pins; native zero byte enable, DFI maskff, DMI1:
+PIN tick=536457 dq=00 dm=0 masked=0 ca=001b cs=0 wmask=ff fifo_mask=0
+PIN tick=536465 dq=00 dm=0 masked=0 ca=001b cs=0 wmask=ff fifo_mask=0
+PIN tick=536473 dq=00 dm=0 masked=0 ca=0000 cs=1 wmask=ff fifo_mask=0
+PIN tick=536841 dq=00 dm=0 masked=0 ca=0000 cs=0 wmask=ff fifo_mask=0
+PIN tick=536849 dq=00 dm=0 masked=0 ca=0000 cs=0 wmask=ff fifo_mask=0
+PIN tick=536857 dq=00 dm=0 masked=0 ca=0000 cs=1 wmask=ff fifo_mask=0
+PIN tick=539033 dq=00 dm=0 masked=0 ca=000d cs=0 wmask=ff fifo_mask=0
+PIN tick=539041 dq=00 dm=0 masked=0 ca=000d cs=0 wmask=ff fifo_mask=0
+PIN tick=539049 dq=00 dm=0 masked=0 ca=0400 cs=1 wmask=ff fifo_mask=0
+PIN tick=539369 dq=27 dm=1 masked=0 ca=0000 cs=1 wmask=ff fifo_mask=0
+PIN tick=539377 dq=3c dm=1 masked=0 ca=0000 cs=1 wmask=ff fifo_mask=0
+PIN tick=539385 dq=bf dm=1 masked=0 ca=0000 cs=1 wmask=ff fifo_mask=0
+PIN tick=539393 dq=bf dm=1 masked=0 ca=0000 cs=1 wmask=ff fifo_mask=0
+PIN tick=539401 dq=88 dm=1 masked=0 ca=0000 cs=1 wmask=ff fifo_mask=0
+FINAL validated suite:
+mutant_mask_narrow.out
+COUNTS seed=1 addresses=131 writes=1703 reads=1703 model_checks=1703 failures=2882
+model ERROR=0 WARN=0 REF=101
+mutant_mask_no_fifo_read.out
+COUNTS seed=1 addresses=131 writes=1703 reads=1703 model_checks=1703 failures=2882
+model ERROR=0 WARN=0 REF=101
+mutant_rx_no_ui.out
+COUNTS seed=1 addresses=131 writes=1703 reads=1703 model_checks=1703 failures=1703
+model ERROR=0 WARN=0 REF=101
+mutant_tx_no_ui.out
+COUNTS seed=1 addresses=131 writes=1703 reads=1703 model_checks=1703 failures=3406
+model ERROR=0 WARN=0 REF=101
+smoke_1.out
+COUNTS seed=1 addresses=131 writes=1703 reads=1703 model_checks=1703 failures=0
+PASS DDR5 native data/mask/bank/row/bounds (accelerated init)
+model ERROR=0 WARN=0 REF=101
+smoke_101.out
+COUNTS seed=101 addresses=131 writes=1703 reads=1703 model_checks=1703 failures=0
+PASS DDR5 native data/mask/bank/row/bounds (accelerated init)
+model ERROR=0 WARN=0 REF=101
+smoke_23.out
+COUNTS seed=23 addresses=131 writes=1703 reads=1703 model_checks=1703 failures=0
+PASS DDR5 native data/mask/bank/row/bounds (accelerated init)
+model ERROR=0 WARN=0 REF=101
+smoke_7.out
+COUNTS seed=7 addresses=131 writes=1703 reads=1703 model_checks=1703 failures=0
+PASS DDR5 native data/mask/bank/row/bounds (accelerated init)
+model ERROR=0 WARN=0 REF=101

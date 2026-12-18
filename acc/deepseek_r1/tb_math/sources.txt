@@ -1,0 +1,8 @@
++incdir+cv32e40p-master/rtl/vendor/pulp_platform_common_cells/include
+cv32e40p-master/rtl/vendor/pulp_platform_common_cells/src/cf_math_pkg.sv
+cv32e40p-master/rtl/vendor/pulp_platform_common_cells/src/lzc.sv
+cv32e40p-master/rtl/vendor/pulp_platform_fpnew/src/fpnew_pkg.sv
+cv32e40p-master/rtl/vendor/pulp_platform_fpnew/src/fpnew_classifier.sv
+cv32e40p-master/rtl/vendor/pulp_platform_fpnew/src/fpnew_rounding.sv
+cv32e40p-master/rtl/vendor/pulp_platform_fpnew/src/fpnew_fma.sv
+acc/deepseek_r1/r1_matrix_math.sv

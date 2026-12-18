@@ -1,0 +1,3 @@
+PRE-FIX seed7 random admission READY: doorbell dropped between FW ready poll and submit write.
+DETAIL FW done=bad0000a progress=1 pc=01000210 epoch=1
+FAIL CPU firmware completion

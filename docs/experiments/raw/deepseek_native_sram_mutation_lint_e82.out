@@ -1,0 +1,32 @@
+Preliminary mutation compile/lint failures; NOT counted as functional detections. Final E82 uses distinct functional mutations.
+
+BE
+%Warning-UNUSEDSIGNAL: acc/deepseek_mem/sram_word_port.sv:15:20: Signal is not used: 'req_be_i'
+                                                               : ... note: In instance 'native_weight_sram.g_bank[3].storage'
+   15 |  input logic [3:0] req_be_i,
+      |                    ^~~~~~~~
+                       ... For warning description see https://verilator.org/warn/UNUSEDSIGNAL?v=5.038
+                       ... Use "/* verilator lint_off UNUSEDSIGNAL */" and lint_on around source to disable this message.
+%Error: Exiting due to 1 warning(s)
+
+GUARD
+%Warning-UNUSEDSIGNAL: acc/deepseek_mem/sram_word_port.sv:12:27: Bits of signal are not used: 'req_word_i'[10:6]
+                                                               : ... note: In instance 'native_weight_sram.g_bank[4].storage'
+   12 |  input logic [ADDR_W-1:0] req_word_i,
+      |                           ^~~~~~~~~~
+                       ... For warning description see https://verilator.org/warn/UNUSEDSIGNAL?v=5.038
+                       ... Use "/* verilator lint_off UNUSEDSIGNAL */" and lint_on around source to disable this message.
+%Error: Exiting due to 1 warning(s)
+
+ADDR32
+%Warning-UNUSEDSIGNAL: acc/deepseek_r0/r0_native_bank_bridge.sv:56:18: Bits of signal are not used: 'finish'[64:32]
+                                                                     : ... note: In instance 'native_weight_store.bridge'
+   56 |     logic [64:0] finish,base;
+      |                  ^~~~~~
+                       ... For warning description see https://verilator.org/warn/UNUSEDSIGNAL?v=5.038
+                       ... Use "/* verilator lint_off UNUSEDSIGNAL */" and lint_on around source to disable this message.
+%Warning-UNUSEDSIGNAL: acc/deepseek_r0/r0_native_bank_bridge.sv:56:25: Bits of signal are not used: 'base'[64:32]
+                                                                     : ... note: In instance 'native_weight_store.bridge'
+   56 |     logic [64:0] finish,base;
+      |                         ^~~~
+%Error: Exiting due to 2 warning(s)

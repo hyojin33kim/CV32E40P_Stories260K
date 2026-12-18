@@ -128,3 +128,49 @@
 ## E50: 실제 AXI 전송 RTL은 전용 시험으로 확인
 
 `bash acc/deepseek_r0/tb_axi/run.sh`는 backend80742/joint740 case-runs와 RTL 변이9종·strict lint를 검사한다. 기존 quick50항목은 새 wrapper를 포함하지 않는다. [E50 구현/재현/한계](DEEPSEEK_AXI_TRANSPORT.md)에서 전용 RTL simulation, 기존 production 회귀, 미구현인 실제 SoC/isolation 장치를 구분한다.
+
+## DeepSeek 산술 RTL 후보 (E78)
+
+`bash acc/deepseek_r1/tb_math/run.sh`는 E72 CPU 후보의 실제 FP32 곱셈/덧셈/두 scale/partial/BF16 RTL을 검사한다.
+C O0/O2·Fraction279사례/4234행, 유한 FP8×FP4 product4064조합, stop48/invalid8, 실제 loader/decoder/consumer 연결4seed128case 및 RTL변이9종.
+기존 quick50은 별도 production 회귀이며 새 standalone 산술 top을 포함하지 않는다. GPU 수치정책·전체 모델·합성/timing 증거는 아니다.
+[구현/재현/한계](DEEPSEEK_MATRIX_ARITHMETIC_RTL.md).
+
+## DeepSeek multi-format 및 attention RTL 후보 (E79/E80)
+
+- `bash acc/deepseek_r1/tb_dense/run.sh`: FP8공유scale·BF16·router. C O0/O2/Fraction65matrix77tile275rowtile,4seed native308/R0연결308tile·RTL변이11.
+- `bash acc/deepseek_attention/tb/run.sh`: 실제QK/online64/AV/sink/divide·기존VFU fdlibm exp 후보.21head1233BF16,4seed84head·RTL변이9.
+
+source hash가실행중바뀌면최종기록을거부한다. 원본GPU정책/전체모델/SoC/물리DDR/합성/timing증거는아니다.
+[구현·인터페이스·한계](DEEPSEEK_DENSE_ATTENTION_RTL.md). 기존quick50은별도production회귀다.
+
+## E87: DeepSeek CPU/DM/FW 제어 경로
+
+이미 승인·취득한 외부 DDR5 환경에서 추가 다운로드 없이 실행:
+
+```sh
+python3 prof/deepseek_ddr5_cpu_run.py --work "$DDR5_WORK" --mutations
+```
+
+4seed baseline exit0와 IRQ/주소/CQ/descriptor/doorbell 5변이 detected=true가 기준이다. 실제 FW 완료 서명, CQ/IRQ 각4, epoch2, 독립 SRAM/DRAM 저장체 비교, model ERROR/WARN0를 확인한다. FW READY 조회와 doorbell 사이 ready가 떨어지는 seed7이 반드시 포함돼야 한다. 컴파일 실패·실행 timeout은 변이 검출로 세지 않는다. 결과는 새 외부 cpu_runs 폴더와 last_cpu_run.json에 기록한다. [범위/CSR](DEEPSEEK_CPU_CONTROL_VALIDATION.md). 이 시험은 production quick/DDR training/전체 chip signoff의 대체 근거가 아니다.
+
+## E88: 비행 중 DM/global warm reset
+
+기존 승인된 외부 DDR5 source/venv에서 추가 다운로드 없이 실행:
+
+```sh
+python3 prof/deepseek_ddr5_reset_run.py --work "$DDR5_WORK" --mutations
+python3 prof/deepseek_ddr5_cpu_run.py --work "$DDR5_WORK"
+```
+
+reset baseline4seed×14case와 조기flush/pulse유실/bridge즉시reset/flush생략 4변이의 실제 property failure가 기준이다. E87 CPU4seed 회귀도 통과해야 한다. `last_reset_run.json`은 새 시도 전에 제거되고 새 timestamp 폴더에 PID와 로그가 남는다. 이 검증은 cold reset 시 bus isolation, 실제 training, 전체 chip signoff의 대체 근거가 아니다. [계약/시나리오/실측](DEEPSEEK_WARM_RESET_VALIDATION.md).
+
+제어부 단독 시험은 아래처럼 실행한다(`RESET_WORK`는 별도 scratch 폴더):
+
+```sh
+verilator --lint-only -Wall acc/deepseek_control/r0_warm_reset.sv
+CCACHE_DISABLE=1 verilator --cc --exe --build -j 4 -Wall --top-module r0_warm_reset acc/deepseek_control/r0_warm_reset.sv "$PWD/acc/deepseek_control/tb/reset_control.cpp" --Mdir "$RESET_WORK/unit"
+"$RESET_WORK/unit/Vr0_warm_reset"
+```
+
+90조건 PASS를 확인하고, 별도 build 폴더에 `-DMUT_WARM_EARLY`로 다시 빌드해 unit이 `unsafe drain acknowledged`로 exit1하는지 확인한다. compile 실패나 tool timeout은 검출 근거가 아니다.
