@@ -1,0 +1,61 @@
+{
+  "experiment": "E77",
+  "scope": "ZCU104 preparation: real RV32/DDR1 RTL with simulated DDR, offline host and HWH gates; not a board run",
+  "normal_rtl_cases": 15,
+  "invalid_mailbox_rtl_cases": 3,
+  "payload_u32_words": 17112,
+  "rtl_checks": 234005,
+  "existing_stop_drain_rtl_checks": 414,
+  "firmware_mutations_detected": [
+    "XOR",
+    "ACK",
+    "OUT",
+    "STRIDE",
+    "BOUND"
+  ],
+  "host_unittests": 15,
+  "host_bad_result_modes": 7,
+  "existing_host_mutations": 5,
+  "removed_signal_handler_detected": true,
+  "existing_local_hwh_ddr1_compatible": false,
+  "legacy_hwh_sha256": "0b7fb692df924ee61b74f6a117a25e4a17c1b6e8a28ea3f2a9b21a52a93bc2c1",
+  "accelerator_read_counter_excludes_cpu": true,
+  "source_sha256": {
+    "acc/tb_zcu_mailbox/probe.S": "42dffcce7b50333f03709ac2379d6e710f682bebfb35304136367d6d02240587",
+    "acc/tb_zcu_mailbox/tb.cpp": "efcfaf9a64967f0f2fe4ea0bdc02d10b5a4595ed14fc1388766e8f6fffbac3c2",
+    "acc/tb_zcu_mailbox/run.sh": "7bb5c95c66083bf2462271f818d605d963b16db447a9dc91f39ba78793f60e5c",
+    "acc/tb_ddr_board/tb.cpp": "db334b40abe1b373152ba45482ea8ab8c63958c628b6ab93c9df90f9db9fb844",
+    "acc/tb_ddr_board/probe.S": "3781167c2718042d454bb043a14a3987bd3751f7f50afc0b9aced9af5655f192",
+    "acc/tb_ddr_board/probe.ld": "8c6ad865e81fcb397df4f061d96f4bb875770128fcd3a7dfd1decdf72e040443",
+    "acc/chip_axi_ddr_board_top.sv": "813ba3fe295dc19537f51f1b9b86cec8d16e604178409f21e5a140854d122afa",
+    "acc/ddr_board_guard.sv": "f14a30eeab0dc2e29d01d68a19bc07434d6d616b69908c5b79a968b9e0c70829",
+    "acc/axi_ext_rd.sv": "1788d724f3cd37735698215de821b16acc0bcc4f5be5e8ba352ede0ff3f2a678",
+    "acc/axi_ext_wr.sv": "f4d8958da84d351846b18f7d7cc3099a6d5aa27581579b4db845b70d7fae77d8",
+    "pynq/zcu104_mailbox.py": "7eefe3d500234827396c49df36cb2558dcff278556135ae743e73a95e2c868ef",
+    "pynq/test_zcu104_mailbox.py": "3a071e570cc56414f80fc193d4152dc1b0727847b8e8622e72e5aa83345eb3c6",
+    "pynq/pack_zcu104_mailbox.py": "ea8593adb4f9754742076c81fe15509bc00bd9b6ccf15ed3ef1818d7d7d85f2a",
+    "pynq/ddr_board.py": "9a2c2fc8deb04004eb9374656b01f639de4866e25641a83f7cbdf97c7750c38e",
+    "pynq/run_chip_ddr.py": "c96bd9d7cd4bf1a48adcdd935e95655bc458b567d8b1cd6623ee152c2528ee5f",
+    "prof/check_zcu104_mailbox.py": "9f301e2348d095bceaa055bf133acadfeaafb322cd314dc6a38ff962b40b1688"
+  },
+  "actual_board_executed": false,
+  "new_bitstream_generated": false,
+  "physical_two_phy_verified": false,
+  "physical_h_measured": false,
+  "model_accuracy_or_tps_verified": false,
+  "production_rtl_changed": false,
+  "quick_rerun": false,
+  "remaining": [
+    "board connection or operator inventory",
+    "matching DDR1 bit/hwh and final setup/hold",
+    "actual PS/private-DDR/RV32 logical mailbox run"
+  ],
+  "build_resource_observation": {
+    "free_physical_KiB": 1631088,
+    "free_virtual_KiB": 1603372,
+    "vivado_processes": 0,
+    "sleep_AC_DC_seconds": 0,
+    "vivado_build_started": false,
+    "reason": "free memory below historical approximately13GB Vivado footprint"
+  }
+}

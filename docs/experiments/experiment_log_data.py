@@ -851,6 +851,16 @@ EXPERIMENTS.append(dict(
  impact='V-DP44부분. Python계산/checker·CSV2/JSON2·raw·문서/검증표/엑셀/인계. production6subtree불변·quick재실행없음(E73과거50/50). R02/R1-C1/P5/V-G6보류·E76게시미승인.',
  raw='deepseek_phy_handoff_e76.out'))
 EXPERIMENTS.append(dict(
+ id='E77',date='2026-12-14',topic='ZCU104 DDR1 논리mailbox 실RTL/host 검증·실보드kit',
+ purpose='소유자ZCU104우선검증지시에따라PS privateDDR→RV32→STOP/drain→PS의데이터보존·제어와보드실행선행조건을검증한다.',
+ setup='mainb7c66f9·profile/zcu104-shared-ddr-validation. 기존E51 top/CPU/DM/AXI Verilator+simDDR·probeasm·PYNQhostkit. boarddebugworktree읽기만·원본충돌그대로·production/추가RTL/GPU/취득/설치/보드program없음.',
+ result='정상15/음성3 RTL18·payload17112u32/check234005·기존E51STOP/drain414통과. FW변이XOR/ACK/OUT/STRIDE/BOUND5검출, host15tests/결과오류7모드·기존host변이5/SIGTERMfault검출·source16hash. standalonekit·inventory/HWH gate준비.',
+ observation='초기probe가CPUread에도accburstCSR>0을요구해cycle907실패, RTLissue_cpu/issue_acc확인후시험조건·출력명수정. 로컬releaseHWH chip_axi_wrap은DDR1아니라MMIO전거부. hostinventory는ZCU아님·실보드결과아님.',
+ opinion='ZCU104단일PS DDRC/PHY로논리write→권한인계→read와cache/buffer수명을먼저확인한다. 실제두PHY동일DDR/7Gbps/SI/ASIC h는별도gate. 먼저보드inventory·현재bit/hwh식별후DDR1실행으로간다.',
+ caveat='실제보드접속endpoint/운영자회신없음·matchingDDR1bit/hwh/timing미확보. WindowsfreeRAM1631088KiB/virtual1603372KiB·Vivado0/sleep0으로약13GB footprint대비부족·합성/route/bit미착수. 실제program/MMIO/실측DDR/h/모델정확도/tps미검증.',
+ impact='V-DP45부분·보드gate미실행유지. 새probefirmware/test/hostkit·JSON/raw4·문서/검증표/엑셀/인계. productionRTL/firmware/FPGA/DM불변·quick재실행없음(E73과거50/50). E77게시미승인.',
+ raw='zcu104_mailbox_e77.out; zcu104_mailbox_rtl_e77.out; zcu104_mailbox_host_e77.out; zcu104_mailbox_counter_prefx_e77.out'))
+EXPERIMENTS.append(dict(
  id='E78',date='2026-12-14',topic='DeepSeek R1-C1 FP8×FP4 산술RTL 후보·실제consumer연결',
  purpose='소유자의곱셈/누적/scale/BF16rounding구현지시에따라E73 opaque mock을E72 CPU후보의실제산술RTL로대체한다.',
  setup='mainb7c66f9 기준 feature/deepseek-matrix-arithmetic 별도worktree. 기존merge충돌보존. 사용자이번지시는후보구현승인이며E74 원본대조후정책채택방침은유지. 기존vendoredFPnew FMA unit의MUL/ADD모드·2pipeline·한unit직렬공유; 실제fusedMAC없음. 새다운로드/GPU/합성/유료/외부게시없음.',

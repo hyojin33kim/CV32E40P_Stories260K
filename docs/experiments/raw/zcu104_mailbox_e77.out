@@ -1,0 +1,5 @@
+PASS E77 real RTL mailbox18/words17112/checks234005; E51 STOP/drain414; firmware mutations5
+PASS host15/7 bad-result modes/existinghostmut5/SIGTERMfault; legacyhwh rejected before MMIO; source16 hashes
+CPU-only read-burst CSR is accelerator-only and may be0; initial incorrect test assertion preserved separately.
+OPEN real ZCU104 execution: no board endpoint supplied, local bit/hwh is legacy on-chip, DDR1 build not started (Windows free RAM1631088KiB vs historical13GB footprint).
+No PL programming, MMIO or real board access, dual-PHY proof, physical h, model accuracy/tps, new RTL or production change; quick not rerun.
