@@ -6,12 +6,12 @@
 
 ## 1. 요약
 
-전체 124개: 통과 55, 부분 59, 미실행 8, 미정 1, 제외 1
+전체 125개: 통과 55, 부분 60, 미실행 8, 미정 1, 제외 1
 
 | 단계 | 통과 | 부분 | 미실행 | 미정 | 제외 |
 |---|---|---|---|---|---|
 | L0 도구 점검 | 3 | 43 | 0 | 0 | 0 |
-| L2 통합 | 23 | 6 | 0 | 1 | 0 |
+| L2 통합 | 23 | 7 | 0 | 1 | 0 |
 | L1 단위 | 6 | 5 | 0 | 0 | 0 |
 | L3 타이밍 | 6 | 1 | 0 | 0 | 1 |
 | L4 합성 후 | 0 | 0 | 1 | 0 | 0 |
@@ -84,6 +84,7 @@
 | ID | 분류 | 점검 항목 | 방법 / 자극 | 합격 기준 | 실행 위치 | 상태 | 근거 | 비고 |
 |---|---|---|---|---|---|---|---|---|
 | V-DP50 | DeepSeek generic SRAM | 5-bank native SRAM·기존AXI bridge 실제연결·정지/응답보류 | strict lint·native latency1/3/8×4seed·AXI latency1/3×4seed·RTL변이 | native12×836거래·AXI8×116read·functional변이4종 검출 | acc/deepseek_mem/tb/run.py; docs/DEEPSEEK_SRAM_FOUNDATION.md | 부분 | E82 byteenable·scaleguard·heldresponse·parallelbanks·reset내용보존·burst16/SIZE0..4·DECERR/SLVERR·STOP. source7hash·기존productionquick50/50 OK exit0 delta0 | generic array/동일clock·macro/ECC/CDC/R0전체frontend/R1/CPU/합성/timing/보드/전체모델 미검증. preliminary lint failure는변이검출제외 |
+| V-DP58 | E86 shell에 shared store 연결(DMA 단독) | E86 shell의 native_weight_store를 native_weight_store_shared로 교체하고 DMA를 유일한 활성 client로 두어도 E86-E88 동작이 불변 | E86 DMA 4seed·E87 CPU/FW 4seed·E88 warm reset 4seed×14case+실RTL변이4·E89 shared-store 스위트 재실행(12실행·변이14) | burst 승인 후 permit 철회 시 승인된 burst 완료(256B)·E86 기존 기대값 불변·E87/E88 통과·E89 통과 | acc/deepseek_mem/r0_ddr_sram_subsystem.sv; acc/deepseek_mem/native_weight_store_shared.sv; prof/deepseek_ddr5_run.py --dma; docs/experiments/raw/deepseek_shell_shared_e90.out | 부분 | 1차(arbiter가 word마다 permit검사)는 E86 DMA 4seed 전부 실패(CQ status=2 bytes=0, 기대2/256). dma_allow=dma_permit_i\|\|!bridge_quiet로 수정 후 E86 DMA 4seed(CQ1084·byte2383872·ERROR/WARN0)·E87 CPU 4seed·E88 4seed(56case·warm reset52·byte71456·ACK2848)+변이4/4 검출·E89 스위트 exit0(변이14/14). 원인확인: allow=1 강제 시 통과 | decoder/consumer는 shell에서 비활성 tie(실제 연결 아님)·lease 미연결·E86 DMA/E87 CPU 변이시험은 이번에 재실행 안 함(--mutations 미사용)·넘김 안전성은 lease/controller의 quiet 조건을 코드로 읽은 것이며 시험으로 미확인·DDR→DMA→SRAM→decoder→consumer 경로/합성/timing/FPGA/전체모델 미검증. production불변·새quick없음 |
 | V-DP57 | SRAM 공유 arbiter+실제decoder | DMA bridge·decoder·consumer client가 한 SRAM native port를 소유권 arbiter로 공유 | 실FP4 decoder+실AXI bridge+실arbiter+실SRAM latency1/3/8×4seed·독립E4M3 oracle·RTL변이14 | decoder in-place확장 byte일치·scale bank불변·generation/permit오류시무기록·STOP ACK전 decoder halted+arbiter quiet·consumer읽기전용 | acc/deepseek_mem/tb_shared/run.sh; docs/DEEPSEEK_DATAPATH_INTEGRATION_CONTRACT.md | 부분 | 12실행 전부 통과(실행당decode6·K=32/64/96/512·AXI약381burst·consumer260접근·STOP4회)·strict/SYNTHESIS lint경고0·변이14/14검출(SHARED4+CTRL4+DEC6). 미검출2종(CTRL_NATIVE_FAULT,DEC_STOP_VALID)은실적제외 | E86 shell(r0_ddr_sram_subsystem)에는아직미연결(신규native_weight_store_shared, 기존store/E86-E88불변). consumer는TB구동·실r1_consumer/산술/결과저장/lease통합/DDR→SRAM DMA결합/warm reset합의/합성/timing/FPGA/전체모델미검증. production불변·새quick없음 |
 | V-DP56 | DM/global warm reset | CPU bridge와R0 drain·epoch·flush·reboot | 실DDR5/CPU/FW 4seed×14case·독립byteprefix·RTL변이4·unit90·CPU회귀 | ACK전전체quiet·oldCQ/IRQ제거·epoch+1·acceptedwrite완료·변이검출 | prof/deepseek_ddr5_reset_run.py --mutations; docs/DEEPSEEK_WARM_RESET_VALIDATION.md | 부분 | 4seed×14case=56실행·warmreset52회·저장byte71456비교·ACKproperty2848회·모델ERROR/WARN0·제어부unit90조건·실RTL변이4/4+unit조기flush변이검출·E87CPU4seed회귀통과 | 동기warmreset/한정subsystem. cold비행중reset·물리격리/clockloss/실training/lease·연산·ASICPHY/CDC/STA/FPGA/전체모델미검증. unitfaulthold는실fault복구아님. production불변/E82quick과거근거 |
 | V-DP55 | CPU/DM/FW DDR5 제어 | 실제 CPU boot·CSR/descriptor·CQ/IRQ·error/reset 후 재실행 | 4seed admission stall·실제JTAG halt/DPC/resume·byteoracle·RTL변이5 | FW서명·CQ/IRQ각4·epoch2·독립byte일치·변이검출 | prof/deepseek_ddr5_cpu_run.py --mutations; docs/DEEPSEEK_CPU_CONTROL_VALIDATION.md | 부분 | 4seed CQ/IRQ각4(총16)·실제DECERR각1/reset각1·독립DRAM257byte각비교·SRAMword각1·ERROR/WARN0·JTAGhalt/DPC/resume각1·변이5/5검출 | A4 한정 smoke. CPUalignedLW/SW·단일staging. ready/permit하네스·실training/비행중ndmreset/globalreset복구/연산·wholechip/ASICPHY/CDC/STA/FPGA 미검증. production불변/E82quick과거근거 |

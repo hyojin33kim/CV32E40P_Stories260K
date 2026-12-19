@@ -97,6 +97,7 @@
 | E87 | 2026-12-16 | 실제 CV32E40P/DM/FW 제어와 DDR5 memory subsystem 통합 | 4seed CQ/IRQ각4(총16)·실제DECERR각1/reset각1·독립DRAM257byte각비교·SRAMword각1·ERROR/WARN0·JTAGhalt/DPC/resume각1·변이5/5검출 | deepseek_cpu_e87.out; deepseek_cpu_diagnostics_e87.out; deepseek_cpu_doorbell_prefx_e87.out; deepseek_cpu_tag_prefx_e87.out |
 | E88 | 2026-12-16 | DMA 비행 중 DM/global warm reset drain과 실제 CPU 재부팅 | 4seed×14case=56실행·warmreset52회·저장byte71456비교·ACKproperty2848회·모델ERROR/WARN0·제어부unit90조건·실RTL변이4/4+unit조기flush변이검출·E87CPU4seed회귀통과 | deepseek_reset_e88.out; deepseek_reset_diagnostics_e88.out; deepseek_reset_cpu_regression_e88.out; deepseek_reset_unit_e88.out; deepseek_reset_unit_mut_e88.out; deepseek_reset_lint_e88.out; deepseek_reset_redundant_mut_e88.out |
 | E89 | 2026-12-16 | 공통 SRAM native port를 DMA bridge·decoder·consumer가 arbiter로 공유 | latency1/3/8×seed4=12실행전부통과. 실행당decode6(K32/64/96/512 및 동시scale읽기·permit0 write)·AXI약381burst·consumer260접근·STOP4회. strict -Wall/SYNTHESIS define lint | deepseek_shared_store_e89.out |
+| E90 | 2026-12-17 | E86 shell에 shared SRAM store 연결(DMA 단독 client)과 permit 철회 의미 보존 | 1차(arbiter dma_allow=dma_permit_i): E87/E88 통과, E86 DMA 4seed 전부 실패(CQ status=2 bytes=0, 기대2/256; prof/deepseek_ddr5_dma.cpp:277). 원인확인 실험: arbiter al | deepseek_shell_shared_e90.out |
 
 ## 2. 실험별 기록
 
@@ -1112,6 +1113,17 @@
 - **정정 · 한계**: E86 shell미연결. consumer는TB구동이며실r1_consumer/산술/결과저장경로없음. lease는시험입력으로대체. DDR→DMA→SRAM→decoder결합·warm reset합의·CDC/합성/timing/FPGA/전체모델미검증. generic SRAM, ECC/macro없음.
 - **영향 · 후속**: V-DP57부분. production불변·새quick없음(E82과거50/50근거). 로컬커밋만,push/merge없음.
 - **원본 데이터 (docs/experiments/raw/)**: deepseek_shared_store_e89.out
+
+### E90 E86 shell에 shared SRAM store 연결(DMA 단독 client)과 permit 철회 의미 보존 (2026-12-17)
+
+- **목적**: E89 shared store를 E86 shell의 native_weight_store 자리에 넣고 decoder/consumer는 비활성으로 두어, E86-E88 결과가 불변인지 확인한다.
+- **구성 / 명령**: 기준3d1aca3/feature-deepseek-datapath-integration, 결과 커밋fecc87b. r0_ddr_sram_subsystem의 store를 shared로 교체(decoder/consumer allow=0, halted=1, 요청 valid=0), 세 runner 소스 목록에 shared store·r0_native_port_arb 추가. 실행 환경은 /tmp 소실 후 영구 경로에 고정 해시로 재취득(12083018B, 한도100MB, 해시 전부 일치). E86 DMA(--dma)·E87 CPU·E88 reset(--mutations)·E89 스위트 재실행.
+- **결과 (측정값)**: 1차(arbiter dma_allow=dma_permit_i): E87/E88 통과, E86 DMA 4seed 전부 실패(CQ status=2 bytes=0, 기대2/256; prof/deepseek_ddr5_dma.cpp:277). 원인확인 실험: arbiter allow를 임시로 1 고정하면 E86 DMA 통과. 수정(dma_allow=dma_permit_i||!bridge_quiet) 후 E86 DMA 4seed(CQ1084·byte2383872·ERROR/WARN0)·E87 CPU 4seed·E88 4seed(56case·warm reset52회·byte71456·ACK2848·실RTL변이4/4)·E89 스위트(12실행 통과·변이14/14·lint0) 모두 통과.
+- **관찰**: 기존 bridge는 permit을 burst 승인(AW/AR) 시점에 한 번 검사하고, 새로 끼운 arbiter는 word마다 검사해 승인된 burst 도중 permit 철회 시 나머지 word가 오류가 되었다. 실제 controller에서 permit이 burst 도중 내려가는 것은 오류 경로(poison_q: cq실패·arbiter native 오류·decoder 오류)뿐이고 이때 tile은 폐기된다. 정상 넘김은 lease의 publish/decoder_done이 bridge_quiet·!native_pending을, controller가 all_quiet(bridge·arbiter·backend)을 요구한다(코드 읽기). 수정은 bridge의 기존 quiet_o를 써 승인된 burst를 끝까지 허용하며 승인 시 거부된 burst는 native 요청을 내지 않는다.
+- **의견 / 해석 (확신도)**: 한정 통과. 다음 통합 방향(E86 shell 확장 vs 검증된 controller 통합 top을 DDR5에 직접 연결)은 소유자 결정 대상이며 후자를 권고했다.
+- **정정 · 한계**: decoder/consumer는 비활성 tie이며 실제 연결·lease 연결은 아직 없음. E86 DMA/E87 CPU 변이시험은 재실행하지 않음(--mutations 미사용, E88만 변이 포함). 넘김 안전성은 코드 읽기이며 시험으로 확인하지 않음. 변이 ‘dma_allow=permit만’의 검출은 위 1차 실패로 보였으나 별도 변이로 정식 등록하지 않음. 합성/timing/FPGA/전체모델 미검증.
+- **영향 · 후속**: V-DP58부분. production불변·새quick없음(E82과거50/50근거). 병합은 PR #74로 소유자 계정이 수행(기록은 이후 별도 브랜치로 보강).
+- **원본 데이터 (docs/experiments/raw/)**: deepseek_shell_shared_e90.out
 
 ## 3. 판단 이력 (제가 드린 의견의 정정)
 

@@ -1,0 +1,65 @@
+E90 step1 raw record: shared store in the E86 shell, DMA only client. Generated from .scratch/e90 (failing), exp_allow1 (cause check), e90c (final).
+base commit 3d1aca3 + working change = fecc87b
+
+## SOURCE SHA256 (tree fecc87b)
+70e1fed59e1464fd acc/deepseek_mem/r0_ddr_sram_subsystem.sv
+7fe19368f72bda86 acc/deepseek_mem/native_weight_store_shared.sv
+17b00d923ef2f608 prof/deepseek_ddr5_run.py
+127dcb6a0e90ca13 prof/deepseek_ddr5_cpu_run.py
+5dc39cde35e2e752 prof/deepseek_ddr5_reset_run.py
+
+## RUN 1: shared store with arbiter dma_allow=dma_permit_i (per-word) -> E86 DMA FAIL
+dma rc=1
+cpu rc=0
+reset rc=0
+DONE
+smoke_1 exit=1
+smoke_7 exit=1
+smoke_23 exit=1
+smoke_101 exit=1
+        "FAIL DMA CQ status/bytes"
+        "FAIL DMA CQ status/bytes"
+        "FAIL DMA CQ status/bytes"
+        "FAIL DMA CQ status/bytes"
+result of failing smoke (from run dir): "DETAIL CQ status=2 bytes=0 expected=2/256" then "FAIL DMA CQ status/bytes" (test prof/deepseek_ddr5_dma.cpp:277 deny-after-first-SRAM-write)
+
+## CAUSE CHECK: arbiter dma_allow forced to 1 (temporary, reverted) -> E86 DMA
+rc=0 DMA_verified= True smoke_exit= [0, 0, 0, 0]
+
+## FINAL: dma_allow = dma_permit_i || !bridge_quiet
+dma rc=0
+cpu rc=0
+reset rc=0
+DONE
+E86 DMA: DMA_verified= True scope= R0 frontend/DMA + DDR5 + generic SRAM; accelerated simulation PHY; no ASIC PHY/chip claim
+ seed 1 smoke_exit 0 jobs 271 errors 5 resets 7 cqholds 4607 stores 595968 model_err/warn 0 0
+ seed 7 smoke_exit 0 jobs 271 errors 5 resets 7 cqholds 4607 stores 595968 model_err/warn 0 0
+ seed 23 smoke_exit 0 jobs 271 errors 5 resets 7 cqholds 4607 stores 595968 model_err/warn 0 0
+ seed 101 smoke_exit 0 jobs 271 errors 5 resets 7 cqholds 4607 stores 595968 model_err/warn 0 0
+ mutants: []
+E87 CPU: CPU_FW_verified= True results= [{"name": "baseline", "seed": 1, "exit": 0, "passed": true, "detected": false, "counts": {"seed": 1, "fw_cycles": 17228, "cq": 4, "irq": 4, "errors": 1, "resets": 1, "model_bytes": 257, "boot_before_ready": 1, "dm_halt_resume": 1, "dma_ddrr": 9, "dma_ddrw": 7, "dma_sramr": 7, "dma_sramw": 8}, "model_errors": 0, "model_warnings": 0, "refresh": 23, "issues": []}, {"name": "baseline", "seed": 7, "exit": 0, "passed": true, "detected": false, "counts": {"seed": 7, "fw_cycles": 17175, "cq": 4, "irq": 4, "errors": 1, "resets": 1, "model_bytes": 257, "boot_before_ready": 1, "dm_halt_resume": 1, "dma_ddrr": 9, "dma_ddrw": 7, "dma_sramr": 7, "dma_sramw": 8}, "model_errors": 0, "model_warnings": 0, "refresh": 23, "issues": []}, {"name": "baseline", "seed": 23, "exit": 0, "passed": true, "detected": false, "counts": {"seed": 23, "fw_cycles": 17142, "cq": 4, "irq": 4, "errors": 1, "resets": 1, "model_bytes": 257, "boot_before_ready": 1, "dm_halt_resume": 1, "dma_ddrr": 9, "dma_ddrw": 7, "dma_sramr": 7, "dma_sramw": 8}, "model_errors": 0, "model_warnings": 0, "refresh": 23, "issues": []}, {"name": "baseline", "seed": 101, "exit": 0, "passed": true, "detected": false, "counts": {"seed": 101, "fw_cycles": 17223, "cq": 4, "irq": 4, "errors": 1, "resets": 1, "model_bytes": 257, "boot_before_ready": 1, "dm_halt_resume": 1, "dma_ddrr": 9, "dma_ddrw": 7, "dma_sramr": 7, "dma_sramw": 8}, "model_errors": 0, "model_warnings": 0, "refresh": 23, "issues": []}]
+E88 reset: warm_reset_verified= True results= [{"name": "baseline", "seed": 1, "exit": 0, "passed": true, "detected": false, "counts": {"seed": 1, "cases": 14, "warm_resets": 13, "byte_checks": 17864, "ack_checks": 712}, "model_errors": 0, "model_warnings": 0, "refresh": 673, "issues": []}, {"name": "baseline", "seed": 7, "exit": 0, "passed": true, "detected": false, "counts": {"seed": 7, "cases": 14, "warm_resets": 13, "byte_checks": 17864, "ack_checks": 712}, "model_errors": 0, "model_warnings": 0, "refresh": 672, "issues": []}, {"name": "baseline", "seed": 23, "exit": 0, "passed": true, "detected": false, "counts": {"seed": 23, "cases": 14, "warm_resets": 13, "byte_checks": 17864, "ack_checks": 712}, "model_errors": 0, "model_warnings": 0, "refresh": 673, "issues": []}, {"name": "baseline", "seed": 101, "exit": 0, "passed": true, "detected": false, "counts": {"seed": 101, "cases": 14, "warm_resets": 13, "byte_checks": 17864, "ack_checks": 712}, "model_errors": 0, "model_warnings": 0, "refresh": 673, "issues": []}, {"name": "early", "seed": 1, "exit": 1, "passed": false, "detected": true, "counts": {}, "model_errors": 0, "model_warnings": 0, "refresh": 1, "issues": ["FAIL RESET ACK before blocked obligation drained"]}, {"name": "pulse", "seed": 1, "exit": 1, "passed": false, "detected": true, "counts": {}, "model_errors": 0, "model_warnings": 0, "refresh": 14, "issues": ["FAIL RESET pulse reset was lost"]}, {"name": "bridge_reset", "seed": 1, "exit": 1, "passed": false, "detected": true, "counts": {}, "model_errors": 0, "model_warnings": 0, "refresh": 1, "issues": ["FAIL RESET CPU AW withdrawn across warm reset"]}, {"name": "no_flush", "seed": 1, "exit": 1, "passed": false, "detected": true, "counts": {}, "model_errors": 0, "model_warnings": 0, "refresh": 14, "issues": ["FAIL RESET control staging not cleared"]}]
+
+## E89 shared-store suite re-run with the change
+LINT strict -Wall plain rc=0 warnings=0
+LINT strict -Wall -DSYNTHESIS rc=0 warnings=0
+MUTATION SHARED_QUIET detected: FAIL shared SRAM decode stop ACK before decoder halted/arbiter quiet
+MUTATION SHARED_ARBQ detected: FAIL shared SRAM decode store quiet while arbiter busy
+MUTATION SHARED_ALLOW detected: FAIL shared SRAM decode decoder done error flag
+MUTATION CTRL_TOKEN detected: FAIL shared SRAM decode decoder done error flag
+MUTATION CTRL_OWNER detected: FAIL shared SRAM decode consumer response
+MUTATION CTRL_READONLY detected: FAIL shared SRAM decode consumer write not rejected
+MUTATION CTRL_HOLD detected: FAIL shared SRAM decode consumer response held
+MUTATION CTRL_PENDING detected: FAIL shared SRAM decode held consumer response must not be quiet
+MUTATION DEC_NIBBLE detected: FAIL shared SRAM decode SRAM content vs oracle
+MUTATION DEC_FORWARD detected: FAIL shared SRAM decode SRAM content vs oracle
+MUTATION DEC_SCALE detected: FAIL shared SRAM decode decoder done error flag
+MUTATION DEC_SIGN detected: FAIL shared SRAM decode SRAM content vs oracle
+MUTATION DEC_GENERATION detected: FAIL shared SRAM decode decoder done error flag
+MUTATION DEC_ERROR detected: FAIL shared SRAM decode decoder done error flag
+MUTATION CTRL_NATIVE_FAULT not detected by this test (rc=0), not credited: needs injected native response / held request-ready
+MUTATION DEC_STOP_VALID not detected by this test (rc=0), not credited: needs injected native response / held request-ready
+E89 shared-store suite exit=0
+rc=0
+E89DONE
+latency PASS lines: 12
