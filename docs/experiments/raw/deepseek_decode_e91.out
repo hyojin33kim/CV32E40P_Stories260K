@@ -1,0 +1,47 @@
+E91 FP4 decoder inside the E86 shell (shared SRAM store): DDR -> R0 DMA -> SRAM -> real r0_fp4_decoder -> SRAM -> R0 DMA -> DDR (2026-12-19)
+base: feature/deepseek-e90-records 9572598 + E91 working tree; seed 1 only; Verilator 5.038; real DDR5 model, accelerated sim PHY
+command: python3 prof/deepseek_ddr5_run.py --work <DDR5_WORK> --decode [--mutations] --seeds 1
+
+== baseline (decode)
+smoke counts: {'seed': 1, 'decodes': 5, 'negatives': 5, 'stoptests': 1, 'jobs': 44, 'resets': 1, 'decreads': 2432, 'decwrites': 4864, 'stores': 1347584, 'hostwrites': 241, 'hostreads': 558}
+INFO stop test: epoch 1->2 decoder halted 4 cycles after the reset pulse
+COUNTS seed=1 decodes=5 negatives=5 stoptests=1 jobs=44 resets=1 decreads=2432 decwrites=4864 stores=1347584 hostwrites=241 hostreads=558
+PASS R0 DDR5 decode joint
+
+== mutations (--decode --mutations)
+baseline passed [True] mutation_proof True
+gen             detected exit 1 ['FAIL DECODE decoder done error flag']
+allow           detected exit 1 ['FAIL DECODE decoder done error flag']
+bank            detected exit 1 ['FAIL DECODE R data mismatch']
+write           detected exit 1 ['FAIL DECODE R data mismatch']
+dec_forward     detected exit 1 ['FAIL DECODE R data mismatch']
+dec_sign        detected exit 1 ['FAIL DECODE R data mismatch']
+dec_scale       detected exit 1 ['FAIL DECODE decoder done error flag']
+dec_generation  detected exit 1 ['FAIL DECODE decoder done error flag']
+dec_error       detected exit 1 ['FAIL DECODE decoder done error flag']
+
+== regression with the E91 RTL (same commands as the E90 baseline), each rc=0
+summary: START e86_dma_mut 23:11:50
+summary: END   e86_dma_mut rc=0 314s
+summary: START e87_cpu_mut 23:17:04
+summary: END   e87_cpu_mut rc=0 170s
+summary: START e88_reset_mut 23:19:54
+summary: END   e88_reset_mut rc=0 294s
+summary: START e88_cpu_reg 23:24:48
+summary: END   e88_cpu_reg rc=0 32s
+summary: START e89_shared 23:25:20
+summary: END   e89_shared rc=0 68s
+summary: ALLDONE
+E86 --dma --mutations: baselines (smoke_exit,errors,warnings) [(0, 0, 0), (0, 0, 0), (0, 0, 0), (0, 0, 0)] mutants detected 8 / 8
+e87_cpu_mut results 9 passed 4 detected 5
+e88_reset_mut results 8 passed 4 detected 4
+e88_cpu_reg results 4 passed 4 detected 0
+E89 PASS lines: 12
+E89 mutations detected 14, not credited 2
+
+== stop-during-decode diagnosis (first test version required a store stop ACK; that assumption was wrong)
+TRACE n=0 quiesce=0 stop_ack=0 dec_halted=0 quiescent=1 arbq=0 sramq=0 fabq=1 qack=1 owned=0 epoch=2   (epoch already advanced one cycle after the reset pulse, decoder still running)
+TRACE n=4 quiesce=0 stop_ack=0 dec_halted=1 quiescent=1 arbq=1 sramq=1 fabq=1 qack=0 owned=0 epoch=2   (decoder halted by itself 4 cycles after the pulse, no ACK ever)
+final test: INFO stop test: epoch 1->2 decoder halted 4 cycles after the reset pulse (checks: no ACK before halted, no done, no fault, store quiet)
+mutant MUT_E91_HALTED (decoder_halted forced 1) cannot be detected by this scenario because the ACK never appears; removed, not credited
+mutant bank (x_bank^1 on read and write) was an equivalent mutant (0<->1, 2<->3 swap, all banks still decoded in place, not detected); replaced by write-only swap, detected

@@ -101,7 +101,24 @@ output logic d_r_ready,
 input logic [127:0] d_r_data,
 input logic d_r_last,
 input logic [3:0] d_r_id,
-input logic [1:0] d_r_resp
+input logic [1:0] d_r_resp,
+// E91: real FP4 decoder as second client of the shared SRAM store. All of these ports default to 0, which
+// keeps the previous behaviour (decoder never started, never permitted). The caller still owns the
+// permission and generation hand-over (no lease here), and decoder_allow_i must only rise while the DMA is quiet.
+input logic decoder_allow_i,
+input logic [31:0] arb_generation_i,
+input logic dec_start_valid_i,
+output logic dec_start_ready_o,
+input logic [9:0] dec_k_i,
+input logic [31:0] dec_generation_i,
+output logic dec_done_valid_o,
+input logic dec_done_ready_i,
+output logic dec_done_error_o,
+output logic [31:0] dec_done_generation_o,
+output logic dec_halted_o,
+output logic arb_quiet_o,
+output logic [31:0] dec_native_reads_o,
+output logic [31:0] dec_native_writes_o
 );
 logic r_aw_valid;
 logic r_aw_ready;
@@ -397,14 +414,55 @@ always_ff @(posedge clk_i or negedge rst_ni) begin
   endcase
  end
 end
+// ---- E91: real FP4 decoder on the shared SRAM store ----
+logic x_req_valid,x_req_ready,x_write,x_rsp_valid,x_rsp_ready,x_error;
+logic [31:0] x_generation,x_wdata,x_rdata;
+logic [2:0] x_bank;
+logic [10:0] x_word;
+logic [3:0] x_be;
+`ifdef MUT_E91_GEN
+wire [31:0] x_generation_to_store=x_generation^32'd1;
+`else
+wire [31:0] x_generation_to_store=x_generation;
+`endif
+`ifdef MUT_E91_ALLOW
+wire decoder_allow_to_store=1'b1;
+`else
+wire decoder_allow_to_store=decoder_allow_i;
+`endif
+wire decoder_halted_to_store=dec_halted_o;
+`ifdef MUT_E91_BANK
+wire [2:0] x_bank_to_store=x_write ? (x_bank^3'd1) : x_bank; // writes land in the wrong bank (a symmetric swap would be an equivalent mutant)
+`else
+wire [2:0] x_bank_to_store=x_bank;
+`endif
+`ifdef MUT_E91_WRITE
+wire x_write_to_store=1'b0;
+`else
+wire x_write_to_store=x_write;
+`endif
+always_ff @(posedge clk_i or negedge rst_ni) begin
+ if(!rst_ni) begin dec_native_reads_o<=0;dec_native_writes_o<=0;end
+ else if(x_req_valid&&x_req_ready) begin
+  if(x_write) dec_native_writes_o<=dec_native_writes_o+1; else dec_native_reads_o<=dec_native_reads_o+1;
+ end
+end
+r0_fp4_decoder decoder(
+ .clk_i,.rst_ni,.stop_i(sram_stop_q),.start_valid_i(dec_start_valid_i),.start_ready_o(dec_start_ready_o),
+ .valid_k_i(dec_k_i),.generation_i(dec_generation_i),
+ .req_valid_o(x_req_valid),.req_ready_i(x_req_ready),.req_generation_o(x_generation),
+ .req_bank_o(x_bank),.req_word_o(x_word),.req_write_o(x_write),.req_wdata_o(x_wdata),.req_be_o(x_be),
+ .rsp_valid_i(x_rsp_valid),.rsp_ready_o(x_rsp_ready),.rsp_rdata_i(x_rdata),.rsp_error_i(x_error),
+ .done_valid_o(dec_done_valid_o),.done_ready_i(dec_done_ready_i),.done_error_o(dec_done_error_o),
+ .done_generation_o(dec_done_generation_o),.halted_o(dec_halted_o));
 native_weight_store_shared #(.READ_LATENCY(3)) local_store(
  .clk_i,.rst_ni,.dma_permit_i,.stop_i(sram_stop_q),
- .decoder_allow_i(1'b0),.consumer_allow_i(1'b0),.generation_i(32'd0),
- .master_quiet_i(master_quiet_q),.decoder_halted_i(1'b1),.consumer_halted_i(1'b1),
- .quiet_o(sram_quiet_o),.stop_ack_o(sram_stop_ack_o),.protocol_fault_o(sram_fault_o),.arb_quiet_o(),
- // E90: decoder and consumer clients are not connected yet (idle), DMA is the only client.
- .x_req_valid_i(1'b0),.x_req_ready_o(),.x_generation_i(32'd0),.x_bank_i(3'd0),.x_word_i(11'd0),
- .x_write_i(1'b0),.x_wdata_i(32'd0),.x_be_i(4'd0),.x_rsp_valid_o(),.x_rsp_ready_i(1'b1),.x_rdata_o(),.x_error_o(),
+ .decoder_allow_i(decoder_allow_to_store),.consumer_allow_i(1'b0),.generation_i(arb_generation_i),
+ .master_quiet_i(master_quiet_q),.decoder_halted_i(decoder_halted_to_store),.consumer_halted_i(1'b1),
+ .quiet_o(sram_quiet_o),.stop_ack_o(sram_stop_ack_o),.protocol_fault_o(sram_fault_o),.arb_quiet_o(arb_quiet_o),
+ // E91: decoder is the second client; the consumer client is still not connected (idle).
+ .x_req_valid_i(x_req_valid),.x_req_ready_o(x_req_ready),.x_generation_i(x_generation_to_store),.x_bank_i(x_bank_to_store),.x_word_i(x_word),
+ .x_write_i(x_write_to_store),.x_wdata_i(x_wdata),.x_be_i(x_be),.x_rsp_valid_o(x_rsp_valid),.x_rsp_ready_i(x_rsp_ready),.x_rdata_o(x_rdata),.x_error_o(x_error),
  .c_req_valid_i(1'b0),.c_req_ready_o(),.c_generation_i(32'd0),.c_bank_i(3'd0),.c_word_i(11'd0),
  .c_write_i(1'b0),.c_wdata_i(32'd0),.c_be_i(4'd0),.c_rsp_valid_o(),.c_rsp_ready_i(1'b1),.c_rdata_o(),.c_error_o(),
 .s_awvalid_i(n_aw_valid),

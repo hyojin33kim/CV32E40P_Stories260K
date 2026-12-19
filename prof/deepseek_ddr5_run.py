@@ -18,6 +18,12 @@ import venv
 ROOT = Path(__file__).resolve().parents[1]
 
 
+# E91 mutants: shell-level hand-over wiring (MUT_E91_*) and decoder internals already used by E89 (MUT_DEC_*).
+DECODE_MUTANTS=[('gen','MUT_E91_GEN'),('allow','MUT_E91_ALLOW'),('bank','MUT_E91_BANK'),
+    ('write','MUT_E91_WRITE'),('dec_forward','MUT_DEC_FORWARD'),('dec_sign','MUT_DEC_SIGN'),('dec_scale','MUT_DEC_SCALE'),
+    ('dec_generation','MUT_DEC_GENERATION'),('dec_error','MUT_DEC_ERROR')]
+
+
 def main():
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument('--work', type=Path, required=True)
@@ -26,7 +32,10 @@ def main():
     p.add_argument('--mutations', action='store_true')
     p.add_argument('--axi', action='store_true')
     p.add_argument('--dma', action='store_true')
+    p.add_argument('--decode', action='store_true', help='E91: DMA tile load + real FP4 decoder in the shell (implies --dma)')
     a = p.parse_args()
+    if a.decode:
+        a.dma=True
     if a.dma:
         a.axi=True
     work = a.work.resolve()
@@ -101,14 +110,14 @@ def main():
     dma_rtl = [ROOT/'acc/deepseek_r0'/name for name in [
         'r0_contract_pkg.sv','r0_desc_frontend.sv','r0_region_guard.sv','r0_transfer_planner.sv',
         'r0_retire_epoch.sv','r0_top.sv','r0_axi_backend.sv','r0_axi_span_plan.sv',
-        'r0_axi_read.sv','r0_axi_write.sv','r0_axi_bytebuf.sv','r0_axi_drain.sv','r0_transfer_axi_top.sv']]
+        'r0_axi_read.sv','r0_axi_write.sv','r0_axi_bytebuf.sv','r0_axi_drain.sv','r0_transfer_axi_top.sv','r0_fp4_decoder.sv']]
     dma_common = [ROOT/'acc/deepseek_mem'/name for name in [
         'r0_ddr_sram_subsystem.sv','native_weight_store.sv','native_weight_store_shared.sv','native_weight_sram.sv','sram_word_port.sv']]
     dma_common.append(ROOT/'acc/deepseek_r0/r0_native_bank_bridge.sv')
     dma_common.append(ROOT/'acc/deepseek_r0/r0_native_port_arb.sv')
     if a.dma:
         own_files = [name for name in own_files if name!='deepseek_ddr5_axi.cpp']
-        own_files += ['deepseek_ddr5_dma.cpp','deepseek_ddr5_dma_wrap.py']
+        own_files += ['deepseek_ddr5_dma.cpp','deepseek_ddr5_dma_wrap.py']+(['deepseek_ddr5_decode.cpp'] if a.decode else [])
         own_files += ['../'+str(path.relative_to(ROOT)) for path in dma_rtl+dma_common]
     own_hashes = {name:hashlib.sha256((ROOT/'prof'/name).read_bytes()).hexdigest() for name in own_files}
     guard_path = ROOT/'acc/deepseek_mem/axi_ddr_guard.sv'
@@ -138,7 +147,7 @@ def main():
             if fabric_source is not None:
                 mutant=folder/'mutant_subsystem.sv';mutant.write_text(fabric_source);actual_common[0]=mutant
             sources=[*dma_rtl,*actual_common,actual_guard,folder/'rtl/ddr5_backend.v',
-                     folder/'rtl/ddr5_axi_fixture.sv',folder/'rtl/ddr5_dma_fixture.sv',ROOT/'prof/deepseek_ddr5_dma.cpp']
+                     folder/'rtl/ddr5_axi_fixture.sv',folder/'rtl/ddr5_dma_fixture.sv',ROOT/'prof'/('deepseek_ddr5_decode.cpp' if a.decode else 'deepseek_ddr5_dma.cpp')]
         if execute('build_'+name, ['verilator','--cc','--exe','--build','-j','4','-Wno-fatal',
                       '--top-module',top_name,'--Mdir',folder/'obj',*(flags if a.dma else []),*sources]):
             raise RuntimeError('Verilator build failed: '+name)
@@ -152,7 +161,7 @@ def main():
         if a.axi:
             line=next((line for line in output.splitlines() if line.startswith('COUNTS ')),'')
             counts={key:int(value) for key,value in re.findall(r'(\w+)=(\d+)',line)} or None
-        banner='PASS R0 DMA DDR5 SRAM joint' if a.dma else ('PASS DDR5 AXI128' if a.axi else 'PASS DDR5 native')
+        banner=('PASS R0 DDR5 decode joint' if a.decode else 'PASS R0 DMA DDR5 SRAM joint') if a.dma else ('PASS DDR5 AXI128' if a.axi else 'PASS DDR5 native')
         return dict(smoke_exit=status,model_error_count=output.count('[ERROR]'),
                     model_warning_count=output.count('[WARN]'), counts=counts,
                     refresh_count=output.count('REF: all banks'), issues=issues,
@@ -163,7 +172,14 @@ def main():
     passed = all(b['passed'] for b in baselines)
     mutants = []
     if passed and a.mutations:
-        if a.dma:
+        if a.decode:
+            variants=[(n,['-D'+m],None,['FAIL DECODE ']) for n,m in DECODE_MUTANTS]
+            for name,flags,change,markers in variants:
+                binary=build_variant(name,flags)
+                observed=smoke('mutant_'+name,binary,a.seeds[0])
+                detected=observed['smoke_exit']==1 and any(i.startswith(mk) for i in observed['issues'] for mk in markers)
+                mutants.append(dict(name=name,detected=detected,**observed))
+        elif a.dma:
             original=(ROOT/'acc/deepseek_mem/r0_ddr_sram_subsystem.sv').read_text()
             variants=[
                 ('addr32',['-DR0_MUT_ADDR32'],None,['FAIL DMA CQ status/bytes']),
@@ -215,7 +231,7 @@ def main():
     for name,digest in own_hashes.items():
         if hashlib.sha256((ROOT/'prof'/name).read_bytes()).hexdigest()!=digest:
             raise RuntimeError('fixture source changed during run: '+name)
-    mutation_proof = len(mutants)==(8 if a.dma else (6 if a.axi else 4)) and all(m['detected'] for m in mutants)
+    mutation_proof = len(mutants)==(len(DECODE_MUTANTS) if a.decode else (8 if a.dma else (6 if a.axi else 4))) and all(m['detected'] for m in mutants)
     result = dict(download_bytes=acquired['received_bytes'],budget_bytes=acquired['limit_bytes'],
         verified_archives_and_wheels=checked,imported_source_sha256=source_hashes,
         fixture_source_sha256=own_hashes,isolated_venv=True,offline_pip_check=True,
@@ -226,7 +242,7 @@ def main():
         mutation_proof=mutation_proof,production_changes=False,DMA_verified=passed and a.dma,
         scope=('R0 frontend/DMA + DDR5 + generic SRAM' if a.dma else 'AXI128/address64 guard + real DDR5; single global burst; INCR1..16/SIZE0..4/128MiB at4GiB; FIFO4' if a.axi else 'native64 128MiB')+'; accelerated simulation PHY; no ASIC PHY/chip claim')
     (run/'result.json').write_text(json.dumps(result,indent=2)+'\n')
-    (work/('last_dma_run.json' if a.dma else ('last_axi_run.json' if a.axi else 'last_run.json'))).write_text(json.dumps(dict(run_directory=str(run),result=result),indent=2)+'\n')
+    (work/('last_decode_run.json' if a.decode else 'last_dma_run.json' if a.dma else ('last_axi_run.json' if a.axi else 'last_run.json'))).write_text(json.dumps(dict(run_directory=str(run),result=result),indent=2)+'\n')
     print(json.dumps(result,indent=2))
     return 0 if passed and (not a.mutations or mutation_proof) else 1
 

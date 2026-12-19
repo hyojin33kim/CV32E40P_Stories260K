@@ -232,7 +232,11 @@ r0_ddr_sram_subsystem memory(
 .d_r_data(d_r_data),
 .d_r_last(d_r_last),
 .d_r_id(d_r_id),
-.d_r_resp(d_r_resp)
+.d_r_resp(d_r_resp),
+// E91 decoder client: not used by the CPU subsystem (idle, as before E91).
+.decoder_allow_i(1'b0),.arb_generation_i(32'd0),.dec_start_valid_i(1'b0),.dec_start_ready_o(),
+.dec_k_i(10'd0),.dec_generation_i(32'd0),.dec_done_valid_o(),.dec_done_ready_i(1'b0),.dec_done_error_o(),
+.dec_done_generation_o(),.dec_halted_o(),.arb_quiet_o(),.dec_native_reads_o(),.dec_native_writes_o()
 );
 r0_cpu_control control(
 .warm_hold_i(warm_block),.warm_flush_i(warm_flush),.warm_count_i(warm_reset_count_o),.warm_cause_i(warm_reset_cause_o),

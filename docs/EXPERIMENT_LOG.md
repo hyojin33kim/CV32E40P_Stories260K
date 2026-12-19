@@ -98,6 +98,7 @@
 | E88 | 2026-12-16 | DMA 비행 중 DM/global warm reset drain과 실제 CPU 재부팅 | 4seed×14case=56실행·warmreset52회·저장byte71456비교·ACKproperty2848회·모델ERROR/WARN0·제어부unit90조건·실RTL변이4/4+unit조기flush변이검출·E87CPU4seed회귀통과 | deepseek_reset_e88.out; deepseek_reset_diagnostics_e88.out; deepseek_reset_cpu_regression_e88.out; deepseek_reset_unit_e88.out; deepseek_reset_unit_mut_e88.out; deepseek_reset_lint_e88.out; deepseek_reset_redundant_mut_e88.out |
 | E89 | 2026-12-16 | 공통 SRAM native port를 DMA bridge·decoder·consumer가 arbiter로 공유 | latency1/3/8×seed4=12실행전부통과. 실행당decode6(K32/64/96/512 및 동시scale읽기·permit0 write)·AXI약381burst·consumer260접근·STOP4회. strict -Wall/SYNTHESIS define lint | deepseek_shared_store_e89.out |
 | E90 | 2026-12-17 | E86 shell에 shared SRAM store 연결(DMA 단독 client)과 permit 철회 의미 보존 | 1차(arbiter dma_allow=dma_permit_i): E87/E88 통과, E86 DMA 4seed 전부 실패(CQ status=2 bytes=0, 기대2/256; prof/deepseek_ddr5_dma.cpp:277). 원인확인 실험: arbiter al | deepseek_shell_shared_e90.out |
+| E91 | 2026-12-19 | E86 shell에 실제 FP4 decoder 연결(lease 없이 외부 권한) | 기준 통과(seed1): decode5·거부5·soft reset1·job44·store바이트1347584 일치·decoder 읽기2432/쓰기4864(=4*K/2, 4*K, K합1216와 일치). 변이 9/9 검출. 회귀: E86 DMA 4seed ERROR/WARN | deepseek_decode_e91.out |
 
 ## 2. 실험별 기록
 
@@ -1124,6 +1125,17 @@
 - **정정 · 한계**: decoder/consumer는 비활성 tie이며 실제 연결·lease 연결은 아직 없음. E86 DMA/E87 CPU 변이시험은 재실행하지 않음(--mutations 미사용, E88만 변이 포함). 넘김 안전성은 코드 읽기이며 시험으로 확인하지 않음. 변이 ‘dma_allow=permit만’의 검출은 위 1차 실패로 보였으나 별도 변이로 정식 등록하지 않음. 합성/timing/FPGA/전체모델 미검증.
 - **영향 · 후속**: V-DP58부분. production불변·새quick없음(E82과거50/50근거). 병합은 PR #74로 소유자 계정이 수행(기록은 이후 별도 브랜치로 보강).
 - **원본 데이터 (docs/experiments/raw/)**: deepseek_shell_shared_e90.out
+
+### E91 E86 shell에 실제 FP4 decoder 연결(lease 없이 외부 권한) (2026-12-19)
+
+- **목적**: E89에서 따로 검증한 decoder+shared store를 E86 shell(DMA+DDR5 경로) 안으로 옮겨, DDR의 FP4 tile이 DMA→SRAM→decoder→SRAM→DMA→DDR로 한 경로에서 bit 일치하는지 본다.
+- **구성 / 명령**: 기준 feature/deepseek-e90-records 9572598(main 0b8cc40 병합). shell에 decoder_allow_i/arb_generation_i/dec_*/arb_quiet_o 등 13포트를 덧붙이고(0이면 기존 동작) r0_fp4_decoder를 shell 내부에 둠. r0_cpu_memory_subsystem은 0으로 묶음. 새 시험 prof/deepseek_ddr5_decode.cpp(DMA 시험 파일을 main 이름만 바꿔 include)와 runner --decode. 외부 구동 순서: dma_permit 끄고 decoder_allow 켜고 시작, 완료 후 되돌림. 환경은 E90과 같은 영구 경로·고정 해시.
+- **결과 (측정값)**: 기준 통과(seed1): decode5·거부5·soft reset1·job44·store바이트1347584 일치·decoder 읽기2432/쓰기4864(=4*K/2, 4*K, K합1216와 일치). 변이 9/9 검출. 회귀: E86 DMA 4seed ERROR/WARN0·변이8/8, E87 9실행 중 통과4/검출5, E88 8실행 중 통과4/검출4, E88 CPU 4/4, E89 12통과·변이14(미검출2는 기존과 같이 미인정) — 모두 E90 기준과 동일.
+- **관찰**: (1) 거부 decode(권한 없음·generation 불일치·K=48/544/0)는 SRAM을 바꾸지 않고 error로 끝남. (2) shell soft reset은 DMA 쪽만 기다려 첫 사이클에 완료되고 store stop ACK는 reset 조건이 아님; decode 중 reset하면 decoder는 stop 펄스 후 4사이클 뒤 스스로 정지(fault 없음). 처음 시험은 ACK 필수로 가정해 실패했고, 진단 trace로 가정이 틀렸음을 확인해 시험을 정정. (3) bank 변이를 읽기·쓰기 동시에 ^1로 하면 0↔1,2↔3 치환이라 결과가 같은 등가 변이였음.
+- **의견 / 해석 (확신도)**: 한정 통과. 다음(E92)에서 lease/controller가 reset 해제를 decoder halted에 묶어야 한다(현재 shell은 보장하지 않음).
+- **정정 · 한계**: lease 미연결로 권한 전환 순서는 시험이 소유. decode 중 reset 시 4사이클 동작은 decoder 내부 stop 처리 덕이며 shell 보장이 아님. halted 변이는 이 시나리오에서 ACK가 나오지 않아 검출 불가라 제외. seed 1개. consumer/산술·합성/timing/FPGA/전체모델 미검증.
+- **영향 · 후속**: V-DP59부분. production불변·새quick없음(E82과거50/50근거).
+- **원본 데이터 (docs/experiments/raw/)**: deepseek_decode_e91.out
 
 ## 3. 판단 이력 (제가 드린 의견의 정정)
 

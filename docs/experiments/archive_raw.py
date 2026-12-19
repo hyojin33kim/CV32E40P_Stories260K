@@ -27,6 +27,7 @@ MAX = 200_000
 
 # exact file name or prefix (ending with *) -> description. Only what is known for sure; everything else is listed without one.
 DESC = {
+    'deepseek_decode_e91.out': 'E91 real FP4 decoder in the E86 shell: DDR->DMA->SRAM->decoder->SRAM->DMA->DDR bit-exact vs independent oracle, K32/96/512, 5 rejected decodes, soft reset during decode, mutants 9/9, E86-E89 regression unchanged; no lease, seed 1 only; halted mutant dropped',
     'deepseek_shell_shared_e90.out': 'E90 step1 shared SRAM store in the E86 shell (DMA only client): per-word permit failed E86 DMA 4 seeds, cause check with allow=1, final E86 DMA/E87 CPU/E88 reset+4 RTL mutants/E89 suite all pass; E86/E87 mutations not re-run; decoder/consumer tied idle',
     'deepseek_shared_store_e89.out': 'E89 shared bridge+arbiter+SRAM with real FP4 decoder: latency1/3/8 x4 seeds, lint0, 14/14 detected RTL mutants, 2 undetected listed and not credited; unit scope, not wired into E86 shell',
     'deepseek_reset_e88.out': 'E88 final actual CPU/DM/R0/DDR5/SRAM warm reset: four seeds,14cases each/52warm resets;4semantic RTL mutants; bounded warm scope only',
